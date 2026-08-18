@@ -35,13 +35,19 @@ database, which would require the derived mirror to be released under ODbL -- a 
 satisfy. Roughly 2,428 GtoPdb-derived surfaces are involved, about 56% of them recoverable from HGNC
 instead.
 
-**Why the GtoPdb rows cannot simply be filtered out.** The mirror schema is
+**Why a CURIE-prefix filter cannot find the GtoPdb rows.** The mirror schema is
 `grounding(node_class, surface_lower, curie)` with **no source column**, so per-row license
-provenance is only inferable from the CURIE prefix. GtoPdb was ingested with its surfaces **re-keyed
-to `UniProtKB:`**, which is why searching the mirror for a `GtoPdb:` CURIE returns zero -- that zero
-is what correct ingestion looks like, not evidence of absence. The GtoPdb-derived rows are therefore
-indistinguishable from natively-UniProt rows after the fact. Separating them requires re-running
-ingestion **with source tracking**, not a post-hoc filter.
+provenance is not recorded anywhere in the artifact. GtoPdb was ingested as curated receptor-name
+synonyms **re-keyed to `UniProtKB:` accessions**, so searching the mirror for a `GtoPdb:` CURIE
+returns zero -- and that zero is what correct ingestion looks like, not evidence of absence.
+
+**Removal is nonetheless tractable, because it runs on surfaces rather than identifiers.** The
+GtoPdb-only surface set is recoverable by intersecting the mirror against the source vocabulary
+(~2,779 surfaces, roughly 56% of them also derivable from HGNC), and downstream rows carry the
+surface string, so the affected edges can be filtered without rebuilding anything. The open blocker
+is therefore not technical. It is the legal question of whether re-keying a curated synonym
+vocabulary onto third-party identifiers produces a Derivative Database under ODbL -- a judgement
+this project has not yet obtained, and the reason the mirror is withheld rather than relicensed.
 
 ## 2. Mechanics: the two bulk files exceed the remote's per-file limit
 
