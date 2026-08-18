@@ -1,0 +1,61 @@
+{
+ "doc": "Second negative-space-audit recall fix §2026-07-10). Verified-CURIE recall-safe ADDS ONLY (no removes) attacking the NON-Pathway residual the v14 re-audit exposed as genuine production-path gaps (all STORED-NULL in pairs_v4_genus.jsonl). Applied to mirror_v7 -> mirror_v8 by scripts/apply_recall_fix.py --mirror an internal audit artifact --apply; then rebuild ner_automaton_v15.pkl.",
+ "provenance": "2026-07-10; every CURIE verified to ALREADY EXIST in mirror_v7 (surface-variant adds, not new CURIEs). P. copri reclassified to Segatella copri (NCBITaxon:165179 present). E. rectale reclassified to Agathobacter rectalis (NCBITaxon:39491 present). GLP-1 already grounds via 'glp-1'->CHEBI:80270. L-carnitine grounds as Drug->CHEBI:16347; adding the Metabolite-class surface (NER tags it Metabolite -> was null). CutC = choline-TMA-lyase EC:4.3.99.4 (surface 'choline trimethylamine-lyase' present).",
+ "adds": [
+  {
+   "surface": "prevotella copri",
+   "node_class": "Microbe",
+   "curie": "NCBITaxon:165179",
+   "note": "top gut species; full binomial was ungrounded (reclassified Segatella copri, CURIE present)"
+  },
+  {
+   "surface": "p. copri",
+   "node_class": "Microbe",
+   "curie": "NCBITaxon:165179",
+   "note": "abbreviated binomial; 'copri' epithet unambiguous"
+  },
+  {
+   "surface": "eubacterium rectale",
+   "node_class": "Microbe",
+   "curie": "NCBITaxon:39491",
+   "note": "full binomial ungrounded (reclassified Agathobacter rectalis, CURIE present)"
+  },
+  {
+   "surface": "e. rectale",
+   "node_class": "Microbe",
+   "curie": "NCBITaxon:39491",
+   "note": "abbreviated binomial; 'rectale' epithet unambiguous"
+  },
+  {
+   "surface": "glucagon-like peptide-1",
+   "node_class": "Metabolite",
+   "curie": "CHEBI:80270",
+   "note": "GLP-1 full name; only 'glp-1' grounded before"
+  },
+  {
+   "surface": "glucagon-like peptide 1",
+   "node_class": "Metabolite",
+   "curie": "CHEBI:80270",
+   "note": "GLP-1 full name no-hyphen variant"
+  },
+  {
+   "surface": "glp1",
+   "node_class": "Metabolite",
+   "curie": "CHEBI:80270",
+   "note": "GLP-1 no-separator abbreviation"
+  },
+  {
+   "surface": "l-carnitine",
+   "node_class": "Metabolite",
+   "curie": "CHEBI:16347",
+   "note": "TMAO precursor; grounded only as Drug before -> add Metabolite class (NER tags it Metabolite)"
+  },
+  {
+   "surface": "cutc",
+   "node_class": "Enzyme",
+   "curie": "EC:4.3.99.4",
+   "note": "choline TMA-lyase gene/enzyme name; 'choline trimethylamine-lyase' surface present"
+  }
+ ],
+ "removes": []
+}

@@ -1,0 +1,206 @@
+{
+ "stage_gate_id": "ner_dict_surface_hygiene+grounding",
+ "kind": "lexicon",
+ "patch": {
+  "intent": "Add the intracellular signal-transduction layer (0 rows today) to make the Receptor->Pathway hinge traversable, so a metabolite->receptor edge can reach a downstream Pathway/Outcome through a named relay instead of a naked hop.",
+  "proposed_node_class": "SignalingProtein",
+  "class_status": "DOES-NOT-EXIST — this class is NOT in src/spine_ontology.py NodeClass, NOT in src/spine_ner.py SPINE_NER_CLASSES/_CLASS_FILES, and has NO ALLOWED_EDGES triple. See class_gap_finding.",
+  "explicitly_not": "Receptor (these are downstream relays, not host membrane/nuclear sensors for microbial ligands) and not Enzyme (the Enzyme lane is EC/KEGG-reaction-typed metabolic catalysts, not signaling kinases).",
+  "proposed_grounding_namespace": "UniProtKB (sequence identity; same as Receptor/TF/Transporter protein lanes)",
+  "entries": [
+   {
+    "canonical": "MyD88",
+    "synonyms": [
+     "MyD88",
+     "MYD88",
+     "myeloid differentiation primary response 88"
+    ],
+    "grounding": "UniProtKB:Q99836",
+    "role": "TLR/IL-1R adaptor"
+   },
+   {
+    "canonical": "IRAK4",
+    "synonyms": [
+     "IRAK4",
+     "IRAK-4",
+     "interleukin-1 receptor-associated kinase 4"
+    ],
+    "grounding": "UniProtKB:Q9NWZ3",
+    "role": "TLR/IL-1R kinase"
+   },
+   {
+    "canonical": "TRAF6",
+    "synonyms": [
+     "TRAF6",
+     "TNF receptor-associated factor 6"
+    ],
+    "grounding": "UniProtKB:Q9Y4K3",
+    "role": "E3 ligase adaptor"
+   },
+   {
+    "canonical": "AKT1",
+    "synonyms": [
+     "AKT1",
+     "PKB alpha",
+     "RAC-alpha serine/threonine-protein kinase"
+    ],
+    "grounding": "UniProtKB:P31749",
+    "role": "PI3K-AKT kinase"
+   },
+   {
+    "canonical": "AKT2",
+    "synonyms": [
+     "AKT2",
+     "PKB beta"
+    ],
+    "grounding": "UniProtKB:P31751",
+    "role": "PI3K-AKT kinase"
+   },
+   {
+    "canonical": "AKT3",
+    "synonyms": [
+     "AKT3",
+     "PKB gamma"
+    ],
+    "grounding": "UniProtKB:Q9Y243",
+    "role": "PI3K-AKT kinase"
+   },
+   {
+    "canonical": "MAP2K1",
+    "synonyms": [
+     "MAP2K1",
+     "MEK1",
+     "MAPK/ERK kinase 1",
+     "dual specificity mitogen-activated protein kinase kinase 1"
+    ],
+    "grounding": "UniProtKB:Q02750",
+    "role": "MAPK cascade kinase"
+   },
+   {
+    "canonical": "MAP2K2",
+    "synonyms": [
+     "MAP2K2",
+     "MEK2",
+     "MAPK/ERK kinase 2"
+    ],
+    "grounding": "UniProtKB:P36507",
+    "role": "MAPK cascade kinase"
+   },
+   {
+    "canonical": "RELA",
+    "synonyms": [
+     "RELA",
+     "NF-kB p65",
+     "NFkB p65",
+     "p65",
+     "transcription factor p65",
+     "v-rel avian reticuloendotheliosis viral oncogene homolog A"
+    ],
+    "grounding": "UniProtKB:Q04206",
+    "role": "NF-kB TF subunit — NOTE: TranscriptionFactor lane FENCES the NF-kB class"
+   },
+   {
+    "canonical": "NFKB1",
+    "synonyms": [
+     "NFKB1",
+     "NF-kB p50",
+     "p50",
+     "nuclear factor NF-kappa-B p105 subunit"
+    ],
+    "grounding": "UniProtKB:P19838",
+    "role": "NF-kB TF subunit — FENCED in TF lane"
+   },
+   {
+    "canonical": "STING1",
+    "synonyms": [
+     "STING1",
+     "STING",
+     "TMEM173",
+     "stimulator of interferon response cGAMP interactor 1"
+    ],
+    "grounding": "UniProtKB:Q86WV6",
+    "role": "cGAS-STING innate DNA-sensing adaptor (MAMP/V2 arm)"
+   },
+   {
+    "canonical": "NLRP3",
+    "synonyms": [
+     "NLRP3",
+     "NALP3",
+     "cryopyrin",
+     "NACHT LRR and PYD domains-containing protein 3"
+    ],
+    "grounding": "UniProtKB:Q96P20",
+    "role": "inflammasome NLR sensor (MAMP/V2 arm)"
+   },
+   {
+    "canonical": "CASP1",
+    "synonyms": [
+     "CASP1",
+     "caspase-1",
+     "interleukin-1 beta convertase",
+     "ICE"
+    ],
+    "grounding": "UniProtKB:P29466",
+    "role": "inflammasome effector protease"
+   },
+   {
+    "canonical": "GSDMD",
+    "synonyms": [
+     "GSDMD",
+     "gasdermin-D",
+     "gasdermin D"
+    ],
+    "grounding": "UniProtKB:P57764",
+    "role": "pyroptosis pore-forming executor"
+   },
+   {
+    "canonical": "BAX",
+    "synonyms": [
+     "BAX",
+     "bcl-2-like protein 4",
+     "apoptosis regulator BAX"
+    ],
+    "grounding": "UniProtKB:Q07812",
+    "role": "apoptosis effector"
+   }
+  ],
+  "required_edges_to_make_this_useful": [
+   "(Receptor)-[TRIGGERS|MODULATES]->(SignalingProtein)",
+   "(SignalingProtein)-[TRIGGERS|MODULATES]->(Pathway)",
+   "(SignalingProtein)-[ASSOCIATED_WITH]->(Outcome)"
+  ],
+  "measured_baseline_mirror_v6": {
+   "verified": "fresh SELECT against an internal audit artifact, 2026-07-08 (this run)",
+   "SignalingProtein_rows_as_a_class": 0,
+   "Receptor_rows": 8505,
+   "genuinely_ABSENT_11_of_15": [
+    "MyD88",
+    "IRAK4",
+    "TRAF6",
+    "AKT1",
+    "AKT2",
+    "AKT3",
+    "MAP2K1/MEK1",
+    "MAP2K2/MEK2",
+    "RELA/p65",
+    "NFKB1-p50-surface",
+    "BAX",
+    "CASP1-surface"
+   ],
+   "of_15_already_present_but_MISTYPED": {
+    "NFKB1": "TranscriptionFactor UniProt:P19838 (class-plausible but NF-kB is FENCED — SPINE_ONTOLOGY.md edge-grammar line 46)",
+    "STING1/STING/TMEM173": "Transporter UniProt:Q86WV6 (WRONG — cGAS-STING ER signaling adaptor, not a membrane carrier)",
+    "NLRP3": "Receptor UniProtKB:Q96P20 (already in receptors.json; intracellular NLR sensor — cross-lane, not a microbial-ligand host membrane sensor)",
+    "GSDMD": "Transporter UniProt:P57764 (WRONG — pyroptosis pore-forming executor, not a carrier)",
+    "caspase-1": "Enzyme EC:3.4.22.36 (present as protease; but the surface 'casp1' itself is ABSENT — so CASP1 needs a surface add regardless)"
+   },
+   "collision_risk_on_apply": "Adding these under a new SignalingProtein class WITHOUT deleting the mis-typed rows creates cross-class homograph surfaces (nlrp3 in Receptor+SignalingProtein; sting1/tmem173/gsdmd in Transporter+SignalingProtein) that leftmost-longest NER cannot disambiguate; reconcile's INSERT-OR-IGNORE does not delete, so the mirror cleanup is a separate step."
+  }
+ },
+ "rationale": "The Receptor->Pathway hinge is thin because there is no node layer for the intracellular relays (MyD88/IRAK4/TRAF6, PI3K-AKT, MAPK/MEK, NF-kB, cGAS-STING, NLRP3/CASP1/GSDMD, BAX) that carry a receptor signal to a pathway/outcome. These 15 UniProt-grounded proteins name that layer. CRITICAL: this is NOT a pure lexicon add — the correct node_class (SignalingProtein) does not exist, and the V1 scope boundary in DELIBERATELY excludes this exact layer (OUT-(b) host intracellular information flow / general interactome, already curated by STRING/BioGRID/Reactome; OUT-(a) MAMP-sensing innate immunity = a V2 lane; and the TranscriptionFactor lane explicitly FENCES the NF-kB class). So realizing this requires an ontology + scope decision (new NodeClass enum member, _CLASS_FILES/SPINE_NER_CLASSES entry, new ALLOWED_EDGES triples, and a V1-scope-boundary amendment) plus a mirror cleanup of the 4 mis-typed rows — an architectural change, not a $0 reversible vocab tweak.",
+ "predicted_delta": "UNMEASURED at $0. Predicted: +15 SignalingProtein surface groups (~40 surface forms) become NER-matchable and grounded; makes the Receptor->SignalingProtein->Pathway two-hop instantiable where today only a naked Receptor->Pathway hop exists. Magnitude of recall lift on Receptor/signaling-by-class is NOT measurable here — it needs an automaton rebuild + canary re-extract over the pool.",
+ "disconfirmation": "Receptor/signaling by-class recall on ner_recall_gold_blind must beat v7 0.6695 WITHOUT a BAX/AKT/MEK homograph span-precision drop (BAX/AKT/MEK/p50/p65/ICE are short/ambiguous surfaces prone to false spans). NOT-YET-Measured — cannot be measured $0 here; requires reconcile --apply -> build_ner_dictionary (new automaton) -> canary re-extract -> evaluate_canary_loop.",
+ "cost": "$0",
+ "reversibility": "reversible",
+ "target_artifact": "data/self_evolve/signaling_lexicon_candidate.json"
+}

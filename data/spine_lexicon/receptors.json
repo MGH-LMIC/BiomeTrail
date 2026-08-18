@@ -1,0 +1,849 @@
+[
+ {
+  "canonical": "FFAR2",
+  "synonyms": [
+   "FFAR2",
+   "GPR43",
+   "free fatty acid receptor 2"
+  ],
+  "grounding": "UniProtKB:O15552",
+  "source_note": "SCFA receptor; UniProt/GtoPdb/HGNC"
+ },
+ {
+  "canonical": "FFAR3",
+  "synonyms": [
+   "FFAR3",
+   "GPR41",
+   "free fatty acid receptor 3"
+  ],
+  "grounding": "UniProtKB:O14843",
+  "source_note": "SCFA receptor; UniProt/GtoPdb/HGNC"
+ },
+ {
+  "canonical": "FFAR1",
+  "synonyms": [
+   "FFAR1",
+   "GPR40",
+   "free fatty acid receptor 1"
+  ],
+  "grounding": "UniProtKB:O14842",
+  "source_note": "long-chain FA receptor; UniProt/GtoPdb/HGNC"
+ },
+ {
+  "canonical": "FFAR4",
+  "synonyms": [
+   "FFAR4",
+   "GPR120",
+   "free fatty acid receptor 4"
+  ],
+  "grounding": "UniProtKB:Q5NUL3",
+  "source_note": "omega-3 FA receptor; UniProt/GtoPdb/HGNC"
+ },
+ {
+  "canonical": "HCAR2",
+  "synonyms": [
+   "HCAR2",
+   "GPR109A",
+   "GPR109a",
+   "niacin receptor 1",
+   "NIACR1",
+   "HM74A"
+  ],
+  "grounding": "UniProtKB:Q8TDS4",
+  "source_note": "niacin/butyrate receptor; UniProt/GtoPdb/HGNC"
+ },
+ {
+  "canonical": "HCAR3",
+  "synonyms": [
+   "HCAR3",
+   "GPR109B",
+   "niacin receptor 2"
+  ],
+  "grounding": "UniProtKB:P49019",
+  "source_note": "hydroxycarboxylic acid receptor; UniProt/GtoPdb/HGNC"
+ },
+ {
+  "canonical": "FXR",
+  "synonyms": [
+   "FXR",
+   "NR1H4",
+   "farnesoid X receptor",
+   "bile acid receptor"
+  ],
+  "grounding": "UniProtKB:Q96RI1",
+  "source_note": "nuclear bile acid receptor; UniProt/GtoPdb/HGNC"
+ },
+ {
+  "canonical": "TGR5",
+  "synonyms": [
+   "TGR5",
+   "GPBAR1",
+   "GPR131",
+   "G protein-coupled bile acid receptor 1",
+   "membrane bile acid receptor"
+  ],
+  "grounding": "UniProtKB:Q8TDU6",
+  "source_note": "membrane bile acid receptor; UniProt/GtoPdb/HGNC"
+ },
+ {
+  "canonical": "AhR",
+  "synonyms": [
+   "AhR",
+   "AHR",
+   "aryl hydrocarbon receptor",
+   "dioxin receptor"
+  ],
+  "grounding": "UniProtKB:P35869",
+  "source_note": "ligand-activated TF; tryptophan-metabolite sensor; UniProt/GtoPdb/HGNC"
+ },
+ {
+  "canonical": "PXR",
+  "synonyms": [
+   "PXR",
+   "NR1I2",
+   "pregnane X receptor"
+  ],
+  "grounding": "UniProtKB:O75469",
+  "source_note": "xenobiotic nuclear receptor; UniProt/GtoPdb/HGNC"
+ },
+ {
+  "canonical": "GLP-1R",
+  "synonyms": [
+   "GLP-1R",
+   "GLP-1 receptor",
+   "glucagon-like peptide-1 receptor",
+   "glucagon-like peptide 1 receptor"
+  ],
+  "grounding": "UniProtKB:P43220",
+  "source_note": "incretin receptor; UniProt/GtoPdb/HGNC"
+ },
+ {
+  "canonical": "TLR4",
+  "synonyms": [
+   "TLR4",
+   "toll-like receptor 4"
+  ],
+  "grounding": "UniProtKB:O00206",
+  "source_note": "LPS sensor; UniProt/GtoPdb/HGNC"
+ },
+ {
+  "canonical": "TLR2",
+  "synonyms": [
+   "TLR2",
+   "toll-like receptor 2"
+  ],
+  "grounding": "UniProtKB:O60603",
+  "source_note": "lipopeptide sensor; UniProt/GtoPdb/HGNC"
+ },
+ {
+  "canonical": "TLR5",
+  "synonyms": [
+   "TLR5",
+   "toll-like receptor 5"
+  ],
+  "grounding": "UniProtKB:O60602",
+  "source_note": "flagellin sensor; UniProt/GtoPdb/HGNC"
+ },
+ {
+  "canonical": "PPARG",
+  "synonyms": [
+   "PPARG",
+   "PPAR-γ",
+   "PPAR gamma",
+   "PPARgamma",
+   "PPAR-gamma",
+   "peroxisome proliferator-activated receptor gamma"
+  ],
+  "grounding": "UniProtKB:P37231",
+  "source_note": "nuclear receptor; butyrate-responsive; UniProt/GtoPdb/HGNC"
+ },
+ {
+  "canonical": "PPARA",
+  "synonyms": [
+   "PPARA",
+   "PPAR-α",
+   "PPAR alpha",
+   "PPARalpha",
+   "PPAR-alpha",
+   "peroxisome proliferator-activated receptor alpha"
+  ],
+  "grounding": "UniProtKB:Q07869",
+  "source_note": "nuclear receptor; UniProt/GtoPdb/HGNC"
+ },
+ {
+  "canonical": "GPR119",
+  "synonyms": [
+   "GPR119"
+  ],
+  "grounding": "UniProtKB:Q8TDV5",
+  "source_note": "lipid-sensing incretin receptor; UniProt/GtoPdb/HGNC"
+ },
+ {
+  "canonical": "VDR",
+  "synonyms": [
+   "VDR",
+   "vitamin D receptor",
+   "NR1I1"
+  ],
+  "grounding": "UniProtKB:P11473",
+  "source_note": "nuclear receptor; bile-acid/microbial modulation; UniProt/GtoPdb/HGNC"
+ },
+ {
+  "canonical": "HTR3A",
+  "synonyms": [
+   "HTR3A",
+   "5-HT3 receptor",
+   "5-HT3A receptor",
+   "serotonin receptor 3A"
+  ],
+  "grounding": null,
+  "source_note": "serotonin ionotropic receptor; gut-brain; UniProt/GtoPdb/HGNC"
+ },
+ {
+  "canonical": "HTR1A",
+  "synonyms": [
+   "HTR1A",
+   "5-HT1A receptor",
+   "serotonin receptor 1A"
+  ],
+  "grounding": null,
+  "source_note": "serotonin GPCR; gut-brain; UniProt/GtoPdb/HGNC"
+ },
+ {
+  "canonical": "HTR2A",
+  "synonyms": [
+   "HTR2A",
+   "5-HT2A receptor",
+   "serotonin receptor 2A"
+  ],
+  "grounding": null,
+  "source_note": "serotonin GPCR; gut-brain; UniProt/GtoPdb/HGNC"
+ },
+ {
+  "canonical": "GABBR1",
+  "synonyms": [
+   "GABBR1",
+   "GABA-B receptor",
+   "GABAB receptor",
+   "GABA type B receptor"
+  ],
+  "grounding": null,
+  "source_note": "metabotropic GABA receptor; gut-brain; UniProt/GtoPdb/HGNC"
+ },
+ {
+  "canonical": "GABRA1",
+  "synonyms": [
+   "GABRA1",
+   "GABA-A receptor",
+   "GABAA receptor"
+  ],
+  "grounding": null,
+  "source_note": "ionotropic GABA receptor; gut-brain; UniProt/GtoPdb/HGNC"
+ },
+ {
+  "canonical": "DRD1",
+  "synonyms": [
+   "DRD1",
+   "dopamine receptor D1",
+   "D1 receptor"
+  ],
+  "grounding": null,
+  "source_note": "dopamine GPCR; gut-brain; UniProt/GtoPdb/HGNC"
+ },
+ {
+  "canonical": "DRD2",
+  "synonyms": [
+   "DRD2",
+   "dopamine receptor D2",
+   "D2 receptor"
+  ],
+  "grounding": null,
+  "source_note": "dopamine GPCR; gut-brain; UniProt/GtoPdb/HGNC"
+ },
+ {
+  "canonical": "PDCD1",
+  "synonyms": [
+   "PDCD1",
+   "PD-1",
+   "PD1",
+   "programmed cell death protein 1",
+   "programmed cell death 1"
+  ],
+  "grounding": "UniProtKB:Q15116",
+  "source_note": "immune checkpoint; immunotherapy/pharmacomicrobiomics; UniProt/HGNC"
+ },
+ {
+  "canonical": "CD274",
+  "synonyms": [
+   "CD274",
+   "PD-L1",
+   "PDL1",
+   "programmed death-ligand 1",
+   "programmed cell death 1 ligand 1"
+  ],
+  "grounding": "UniProtKB:Q9NZQ7",
+  "source_note": "immune checkpoint ligand; UniProt/HGNC"
+ },
+ {
+  "canonical": "CTLA4",
+  "synonyms": [
+   "CTLA4",
+   "CTLA-4",
+   "cytotoxic T-lymphocyte-associated protein 4"
+  ],
+  "grounding": "UniProtKB:P16410",
+  "source_note": "immune checkpoint; immunotherapy; UniProt/HGNC"
+ },
+ {
+  "canonical": "NOD2",
+  "synonyms": [
+   "NOD2",
+   "nucleotide-binding oligomerization domain-containing protein 2",
+   "CARD15"
+  ],
+  "grounding": "UniProtKB:Q9HC29",
+  "source_note": "peptidoglycan sensor; immune; UniProt/HGNC"
+ },
+ {
+  "canonical": "NLRP3",
+  "synonyms": [
+   "NLRP3",
+   "NALP3",
+   "cryopyrin"
+  ],
+  "grounding": "UniProtKB:Q96P20",
+  "source_note": "inflammasome sensor; immune; UniProt/HGNC"
+ },
+ {
+  "canonical": "RORC",
+  "synonyms": [
+   "RORC",
+   "RORγt",
+   "RORgammat",
+   "RAR-related orphan receptor gamma"
+  ],
+  "grounding": "UniProtKB:P51449",
+  "source_note": "Th17 master TF; immune; UniProt/HGNC"
+ },
+ {
+  "canonical": "TLR9",
+  "synonyms": [
+   "TLR9",
+   "toll-like receptor 9"
+  ],
+  "grounding": "UniProtKB:Q9NR96",
+  "source_note": "CpG-DNA sensor; immune; UniProt/HGNC"
+ },
+ {
+  "canonical": "ADRB2",
+  "synonyms": [
+   "ADRB2",
+   "beta-2 adrenergic receptor",
+   "β2-adrenergic receptor",
+   "ADRB2 adrenoceptor"
+  ],
+  "grounding": null,
+  "source_note": "adrenergic GPCR; PAGln target; cardiovascular; UniProt/GtoPdb/HGNC"
+ },
+ {
+  "canonical": "NR1H3",
+  "synonyms": [
+   "NR1H3",
+   "LXR-alpha",
+   "LXRα",
+   "liver X receptor alpha"
+  ],
+  "grounding": null,
+  "source_note": "sterol nuclear receptor; cardiovascular/cholesterol; UniProt/GtoPdb/HGNC"
+ },
+ {
+  "canonical": "FPR1",
+  "synonyms": [
+   "FPR1",
+   "formyl peptide receptor 1",
+   "FPR-1",
+   "fMLP receptor"
+  ],
+  "grounding": "UniProtKB:P21462",
+  "source_note": "high-affinity bacterial formyl-peptide (fMLF) receptor; neutrophil chemotaxis; UniProt/GtoPdb/HGNC"
+ },
+ {
+  "canonical": "FPR2",
+  "synonyms": [
+   "FPR2",
+   "formyl peptide receptor 2",
+   "FPRL1",
+   "ALX",
+   "FPR2/ALX"
+  ],
+  "grounding": "UniProtKB:P25090",
+  "source_note": "formyl-peptide / phenol-soluble-modulin receptor (lipoxin A4 / ALX); host-microbe signalling; UniProt/GtoPdb/HGNC"
+ },
+ {
+  "canonical": "PAR1",
+  "synonyms": [
+   "PAR1",
+   "protease-activated receptor 1",
+   "F2R",
+   "coagulation factor II receptor",
+   "thrombin receptor"
+  ],
+  "grounding": "UniProtKB:P25116",
+  "source_note": "protease-activated receptor; microbial-protease / host-protease ligand; UniProt/GtoPdb/HGNC"
+ },
+ {
+  "canonical": "PAR2",
+  "synonyms": [
+   "PAR2",
+   "protease-activated receptor 2",
+   "F2RL1"
+  ],
+  "grounding": "UniProtKB:P55085",
+  "source_note": "protease-activated receptor; microbial-protease ligand; gut barrier/immune; UniProt/GtoPdb/HGNC"
+ },
+ {
+  "canonical": "ESR1",
+  "synonyms": [
+   "ESR1",
+   "estrogen receptor alpha",
+   "ER-alpha",
+   "ERα",
+   "estradiol receptor",
+   "NR3A1"
+  ],
+  "grounding": "UniProtKB:P03372",
+  "source_note": "estrogen nuclear receptor; estrobolome target; VERIFIED P03372 ESR1_HUMAN"
+ },
+ {
+  "canonical": "ESR2",
+  "synonyms": [
+   "ESR2",
+   "estrogen receptor beta",
+   "ER-beta",
+   "ERβ",
+   "NR3A2"
+  ],
+  "grounding": "UniProtKB:Q92731",
+  "source_note": "estrogen nuclear receptor; VERIFIED Q92731 ESR2_HUMAN"
+ },
+ {
+  "canonical": "AR",
+  "synonyms": [
+   "AR",
+   "androgen receptor",
+   "dihydrotestosterone receptor",
+   "NR3C4"
+  ],
+  "grounding": "UniProtKB:P10275",
+  "source_note": "androgen nuclear receptor; VERIFIED P10275 ANDR_HUMAN"
+ },
+ {
+  "canonical": "NR3C1",
+  "synonyms": [
+   "NR3C1",
+   "glucocorticoid receptor",
+   "GR",
+   "GCR"
+  ],
+  "grounding": "UniProtKB:P04150",
+  "source_note": "glucocorticoid receptor; cortisol/HPA; VERIFIED P04150 GCR_HUMAN"
+ },
+ {
+  "canonical": "NR3C2",
+  "synonyms": [
+   "NR3C2",
+   "mineralocorticoid receptor",
+   "MCR"
+  ],
+  "grounding": "UniProtKB:P08235",
+  "source_note": "mineralocorticoid receptor; aldosterone; VERIFIED P08235 MCR_HUMAN; MR removed — collides with 'MR imaging'/'magnetic resonance' under case-folding"
+ },
+ {
+  "canonical": "THRA",
+  "synonyms": [
+   "THRA",
+   "thyroid hormone receptor alpha",
+   "TR-alpha",
+   "TRα",
+   "NR1A1"
+  ],
+  "grounding": "UniProtKB:P10827",
+  "source_note": "thyroid hormone receptor; VERIFIED P10827 THA_HUMAN"
+ },
+ {
+  "canonical": "THRB",
+  "synonyms": [
+   "THRB",
+   "thyroid hormone receptor beta",
+   "TR-beta",
+   "TRβ",
+   "NR1A2"
+  ],
+  "grounding": "UniProtKB:P10828",
+  "source_note": "thyroid hormone receptor; VERIFIED P10828 THB_HUMAN"
+ },
+ {
+  "canonical": "PGR",
+  "synonyms": [
+   "PGR",
+   "progesterone receptor",
+   "NR3C3"
+  ],
+  "grounding": "UniProtKB:P06401",
+  "source_note": "progesterone receptor; VERIFIED P06401 PRGR_HUMAN; PR removed — 2-char token too ambiguous (PR = press release, public relations, Puerto Rico in open biomedical text)"
+ },
+ {
+  "canonical": "INSR",
+  "synonyms": [
+   "INSR",
+   "insulin receptor",
+   "CD220"
+  ],
+  "grounding": "UniProtKB:P06213",
+  "source_note": "insulin receptor TK; VERIFIED P06213 INSR_HUMAN; IR removed — collides with 'IR spectroscopy'/'infrared' under case-folding"
+ },
+ {
+  "canonical": "LEPR",
+  "synonyms": [
+   "LEPR",
+   "leptin receptor",
+   "OB-R",
+   "OBR",
+   "CD295"
+  ],
+  "grounding": "UniProtKB:P48357",
+  "source_note": "leptin receptor; gut-brain energy balance; VERIFIED P48357 LEPR_HUMAN"
+ },
+ {
+  "canonical": "GHSR",
+  "synonyms": [
+   "GHSR",
+   "ghrelin receptor",
+   "growth hormone secretagogue receptor",
+   "GHS-R1a"
+  ],
+  "grounding": "UniProtKB:Q92847",
+  "source_note": "ghrelin GPCR; appetite; VERIFIED Q92847 GHSR_HUMAN"
+ },
+ {
+  "canonical": "IGF1R",
+  "synonyms": [
+   "IGF1R",
+   "insulin-like growth factor 1 receptor",
+   "IGF-1R",
+   "CD221"
+  ],
+  "grounding": "UniProtKB:P08069",
+  "source_note": "IGF-1 receptor TK; VERIFIED P08069 IGF1R_HUMAN"
+ },
+ {
+  "canonical": "GIPR",
+  "synonyms": [
+   "GIPR",
+   "gastric inhibitory polypeptide receptor",
+   "GIP receptor"
+  ],
+  "grounding": "UniProtKB:P48546",
+  "source_note": "incretin GPCR; VERIFIED P48546 GIPR_HUMAN"
+ },
+ {
+  "canonical": "RARA",
+  "synonyms": [
+   "RARA",
+   "retinoic acid receptor alpha",
+   "RAR-alpha",
+   "RARα",
+   "NR1B1"
+  ],
+  "grounding": "UniProtKB:P10276",
+  "source_note": "retinoic acid receptor; gut Treg; VERIFIED P10276 RARA_HUMAN"
+ },
+ {
+  "canonical": "RARB",
+  "synonyms": [
+   "RARB",
+   "retinoic acid receptor beta",
+   "RAR-beta",
+   "RARβ",
+   "NR1B2"
+  ],
+  "grounding": "UniProtKB:P10826",
+  "source_note": "retinoic acid receptor; VERIFIED P10826 RARB_HUMAN"
+ },
+ {
+  "canonical": "RARG",
+  "synonyms": [
+   "RARG",
+   "retinoic acid receptor gamma",
+   "RAR-gamma",
+   "RARγ",
+   "NR1B3"
+  ],
+  "grounding": "UniProtKB:P13631",
+  "source_note": "retinoic acid receptor; VERIFIED P13631 RARG_HUMAN"
+ },
+ {
+  "canonical": "GPR35",
+  "synonyms": [
+   "GPR35",
+   "G protein-coupled receptor 35"
+  ],
+  "grounding": null,
+  "source_note": "kynurenic-acid / indole receptor; tryptophan-metabolite sensor; recall expansion (grounding backfill pending)"
+ },
+ {
+  "canonical": "CNR1",
+  "synonyms": [
+   "CNR1",
+   "cannabinoid receptor 1",
+   "CB1 receptor"
+  ],
+  "grounding": null,
+  "source_note": "endocannabinoid GPCR; gut-brain; recall expansion"
+ },
+ {
+  "canonical": "CNR2",
+  "synonyms": [
+   "CNR2",
+   "cannabinoid receptor 2",
+   "CB2 receptor"
+  ],
+  "grounding": null,
+  "source_note": "endocannabinoid GPCR; immune; recall expansion"
+ },
+ {
+  "canonical": "NLRP6",
+  "synonyms": [
+   "NLRP6",
+   "NLR family pyrin domain containing 6"
+  ],
+  "grounding": null,
+  "source_note": "gut inflammasome sensor; recall expansion"
+ },
+ {
+  "canonical": "NOD1",
+  "synonyms": [
+   "NOD1",
+   "nucleotide-binding oligomerization domain-containing protein 1",
+   "CARD4"
+  ],
+  "grounding": null,
+  "source_note": "peptidoglycan sensor; recall expansion"
+ },
+ {
+  "canonical": "TLR1",
+  "synonyms": [
+   "TLR1",
+   "toll-like receptor 1"
+  ],
+  "grounding": null,
+  "source_note": "lipopeptide co-sensor; recall expansion"
+ },
+ {
+  "canonical": "TLR3",
+  "synonyms": [
+   "TLR3",
+   "toll-like receptor 3"
+  ],
+  "grounding": null,
+  "source_note": "dsRNA sensor; recall expansion"
+ },
+ {
+  "canonical": "TLR6",
+  "synonyms": [
+   "TLR6",
+   "toll-like receptor 6"
+  ],
+  "grounding": null,
+  "source_note": "lipopeptide co-sensor; recall expansion"
+ },
+ {
+  "canonical": "TLR7",
+  "synonyms": [
+   "TLR7",
+   "toll-like receptor 7"
+  ],
+  "grounding": null,
+  "source_note": "ssRNA sensor; recall expansion"
+ },
+ {
+  "canonical": "TLR8",
+  "synonyms": [
+   "TLR8",
+   "toll-like receptor 8"
+  ],
+  "grounding": null,
+  "source_note": "ssRNA sensor; recall expansion"
+ },
+ {
+  "canonical": "CASR",
+  "synonyms": [
+   "CASR",
+   "calcium-sensing receptor",
+   "CaSR"
+  ],
+  "grounding": null,
+  "source_note": "calcium/SCFA-modulated GPCR; trace-minerals axis; recall expansion"
+ },
+ {
+  "canonical": "MAS1",
+  "synonyms": [
+   "MAS1",
+   "Mas receptor",
+   "MAS proto-oncogene receptor"
+  ],
+  "grounding": null,
+  "source_note": "Ang-(1-7) receptor; cardiovascular/RAS; recall expansion"
+ },
+ {
+  "canonical": "AGTR1",
+  "synonyms": [
+   "AGTR1",
+   "angiotensin II receptor type 1",
+   "AT1 receptor"
+  ],
+  "grounding": null,
+  "source_note": "angiotensin GPCR; cardiovascular; recall expansion"
+ },
+ {
+  "canonical": "GPER1",
+  "synonyms": [
+   "GPER1",
+   "G protein-coupled estrogen receptor 1",
+   "GPER",
+   "GPR30"
+  ],
+  "grounding": null,
+  "source_note": "membrane estrogen GPCR; estrobolome; recall expansion"
+ },
+ {
+  "canonical": "RXRA",
+  "synonyms": [
+   "RXRA",
+   "retinoid X receptor alpha",
+   "NR2B1"
+  ],
+  "grounding": null,
+  "source_note": "nuclear-receptor heterodimer partner; recall expansion"
+ },
+ {
+  "canonical": "NR1I3",
+  "synonyms": [
+   "NR1I3",
+   "constitutive androstane receptor"
+  ],
+  "grounding": null,
+  "source_note": "xenobiotic nuclear receptor (bare 'CAR' omitted — collides); recall expansion"
+ },
+ {
+  "canonical": "NR1H2",
+  "synonyms": [
+   "NR1H2",
+   "liver X receptor beta",
+   "LXR-beta",
+   "LXRβ"
+  ],
+  "grounding": null,
+  "source_note": "sterol nuclear receptor; recall expansion"
+ },
+ {
+  "canonical": "PPARD",
+  "synonyms": [
+   "PPARD",
+   "peroxisome proliferator-activated receptor delta",
+   "PPAR-delta",
+   "PPARdelta"
+  ],
+  "grounding": null,
+  "source_note": "nuclear receptor; recall expansion"
+ },
+ {
+  "canonical": "IL22RA1",
+  "synonyms": [
+   "IL22RA1",
+   "interleukin 22 receptor subunit alpha 1",
+   "IL-22RA1"
+  ],
+  "grounding": null,
+  "source_note": "IL-22 receptor; gut barrier/regeneration; recall expansion"
+ },
+ {
+  "canonical": "TNFRSF1A",
+  "synonyms": [
+   "TNFRSF1A",
+   "tumor necrosis factor receptor 1",
+   "TNFR1",
+   "CD120a"
+  ],
+  "grounding": null,
+  "source_note": "TNF receptor; inflammation; recall expansion"
+ },
+ {
+  "canonical": "S1PR1",
+  "synonyms": [
+   "S1PR1",
+   "sphingosine-1-phosphate receptor 1",
+   "EDG1"
+  ],
+  "grounding": null,
+  "source_note": "sphingolipid GPCR; immune trafficking; recall expansion"
+ },
+ {
+  "canonical": "P2RX7",
+  "synonyms": [
+   "P2RX7",
+   "P2X7 receptor",
+   "purinergic receptor P2X7"
+  ],
+  "grounding": null,
+  "source_note": "ATP-gated inflammasome receptor; recall expansion"
+ },
+ {
+  "canonical": "GPR15",
+  "synonyms": [
+   "GPR15",
+   "G protein-coupled receptor 15"
+  ],
+  "grounding": null,
+  "source_note": "gut-homing T-cell receptor; recall expansion"
+ },
+ {
+  "canonical": "TAS2R38",
+  "synonyms": [
+   "TAS2R38",
+   "taste receptor type 2 member 38",
+   "bitter taste receptor"
+  ],
+  "grounding": null,
+  "source_note": "bitter-taste GPCR; microbial-metabolite sensing; recall expansion"
+ },
+ {
+  "canonical": "HTR4",
+  "synonyms": [
+   "HTR4",
+   "5-HT4 receptor",
+   "serotonin receptor 4"
+  ],
+  "grounding": null,
+  "source_note": "serotonin GPCR; gut motility; recall expansion"
+ },
+ {
+  "canonical": "HTR2C",
+  "synonyms": [
+   "HTR2C",
+   "5-HT2C receptor",
+   "serotonin receptor 2C"
+  ],
+  "grounding": null,
+  "source_note": "serotonin GPCR; gut-brain/appetite; recall expansion"
+ },
+ {
+  "canonical": "DRD3",
+  "synonyms": [
+   "DRD3",
+   "dopamine receptor D3"
+  ],
+  "grounding": null,
+  "source_note": "dopamine GPCR; gut-brain; recall expansion"
+ }
+]

@@ -1,0 +1,8 @@
+# SanoMap Spine Explorer — backend
+fastapi>=0.110
+uvicorn[standard]>=0.29
+neo4j>=5.14
+# Google ID-token verification for sign-in. Optional at runtime: app/backend/auth.py imports it
+# lazily and returns "not signed in" if it is absent, so a deployment with GOOGLE_CLIENT_ID unset
+# still boots and serves every endpoint ungated.
+google-auth>=2.28

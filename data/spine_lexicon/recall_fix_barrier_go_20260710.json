@@ -1,0 +1,113 @@
+{
+ "doc": "APPLIED 2026-07-11 -> mirror_v10 / ner_automaton_v16 (via scripts/apply_recall_fix.py --mirror an internal audit artifact --curation <this file> --apply; then build_ner_dictionary.py --db mirror_v10 --out ner_automaton_v16.pkl). The barrier-function GO recall lever (#1 pre-spend recall item: the v15 ungrounded-residual was 69.9% Pathway/GO, and the barrier-function pathway cluster was the top missing anchor). GO IDs VERIFIED to exist + be non-obsolete via EBI QuickGO term-detail + OLS4 AND confirmed already present as Pathway-typed grounding targets in mirror_v9 (surface-variant adds onto existing CURIEs, not new CURIEs). project decision RESOLVED: the clean BP-Pathway terms below are the `adds` (7 net-new surfaces applied; 4 were already exact-present -> no-ops). The CC->Pathway coercion — GO:0070160 'tight junction' / GO:0005923 (cellular_component STRUCTURE, not a process) — was EXCLUDED by the maintainer (typing a CC as Pathway would repeat the disease->Pathway mis-typing in [[pathway-vocab-breadth-issue]]); it is RETAINED in `_pending_decision_not_applied` below as the decision record and was NOT applied. Grounding table changed (+7) so the automaton was rebuilt; src/config.py + data/gate_registry.json + scripts/run_stage_a_sharded.sh wired; §2 updated.",
+ "provenance": "2026-07-10 researcher agent, cross-verified QuickGO (/services/ontology/go/terms) + OLS4 (/ols4/api/ontologies/go/terms). GO:0030277 'maintenance of gastrointestinal epithelium' (BP, not obsolete) = the specific gut-barrier anchor; no GO term literally named 'intestinal/gut barrier function' exists (surface->GO:0030277 is a curatorial best-fit, recorded INFERRED). TRAP EXCLUDED: GO:0090557 'establishment of endothelial intestinal barrier' is the VASCULAR ENDOTHELIAL barrier, NOT the epithelial mucosal barrier microbiome papers mean — a naive lexical match on 'intestinal barrier'/'gut barrier' would ground to the wrong biology, so these surfaces map to GO:0030277 and GO:0090557 is explicitly excluded. Bare 'epithelial barrier'/'barrier function' (no gut qualifier) NOT added (pulls skin GO:0061436 / endothelial GO:0061028).",
+ "adds": [
+  {
+   "surface": "maintenance of gastrointestinal epithelium",
+   "node_class": "Pathway",
+   "curie": "GO:0030277",
+   "note": "VERIFIED BP; the specific gut-barrier anchor"
+  },
+  {
+   "surface": "intestinal barrier",
+   "node_class": "Pathway",
+   "curie": "GO:0030277",
+   "note": "curatorial best-fit; EXCLUDE GO:0090557 (endothelial trap)"
+  },
+  {
+   "surface": "gut barrier",
+   "node_class": "Pathway",
+   "curie": "GO:0030277",
+   "note": "not GO:0090557"
+  },
+  {
+   "surface": "gut barrier function",
+   "node_class": "Pathway",
+   "curie": "GO:0030277",
+   "note": "INFERRED mapping (no exact GO label)"
+  },
+  {
+   "surface": "intestinal barrier function",
+   "node_class": "Pathway",
+   "curie": "GO:0030277",
+   "note": "INFERRED mapping"
+  },
+  {
+   "surface": "intestinal epithelial barrier",
+   "node_class": "Pathway",
+   "curie": "GO:0030277",
+   "note": "gut-qualified only"
+  },
+  {
+   "surface": "epithelial barrier integrity",
+   "node_class": "Pathway",
+   "curie": "GO:0030277",
+   "note": "gut-KG context; do NOT add bare 'epithelial barrier'"
+  },
+  {
+   "surface": "intestinal epithelial structure maintenance",
+   "node_class": "Pathway",
+   "curie": "GO:0060729",
+   "note": "VERIFIED BP"
+  },
+  {
+   "surface": "tight junction assembly",
+   "node_class": "Pathway",
+   "curie": "GO:0120192",
+   "note": "VERIFIED BP process"
+  },
+  {
+   "surface": "tight junction organization",
+   "node_class": "Pathway",
+   "curie": "GO:0120193",
+   "note": "VERIFIED BP process"
+  },
+  {
+   "surface": "regulation of tight junction",
+   "node_class": "Pathway",
+   "curie": "GO:2000810",
+   "note": "VERIFIED regulatory BP (regulation of bicellular tight junction assembly)"
+  }
+ ],
+ "removes": [],
+ "pending_decision_not_applied": {
+  "cc_to_pathway_coercion": [
+   {
+    "surface": "tight junction",
+    "candidate_curie": "GO:0070160",
+    "namespace": "cellular_component",
+    "note": "papers use bare 'tight junction' for the STRUCTURE; either exclude from Pathway lane or document CC->Pathway coercion. HELD OUT of adds."
+   },
+   {
+    "surface": "bicellular tight junction",
+    "candidate_curie": "GO:0005923",
+    "namespace": "cellular_component",
+    "note": "same CC decision"
+   }
+  ],
+  "excluded_traps": [
+   {
+    "curie": "GO:0090557",
+    "label": "establishment of endothelial intestinal barrier",
+    "reason": "vascular ENDOTHELIAL, not epithelial mucosal — wrong biology for microbiome gut-barrier text"
+   },
+   {
+    "curie": "GO:0010669",
+    "label": "epithelial structure maintenance",
+    "reason": "too broad (all epithelia) — umbrella"
+   },
+   {
+    "curie": "GO:0061028",
+    "label": "establishment of endothelial barrier",
+    "reason": "generic endothelium — umbrella"
+   }
+  ],
+  "separate_lane": [
+   {
+    "surface": "intestinal absorption",
+    "candidate_curie": "GO:0050892",
+    "note": "VERIFIED but absorption != barrier; a different function — decide if wanted as its own Pathway surface"
+   }
+  ]
+ }
+}

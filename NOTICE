@@ -1,0 +1,37 @@
+NOTICE -- third-party data terms
+
+The code in this repository is MIT (see LICENSE). The derived data artifacts are NOT, because they
+are built from third-party ontologies and databases whose licenses travel with the derivative.
+
+DATA.md carries the measured per-source composition of the grounding mirror, the two live
+encumbrances (HMDB CC BY-NC 4.0; GtoPdb/IUPHAR ODbL + CC BY-SA share-alike), and the rebuild path.
+
+Summary of positions:
+
+  Code                              MIT; redistribute freely.
+  Papers, figures, measurements     Original analysis by the authors.
+  Grounding mirror, NER automaton,
+  candidate pools, served graph     Do NOT redistribute under MIT. Resolve GtoPdb share-alike
+                                    first, and HMDB before any commercial use. Not shipped here.
+  Extracted sentences               Short verbatim quotations from cited PMIDs, retained for
+                                    provenance verification. Not shipped here.
+
+Attribution text for the permissive sources must accompany any data release.
+
+Sources ingested by the grounding layer, with their terms:
+
+  NCBI Taxonomy              public domain (US Government)
+  ChEBI                      CC BY 4.0
+  MONDO                      CC BY 4.0
+  Gene Ontology              CC BY 4.0
+  LIPID MAPS                 CC BY 4.0 (verify per release)
+  Human Phenotype Ontology   HPO license (free, attribution)
+  Enzyme Commission          CC BY 4.0 (ExplorEnz)
+  Disease Ontology           CC0
+  UniProt / UniProtKB        CC BY 4.0
+  Reactome                   CC0
+  WikiPathways               CC0
+  Uberon                     CC BY 3.0
+  Cell Ontology              CC BY 4.0
+  HMDB                       CC BY-NC 4.0        -- non-commercial only
+  GtoPdb / IUPHAR            ODbL + CC BY-SA 4.0 -- share-alike, unresolved

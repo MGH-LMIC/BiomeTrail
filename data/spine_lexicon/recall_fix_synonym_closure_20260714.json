@@ -1,0 +1,41 @@
+{
+ "doc": "SURGICAL synonym closure — 2 surfaces whose CURIEs were ALREADY in mirror_v11 under an adjacent spelling. These are the 2 residual ungrounded-gate false drops that were groundable all along: the CURIE existed, in a namespace the class admits, and the gate dropped the pair only because the surface-alias row was missing. NO NEW CURIEs MINTED. NO SYNONYM-GROUP CLOSURE (see excluded_traps).",
+ "provenance": "2026-07-14, decisive-test session. Discovered by a factored verification subagent that searched ALL admitted Pathway namespaces (GO + WikiPathways) rather than GO alone — which is precisely what the 2026-07-14 pathway-lane curation failed to do (see excluded_traps note on ampk signaling).",
+ "target_mirror": "an internal audit artifact (= mirror_v11 + these 2 rows; ADDITIVE, asserted: row delta = +2 exactly, 0 v11 rows lost, 0 new CURIEs). mirror_v11.sqlite RETAINED -> reversible.",
+ "automaton": "ner_automaton_v17 UNCHANGED and still valid. Both surfaces are ALREADY in data/spine_lexicon/pathways.json, and the automaton = mirror UNION lexicon, so its matchable set does not move. This add supplies a GROUNDING for a surface that already MATCHED. No rebuild, no re-extraction.",
+ "reproduce": "sqlite3 an internal audit artifact \"INSERT INTO grounding (node_class, surface_lower, curie) VALUES ('Pathway','endothelial activation','GO:0042118'), ('Pathway','ampk signaling','WikiPathways:WP1403');\"",
+ "adds": [
+  {
+   "surface": "endothelial activation",
+   "node_class": "Pathway",
+   "curie": "GO:0042118",
+   "curie_label": "endothelial cell activation",
+   "namespace_admitted": true,
+   "already_in_mirror_v11_under": "endothelial cell activation",
+   "rationale": "The corpus writes 'endothelial activation'; GO names the same process 'endothelial cell activation' (GO:0042118, namespace=biological_process, def: 'change in morphology and behavior of an endothelial cell resulting from exposure to a cytokine, chemokine, cellular ligand, or soluble factor'). Same concept, one token apart. GO is admitted for Pathway (src/spine_ontology.py:101). Drop UV0061."
+  },
+  {
+   "surface": "ampk signaling",
+   "node_class": "Pathway",
+   "curie": "WikiPathways:WP1403",
+   "curie_label": "AMP activated protein kinase signaling",
+   "namespace_admitted": true,
+   "already_in_mirror_v11_under": "amp activated protein kinase signaling",
+   "rationale": "The corpus writes the acronym; WikiPathways names the same cascade in full (WP1403, Homo sapiens). WikiPathways is admitted for Pathway (src/spine_ontology.py:101). Drop UV0084. NOTE: the 2026-07-14 pathway-lane curation REJECTED this surface after evaluating GO:0061762 ('CAMKK-AMPK signaling cascade' — correctly rejected as hyper-specific) and concluded 'no sound term exists' -- WITHOUT ever querying the sibling admitted namespace, where the right term was sitting in the same database. That is a curation-INSTRUMENT failure, not an ontology gap."
+  }
+ ],
+ "excluded_traps": [
+  {
+   "surface": "endothelial dysfunction",
+   "candidate": "GO:0042118",
+   "reason": "REFUSED — AND THIS IS THE LOAD-BEARING REFUSAL OF THIS CURATION. data/spine_lexicon/pathways.json files 'endothelial activation' as a SYNONYM of the entry 'endothelial dysfunction'. THEY ARE NOT SYNONYMS. 'endothelial activation' is a PROCESS (GO:0042118 exists as a biological_process). 'endothelial dysfunction' is a pathophysiological STATE, and GO has no BP term for it (the 2026-07-14 curation refused it for exactly this reason). A naive synonym-GROUP closure would have propagated GO:0042118 onto 'endothelial dysfunction' and grounded a STATE to a PROCESS -- the same class of type error as grounding 'intestinal permeability' to GO:0030277 (maintenance of GI epithelium, its semantic inverse). Therefore ONLY the exact surface 'endothelial activation' is added. 'endothelial dysfunction' (5 occurrences in the n=100 drop sample) REMAINS UNGROUNDED, deliberately.",
+   "downstream_defect_registered": "data/spine_lexicon/pathways.json groups 'endothelial activation' and 'endothelial dysfunction' as synonyms of one entry. That grouping is WRONG and should be split. NOT fixed here (a lexicon edit is a separate, operator-visible change)."
+  }
+ ],
+ "not_fixed_and_why": {
+  "insulin sensitivity (x4)": "No sound CURIE under an ADMITTED Outcome namespace (MONDO/DOID/HP). HP holds only HP:0008189 'Insulin insensitivity' (the deviation) and HP:0000855 'Insulin resistance' (the exact INVERSE). EFO:0004471 is 'insulin sensitivity MEASUREMENT' (an assay concept, not the trait) and EFO is NOT admitted. Schema decision, not a curation one.",
+  "intestinal / gut permeability (x5)": "No sound CURIE under an ADMITTED Pathway namespace. Exhaustive grep of all 4 on-disk.obo files: GO models only 'regulation of X permeability' for ANY organ and never a bare permeability BP -- GO's own axiomatization treats permeability as a QUALITY, not a process. GO:0030277 is the semantic inverse (maintenance).",
+  "hpa axis (x2)": "Neither a state nor a process -- a multi-organ anatomical/neuroendocrine SYSTEM. SNOMED holds it as a STRUCTURE (714837000). Not representable in the Pathway/Outcome scheme. CORRECT DROP.",
+  "endothelial dysfunction (x5)": "See excluded_traps above. A STATE with no GO BP term."
+ }
+}

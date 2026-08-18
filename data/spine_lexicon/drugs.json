@@ -1,0 +1,401 @@
+[
+ {
+  "canonical": "levodopa",
+  "synonyms": [
+   "levodopa",
+   "L-DOPA",
+   "L-3,4-dihydroxyphenylalanine"
+  ],
+  "grounding": null,
+  "source_note": "pharmacomicrobiomics DRUG-class (grounding deferred to verified DrugBank, post-94k, no spend impact); Parkinson drug inactivated by gut bacteria via tyrosine decarboxylase (Rekdal et al., Science 2019, PMID 31345988)"
+ },
+ {
+  "canonical": "digoxin",
+  "synonyms": [
+   "digoxin"
+  ],
+  "grounding": null,
+  "source_note": "pharmacomicrobiomics DRUG-class; cardiac glycoside inactivated by Eggerthella lenta cgr operon (Haiser et al., Science 2013, PMID 24107780)"
+ },
+ {
+  "canonical": "irinotecan",
+  "synonyms": [
+   "irinotecan",
+   "CPT-11"
+  ],
+  "grounding": null,
+  "source_note": "pharmacomicrobiomics DRUG-class; CPT-11 prodrug reactivated in gut via microbial beta-glucuronidase (Iyer et al., J Clin Oncol 2002, PMID 11850548)"
+ },
+ {
+  "canonical": "SN-38",
+  "synonyms": [
+   "SN-38",
+   "SN38"
+  ],
+  "grounding": null,
+  "source_note": "pharmacomicrobiomics DRUG-class; active irinotecan metabolite; microbial beta-glucuronidase reactivates SN-38-glucuronide causing GI toxicity (Wallace et al., Science 2010, PMID 20558668)"
+ },
+ {
+  "canonical": "5-fluorouracil",
+  "synonyms": [
+   "5-fluorouracil",
+   "5-FU",
+   "fluorouracil"
+  ],
+  "grounding": null,
+  "source_note": "pharmacomicrobiomics DRUG-class; microbial pyrimidine metabolism modulates 5-FU catabolism (Geller et al., Science 2017, PMID 29016708)"
+ },
+ {
+  "canonical": "sulfasalazine",
+  "synonyms": [
+   "sulfasalazine",
+   "salazosulfapyridine"
+  ],
+  "grounding": null,
+  "source_note": "pharmacomicrobiomics DRUG-class; prodrug activated by microbial azoreductase in the colon (Das et al., Gut 1973, PMID 4591011)"
+ },
+ {
+  "canonical": "metformin",
+  "synonyms": [
+   "metformin"
+  ],
+  "grounding": null,
+  "source_note": "pharmacomicrobiomics DRUG-class; antidiabetic; gut microbiota mediate metformin's glycaemic effects including SCFA/bile acid shifts (Wu et al., Nat Med 2017, PMID 28166537)"
+ },
+ {
+  "canonical": "warfarin",
+  "synonyms": [
+   "warfarin"
+  ],
+  "grounding": null,
+  "source_note": "pharmacomicrobiomics DRUG-class; gut microbiome modulates warfarin dosing via vitamin K2 (menaquinone) production competing with warfarin target (Zimmermann et al., Nature 2019, PMID 31619783)"
+ },
+ {
+  "canonical": "tacrolimus",
+  "synonyms": [
+   "tacrolimus",
+   "FK506"
+  ],
+  "grounding": null,
+  "source_note": "pharmacomicrobiomics DRUG-class; Faecalibacterium prausnitzii reduces tacrolimus bioavailability via microbial metabolism (Giral et al., J Am Soc Nephrol 2018, PMID 29748184)"
+ },
+ {
+  "canonical": "acetaminophen",
+  "synonyms": [
+   "acetaminophen",
+   "paracetamol",
+   "APAP"
+  ],
+  "grounding": null,
+  "source_note": "pharmacomicrobiomics DRUG-class; microbial p-cresol competes with APAP sulfation, reducing APAP clearance (Clayton et al., PNAS 2009, PMID 19666516)"
+ },
+ {
+  "canonical": "brivudine",
+  "synonyms": [
+   "brivudine",
+   "BVDU"
+  ],
+  "grounding": null,
+  "source_note": "pharmacomicrobiomics DRUG-class; antiviral prodrug toxicity potentiated by gut microbial thymidine phosphorylase (Watanabe et al., J Infect Dis 1997, PMID 9203666)"
+ },
+ {
+  "canonical": "sorivudine",
+  "synonyms": [
+   "sorivudine",
+   "(E)-5-(2-bromovinyl)-2'-deoxyuridine",
+   "BVaraU"
+  ],
+  "grounding": null,
+  "source_note": "pharmacomicrobiomics DRUG-class; antiviral; gut bacterial dihydropyrimidine dehydrogenase inhibition causes lethal 5-FU toxicity interaction (Diasio et al., Drug Metab Dispos 1998, PMID 9538471)"
+ },
+ {
+  "canonical": "simvastatin",
+  "synonyms": [
+   "simvastatin",
+   "Zocor",
+   "synvinolin",
+   "MK-733"
+  ],
+  "grounding": "CHEBI:9150",
+  "source_note": "pharmacomicrobiomics DRUG-class; statin; microbiome modulates LDL response (PMID 21909377); DrugBank DB00641; VERIFIED ChEBI Name=simvastatin"
+ },
+ {
+  "canonical": "atorvastatin",
+  "synonyms": [
+   "atorvastatin",
+   "Lipitor",
+   "atorvastatin calcium",
+   "CI-981"
+  ],
+  "grounding": "CHEBI:39548",
+  "source_note": "pharmacomicrobiomics DRUG-class; statin (PMID 32581359); DrugBank DB01076; VERIFIED ChEBI Name=atorvastatin"
+ },
+ {
+  "canonical": "lovastatin",
+  "synonyms": [
+   "lovastatin",
+   "Mevacor",
+   "mevinolin",
+   "monacolin K",
+   "MK-803"
+  ],
+  "grounding": "CHEBI:40303",
+  "source_note": "pharmacomicrobiomics DRUG-class; statin prodrug, microbial origin; DrugBank DB00227; VERIFIED ChEBI Name=lovastatin"
+ },
+ {
+  "canonical": "mycophenolic acid",
+  "synonyms": [
+   "mycophenolic acid",
+   "mycophenolate",
+   "mycophenolate mofetil",
+   "MMF",
+   "MPA",
+   "CellCept",
+   "Myfortic"
+  ],
+  "grounding": "CHEBI:168396",
+  "source_note": "pharmacomicrobiomics DRUG-class; gut beta-glucuronidase enterohepatic recirculation (PMID 31043438); VERIFIED ChEBI Name=mycophenolic acid"
+ },
+ {
+  "canonical": "omeprazole",
+  "synonyms": [
+   "omeprazole",
+   "Prilosec",
+   "Losec",
+   "OME"
+  ],
+  "grounding": "CHEBI:7772",
+  "source_note": "pharmacomicrobiomics DRUG-class; PPI reshapes microbiome (PMID 26657899); DrugBank DB00338; VERIFIED ChEBI Name=omeprazole"
+ },
+ {
+  "canonical": "methotrexate",
+  "synonyms": [
+   "methotrexate",
+   "MTX",
+   "amethopterin",
+   "Trexall",
+   "Rheumatrex"
+  ],
+  "grounding": "CHEBI:44185",
+  "source_note": "pharmacomicrobiomics DRUG-class; gut microbiome predicts MTX response (PMID 33314800); DrugBank DB00563; VERIFIED ChEBI Name=methotrexate"
+ },
+ {
+  "canonical": "gemcitabine",
+  "synonyms": [
+   "gemcitabine",
+   "Gemzar",
+   "dFdC",
+   "2',2'-difluorodeoxycytidine"
+  ],
+  "grounding": "CHEBI:175901",
+  "source_note": "pharmacomicrobiomics DRUG-class; bacterial cytidine deaminase inactivation (PMID 28912244); DrugBank DB00441; VERIFIED ChEBI Name=gemcitabine"
+ },
+ {
+  "canonical": "capecitabine",
+  "synonyms": [
+   "capecitabine",
+   "Xeloda"
+  ],
+  "grounding": "CHEBI:31348",
+  "source_note": "pharmacomicrobiomics DRUG-class; oral 5-FU prodrug; microbial pyrimidine metabolism (PMID 35193971); DrugBank DB01101; VERIFIED ChEBI Name=capecitabine"
+ },
+ {
+  "canonical": "mesalamine",
+  "synonyms": [
+   "mesalamine",
+   "mesalazine",
+   "5-aminosalicylic acid",
+   "5-ASA",
+   "Asacol",
+   "Pentasa",
+   "Lialda"
+  ],
+  "grounding": "CHEBI:6775",
+  "source_note": "pharmacomicrobiomics DRUG-class; 5-ASA released by colonic microbial azoreductase; VERIFIED ChEBI Name=mesalamine"
+ },
+ {
+  "canonical": "balsalazide",
+  "synonyms": [
+   "balsalazide",
+   "balsalazide disodium",
+   "Colazal",
+   "Colazide"
+  ],
+  "grounding": "CHEBI:267413",
+  "source_note": "pharmacomicrobiomics DRUG-class; 5-ASA azo-prodrug, microbial azoreductase; VERIFIED ChEBI Name=balsalazide"
+ },
+ {
+  "canonical": "olsalazine",
+  "synonyms": [
+   "olsalazine",
+   "olsalazine sodium",
+   "Dipentum",
+   "azodisalicylate"
+  ],
+  "grounding": "CHEBI:7770",
+  "source_note": "pharmacomicrobiomics DRUG-class; 5-ASA dimer azo-prodrug, microbial azoreductase; VERIFIED ChEBI Name=olsalazine"
+ },
+ {
+  "canonical": "sulfapyridine",
+  "synonyms": [
+   "sulfapyridine",
+   "sulphapyridine"
+  ],
+  "grounding": "CHEBI:132842",
+  "source_note": "pharmacomicrobiomics DRUG-class; sulfasalazine azoreduction product (PMID 4591011); VERIFIED ChEBI Name=sulfapyridine; SP removed — case-folds to 'sp' matching Arthrobacter sp./Serratia sp. microbial species abbreviations"
+ },
+ {
+  "canonical": "nizatidine",
+  "synonyms": [
+   "nizatidine",
+   "Axid"
+  ],
+  "grounding": "CHEBI:7601",
+  "source_note": "pharmacomicrobiomics DRUG-class; H2 antagonist; acid-suppression microbiome shift; VERIFIED ChEBI Name=nizatidine"
+ },
+ {
+  "canonical": "ranitidine",
+  "synonyms": [
+   "ranitidine",
+   "Zantac"
+  ],
+  "grounding": "CHEBI:8776",
+  "source_note": "pharmacomicrobiomics DRUG-class; H2 antagonist; microbiota NDMA formation; VERIFIED ChEBI Name=ranitidine"
+ },
+ {
+  "canonical": "lorazepam",
+  "synonyms": [
+   "lorazepam",
+   "Ativan"
+  ],
+  "grounding": "CHEBI:6539",
+  "source_note": "pharmacomicrobiomics DRUG-class; benzodiazepine glucuronide beta-glucuronidase recycling; VERIFIED ChEBI Name=Lorazepam"
+ },
+ {
+  "canonical": "oxazepam",
+  "synonyms": [
+   "oxazepam",
+   "Serax"
+  ],
+  "grounding": "CHEBI:7823",
+  "source_note": "pharmacomicrobiomics DRUG-class; benzodiazepine glucuronide beta-glucuronidase recycling; VERIFIED ChEBI Name=oxazepam"
+ },
+ {
+  "canonical": "morphine",
+  "synonyms": [
+   "morphine",
+   "morphine sulfate"
+  ],
+  "grounding": "CHEBI:17303",
+  "source_note": "pharmacomicrobiomics DRUG-class; M3G beta-glucuronidase enterohepatic recirculation (PMID 29515224); VERIFIED ChEBI Name=morphine; MS removed — collides with 'multiple sclerosis (MS)' under case-folding"
+ },
+ {
+  "canonical": "tacrine",
+  "synonyms": [
+   "tacrine",
+   "Cognex",
+   "tetrahydroaminoacridine",
+   "THA"
+  ],
+  "grounding": "CHEBI:45980",
+  "source_note": "pharmacomicrobiomics DRUG-class; beta-glucuronidase enterohepatic recycling; VERIFIED ChEBI Name=tacrine"
+ },
+ {
+  "canonical": "amlodipine",
+  "synonyms": [
+   "amlodipine",
+   "Norvasc",
+   "amlodipine besylate"
+  ],
+  "grounding": "CHEBI:2668",
+  "source_note": "pharmacomicrobiomics DRUG-class; CCB; gut-bacteria drug-metabolism screen (PMID 31158845); VERIFIED ChEBI Name=amlodipine"
+ },
+ {
+  "canonical": "diltiazem",
+  "synonyms": [
+   "diltiazem",
+   "Cardizem",
+   "Tiazac",
+   "diltiazem hydrochloride"
+  ],
+  "grounding": "CHEBI:101278",
+  "source_note": "pharmacomicrobiomics DRUG-class; CCB (PMID 31158845); VERIFIED ChEBI Name=diltiazem"
+ },
+ {
+  "canonical": "nifedipine",
+  "synonyms": [
+   "nifedipine",
+   "Procardia",
+   "Adalat"
+  ],
+  "grounding": "CHEBI:7565",
+  "source_note": "pharmacomicrobiomics DRUG-class; CCB; microbial nitroreduction (PMID 31158845); VERIFIED ChEBI Name=nifedipine"
+ },
+ {
+  "canonical": "risperidone",
+  "synonyms": [
+   "risperidone",
+   "Risperdal"
+  ],
+  "grounding": "CHEBI:8871",
+  "source_note": "pharmacomicrobiomics DRUG-class; antipsychotic; microbiome metabolic effects (PMID 26461651); VERIFIED ChEBI Name=risperidone"
+ },
+ {
+  "canonical": "haloperidol",
+  "synonyms": [
+   "haloperidol",
+   "Haldol"
+  ],
+  "grounding": "CHEBI:5613",
+  "source_note": "pharmacomicrobiomics DRUG-class; antipsychotic bioaccumulation (PMID 31158845, 34497420); VERIFIED ChEBI Name=haloperidol"
+ },
+ {
+  "canonical": "dapsone",
+  "synonyms": [
+   "dapsone",
+   "diaminodiphenyl sulfone",
+   "DDS",
+   "Aczone"
+  ],
+  "grounding": "CHEBI:4325",
+  "source_note": "pharmacomicrobiomics DRUG-class; microbial azo/N-acetyl handling; VERIFIED ChEBI Name=dapsone"
+ },
+ {
+  "canonical": "chloramphenicol",
+  "synonyms": [
+   "chloramphenicol",
+   "Chloromycetin"
+  ],
+  "grounding": "CHEBI:17698",
+  "source_note": "pharmacomicrobiomics DRUG-class; canonical microbial nitroreduction substrate; VERIFIED ChEBI Name=chloramphenicol"
+ },
+ {
+  "canonical": "cefotaxime sodium",
+  "synonyms": [
+   "cefotaxime",
+   "cefotaxime sodium",
+   "sodium cefotaxime"
+  ],
+  "grounding": "CHEBI:3498",
+  "source_note": "TRANCHE-1 pair census 2026-08-10: every judged surface CORRECT, blind, with corpus sentences. Tranche as a whole FAILED the 85% bar (65.7%); only per-pair-clean CURIEs admitted. | TIER-3 RECLASS 2026-08-13: blind Opus judge -> Drug (Sodium salt formulation of a semi-synthetic third-generation cephalosporin antibiotic administered to patients/animals; no metabolism produces it, so ); grounding_correct=yes"
+ },
+ {
+  "canonical": "fluoroquinolone antibiotic",
+  "synonyms": [
+   "fluoroquinolone antibiotic",
+   "fluoroquinolone antibiotics",
+   "fluoroquinolones"
+  ],
+  "grounding": "CHEBI:87211",
+  "source_note": "TRANCHE-1 pair census 2026-08-10: every judged surface CORRECT, blind, with corpus sentences. Tranche as a whole FAILED the 85% bar (65.7%); only per-pair-clean CURIEs admitted. | TIER-3 RECLASS 2026-08-13: blind Opus judge -> Drug (Class-level term for synthetic fluoroquinolone antibacterials that are administered, never metabolically produced; object-position breadth is permitte); grounding_correct=yes"
+ },
+ {
+  "canonical": "imipenem hydrate",
+  "synonyms": [
+   "imipenem",
+   "imipenem hydrate"
+  ],
+  "grounding": "CHEBI:51799",
+  "source_note": "TRANCHE-1 pair census 2026-08-10: every judged surface CORRECT, blind, with corpus sentences. Tranche as a whole FAILED the 85% bar (65.7%); only per-pair-clean CURIEs admitted. | TIER-3 RECLASS 2026-08-13: blind Opus judge -> Drug (Hydrate form of imipenem, a semi-synthetic carbapenem antibiotic given therapeutically; industrially manufactured, not a metabolic product.); grounding_correct=yes"
+ }
+]

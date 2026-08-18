@@ -1,0 +1,486 @@
+[
+ {
+  "canonical": "Faecalibacterium prausnitzii",
+  "synonyms": [
+   "Faecalibacterium prausnitzii",
+   "F. prausnitzii"
+  ],
+  "grounding": null,
+  "source_note": "butyrate producer; NCBITaxon"
+ },
+ {
+  "canonical": "Faecalibacterium",
+  "synonyms": [
+   "Faecalibacterium"
+  ],
+  "grounding": null,
+  "source_note": "gut genus; NCBITaxon"
+ },
+ {
+  "canonical": "Roseburia intestinalis",
+  "synonyms": [
+   "Roseburia intestinalis",
+   "R. intestinalis"
+  ],
+  "grounding": null,
+  "source_note": "butyrate producer; NCBITaxon"
+ },
+ {
+  "canonical": "Roseburia",
+  "synonyms": [
+   "Roseburia"
+  ],
+  "grounding": null,
+  "source_note": "butyrate-producing genus; NCBITaxon"
+ },
+ {
+  "canonical": "Akkermansia muciniphila",
+  "synonyms": [
+   "Akkermansia muciniphila",
+   "A. muciniphila"
+  ],
+  "grounding": null,
+  "source_note": "mucin-degrading commensal; NCBITaxon"
+ },
+ {
+  "canonical": "Akkermansia",
+  "synonyms": [
+   "Akkermansia"
+  ],
+  "grounding": null,
+  "source_note": "gut genus; NCBITaxon"
+ },
+ {
+  "canonical": "Bifidobacterium pseudolongum",
+  "synonyms": [
+   "Bifidobacterium pseudolongum",
+   "B. pseudolongum"
+  ],
+  "grounding": null,
+  "source_note": "SCFA producer; NCBITaxon"
+ },
+ {
+  "canonical": "Bifidobacterium longum",
+  "synonyms": [
+   "Bifidobacterium longum",
+   "B. longum"
+  ],
+  "grounding": null,
+  "source_note": "gut commensal; NCBITaxon"
+ },
+ {
+  "canonical": "Bifidobacterium",
+  "synonyms": [
+   "Bifidobacterium",
+   "bifidobacteria"
+  ],
+  "grounding": null,
+  "source_note": "gut genus; NCBITaxon"
+ },
+ {
+  "canonical": "Lactobacillus murinus",
+  "synonyms": [
+   "Lactobacillus murinus",
+   "L. murinus"
+  ],
+  "grounding": null,
+  "source_note": "gut commensal; NCBITaxon"
+ },
+ {
+  "canonical": "Lactobacillus rhamnosus",
+  "synonyms": [
+   "Lactobacillus rhamnosus",
+   "L. rhamnosus"
+  ],
+  "grounding": null,
+  "source_note": "probiotic; NCBITaxon"
+ },
+ {
+  "canonical": "Lactobacillus",
+  "synonyms": [
+   "Lactobacillus",
+   "lactobacilli"
+  ],
+  "grounding": null,
+  "source_note": "gut genus; NCBITaxon"
+ },
+ {
+  "canonical": "Bacteroides vulgatus",
+  "synonyms": [
+   "Bacteroides vulgatus",
+   "B. vulgatus",
+   "Phocaeicola vulgatus"
+  ],
+  "grounding": null,
+  "source_note": "gut commensal; NCBITaxon"
+ },
+ {
+  "canonical": "Bacteroides fragilis",
+  "synonyms": [
+   "Bacteroides fragilis",
+   "B. fragilis"
+  ],
+  "grounding": null,
+  "source_note": "gut commensal; NCBITaxon"
+ },
+ {
+  "canonical": "Bacteroides thetaiotaomicron",
+  "synonyms": [
+   "Bacteroides thetaiotaomicron",
+   "B. thetaiotaomicron"
+  ],
+  "grounding": null,
+  "source_note": "gut commensal; NCBITaxon"
+ },
+ {
+  "canonical": "Bacteroides",
+  "synonyms": [
+   "Bacteroides"
+  ],
+  "grounding": null,
+  "source_note": "gut genus; NCBITaxon"
+ },
+ {
+  "canonical": "Prevotella copri",
+  "synonyms": [
+   "Prevotella copri",
+   "P. copri"
+  ],
+  "grounding": null,
+  "source_note": "gut commensal; NCBITaxon"
+ },
+ {
+  "canonical": "Prevotella",
+  "synonyms": [
+   "Prevotella"
+  ],
+  "grounding": null,
+  "source_note": "gut genus; NCBITaxon"
+ },
+ {
+  "canonical": "Eubacterium rectale",
+  "synonyms": [
+   "Eubacterium rectale",
+   "E. rectale",
+   "Agathobacter rectalis"
+  ],
+  "grounding": null,
+  "source_note": "butyrate producer; NCBITaxon"
+ },
+ {
+  "canonical": "Eubacterium hallii",
+  "synonyms": [
+   "Eubacterium hallii",
+   "E. hallii",
+   "Anaerobutyricum hallii"
+  ],
+  "grounding": null,
+  "source_note": "butyrate producer; NCBITaxon"
+ },
+ {
+  "canonical": "Eubacterium",
+  "synonyms": [
+   "Eubacterium"
+  ],
+  "grounding": null,
+  "source_note": "gut genus; NCBITaxon"
+ },
+ {
+  "canonical": "Blautia",
+  "synonyms": [
+   "Blautia"
+  ],
+  "grounding": null,
+  "source_note": "gut genus; NCBITaxon"
+ },
+ {
+  "canonical": "Ruminococcus",
+  "synonyms": [
+   "Ruminococcus"
+  ],
+  "grounding": null,
+  "source_note": "gut genus; NCBITaxon"
+ },
+ {
+  "canonical": "Coprococcus",
+  "synonyms": [
+   "Coprococcus"
+  ],
+  "grounding": null,
+  "source_note": "butyrate-producing genus; NCBITaxon"
+ },
+ {
+  "canonical": "Anaerostipes hadrus",
+  "synonyms": [
+   "Anaerostipes hadrus",
+   "A. hadrus"
+  ],
+  "grounding": null,
+  "source_note": "butyrate producer; NCBITaxon"
+ },
+ {
+  "canonical": "Anaerostipes",
+  "synonyms": [
+   "Anaerostipes"
+  ],
+  "grounding": null,
+  "source_note": "butyrate-producing genus; NCBITaxon"
+ },
+ {
+  "canonical": "Clostridium butyricum",
+  "synonyms": [
+   "Clostridium butyricum",
+   "C. butyricum"
+  ],
+  "grounding": null,
+  "source_note": "butyrate producer; NCBITaxon"
+ },
+ {
+  "canonical": "Clostridium",
+  "synonyms": [
+   "Clostridium"
+  ],
+  "grounding": null,
+  "source_note": "gut genus; NCBITaxon"
+ },
+ {
+  "canonical": "Alistipes putredinis",
+  "synonyms": [
+   "Alistipes putredinis",
+   "A. putredinis"
+  ],
+  "grounding": null,
+  "source_note": "gut commensal; NCBITaxon"
+ },
+ {
+  "canonical": "Alistipes",
+  "synonyms": [
+   "Alistipes"
+  ],
+  "grounding": null,
+  "source_note": "gut genus; NCBITaxon"
+ },
+ {
+  "canonical": "Parabacteroides",
+  "synonyms": [
+   "Parabacteroides"
+  ],
+  "grounding": null,
+  "source_note": "gut genus; NCBITaxon"
+ },
+ {
+  "canonical": "Desulfovibrio",
+  "synonyms": [
+   "Desulfovibrio"
+  ],
+  "grounding": null,
+  "source_note": "sulfate-reducing genus; NCBITaxon"
+ },
+ {
+  "canonical": "Escherichia coli",
+  "synonyms": [
+   "Escherichia coli",
+   "E. coli"
+  ],
+  "grounding": null,
+  "source_note": "gut commensal/pathobiont; NCBITaxon"
+ },
+ {
+  "canonical": "Escherichia",
+  "synonyms": [
+   "Escherichia"
+  ],
+  "grounding": null,
+  "source_note": "gut genus; NCBITaxon"
+ },
+ {
+  "canonical": "Enterococcus",
+  "synonyms": [
+   "Enterococcus"
+  ],
+  "grounding": null,
+  "source_note": "gut genus; NCBITaxon"
+ },
+ {
+  "canonical": "Streptococcus",
+  "synonyms": [
+   "Streptococcus"
+  ],
+  "grounding": null,
+  "source_note": "genus; NCBITaxon"
+ },
+ {
+  "canonical": "Staphylococcus",
+  "synonyms": [
+   "Staphylococcus"
+  ],
+  "grounding": null,
+  "source_note": "genus; NCBITaxon"
+ },
+ {
+  "canonical": "Fusobacterium nucleatum",
+  "synonyms": [
+   "Fusobacterium nucleatum",
+   "F. nucleatum"
+  ],
+  "grounding": null,
+  "source_note": "pathobiont; NCBITaxon"
+ },
+ {
+  "canonical": "Fusobacterium",
+  "synonyms": [
+   "Fusobacterium"
+  ],
+  "grounding": null,
+  "source_note": "genus; NCBITaxon"
+ },
+ {
+  "canonical": "Peptostreptococcus",
+  "synonyms": [
+   "Peptostreptococcus"
+  ],
+  "grounding": null,
+  "source_note": "gut genus; NCBITaxon"
+ },
+ {
+  "canonical": "Megasphaera",
+  "synonyms": [
+   "Megasphaera"
+  ],
+  "grounding": null,
+  "source_note": "SCFA-producing genus; NCBITaxon"
+ },
+ {
+  "canonical": "Phascolarctobacterium",
+  "synonyms": [
+   "Phascolarctobacterium"
+  ],
+  "grounding": null,
+  "source_note": "propionate-producing genus; NCBITaxon"
+ },
+ {
+  "canonical": "Butyrivibrio",
+  "synonyms": [
+   "Butyrivibrio"
+  ],
+  "grounding": null,
+  "source_note": "butyrate-producing genus; NCBITaxon"
+ },
+ {
+  "canonical": "Veillonella",
+  "synonyms": [
+   "Veillonella"
+  ],
+  "grounding": null,
+  "source_note": "lactate-utilizing genus; NCBITaxon"
+ },
+ {
+  "canonical": "Megamonas",
+  "synonyms": [
+   "Megamonas"
+  ],
+  "grounding": null,
+  "source_note": "gut genus; NCBITaxon"
+ },
+ {
+  "canonical": "Odoribacter",
+  "synonyms": [
+   "Odoribacter"
+  ],
+  "grounding": null,
+  "source_note": "butyrate-producing genus; NCBITaxon"
+ },
+ {
+  "canonical": "Subdoligranulum",
+  "synonyms": [
+   "Subdoligranulum"
+  ],
+  "grounding": null,
+  "source_note": "gut genus; NCBITaxon"
+ },
+ {
+  "canonical": "Christensenella",
+  "synonyms": [
+   "Christensenella",
+   "Christensenellaceae"
+  ],
+  "grounding": null,
+  "source_note": "gut taxon; NCBITaxon"
+ },
+ {
+  "canonical": "Dialister",
+  "synonyms": [
+   "Dialister"
+  ],
+  "grounding": null,
+  "source_note": "gut genus; NCBITaxon"
+ },
+ {
+  "canonical": "Oscillibacter",
+  "synonyms": [
+   "Oscillibacter",
+   "Oscillospira"
+  ],
+  "grounding": null,
+  "source_note": "gut genus; NCBITaxon"
+ },
+ {
+  "canonical": "Collinsella",
+  "synonyms": [
+   "Collinsella"
+  ],
+  "grounding": null,
+  "source_note": "gut genus; NCBITaxon"
+ },
+ {
+  "canonical": "Turicibacter",
+  "synonyms": [
+   "Turicibacter"
+  ],
+  "grounding": null,
+  "source_note": "gut genus; NCBITaxon"
+ },
+ {
+  "canonical": "Lachnospiraceae",
+  "synonyms": [
+   "Lachnospiraceae"
+  ],
+  "grounding": null,
+  "source_note": "butyrate-producing family; NCBITaxon"
+ },
+ {
+  "canonical": "Ruminococcaceae",
+  "synonyms": [
+   "Ruminococcaceae"
+  ],
+  "grounding": null,
+  "source_note": "gut family; NCBITaxon"
+ },
+ {
+  "canonical": "Bilophila",
+  "synonyms": [
+   "Bilophila"
+  ],
+  "grounding": null,
+  "source_note": "sulfite-reducing genus; NCBITaxon"
+ },
+ {
+  "canonical": "Clostridioides difficile",
+  "synonyms": [
+   "Clostridioides difficile",
+   "Clostridium difficile",
+   "C. difficile"
+  ],
+  "grounding": "NCBITaxon:1496",
+  "source_note": "Tier-1 (CDI colonization resistance): pathogen suppressed by a secondary-bile-acid-replete microbiota; mirror NCBITaxon:1496"
+ },
+ {
+  "canonical": "Clostridium scindens",
+  "synonyms": [
+   "Clostridium scindens",
+   "C. scindens"
+  ],
+  "grounding": "NCBITaxon:29347",
+  "source_note": "finalize (CDI colonization resistance): 7-alpha-dehydroxylating bacterium that restores secondary-bile-acid-mediated resistance to C. difficile (Buffie 2015 Nature); mirror NCBITaxon:29347"
+ }
+]

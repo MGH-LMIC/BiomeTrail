@@ -1,0 +1,32 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "MergedPaperProvenance",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "pmid",
+  "source_profiles",
+  "source_files",
+  "source_count"
+ ],
+ "properties": {
+  "pmid": {
+   "type": "string"
+  },
+  "source_profiles": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "source_files": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "source_count": {
+   "type": "integer"
+  }
+ }
+}

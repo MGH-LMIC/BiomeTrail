@@ -1,0 +1,180 @@
+{
+ "doc": "ORGANISM/DISEASE SURFACE COLLISIONS — every mirror surface carrying BOTH an Outcome (DOID/MONDO/HP) and a Microbe (NCBITaxon) binding, each with an explicit disposition.",
+ "why": [
+  "the maintainer reported seeing `Vibrio cholerae ENCODES vibriolysin` grounded to DOID:1498 and asked",
+  "for a strict rule: organisms stay Microbes, diseases stay Outcomes.",
+  "",
+  "THAT RULE CANNOT BE WRITTEN, AND THE REFUTATION IS Measured, NOT ARGUED. Two blind Opus judges over",
+  "43 corpus sentences found the defect runs in BOTH directions:",
+  "* `vibrio cholerae` / `legionella` — the OUTCOME arm is wrong (organism surface on a disease CURIE)",
+  "* `measles` / `scleroderma` / `ebola` / `pleuropneumonia` — the MICROBE arm is wrong. Scleroderma is",
+  "an earthball fungus, Nephroma a lichen, Athelia a fungus; the disease reading is the correct one",
+  "and a blanket 'organisms stay Microbes' rule would DELETE REAL OUTCOMES.",
+  "* `chlamydia` — genuinely BOTH, in our own corpus, 21 organism vs 4 disease sentences.",
+  "",
+  "So this file is a POSITIVE-SYSTEM ENUMERATION, named as such per the rule-shape requirement: every",
+  "collision is listed with a decided disposition, and `tests/test_organism_outcome_collisions.py`",
+  "FAILS on any collision the mirror grows that is not listed here. A new collision is a fresh",
+  "judgement call, which is exactly the cadence a positive system is for.",
+  "",
+  "NOT A DENY LIST. Denies live in data/mirror_dirty_triples.json; TIER-2 routings in",
+  "data/tier2_context_dependent.json. This file is the DECISION RECORD that says which went where and",
+  "why, so the next agent does not re-derive it — or worse, generalise it."
+ ],
+ "frame": {
+  "population": "SELECT surfaces present under BOTH node_class='Outcome' and node_class='Microbe' in an internal audit artifact, restricted to Outcome CURIE in {DOID,MONDO,HP} and Microbe CURIE in {NCBITaxon}.",
+  "n_collisions": 17,
+  "served_outcome_nodes": 7,
+  "served_edges_on_those_nodes": 45,
+  "instrument": "Two independent blind Opus judges, corpus sentences only, verdict space ORGANISM/DISEASE/AMBIGUOUS, judges blind to the node class we assigned. Kit 1 (n=31, the 3 surfaces whose name ALSO matches a served Microbe node): 96.8% exact inter-judge agreement. Kit 2 (n=12, the 4 surfaces a narrower first framing missed).",
+  "frame_correction": "The FIRST scope query required the surface to match BOTH a served Outcome node AND a served Microbe node, and reported 3 nodes / 32 edges. That denominator structurally excluded surfaces where only the Outcome node is served, which is where measles/scleroderma/ebola/pleuropneumonia live. Correct exposure is 7 nodes / 45 edges. Recorded per AUDIT_FRAME_PROTOCOL rather than silently corrected.",
+  "date": "2026-08-10"
+ },
+ "dispositions": [
+  {
+   "surface": "vibrio cholerae",
+   "outcome_curie": "DOID:1498",
+   "microbe_curie": "NCBITaxon:666",
+   "served_edges": 1,
+   "verdict": "ORGANISM 1/1, both judges",
+   "disposition": "DENY_OUTCOME_ARM",
+   "applied_in": "data/mirror_dirty_triples.json"
+  },
+  {
+   "surface": "legionella",
+   "outcome_curie": "DOID:10457",
+   "microbe_curie": "NCBITaxon:445",
+   "served_edges": 3,
+   "verdict": "ORGANISM 2/2, both judges",
+   "disposition": "DENY_OUTCOME_ARM",
+   "applied_in": "data/mirror_dirty_triples.json"
+  },
+  {
+   "surface": "chlamydia",
+   "outcome_curie": "DOID:11263",
+   "microbe_curie": "NCBITaxon:810",
+   "served_edges": 28,
+   "verdict": "ORGANISM 21 / DISEASE 4 / AMBIGUOUS 2-3 of 28; judges agreed 27/28",
+   "disposition": "TIER_2_SENTENCE_SCOPE",
+   "applied_in": "data/tier2_context_dependent.json",
+   "note": "A pair-keyed verdict must answer for all 28 sentences and would be wrong on at least 4 either way."
+  },
+  {
+   "surface": "measles",
+   "outcome_curie": "MONDO:0004619",
+   "microbe_curie": "NCBITaxon:11234",
+   "served_edges": 5,
+   "verdict": "DISEASE 3 / ORGANISM 1 / AMBIGUOUS 1",
+   "disposition": "KEEP_OUTCOME_ARM",
+   "note": "Outcome arm CORRECT. The MICROBE arm is the suspect one and is UNMEASURED — the one ORGANISM item is 'measles virotherapy' where the therapeutic agent is the virus. Not denied: no measured basis, and the Microbe arm has produced no served edge."
+  },
+  {
+   "surface": "scleroderma",
+   "outcome_curie": "MONDO:0019340",
+   "microbe_curie": "NCBITaxon:68787",
+   "served_edges": 4,
+   "verdict": "DISEASE 4/4",
+   "disposition": "KEEP_OUTCOME_ARM",
+   "note": "Outcome arm CORRECT. NCBITaxon:68787 is the earthball fungus genus Scleroderma — a true homograph on the MICROBE side."
+  },
+  {
+   "surface": "ebola",
+   "outcome_curie": "MONDO:0005737",
+   "microbe_curie": "NCBITaxon:3052462",
+   "served_edges": 1,
+   "verdict": "DISEASE 1/1",
+   "disposition": "KEEP_OUTCOME_ARM"
+  },
+  {
+   "surface": "pleuropneumonia",
+   "outcome_curie": "MONDO:0001940",
+   "microbe_curie": "NCBITaxon:2093",
+   "served_edges": 3,
+   "verdict": "DISEASE 2/2",
+   "disposition": "KEEP_OUTCOME_ARM",
+   "note": "Judge flagged a SPAN shape issue rather than a sense issue: one sentence contains both 'haemophilus pleuropneumoniae' (organism) and 'Haemophilus pleuropneumonia' (disease)."
+  },
+  {
+   "surface": "athelia",
+   "outcome_curie": "HP:0002561",
+   "microbe_curie": "NCBITaxon:5309",
+   "served_edges": 0,
+   "verdict": "UNJUDGED",
+   "disposition": "LATENT_NO_SERVED_EXPOSURE"
+  },
+  {
+   "surface": "borrelia",
+   "outcome_curie": "MONDO:0019632",
+   "microbe_curie": "NCBITaxon:138",
+   "served_edges": 0,
+   "verdict": "UNJUDGED",
+   "disposition": "LATENT_NO_SERVED_EXPOSURE"
+  },
+  {
+   "surface": "candida glabrata",
+   "outcome_curie": "MONDO:0022636",
+   "microbe_curie": "NCBITaxon:5478",
+   "served_edges": 0,
+   "verdict": "UNJUDGED",
+   "disposition": "LATENT_NO_SERVED_EXPOSURE"
+  },
+  {
+   "surface": "chalazion",
+   "outcome_curie": "MONDO:0005844",
+   "microbe_curie": "NCBITaxon:80250",
+   "served_edges": 0,
+   "verdict": "UNJUDGED",
+   "disposition": "LATENT_NO_SERVED_EXPOSURE"
+  },
+  {
+   "surface": "hepatitis d virus",
+   "outcome_curie": "MONDO:0005789",
+   "microbe_curie": "NCBITaxon:12475",
+   "served_edges": 0,
+   "verdict": "UNJUDGED",
+   "disposition": "LATENT_NO_SERVED_EXPOSURE"
+  },
+  {
+   "surface": "nephroma",
+   "outcome_curie": "MONDO:0850149",
+   "microbe_curie": "NCBITaxon:48858",
+   "served_edges": 0,
+   "verdict": "UNJUDGED",
+   "disposition": "LATENT_NO_SERVED_EXPOSURE",
+   "note": "NCBITaxon:48858 is the lichen genus Nephroma — expected MICROBE-arm homograph."
+  },
+  {
+   "surface": "pneumocystis",
+   "outcome_curie": "MONDO:0019121",
+   "microbe_curie": "NCBITaxon:4753",
+   "served_edges": 0,
+   "verdict": "UNJUDGED",
+   "disposition": "LATENT_NO_SERVED_EXPOSURE"
+  },
+  {
+   "surface": "respiratory syncytial virus",
+   "outcome_curie": "DOID:1273",
+   "microbe_curie": "NCBITaxon:12814",
+   "served_edges": 0,
+   "verdict": "UNJUDGED",
+   "disposition": "LATENT_NO_SERVED_EXPOSURE"
+  },
+  {
+   "surface": "smallpox",
+   "outcome_curie": "MONDO:0004651",
+   "microbe_curie": "NCBITaxon:10255",
+   "served_edges": 0,
+   "verdict": "UNJUDGED",
+   "disposition": "LATENT_NO_SERVED_EXPOSURE"
+  },
+  {
+   "surface": "torula",
+   "outcome_curie": "DOID:12053",
+   "microbe_curie": "NCBITaxon:430997",
+   "served_edges": 0,
+   "verdict": "UNJUDGED",
+   "disposition": "LATENT_NO_SERVED_EXPOSURE"
+  }
+ ],
+ "latent_justification": "LATENT_NO_SERVED_EXPOSURE is a DISPOSITION, not a deferred to-do and not a baselined failure. Each of these 10 surfaces has produced ZERO served Outcome nodes and therefore zero servable edges (verified by direct query 2026-08-10), so the exposure is measurably nil and judging them now would spend a blind-audit budget on a population that does not reach a user. The guard test is what makes this safe: if any of them ever mints a served node, that is a change in exposure and it must be re-dispositioned then. What is NOT claimed is that their bindings are correct."
+}

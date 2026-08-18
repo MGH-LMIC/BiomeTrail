@@ -1,0 +1,178 @@
+{
+ "doc": "TIER-2 CONTEXT-DEPENDENT BINDINGS — routed to the LLM validator, NOT denied and NOT undecided.",
+ "why": [
+  "The 3-Tier Grounding-Error Architecture (internal notes) separates three failure modes that look alike",
+  "and have different fixes. TIER-0 (mirror_dirty_triples.json) is for bindings that are wrong in EVERY",
+  "sentence — a global deny is safe because there is nothing true to lose. TIER-2 is the class where the",
+  "wrong sense is ITSELF plausible and only the sentence can decide. A deterministic gate CANNOT resolve",
+  "TIER-2: there is no text signal that separates the senses without reading the context.",
+  "",
+  "THIS FILE EXISTS BECAUSE 'THE JUDGES DISAGREED' IS A FINDING, NOT A GAP. Before it, a binding that two",
+  "independent blind judges split on had nowhere to go: it fell out of the deny list and was silently",
+  "treated as fine, which is how a known-ambiguous binding rides into a bake unexamined. A split verdict",
+  "is positive evidence of context-dependence — exactly the signal TIER-2 is defined by — so it is",
+  "recorded here as a ROUTING decision with its evidence, and the validator owns it at serve time.",
+  "",
+  "Entries here are NEVER globally denied. Denying one would destroy its true occurrences, which is the",
+  "failure this project has already come close to twice (lca->lithocholic-acid)."
+ ],
+ "provenance": "2026-07-26, operator-approved. Two independent blind judges, corpus sentences attached, per RULE 6. | 2026-08-05 EMMA-EXPERT: GO:0030277 barrier ruling. External pathologist rejected this CURIE 7/7 (an internal label set, n=91). The CURIE's own GO name 'maintenance of gastrointestinal epithelium' has ZERO served occurrences — all 18,689 come from nine surfaces hand-added 2026-07-10 by data/spine_lexicon/recall_fix_barrier_go_20260710.json. Split by recall-safety: three bare STRUCTURE surfaces denied here (context-free-certain: a structure is not a process); six function/integrity surfaces routed to TIER 2 instead (correct when the sentence says enhanced/restored, inverse when it says impaired/disrupted). A wholesale deny is defensible but NOT taken — 18,689 endpoints is irreversible and internal notes §4 requires a second blind vote. See scripts/apply_barrier_ruling_20260805.py. | 2026-08-05 EMMA-EXPERT: 4 inflammasome Reactome-vs-GO class conflicts routed here after a measured 0-Complex-endpoint Stage-A run showed the class cannot be populated deterministically. | 2026-08-10 ORGANISM-AS-OUTCOME ruling. Two independent blind Opus judges over 31 corpus sentences drawn from the served edges of the three Outcome nodes whose surface is also a Microbe node name; 96.8% exact inter-judge agreement (30/31). Judges saw ONLY the sentence and answered ORGANISM / DISEASE / AMBIGUOUS with no knowledge of the node class we had assigned. POPULATION FRAMED FROM THE MIRROR, NOT THE GRAPH: 17 surfaces carry BOTH an Outcome (DOID/MONDO/HP) and a Microbe (NCBITaxon) binding; only 3 have produced served edges (32 edges total). DENIED HERE: vibrio cholerae/DOID:1498 (1/1 ORGANISM, both judges) and legionella/DOID:10457 (2/2 ORGANISM, both judges). chlamydia/DOID:11263 was NOT denied -- it went to TIER-2, see data/tier2_context_dependent.json. RECALL CONTROL VERIFIED BEFORE THE DENY: each surface retains its Microbe/NCBITaxon row in the mirror, so these are collision-safe (node_class, surface, curie)-keyed denies and no entity is lost. NOT GENERALISED to the other 14 collisions, and that is a finding rather than caution: several have a CORRECT Outcome arm and a homograph MICROBE arm instead (Scleroderma is an earthball fungus, Nephroma a lichen, Athelia a fungus), so a blanket 'organisms stay Microbes, diseases stay Outcomes' rule would DELETE REAL OUTCOMES. The defect is not one-directional. Backup before this edit: scratchpad/mirror_dirty_triples.BACKUP.json.",
+ "bindings": [
+  {
+   "node_class": "Receptor",
+   "surface": "era",
+   "curie": "UniProtKB:P03372",
+   "pool_rows": 1460,
+   "verdicts": {
+    "judge_a": "DENY_CONTEXT_FREE",
+    "judge_b": "KEEP_CONTEXT_DEPENDENT"
+   },
+   "routing_reason": "SPLIT. 'ERa' is a real rendering of estrogen receptor alpha, but the sampled corpus sentences use 'era' as a time period ('pre-antibiotic era') or as a fragment of 'erianin'. Both readings are attested, which is the definition of TIER-2. Judge B: 'a 1460-row blast radius argues runtime disambiguation'. The validator decides per sentence.",
+   "do_not_deny_because": "a global deny removes every genuine ESR1 occurrence to remove the time-period noise; the recall loss is permanent and the precision gain is recoverable downstream."
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "testolin",
+   "curie": "CHEBI:17347",
+   "pool_rows": 1,
+   "verdicts": {
+    "judge_a": "DENY_CONTEXT_FREE",
+    "judge_b": "KEEP_CONTEXT_DEPENDENT"
+   },
+   "routing_reason": "SPLIT on INSUFFICIENT EVIDENCE, which is a different reason from 'era' and is recorded as such. Only ONE corpus sentence exists and it shows the surname Testolin in a citation. n=1 cannot establish that a surface is NEVER the entity — the minimum detectable rate on a single observation is undefined. Judge B declined to deny on that basis.",
+   "do_not_deny_because": "at 1 pool row the precision gain is negligible and the evidence base is too thin to support an irreversible global deny; if it recurs at volume, re-audit it then."
+  },
+  {
+   "node_class": "Pathway",
+   "surface": "epithelial barrier integrity",
+   "curie": "GO:0030277",
+   "pool_rows": 362,
+   "verdicts": {
+    "external_expert_emma": "WRONG (7/7 on the CURIE, 1/1 on this surface class)",
+    "recall_safety_review": "CONTEXT_DEPENDENT"
+   },
+   "routing_reason": "SPLIT ON DIRECTION, not on sense. 'epithelial barrier integrity' -> maintenance of gastrointestinal epithelium is CORRECT where the sentence says enhanced/restored/improved and the SEMANTIC INVERSE where it says impaired/reduced/disrupted/damaged. 2,356 of the CURIE's 18,689 served endpoints sit directly before an inverting head noun (dysfunction 786, damage 327, disruption 171, permeability 149, injury 91,...). No deterministic gate separates the two without reading the sentence.",
+   "do_not_deny_because": "a global deny removes the enhanced/restored occurrences too. The bare-structure surfaces WERE denied at TIER 0 because those are wrong in every sentence; these are not. Recall loss is permanent, precision loss is recoverable downstream."
+  },
+  {
+   "node_class": "Pathway",
+   "surface": "gut barrier function",
+   "curie": "GO:0030277",
+   "pool_rows": 1605,
+   "verdicts": {
+    "external_expert_emma": "WRONG (7/7 on the CURIE, 1/1 on this surface class)",
+    "recall_safety_review": "CONTEXT_DEPENDENT"
+   },
+   "routing_reason": "SPLIT ON DIRECTION, not on sense. 'gut barrier function' -> maintenance of gastrointestinal epithelium is CORRECT where the sentence says enhanced/restored/improved and the SEMANTIC INVERSE where it says impaired/reduced/disrupted/damaged. 2,356 of the CURIE's 18,689 served endpoints sit directly before an inverting head noun (dysfunction 786, damage 327, disruption 171, permeability 149, injury 91,...). No deterministic gate separates the two without reading the sentence.",
+   "do_not_deny_because": "a global deny removes the enhanced/restored occurrences too. The bare-structure surfaces WERE denied at TIER 0 because those are wrong in every sentence; these are not. Recall loss is permanent, precision loss is recoverable downstream."
+  },
+  {
+   "node_class": "Pathway",
+   "surface": "gut barrier integrity",
+   "curie": "GO:0030277",
+   "pool_rows": 1062,
+   "verdicts": {
+    "external_expert_emma": "WRONG (7/7 on the CURIE, 1/1 on this surface class)",
+    "recall_safety_review": "CONTEXT_DEPENDENT"
+   },
+   "routing_reason": "SPLIT ON DIRECTION, not on sense. 'gut barrier integrity' -> maintenance of gastrointestinal epithelium is CORRECT where the sentence says enhanced/restored/improved and the SEMANTIC INVERSE where it says impaired/reduced/disrupted/damaged. 2,356 of the CURIE's 18,689 served endpoints sit directly before an inverting head noun (dysfunction 786, damage 327, disruption 171, permeability 149, injury 91,...). No deterministic gate separates the two without reading the sentence.",
+   "do_not_deny_because": "a global deny removes the enhanced/restored occurrences too. The bare-structure surfaces WERE denied at TIER 0 because those are wrong in every sentence; these are not. Recall loss is permanent, precision loss is recoverable downstream."
+  },
+  {
+   "node_class": "Pathway",
+   "surface": "intestinal barrier function",
+   "curie": "GO:0030277",
+   "pool_rows": 4473,
+   "verdicts": {
+    "external_expert_emma": "WRONG (7/7 on the CURIE, 1/1 on this surface class)",
+    "recall_safety_review": "CONTEXT_DEPENDENT"
+   },
+   "routing_reason": "SPLIT ON DIRECTION, not on sense. 'intestinal barrier function' -> maintenance of gastrointestinal epithelium is CORRECT where the sentence says enhanced/restored/improved and the SEMANTIC INVERSE where it says impaired/reduced/disrupted/damaged. 2,356 of the CURIE's 18,689 served endpoints sit directly before an inverting head noun (dysfunction 786, damage 327, disruption 171, permeability 149, injury 91,...). No deterministic gate separates the two without reading the sentence.",
+   "do_not_deny_because": "a global deny removes the enhanced/restored occurrences too. The bare-structure surfaces WERE denied at TIER 0 because those are wrong in every sentence; these are not. Recall loss is permanent, precision loss is recoverable downstream."
+  },
+  {
+   "node_class": "Pathway",
+   "surface": "intestinal barrier integrity",
+   "curie": "GO:0030277",
+   "pool_rows": 2212,
+   "verdicts": {
+    "external_expert_emma": "WRONG (7/7 on the CURIE, 1/1 on this surface class)",
+    "recall_safety_review": "CONTEXT_DEPENDENT"
+   },
+   "routing_reason": "SPLIT ON DIRECTION, not on sense. 'intestinal barrier integrity' -> maintenance of gastrointestinal epithelium is CORRECT where the sentence says enhanced/restored/improved and the SEMANTIC INVERSE where it says impaired/reduced/disrupted/damaged. 2,356 of the CURIE's 18,689 served endpoints sit directly before an inverting head noun (dysfunction 786, damage 327, disruption 171, permeability 149, injury 91,...). No deterministic gate separates the two without reading the sentence.",
+   "do_not_deny_because": "a global deny removes the enhanced/restored occurrences too. The bare-structure surfaces WERE denied at TIER 0 because those are wrong in every sentence; these are not. Recall loss is permanent, precision loss is recoverable downstream."
+  },
+  {
+   "node_class": "Pathway",
+   "surface": "intestinal epithelial barrier function",
+   "curie": "GO:0030277",
+   "pool_rows": 312,
+   "verdicts": {
+    "external_expert_emma": "WRONG (7/7 on the CURIE, 1/1 on this surface class)",
+    "recall_safety_review": "CONTEXT_DEPENDENT"
+   },
+   "routing_reason": "SPLIT ON DIRECTION, not on sense. 'intestinal epithelial barrier function' -> maintenance of gastrointestinal epithelium is CORRECT where the sentence says enhanced/restored/improved and the SEMANTIC INVERSE where it says impaired/reduced/disrupted/damaged. 2,356 of the CURIE's 18,689 served endpoints sit directly before an inverting head noun (dysfunction 786, damage 327, disruption 171, permeability 149, injury 91,...). No deterministic gate separates the two without reading the sentence.",
+   "do_not_deny_because": "a global deny removes the enhanced/restored occurrences too. The bare-structure surfaces WERE denied at TIER 0 because those are wrong in every sentence; these are not. Recall loss is permanent, precision loss is recoverable downstream."
+  },
+  {
+   "node_class": "Pathway",
+   "surface": "the nlrp3 inflammasome",
+   "curie": "Reactome:R-HSA-844456",
+   "pool_rows": null,
+   "verdicts": {
+    "external_expert_emma": "WRONG as Pathway (E062/E129: 'inflammasomes are multiprotein complexes', 'NLRP3 inflammasome = protein complex')",
+    "ontology_conflict": "GO vs Reactome disagree on the KIND of thing this is"
+   },
+   "routing_reason": "TWO ONTOLOGIES DISAGREE ON THE NODE CLASS, AND BOTH ARE DEFENSIBLE. GO types 'NLRP3 inflammasome complex' (GO:0072559) as cellular_component = a Complex. Reactome names a PATHWAY 'the nlrp3 inflammasome' (with the article). Whether a sentence means the ASSEMBLY or the SIGNALING EVENT is decidable only from the sentence. Note the mechanical consequence: Reactome's surface INCLUDES 'the', making it LONGER than the GO-derived 'nlrp3 inflammasome', so leftmost-longest picks Pathway every time the article is present — correctly, by the matcher's own rule. This is why adding the Complex surfaces to the mirror did NOT populate the class: measured 0 Complex endpoints over an 85-paper Stage-A run.",
+   "do_not_deny_because": "denying the Reactome pathway would delete a real Reactome pathway node; denying the GO complex would delete the reading the external expert actually endorsed. Neither side is safe to remove globally — which is the definition of TIER 2."
+  },
+  {
+   "node_class": "Pathway",
+   "surface": "the aim2 inflammasome",
+   "curie": "Reactome:R-HSA-844615",
+   "pool_rows": null,
+   "verdicts": {
+    "external_expert_emma": "WRONG as Pathway (E062/E129: 'inflammasomes are multiprotein complexes', 'NLRP3 inflammasome = protein complex')",
+    "ontology_conflict": "GO vs Reactome disagree on the KIND of thing this is"
+   },
+   "routing_reason": "TWO ONTOLOGIES DISAGREE ON THE NODE CLASS, AND BOTH ARE DEFENSIBLE. GO types 'NLRP3 inflammasome complex' (GO:0072559) as cellular_component = a Complex. Reactome names a PATHWAY 'the aim2 inflammasome' (with the article). Whether a sentence means the ASSEMBLY or the SIGNALING EVENT is decidable only from the sentence. Note the mechanical consequence: Reactome's surface INCLUDES 'the', making it LONGER than the GO-derived 'aim2 inflammasome', so leftmost-longest picks Pathway every time the article is present — correctly, by the matcher's own rule. This is why adding the Complex surfaces to the mirror did NOT populate the class: measured 0 Complex endpoints over an 85-paper Stage-A run.",
+   "do_not_deny_because": "denying the Reactome pathway would delete a real Reactome pathway node; denying the GO complex would delete the reading the external expert actually endorsed. Neither side is safe to remove globally — which is the definition of TIER 2."
+  },
+  {
+   "node_class": "Pathway",
+   "surface": "the nlrp1 inflammasome",
+   "curie": "Reactome:R-HSA-844455",
+   "pool_rows": null,
+   "verdicts": {
+    "external_expert_emma": "WRONG as Pathway (E062/E129: 'inflammasomes are multiprotein complexes', 'NLRP3 inflammasome = protein complex')",
+    "ontology_conflict": "GO vs Reactome disagree on the KIND of thing this is"
+   },
+   "routing_reason": "TWO ONTOLOGIES DISAGREE ON THE NODE CLASS, AND BOTH ARE DEFENSIBLE. GO types 'NLRP3 inflammasome complex' (GO:0072559) as cellular_component = a Complex. Reactome names a PATHWAY 'the nlrp1 inflammasome' (with the article). Whether a sentence means the ASSEMBLY or the SIGNALING EVENT is decidable only from the sentence. Note the mechanical consequence: Reactome's surface INCLUDES 'the', making it LONGER than the GO-derived 'nlrp1 inflammasome', so leftmost-longest picks Pathway every time the article is present — correctly, by the matcher's own rule. This is why adding the Complex surfaces to the mirror did NOT populate the class: measured 0 Complex endpoints over an 85-paper Stage-A run.",
+   "do_not_deny_because": "denying the Reactome pathway would delete a real Reactome pathway node; denying the GO complex would delete the reading the external expert actually endorsed. Neither side is safe to remove globally — which is the definition of TIER 2."
+  },
+  {
+   "node_class": "Pathway",
+   "surface": "the ipaf inflammasome",
+   "curie": "Reactome:R-HSA-844623",
+   "pool_rows": null,
+   "verdicts": {
+    "external_expert_emma": "WRONG as Pathway (E062/E129: 'inflammasomes are multiprotein complexes', 'NLRP3 inflammasome = protein complex')",
+    "ontology_conflict": "GO vs Reactome disagree on the KIND of thing this is"
+   },
+   "routing_reason": "TWO ONTOLOGIES DISAGREE ON THE NODE CLASS, AND BOTH ARE DEFENSIBLE. GO types 'NLRP3 inflammasome complex' (GO:0072559) as cellular_component = a Complex. Reactome names a PATHWAY 'the ipaf inflammasome' (with the article). Whether a sentence means the ASSEMBLY or the SIGNALING EVENT is decidable only from the sentence. Note the mechanical consequence: Reactome's surface INCLUDES 'the', making it LONGER than the GO-derived 'ipaf inflammasome', so leftmost-longest picks Pathway every time the article is present — correctly, by the matcher's own rule. This is why adding the Complex surfaces to the mirror did NOT populate the class: measured 0 Complex endpoints over an 85-paper Stage-A run.",
+   "do_not_deny_because": "denying the Reactome pathway would delete a real Reactome pathway node; denying the GO complex would delete the reading the external expert actually endorsed. Neither side is safe to remove globally — which is the definition of TIER 2."
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "chlamydia",
+   "curie": "DOID:11263",
+   "pool_rows": null,
+   "verdicts": {
+    "judge_a": "ORGANISM 21 / DISEASE 4 / AMBIGUOUS 2, of 28 sentences",
+    "judge_b": "ORGANISM 21 / DISEASE 4 / AMBIGUOUS 3, of 28 sentences"
+   },
+   "routing_reason": "SPLIT IN THE DATA, NOT BETWEEN THE JUDGES -- they agreed on 27 of 28 items for this surface. 'Chlamydia' denotes the GENUS in 75% of its served evidence ('Chlamydia muridarum', 'Chlamydia-specific CD4+ and CD8+ T cells', 'infected with Chlamydia') and the INFECTION in the rest ('women with chlamydia', 'test positive for chlamydia', 'Chlamydia positive women'). Both readings are attested in our own corpus, which is the definition of TIER-2. The validator decides per sentence.",
+   "do_not_deny_because": "a global deny of DOID:11263 is wrong on the 4 sentences that genuinely describe the infection; a global deny of the NCBITaxon arm is wrong on the 21 that describe the organism. A (surface,CURIE)-keyed verdict must assign ONE answer to all 28 and is therefore wrong on at least 4 either way -- the beta-lactamase shape, internal notes 4."
+  }
+ ]
+}

@@ -1,0 +1,186 @@
+{
+ "doc": "Tier-P probe specifications for the self-evolve harness (src/self_evolve/probe.py). POSITIVE-SYSTEM sidecar over data/gate_registry.json: every gate_id here MUST exist in the registry (tests/test_self_evolve_harness.py::TestProbeSpecsConsistency tripwires it). This file declares WHICH stages get a continuous read-only I/O-quality probe, WHAT stream each samples, and WHAT gold/canary it scores against. gold=TBD marks a committed drop-gold the LOCAL-LOGIC lane still needs (deferred discovery). Cadence + coupling_group drive the orchestrator's parallel/serial lane assignment.",
+ "updated": "2026-07-09",
+ "canonical_pool": "an internal audit artifact",
+ "self_evolve_scope": {
+  "in_scope": "gates 1-13 — the $0 DETERMINISTIC Stage-A construction stack: harvest/domain -> sentence -> attribution -> NER (dict+homograph) -> grounding (exact-or-null) -> specificity/genus/clause -> class-gates C/M/O/Q + rule-P -> T10 metadata. All reversible, $0, continuously iterable. THIS is the self-evolve domain (operator-scoped 2026-07-09).",
+  "boundary": "gate 14 grounding_validator_triage_llm = the Stage-A local-GPU-LLM-validator. Self-evolve stops RIGHT BEFORE it.",
+  "out_of_scope_deferred": "gates 14-20 (LLM validator, Stage-B RE, assembly entailment, serve/load) are the DEFERRED paid/gated 'spend'. serve/load is DELIBERATELY deferred; Stage-B RE is the planned NEXT STEP, not a bottleneck. NOT self-evolve targets."
+ },
+ "coupling_groups": {
+  "probe": "read-only, fully parallel, always-on",
+  "vocab": "STRICTLY SERIAL single-writer (lexicon->mirror->automaton ripple)",
+  "local-logic": "parallel across stages, one git worktree each"
+ },
+ "probes": [
+  {
+   "gate_id": "harvest_boolean",
+   "stage": "harvest",
+   "in_scope": true,
+   "coupling_group": "probe",
+   "input_stream": "esearch count-only (scripts/axis_yield_eda.py)",
+   "gold": "an internal audit artifact",
+   "metric_of_record": "union + per-axis count drift vs baseline 257624 (v23 SIZE-first esearch; was 226184 = the superseded v17 five-axes union, corrected 2026-08-06)",
+   "universal_invariants": false,
+   "cadence": "pre-scale-run",
+   "notes": "flag union delta > 5%; harvest is NOT a bottleneck (do not expand)."
+  },
+  {
+   "gate_id": "domain_context_gate",
+   "stage": "harvest",
+   "in_scope": true,
+   "coupling_group": "local-logic",
+   "input_stream": "canonical_pool",
+   "gold": "an internal label set",
+   "metric_of_record": "off-domain catch rate / in-domain retention",
+   "universal_invariants": false,
+   "cadence": "on-change",
+   "convergence_criterion": "lane CONVERGES when a round's net-new off-domain drop < 0.005% of pool. round1 livestock 13-cue (large) + round2 aquatic 5-cue (+224 = 0.0104%) BOTH above threshold -> a bounded round3 warranted, then stop; residual routes to gate-14 LLM tier.",
+   "notes": "residual ~5-11% off-domain deterministically uncatchable -> the deferred LLM tier (gate 14) is where that residual goes; within scope only the recall-safe cue set self-evolves. APPLIED 2026-07-09: livestock (13) + aquatic (5) compound cues."
+  },
+  {
+   "gate_id": "sbd_clean_text",
+   "stage": "sentence",
+   "in_scope": true,
+   "coupling_group": "local-logic",
+   "input_stream": "canonical_pool.sentences[]",
+   "gold": "an internal audit artifact",
+   "metric_of_record": "fragment-start rate (baseline abbrev 2.0%) + verbatim-substring rate",
+   "universal_invariants": true,
+   "cadence": "on-change",
+   "notes": "provenance invariant: every unit a verbatim substring. Mostly solved (15%->2%)."
+  },
+  {
+   "gate_id": "citation_attribution_prefilter",
+   "stage": "sentence",
+   "in_scope": true,
+   "coupling_group": "local-logic",
+   "input_stream": "canonical_pool",
+   "gold": "an internal audit artifact",
+   "metric_of_record": "false-secondary rate (Measured 2026-07-09: 53.6% raw but methods-cite-dominated; relation-relevant 23.5%)",
+   "universal_invariants": false,
+   "cadence": "on-change",
+   "notes": "Measured on the uncensored canary: the own-finding guard is bad on BOTH axes (over-flags own-findings + misses 14 real secondaries) -> NO-MERGE; citation precision is Stage-B/LLM-tier territory. Real current-pool edge loss is SMALL (FS dominated by methods-cites carrying no graph edge)."
+  },
+  {
+   "gate_id": "ner_dict_surface_hygiene",
+   "stage": "ner",
+   "in_scope": true,
+   "coupling_group": "vocab",
+   "input_stream": "canonical_pool",
+   "gold": "an internal label set",
+   "metric_of_record": "both_grounded_rate + verbatim_substring_rate + Receptor by-class recall",
+   "universal_invariants": true,
+   "cadence": "always-on",
+   "notes": "THE in-scope #1 (operator-confirmed NER 사전 연동 concern): Receptor vocab ~145-307x thinner, signaling layer 0 rows, mirror_v6 built-not-wired. Delta scorer = scripts/evaluate_canary_loop.py; Apply = reconcile_lexicon_mirror.py --apply."
+  },
+  {
+   "gate_id": "ner_homograph_gate",
+   "stage": "ner",
+   "in_scope": true,
+   "coupling_group": "local-logic",
+   "input_stream": "canonical_pool",
+   "gold": "an internal audit artifact",
+   "metric_of_record": "Group-A homograph gate-miss rate (target 0; was 23.3%->0% x17 seeds)",
+   "universal_invariants": true,
+   "cadence": "on-change",
+   "notes": "short common-word homograph context gate; recall-safe by static invariant (atp/lps never gated)."
+  },
+  {
+   "gate_id": "grounding_exact_or_null",
+   "stage": "grounding",
+   "in_scope": true,
+   "coupling_group": "vocab",
+   "input_stream": "an internal audit artifact (version pointers)",
+   "gold": "an internal label set",
+   "metric_of_record": "wiring_pointer_report drift + grounding precision >=0.90 on blind_121",
+   "universal_invariants": false,
+   "cadence": "always-on",
+   "notes": "the NER 연동 wiring half: mirror_v6 built-not-wired. Probe REPORTS the 6-pointer drift (probe.wiring_pointer_report); unifying them is the pilot."
+  },
+  {
+   "gate_id": "specificity_screen",
+   "stage": "grounding",
+   "in_scope": true,
+   "coupling_group": "local-logic",
+   "input_stream": "canonical_pool",
+   "gold": "an internal audit artifact",
+   "metric_of_record": "drop-precision (Measured 2026-07-09: 100% = 0/120 recall leak; clears >=90% bar)",
+   "universal_invariants": true,
+   "cadence": "on-change",
+   "notes": "spec gate confirmed recall-safe (68 unambiguous-dirt + 52 design-granularity, correct per genus/member/leaf def). 1 known minor bug: glutathione->CHEBI:16856 false type_mismatch."
+  },
+  {
+   "gate_id": "genus_regrounding",
+   "stage": "grounding",
+   "in_scope": true,
+   "coupling_group": "local-logic",
+   "input_stream": "canonical_pool",
+   "gold": "committed: 98.5% null-genus recovery (e.coli->NCBITaxon:562)",
+   "metric_of_record": "null-genus-abbrev recovery rate + 0 mis-expansion",
+   "universal_invariants": true,
+   "cadence": "on-change",
+   "notes": "runs BEFORE the null-CURIE gate; refuses ambiguous (recall-safe)."
+  },
+  {
+   "gate_id": "clause_scope_filter",
+   "stage": "grounding",
+   "in_scope": true,
+   "coupling_group": "local-logic",
+   "input_stream": "canonical_pool",
+   "gold": "an internal audit artifact",
+   "metric_of_record": "per-lane drop survival (Measured 2026-07-09: Met->Rec real-loss 0/30, Rec->Path ~10% 2/20 — leak LOCALIZED to Rec->Path)",
+   "universal_invariants": true,
+   "cadence": "on-change",
+   "notes": "~73k real distributive relations dropped; $0 merge already disconfirmed (25.3% precision). Within $0 Stage-A the action is a per-lane survival PROBE; recovery is a Stage-B (out-of-scope) job."
+  },
+  {
+   "gate_id": "classgate_cmoq",
+   "stage": "grounding-validator",
+   "in_scope": true,
+   "coupling_group": "local-logic",
+   "input_stream": "canonical_pool",
+   "gold": "committed: class 140/140 blind audit",
+   "metric_of_record": "drop-precision on a fresh blind seed",
+   "universal_invariants": true,
+   "cadence": "on-change",
+   "notes": "Rule-C recall leak fixed (azole->CHEBI:19203); C/M/O/Q, $0."
+  },
+  {
+   "gate_id": "classgate_rule_p",
+   "stage": "grounding-validator",
+   "in_scope": true,
+   "coupling_group": "local-logic",
+   "input_stream": "canonical_pool",
+   "gold": "an internal audit artifact",
+   "metric_of_record": "empty-label-CHEBI triage precision (Measured 2026-07-09: false-drop 86.6% = NOT recall-safe)",
+   "universal_invariants": true,
+   "cadence": "on-change",
+   "notes": "STAYS EXCLUDED — the 82-curie canary CONFIRMS rule P is recall-catastrophic (KEEP 71/DROP 11 => 86.6% false-drop). enable_rule_p=False is correct."
+  },
+  {
+   "gate_id": "metadata_emptytext_drop",
+   "stage": "grounding-validator",
+   "in_scope": true,
+   "coupling_group": "local-logic",
+   "input_stream": "canonical_pool",
+   "gold": "committed: t10 104/104 blind audit",
+   "metric_of_record": "drop-precision (title-only/empty-text/pre-1960)",
+   "universal_invariants": true,
+   "cadence": "on-change",
+   "notes": "title-only pairs carry no verifiable sentence span (provenance-safe drop)."
+  },
+  {
+   "gate_id": "loadtime_strength_tripwire",
+   "stage": "serve",
+   "in_scope": false,
+   "coupling_group": "probe",
+   "input_stream": "served-graph load",
+   "gold": "src/study_quality.py::assert_strength_not_degenerate",
+   "metric_of_record": "modal_fraction < 0.50 (de-degenerated 75.7%->37.2%)",
+   "universal_invariants": false,
+   "cadence": "serve-time",
+   "notes": "OUT OF SELF-EVOLVE SCOPE — serve/load is deliberately deferred. Kept as the generic serve-time probe for the future reload lane, not an active self-evolve target."
+  }
+ ]
+}

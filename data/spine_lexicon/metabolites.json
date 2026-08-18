@@ -1,0 +1,1371 @@
+[
+ {
+  "canonical": "2,4,6-trinitrobenzenesulfonic acid",
+  "synonyms": [
+   "2,4,6-trinitrobenzenesulfonic acid",
+   "tnbs",
+   "trinitrobenzenesulfonic acid"
+  ],
+  "grounding": "CHEBI:53063",
+  "source_note": "TRANCHE-1 pair census 2026-08-10: every judged surface CORRECT, blind, with corpus sentences. Tranche as a whole FAILED the 85% bar (65.7%); only per-pair-clean CURIEs admitted."
+ },
+ {
+  "canonical": "3',5'-cyclic AMP",
+  "synonyms": [
+   "3',5'-cyclic AMP",
+   "adenosine 3',5'-monophosphate",
+   "camp",
+   "cyclic amp"
+  ],
+  "grounding": "CHEBI:17489",
+  "source_note": "TRANCHE-1 pair census 2026-08-10: every judged surface CORRECT, blind, with corpus sentences. Tranche as a whole FAILED the 85% bar (65.7%); only per-pair-clean CURIEs admitted."
+ },
+ {
+  "canonical": "3-methylcholanthrene",
+  "synonyms": [
+   "3-methylcholanthrene",
+   "methylcholanthrene"
+  ],
+  "grounding": "CHEBI:34342",
+  "source_note": "finalize (oncology/toxico PAH): prototypical AhR-agonist carcinogen (ties to the AhR receptor lane); mirror CHEBI:34342"
+ },
+ {
+  "canonical": "4-ethylphenyl sulfate",
+  "synonyms": [
+   "4-ethylphenyl sulfate",
+   "4-ethylphenyl sulphate",
+   "4EPS"
+  ],
+  "grounding": null,
+  "source_note": "microbial gut-brain metabolite; ChEBI"
+ },
+ {
+  "canonical": "ATP",
+  "synonyms": [
+   "ATP",
+   "adenosine 5'-triphosphate",
+   "adenosine triphosphate",
+   "atp"
+  ],
+  "grounding": "CHEBI:15422",
+  "source_note": "TRANCHE-1 pair census 2026-08-10: every judged surface CORRECT, blind, with corpus sentences. Tranche as a whole FAILED the 85% bar (65.7%); only per-pair-clean CURIEs admitted."
+ },
+ {
+  "canonical": "D-glucopyranose",
+  "synonyms": [
+   "D-glucopyranose",
+   "d-glucose",
+   "dextrose",
+   "glucose"
+  ],
+  "grounding": "CHEBI:4167",
+  "source_note": "TRANCHE-1 pair census 2026-08-10: every judged surface CORRECT, blind, with corpus sentences. Tranche as a whole FAILED the 85% bar (65.7%); only per-pair-clean CURIEs admitted."
+ },
+ {
+  "canonical": "GIP",
+  "synonyms": [
+   "GIP",
+   "gastric inhibitory polypeptide",
+   "glucose-dependent insulinotropic polypeptide"
+  ],
+  "grounding": "UniProtKB:P09681",
+  "source_note": "incretin peptide; GIPR ligand; VERIFIED UniProt P09681 GIP_HUMAN"
+ },
+ {
+  "canonical": "GLP-1",
+  "synonyms": [
+   "GLP-1",
+   "glucagon-like peptide-1",
+   "glucagon-like peptide 1",
+   "GLP1"
+  ],
+  "grounding": null,
+  "source_note": "peptide ligand; GLP1R ligand; SCFA->FFAR2/3->GLP-1 PoC axis; grounding deferred (precursor P01275 shared with glucagon/GLP-2 → node-collision risk)"
+ },
+ {
+  "canonical": "Glucagon-like peptide 1",
+  "synonyms": [
+   "Glucagon-like peptide 1",
+   "glp-1",
+   "glucagon-like peptide 1",
+   "glucagon-like peptide-1"
+  ],
+  "grounding": "CHEBI:80270",
+  "source_note": "TRANCHE-1 pair census 2026-08-10: every judged surface CORRECT, blind, with corpus sentences. Tranche as a whole FAILED the 85% bar (65.7%); only per-pair-clean CURIEs admitted."
+ },
+ {
+  "canonical": "IGF-1",
+  "synonyms": [
+   "IGF-1",
+   "insulin-like growth factor 1",
+   "IGF-I",
+   "somatomedin-C",
+   "IGF1"
+  ],
+  "grounding": "UniProtKB:P05019",
+  "source_note": "peptide hormone; IGF1R ligand; microbes modulate INDIRECTLY via SCFAs — do NOT write Microbe-PRODUCES-IGF1; VERIFIED UniProt P05019 IGF1_HUMAN"
+ },
+ {
+  "canonical": "L-carnitine",
+  "synonyms": [
+   "L-carnitine",
+   "carnitine"
+  ],
+  "grounding": null,
+  "source_note": "TMA/TMAO precursor; ChEBI"
+ },
+ {
+  "canonical": "L-glutamine",
+  "synonyms": [
+   "L-glutamine",
+   "glutamine",
+   "l-glutamine"
+  ],
+  "grounding": "CHEBI:18050",
+  "source_note": "TRANCHE-1 pair census 2026-08-10: every judged surface CORRECT, blind, with corpus sentences. Tranche as a whole FAILED the 85% bar (65.7%); only per-pair-clean CURIEs admitted."
+ },
+ {
+  "canonical": "L-isoleucine",
+  "synonyms": [
+   "L-isoleucine",
+   "ile",
+   "isoleucine",
+   "l-isoleucine"
+  ],
+  "grounding": "CHEBI:17191",
+  "source_note": "TRANCHE-1 pair census 2026-08-10: every judged surface CORRECT, blind, with corpus sentences. Tranche as a whole FAILED the 85% bar (65.7%); only per-pair-clean CURIEs admitted."
+ },
+ {
+  "canonical": "L-serine",
+  "synonyms": [
+   "L-serine",
+   "l-ser",
+   "l-serine",
+   "serine"
+  ],
+  "grounding": "CHEBI:17115",
+  "source_note": "TRANCHE-1 pair census 2026-08-10: every judged surface CORRECT, blind, with corpus sentences. Tranche as a whole FAILED the 85% bar (65.7%); only per-pair-clean CURIEs admitted."
+ },
+ {
+  "canonical": "LPS with O-antigen",
+  "synonyms": [
+   "LPS with O-antigen",
+   "endotoxin",
+   "endotoxin lipopolysaccharide",
+   "endotoxin lps"
+  ],
+  "grounding": "CHEBI:89981",
+  "source_note": "TRANCHE-1 pair census 2026-08-10: every judged surface CORRECT, blind, with corpus sentences. Tranche as a whole FAILED the 85% bar (65.7%); only per-pair-clean CURIEs admitted."
+ },
+ {
+  "canonical": "MeIQx",
+  "synonyms": [
+   "MeIQx",
+   "2-amino-3,8-dimethylimidazo[4,5-f]quinoxaline"
+  ],
+  "grounding": "CHEBI:76604",
+  "source_note": "finalize (oncology/toxico HCA): cooked-meat heterocyclic-amine procarcinogen; gut bacteria modulate activation; mirror CHEBI:76604"
+ },
+ {
+  "canonical": "N-formyl-Met-Leu-Phe",
+  "synonyms": [
+   "N-formyl-Met-Leu-Phe",
+   "fMLF",
+   "fMLP",
+   "N-formylmethionyl-leucyl-phenylalanine",
+   "formyl-Met-Leu-Phe"
+  ],
+  "grounding": "CHEBI:53490",
+  "source_note": "bacterial N-formyl peptide; FPR1/FPR2 agonist (NOT FPR3); neutrophil chemotaxis; ChEBI:53490 N-formyl-L-methionyl-L-leucyl-L-phenylalanine (Opus-verified; ChEBI record lacks fMLF/fMLP synonyms so this surface->CURIE map is maintained here, not from ChEBI names)"
+ },
+ {
+  "canonical": "N-nitrosodiethylamine",
+  "synonyms": [
+   "N-nitrosodiethylamine",
+   "NDEA",
+   "diethylnitrosamine"
+  ],
+  "grounding": "CHEBI:34873",
+  "source_note": "finalize (oncology/toxico nitrosamine): flagship experimental hepatocarcinogen; gut nitrate/nitrite + amine endogenous formation; mirror CHEBI:34873"
+ },
+ {
+  "canonical": "N-nitrosodimethylamine",
+  "synonyms": [
+   "N-nitrosodimethylamine",
+   "NDMA",
+   "nitrosodimethylamine"
+  ],
+  "grounding": "CHEBI:35807",
+  "source_note": "Tier-1 (oncology/toxico): nitrosamine carcinogen; endogenous formation from gut nitrate/nitrite + amines; mirror CHEBI:35807"
+ },
+ {
+  "canonical": "NNK",
+  "synonyms": [
+   "NNK",
+   "4-(methylnitrosamino)-1-(3-pyridyl)-1-butanone"
+  ],
+  "grounding": "CHEBI:32692",
+  "source_note": "finalize (oncology/toxico nitrosamine): tobacco-specific nitrosamine; gut nitroreductase activation; mirror CHEBI:32692"
+ },
+ {
+  "canonical": "PYY",
+  "synonyms": [
+   "PYY",
+   "peptide YY",
+   "peptide tyrosine tyrosine",
+   "PYY(3-36)"
+  ],
+  "grounding": "UniProtKB:P10082",
+  "source_note": "peptide hormone; SCFA->FFAR2/3->PYY axis; VERIFIED UniProt P10082 PYY_HUMAN"
+ },
+ {
+  "canonical": "PhIP",
+  "synonyms": [
+   "PhIP",
+   "2-amino-1-methyl-6-phenylimidazo[4,5-b]pyridine"
+  ],
+  "grounding": "CHEBI:76290",
+  "source_note": "Tier-1 (oncology/toxico): heterocyclic-amine cooked-meat procarcinogen; gut bacteria modulate activation; mirror CHEBI:76290"
+ },
+ {
+  "canonical": "acetate",
+  "synonyms": [
+   "acetate",
+   "acetate ion"
+  ],
+  "grounding": "CHEBI:30089",
+  "source_note": "SCFA; ChEBI | TRANCHE-1 pair census 2026-08-10: every judged surface CORRECT, blind, with corpus sentences. Tranche as a whole FAILED the 85% bar (65.7%); only per-pair-clean CURIEs admitted."
+ },
+ {
+  "canonical": "aflatoxin B1",
+  "synonyms": [
+   "aflatoxin B1",
+   "aflatoxin b1"
+  ],
+  "grounding": "CHEBI:2504",
+  "source_note": "Tier-1 (oncology/toxico): mycotoxin hepatocarcinogen; gut microbiome modulates bioavailability/detox; mirror CHEBI:2504"
+ },
+ {
+  "canonical": "agmatine",
+  "synonyms": [
+   "agmatine"
+  ],
+  "grounding": "CHEBI:17431",
+  "source_note": "microbial polyamine (arginine decarboxylation); neuromodulator; A* top-up 2026-07-21"
+ },
+ {
+  "canonical": "aldosterone",
+  "synonyms": [
+   "aldosterone"
+  ],
+  "grounding": "CHEBI:27584",
+  "source_note": "mineralocorticoid; NR3C2 ligand; ChEBI; VERIFIED Name=aldosterone"
+ },
+ {
+  "canonical": "all-cis-5,8,11,14,17-icosapentaenoic acid",
+  "synonyms": [
+   "all-cis-5,8,11,14,17-icosapentaenoic acid",
+   "eicosapentaenoic acid",
+   "eicosapentanoic acid",
+   "epa"
+  ],
+  "grounding": "CHEBI:28364",
+  "source_note": "TRANCHE-1 pair census 2026-08-10: every judged surface CORRECT, blind, with corpus sentences. Tranche as a whole FAILED the 85% bar (65.7%); only per-pair-clean CURIEs admitted. | TIER-3 RECLASS 2026-08-13: blind Opus judge -> Metabolite (Systematic name for eicosapentaenoic acid (EPA), an omega-3 fatty acid formed endogenously from alpha-linolenic acid and consumed by beta-oxidation/ei); grounding_correct=yes"
+ },
+ {
+  "canonical": "all-trans-retinoic acid",
+  "synonyms": [
+   "all-trans-retinoic acid",
+   "retinoic acid",
+   "tretinoin",
+   "ATRA",
+   "vitamin A acid"
+  ],
+  "grounding": "CHEBI:15367",
+  "source_note": "vitamin A active metabolite; RAR ligand; gut Treg; ChEBI; VERIFIED Name=all-trans-retinoic acid"
+ },
+ {
+  "canonical": "ammonium",
+  "synonyms": [
+   "ammonium",
+   "ammonium ion"
+  ],
+  "grounding": "CHEBI:28938",
+  "source_note": "TRANCHE-1 pair census 2026-08-10: every judged surface CORRECT, blind, with corpus sentences. Tranche as a whole FAILED the 85% bar (65.7%); only per-pair-clean CURIEs admitted."
+ },
+ {
+  "canonical": "arsenic",
+  "synonyms": [
+   "arsenic",
+   "inorganic arsenic"
+  ],
+  "grounding": "CHEBI:27563",
+  "source_note": "finalize (heavy metal, gut-processed): gut microbiota methylate/thiolate inorganic arsenic -- Metabolite-class by chemical identity (gut-processed substrate, not a biosynthesis product); mirror CHEBI:27563"
+ },
+ {
+  "canonical": "azoxymethane",
+  "synonyms": [
+   "azoxymethane"
+  ],
+  "grounding": null,
+  "source_note": "RESTORED 2026-08-11. Removed earlier the same day as 'a laboratory carcinogen, not a metabolite'. That call was WRONG on the biochemistry: AOM is formed IN VIVO from 1,2-dimethylhydrazine by hepatic metabolism (DMH -> azomethane -> AOM -> methylazoxymethanol), so it IS a metabolite by origin. It is ALSO an administered experimental agent in this corpus. That is a DUAL ROLE — exactly the atorvastatin case already encoded in LEGITIMATE_DUAL_CLASSES — and it belongs to a blind judge, not to an eyeball. GROUNDING SET TO None: the id carried was HMDB, and this hand-curated file's convention (tests::test_all_curies_well_formed) admits only verified CHEBI or UniProtKB. Dropping the unverifiable id is recall-safe — the MIRROR still grounds the surface — and it avoids asserting an identifier this file cannot validate. Restore a CHEBI id here if one is verified."
+ },
+ {
+  "canonical": "benzo[a]pyrene",
+  "synonyms": [
+   "benzo[a]pyrene",
+   "benzo(a)pyrene"
+  ],
+  "grounding": "CHEBI:29865",
+  "source_note": "Tier-1 (oncology/toxico): PAH procarcinogen; AhR ligand; gut microbiome modulates genotoxicity; mirror CHEBI:29865"
+ },
+ {
+  "canonical": "betaine",
+  "synonyms": [
+   "betaine",
+   "trimethylglycine"
+  ],
+  "grounding": null,
+  "source_note": "methyl donor; ChEBI"
+ },
+ {
+  "canonical": "bile acid",
+  "synonyms": [
+   "bile acid",
+   "bile acids"
+  ],
+  "grounding": "CHEBI:3098",
+  "source_note": "host/microbial-modified ligand; ChEBI | TRANCHE-1 pair census 2026-08-10: every judged surface CORRECT, blind, with corpus sentences. Tranche as a whole FAILED the 85% bar (65.7%); only per-pair-clean CURIEs admitted."
+ },
+ {
+  "canonical": "biotin",
+  "synonyms": [
+   "biotin",
+   "vitamin B7",
+   "vitamin H",
+   "vitamin B-7"
+  ],
+  "grounding": "CHEBI:15956",
+  "source_note": "vitamin B7; microbiota synthesize; ChEBI; VERIFIED Name=biotin"
+ },
+ {
+  "canonical": "butyrate",
+  "synonyms": [
+   "butyrate",
+   "butyric acid",
+   "butanoate",
+   "n-butyrate"
+  ],
+  "grounding": null,
+  "source_note": "SCFA; FFAR2/FFAR3/HCAR2 ligand; ChEBI"
+ },
+ {
+  "canonical": "cadaverine",
+  "synonyms": [
+   "cadaverine",
+   "1,5-diaminopentane"
+  ],
+  "grounding": "CHEBI:18127",
+  "source_note": "microbial polyamine (lysine decarboxylation); A* top-up 2026-07-21"
+ },
+ {
+  "canonical": "cadmium",
+  "synonyms": [
+   "cadmium"
+  ],
+  "grounding": "CHEBI:22977",
+  "source_note": "finalize (heavy metal, gut-processed): gut microbiota modulate cadmium uptake/sequestration; carcinogen; mirror CHEBI:22977"
+ },
+ {
+  "canonical": "calcitriol",
+  "synonyms": [
+   "calcitriol",
+   "1,25-dihydroxyvitamin D3",
+   "1,25-dihydroxycholecalciferol",
+   "1alpha,25-dihydroxyvitamin D3",
+   "1,25(OH)2D3"
+  ],
+  "grounding": "CHEBI:17823",
+  "source_note": "active vitamin D hormone; VDR ligand; ChEBI; VERIFIED Name=calcitriol"
+ },
+ {
+  "canonical": "calcium(2+)",
+  "synonyms": [
+   "ca(2+)",
+   "ca2+",
+   "calcium ion",
+   "calcium(2+)"
+  ],
+  "grounding": "CHEBI:29108",
+  "source_note": "TRANCHE-1 pair census 2026-08-10: every judged surface CORRECT, blind, with corpus sentences. Tranche as a whole FAILED the 85% bar (65.7%); only per-pair-clean CURIEs admitted."
+ },
+ {
+  "canonical": "carbapenem",
+  "synonyms": [
+   "carbapenem"
+  ],
+  "grounding": null,
+  "source_note": "RESTORED 2026-08-11. Removed earlier the same day as 'an antibiotic drug, not a metabolite'. Also contested: thienamycin, the founding carbapenem, is a NATURAL SECONDARY METABOLITE of Streptomyces cattleya. A microbially-produced antibiotic is a microbial secondary metabolite, which in a microbe-host graph is arguably central rather than erroneous. Clinical carbapenems are semi-synthetic derivatives of that scaffold. Dual-class at minimum. GROUNDING SET TO None: the id carried was HMDB, and this hand-curated file's convention (tests::test_all_curies_well_formed) admits only verified CHEBI or UniProtKB. Dropping the unverifiable id is recall-safe — the MIRROR still grounds the surface — and it avoids asserting an identifier this file cannot validate. Restore a CHEBI id here if one is verified."
+ },
+ {
+  "canonical": "chenodeoxycholic acid",
+  "synonyms": [
+   "chenodeoxycholic acid",
+   "chenodeoxycholate",
+   "CDCA"
+  ],
+  "grounding": "CHEBI:16755",
+  "source_note": "primary bile acid; FXR ligand; ChEBI"
+ },
+ {
+  "canonical": "cholecalciferol",
+  "synonyms": [
+   "cholecalciferol",
+   "vitamin D3",
+   "calciol",
+   "vitamin D-3"
+  ],
+  "grounding": "CHEBI:28940",
+  "source_note": "vitamin D3; VDR precursor; ChEBI preferred Name=calciol; VERIFIED"
+ },
+ {
+  "canonical": "cholic acid",
+  "synonyms": [
+   "cholic acid",
+   "cholate"
+  ],
+  "grounding": null,
+  "source_note": "primary bile acid; ChEBI"
+ },
+ {
+  "canonical": "choline",
+  "synonyms": [
+   "choline"
+  ],
+  "grounding": null,
+  "source_note": "TMA/TMAO precursor; ChEBI"
+ },
+ {
+  "canonical": "citrate(3-)",
+  "synonyms": [
+   "citrate",
+   "citrate(3-)"
+  ],
+  "grounding": "CHEBI:16947",
+  "source_note": "TRANCHE-1 pair census 2026-08-10: every judged surface CORRECT, blind, with corpus sentences. Tranche as a whole FAILED the 85% bar (65.7%); only per-pair-clean CURIEs admitted. | TIER-3 RECLASS 2026-08-13: blind Opus judge -> Metabolite (Fully deprotonated citrate, the canonical TCA-cycle intermediate and a genuine product/substrate of central carbon metabolism in host and microbes.); grounding_correct=yes"
+ },
+ {
+  "canonical": "cobalamin",
+  "synonyms": [
+   "cobalamin",
+   "vitamin B12",
+   "vitamin B-12",
+   "B12"
+  ],
+  "grounding": "CHEBI:176843",
+  "source_note": "vitamin B12 vitamer class; microbiota compete/synthesize; ChEBI; VERIFIED Name=vitamin B12"
+ },
+ {
+  "canonical": "cortisol",
+  "synonyms": [
+   "cortisol",
+   "hydrocortisone"
+  ],
+  "grounding": "CHEBI:17650",
+  "source_note": "glucocorticoid; NR3C1 ligand; gut-brain HPA; ChEBI; VERIFIED Name=cortisol"
+ },
+ {
+  "canonical": "creatinine",
+  "synonyms": [
+   "creatinine"
+  ],
+  "grounding": "CHEBI:16737",
+  "source_note": "TRANCHE-1 pair census 2026-08-10: every judged surface CORRECT, blind, with corpus sentences. Tranche as a whole FAILED the 85% bar (65.7%); only per-pair-clean CURIEs admitted."
+ },
+ {
+  "canonical": "cysteine",
+  "synonyms": [
+   "cys",
+   "cystein",
+   "cysteine"
+  ],
+  "grounding": "CHEBI:15356",
+  "source_note": "TRANCHE-1 pair census 2026-08-10: every judged surface CORRECT, blind, with corpus sentences. Tranche as a whole FAILED the 85% bar (65.7%); only per-pair-clean CURIEs admitted."
+ },
+ {
+  "canonical": "cytidylyl-(3'->5')-guanosine",
+  "synonyms": [
+   "cg-dinucleotide",
+   "cpg",
+   "cytidylyl-(3'->5')-guanosine",
+   "cytosine-guanine dinucleotide"
+  ],
+  "grounding": "CHEBI:167896",
+  "source_note": "TRANCHE-1 pair census 2026-08-10: every judged surface CORRECT, blind, with corpus sentences. Tranche as a whole FAILED the 85% bar (65.7%); only per-pair-clean CURIEs admitted. | TIER-3 RECLASS 2026-08-13: blind Opus judge -> Metabolite (CpG dinucleotide that does arise in vivo from nucleic-acid catabolism (so Metabolite is the right bucket by origin), but it is at least as often a syn); grounding_correct=yes"
+ },
+ {
+  "canonical": "cytochrome",
+  "synonyms": [
+   "cytochrome",
+   "cytochromes"
+  ],
+  "grounding": "CHEBI:4056",
+  "source_note": "TRANCHE-1 pair census 2026-08-10: every judged surface CORRECT, blind, with corpus sentences. Tranche as a whole FAILED the 85% bar (65.7%); only per-pair-clean CURIEs admitted."
+ },
+ {
+  "canonical": "deoxycholic acid",
+  "synonyms": [
+   "deoxycholic acid",
+   "deoxycholate",
+   "DCA"
+  ],
+  "grounding": "CHEBI:28834",
+  "source_note": "secondary bile acid; FXR/TGR5 ligand; ChEBI"
+ },
+ {
+  "canonical": "deoxynivalenol",
+  "synonyms": [
+   "deoxynivalenol",
+   "vomitoxin"
+  ],
+  "grounding": "CHEBI:10022",
+  "source_note": "finalize (mycotoxin): trichothecene gut-barrier toxicant; gut microbiota de-epoxidate to DOM-1; mirror CHEBI:10022"
+ },
+ {
+  "canonical": "dextran sulfate",
+  "synonyms": [
+   "dextran sulfate",
+   "dextran sulphate"
+  ],
+  "grounding": "CHEBI:34674",
+  "source_note": "TRANCHE-1 pair census 2026-08-10: every judged surface CORRECT, blind, with corpus sentences. Tranche as a whole FAILED the 85% bar (65.7%); only per-pair-clean CURIEs admitted."
+ },
+ {
+  "canonical": "dimethylarsinic acid",
+  "synonyms": [
+   "dimethylarsinic acid",
+   "cacodylic acid"
+  ],
+  "grounding": "CHEBI:48765",
+  "source_note": "finalize (heavy metal, gut product): major gut-microbial arsenic-methylation product; mirror CHEBI:48765"
+ },
+ {
+  "canonical": "dioxygen",
+  "synonyms": [
+   "dioxygen",
+   "oxygen"
+  ],
+  "grounding": "CHEBI:15379",
+  "source_note": "TRANCHE-1 pair census 2026-08-10: every judged surface CORRECT, blind, with corpus sentences. Tranche as a whole FAILED the 85% bar (65.7%); only per-pair-clean CURIEs admitted."
+ },
+ {
+  "canonical": "dopamine",
+  "synonyms": [
+   "dopamine"
+  ],
+  "grounding": null,
+  "source_note": "gut-brain monoamine; microbial L-DOPA product; ChEBI"
+ },
+ {
+  "canonical": "enterolactone",
+  "synonyms": [
+   "enterolactone"
+  ],
+  "grounding": "CHEBI:81555",
+  "source_note": "Tier-1 (metabolic mediator): lignan-derived enterolignan; weak estrogen-receptor modulator; mirror CHEBI:81555"
+ },
+ {
+  "canonical": "equol",
+  "synonyms": [
+   "equol"
+  ],
+  "grounding": null,
+  "source_note": "microbial isoflavone metabolite; ChEBI"
+ },
+ {
+  "canonical": "estradiol",
+  "synonyms": [
+   "estradiol",
+   "17beta-estradiol",
+   "17β-estradiol",
+   "oestradiol",
+   "E2",
+   "estradiol-17beta"
+  ],
+  "grounding": "CHEBI:16469",
+  "source_note": "estrogen; ESR1/ESR2 ligand; estrobolome (PMID Plottel 2011); ChEBI; VERIFIED Name=17β-estradiol"
+ },
+ {
+  "canonical": "ethyl acetate",
+  "synonyms": [
+   "acoet",
+   "ethyl acetate",
+   "etoac"
+  ],
+  "grounding": "CHEBI:27750",
+  "source_note": "TRANCHE-1 pair census 2026-08-10: every judged surface CORRECT, blind, with corpus sentences. Tranche as a whole FAILED the 85% bar (65.7%); only per-pair-clean CURIEs admitted."
+ },
+ {
+  "canonical": "fatty acid",
+  "synonyms": [
+   "fatty acid",
+   "fatty acids"
+  ],
+  "grounding": "CHEBI:35366",
+  "source_note": "TRANCHE-1 pair census 2026-08-10: every judged surface CORRECT, blind, with corpus sentences. Tranche as a whole FAILED the 85% bar (65.7%); only per-pair-clean CURIEs admitted."
+ },
+ {
+  "canonical": "ferroheme b",
+  "synonyms": [
+   "ferroheme b",
+   "haem",
+   "heme"
+  ],
+  "grounding": "CHEBI:17627",
+  "source_note": "TRANCHE-1 pair census 2026-08-10: every judged surface CORRECT, blind, with corpus sentences. Tranche as a whole FAILED the 85% bar (65.7%); only per-pair-clean CURIEs admitted. | TIER-3 RECLASS 2026-08-13: blind Opus judge -> Metabolite (Fe(II)-protoporphyrin IX, the product of the heme biosynthesis pathway and a substrate of heme degradation; a single small molecule (a coordination co); grounding_correct=yes"
+ },
+ {
+  "canonical": "fluorescein isothiocyanate",
+  "synonyms": [
+   "fitc",
+   "fluorescein isothiocyanate"
+  ],
+  "grounding": "CHEBI:37926",
+  "source_note": "TRANCHE-1 pair census 2026-08-10: every judged surface CORRECT, blind, with corpus sentences. Tranche as a whole FAILED the 85% bar (65.7%); only per-pair-clean CURIEs admitted."
+ },
+ {
+  "canonical": "folic acid",
+  "synonyms": [
+   "folic acid",
+   "folate",
+   "vitamin B9",
+   "pteroylglutamic acid",
+   "N-pteroyl-L-glutamic acid"
+  ],
+  "grounding": "CHEBI:27470",
+  "source_note": "vitamin B9; microbiota synthesize/consume; ChEBI; VERIFIED Name=folic acid"
+ },
+ {
+  "canonical": "formaldehyde",
+  "synonyms": [
+   "formaldehyde",
+   "formalin",
+   "formol"
+  ],
+  "grounding": "CHEBI:16842",
+  "source_note": "TRANCHE-1 pair census 2026-08-10: every judged surface CORRECT, blind, with corpus sentences. Tranche as a whole FAILED the 85% bar (65.7%); only per-pair-clean CURIEs admitted."
+ },
+ {
+  "canonical": "gamma-aminobutyric acid",
+  "synonyms": [
+   "gaba",
+   "gamma-aminobutyric acid",
+   "γ-aminobutyric acid"
+  ],
+  "grounding": "CHEBI:16865",
+  "source_note": "microbial neuroactive metabolite; ChEBI | TRANCHE-1 pair census 2026-08-10: every judged surface CORRECT, blind, with corpus sentences. Tranche as a whole FAILED the 85% bar (65.7%); only per-pair-clean CURIEs admitted."
+ },
+ {
+  "canonical": "ghrelin",
+  "synonyms": [
+   "ghrelin",
+   "GHRL",
+   "appetite-regulating hormone"
+  ],
+  "grounding": "UniProtKB:Q9UBU3",
+  "source_note": "peptide hormone; GHSR ligand; gut-brain; VERIFIED UniProt Q9UBU3 GHRL_HUMAN"
+ },
+ {
+  "canonical": "glutamate(1-)",
+  "synonyms": [
+   "glutamate",
+   "glutamate(1-)"
+  ],
+  "grounding": "CHEBI:14321",
+  "source_note": "TRANCHE-1 pair census 2026-08-10: every judged surface CORRECT, blind, with corpus sentences. Tranche as a whole FAILED the 85% bar (65.7%); only per-pair-clean CURIEs admitted. | TIER-3 RECLASS 2026-08-13: blind Opus judge -> Metabolite (Anionic form of the amino acid glutamate, a core nitrogen-metabolism and neurotransmitter metabolite; the stereochemistry-free parent is acceptable br); grounding_correct=yes"
+ },
+ {
+  "canonical": "haematoxylin",
+  "synonyms": [
+   "haematoxylin",
+   "hematoxylin",
+   "hematoxyline",
+   "hemotoxylin"
+  ],
+  "grounding": "CHEBI:51686",
+  "source_note": "TRANCHE-1 pair census 2026-08-10: every judged surface CORRECT, blind, with corpus sentences. Tranche as a whole FAILED the 85% bar (65.7%); only per-pair-clean CURIEs admitted."
+ },
+ {
+  "canonical": "hippuric acid",
+  "synonyms": [
+   "hippuric acid",
+   "hippurate",
+   "N-benzoylglycine"
+  ],
+  "grounding": "CHEBI:18089",
+  "source_note": "Tier-1 (gut-kidney): microbial benzoate-glycine conjugate; uremic-retention solute / gut-function biomarker; mirror CHEBI:18089"
+ },
+ {
+  "canonical": "histamine",
+  "synonyms": [
+   "histamine"
+  ],
+  "grounding": null,
+  "source_note": "microbial biogenic amine; immune/gut-brain; ChEBI"
+ },
+ {
+  "canonical": "hydrogen peroxide",
+  "synonyms": [
+   "h2o2",
+   "hydrogen peroxide",
+   "hydrogen peroxide (h2o2)"
+  ],
+  "grounding": "CHEBI:16240",
+  "source_note": "TRANCHE-1 pair census 2026-08-10: every judged surface CORRECT, blind, with corpus sentences. Tranche as a whole FAILED the 85% bar (65.7%); only per-pair-clean CURIEs admitted."
+ },
+ {
+  "canonical": "hydrogen sulfide",
+  "synonyms": [
+   "h2s",
+   "hydrogen sulfide",
+   "hydrogen sulphide"
+  ],
+  "grounding": "CHEBI:16136",
+  "source_note": "microbial gasotransmitter; ChEBI | TRANCHE-1 pair census 2026-08-10: every judged surface CORRECT, blind, with corpus sentences. Tranche as a whole FAILED the 85% bar (65.7%); only per-pair-clean CURIEs admitted."
+ },
+ {
+  "canonical": "hydroxy group",
+  "synonyms": [
+   "hydroxy",
+   "hydroxy group",
+   "hydroxyl group"
+  ],
+  "grounding": "CHEBI:43176",
+  "source_note": "TRANCHE-1 pair census 2026-08-10: every judged surface CORRECT, blind, with corpus sentences. Tranche as a whole FAILED the 85% bar (65.7%); only per-pair-clean CURIEs admitted."
+ },
+ {
+  "canonical": "imidazole propionate",
+  "synonyms": [
+   "imidazole propionate",
+   "imidazole-propionate",
+   "ImP"
+  ],
+  "grounding": null,
+  "source_note": "microbial metabolite; insulin resistance; ChEBI"
+ },
+ {
+  "canonical": "indole",
+  "synonyms": [
+   "indole"
+  ],
+  "grounding": null,
+  "source_note": "microbial tryptophan metabolite; AhR ligand; ChEBI"
+ },
+ {
+  "canonical": "indole-3-acetic acid",
+  "synonyms": [
+   "iaa",
+   "indole acetic acid",
+   "indole-3-acetic acid"
+  ],
+  "grounding": "CHEBI:16411",
+  "source_note": "microbial tryptophan metabolite; AhR ligand; ChEBI | TRANCHE-1 pair census 2026-08-10: every judged surface CORRECT, blind, with corpus sentences. Tranche as a whole FAILED the 85% bar (65.7%); only per-pair-clean CURIEs admitted."
+ },
+ {
+  "canonical": "indole-3-aldehyde",
+  "synonyms": [
+   "indole-3-aldehyde",
+   "indole-3-carbaldehyde",
+   "IAld"
+  ],
+  "grounding": null,
+  "source_note": "microbial tryptophan metabolite; AhR ligand; ChEBI"
+ },
+ {
+  "canonical": "indole-3-propionic acid",
+  "synonyms": [
+   "indole-3-propionic acid",
+   "indolepropionic acid",
+   "IPA"
+  ],
+  "grounding": null,
+  "source_note": "microbial tryptophan metabolite; ChEBI"
+ },
+ {
+  "canonical": "indoxyl sulfate",
+  "synonyms": [
+   "indoxyl sulfate",
+   "indoxyl sulphate",
+   "3-indoxyl sulfate"
+  ],
+  "grounding": null,
+  "source_note": "uremic microbial metabolite; ChEBI"
+ },
+ {
+  "canonical": "insulin",
+  "synonyms": [
+   "insulin",
+   "INS"
+  ],
+  "grounding": "UniProtKB:P01308",
+  "source_note": "peptide hormone; INSR ligand; VERIFIED UniProt P01308 INS_HUMAN"
+ },
+ {
+  "canonical": "inulin",
+  "synonyms": [
+   "inulin"
+  ],
+  "grounding": "CHEBI:15443",
+  "source_note": "TRANCHE-1 pair census 2026-08-10: every judged surface CORRECT, blind, with corpus sentences. Tranche as a whole FAILED the 85% bar (65.7%); only per-pair-clean CURIEs admitted."
+ },
+ {
+  "canonical": "iron(3+)",
+  "synonyms": [
+   "fe(iii)",
+   "fe3+",
+   "ferric iron",
+   "iron(3+)"
+  ],
+  "grounding": "CHEBI:29034",
+  "source_note": "TRANCHE-1 pair census 2026-08-10: every judged surface CORRECT, blind, with corpus sentences. Tranche as a whole FAILED the 85% bar (65.7%); only per-pair-clean CURIEs admitted."
+ },
+ {
+  "canonical": "isobutyrate",
+  "synonyms": [
+   "isobutyrate",
+   "isobutyric acid"
+  ],
+  "grounding": null,
+  "source_note": "branched-chain fatty acid; ChEBI"
+ },
+ {
+  "canonical": "isobutyric acid",
+  "synonyms": [
+   "iso-butyrate",
+   "isobutyrate",
+   "isobutyric acid"
+  ],
+  "grounding": "CHEBI:16135",
+  "source_note": "TRANCHE-1 pair census 2026-08-10: every judged surface CORRECT, blind, with corpus sentences. Tranche as a whole FAILED the 85% bar (65.7%); only per-pair-clean CURIEs admitted."
+ },
+ {
+  "canonical": "isovalerate",
+  "synonyms": [
+   "isovalerate",
+   "isovaleric acid"
+  ],
+  "grounding": null,
+  "source_note": "branched-chain fatty acid; ChEBI"
+ },
+ {
+  "canonical": "isovaleric acid",
+  "synonyms": [
+   "3-methylbutanoic acid",
+   "isovalerate",
+   "isovaleric acid"
+  ],
+  "grounding": "CHEBI:28484",
+  "source_note": "TRANCHE-1 pair census 2026-08-10: every judged surface CORRECT, blind, with corpus sentences. Tranche as a whole FAILED the 85% bar (65.7%); only per-pair-clean CURIEs admitted."
+ },
+ {
+  "canonical": "kynurenic acid",
+  "synonyms": [
+   "kynurenic acid",
+   "kynurenate"
+  ],
+  "grounding": "CHEBI:18344",
+  "source_note": "finalize (uremic/AhR): kynurenine-pathway metabolite; AhR ligand + uremic-retention solute; mirror CHEBI:18344"
+ },
+ {
+  "canonical": "kynurenine",
+  "synonyms": [
+   "kynurenine",
+   "L-kynurenine"
+  ],
+  "grounding": null,
+  "source_note": "tryptophan metabolite; AhR ligand; ChEBI"
+ },
+ {
+  "canonical": "lactate",
+  "synonyms": [
+   "lactate"
+  ],
+  "grounding": "CHEBI:24996",
+  "source_note": "fermentation product; ChEBI | TRANCHE-1 pair census 2026-08-10: every judged surface CORRECT, blind, with corpus sentences. Tranche as a whole FAILED the 85% bar (65.7%); only per-pair-clean CURIEs admitted."
+ },
+ {
+  "canonical": "leptin",
+  "synonyms": [
+   "leptin",
+   "LEP",
+   "obese protein"
+  ],
+  "grounding": "UniProtKB:P41159",
+  "source_note": "adipokine peptide; LEPR ligand; VERIFIED UniProt P41159 LEP_HUMAN"
+ },
+ {
+  "canonical": "lipopolysaccharide",
+  "synonyms": [
+   "lipopolysaccharide",
+   "lipopolysaccharides",
+   "lps"
+  ],
+  "grounding": "CHEBI:16412",
+  "source_note": "Gram-negative cell-wall ligand; TLR4 agonist; ChEBI | TRANCHE-1 pair census 2026-08-10: every judged surface CORRECT, blind, with corpus sentences. Tranche as a whole FAILED the 85% bar (65.7%); only per-pair-clean CURIEs admitted."
+ },
+ {
+  "canonical": "lipoprotein",
+  "synonyms": [
+   "lipoprotein",
+   "lipoprotein particle",
+   "lipoproteins"
+  ],
+  "grounding": "CHEBI:6495",
+  "source_note": "TRANCHE-1 pair census 2026-08-10: every judged surface CORRECT, blind, with corpus sentences. Tranche as a whole FAILED the 85% bar (65.7%); only per-pair-clean CURIEs admitted."
+ },
+ {
+  "canonical": "lithocholic acid",
+  "synonyms": [
+   "lithocholic acid",
+   "lithocholate",
+   "LCA"
+  ],
+  "grounding": "CHEBI:16325",
+  "source_note": "secondary bile acid; TGR5 ligand; ChEBI"
+ },
+ {
+  "canonical": "malonaldehyde",
+  "synonyms": [
+   "malonaldehyde",
+   "malondialdehyde"
+  ],
+  "grounding": "CHEBI:566274",
+  "source_note": "TRANCHE-1 pair census 2026-08-10: every judged surface CORRECT, blind, with corpus sentences. Tranche as a whole FAILED the 85% bar (65.7%); only per-pair-clean CURIEs admitted."
+ },
+ {
+  "canonical": "methanol",
+  "synonyms": [
+   "ch3oh",
+   "methanol"
+  ],
+  "grounding": "CHEBI:17790",
+  "source_note": "TRANCHE-1 pair census 2026-08-10: every judged surface CORRECT, blind, with corpus sentences. Tranche as a whole FAILED the 85% bar (65.7%); only per-pair-clean CURIEs admitted."
+ },
+ {
+  "canonical": "methylmercury",
+  "synonyms": [
+   "methylmercury",
+   "monomethylmercury"
+  ],
+  "grounding": "CHEBI:30785",
+  "source_note": "finalize (heavy metal, gut-processed): gut microbiota methylate/demethylate mercury; neurotoxicant; mirror CHEBI:30785"
+ },
+ {
+  "canonical": "niacin",
+  "synonyms": [
+   "niacin",
+   "nicotinic acid",
+   "vitamin B3"
+  ],
+  "grounding": null,
+  "source_note": "HCAR2 ligand; ChEBI"
+ },
+ {
+  "canonical": "nicotinamide",
+  "synonyms": [
+   "nicotinamide",
+   "niacinamide"
+  ],
+  "grounding": null,
+  "source_note": "vitamin B3 amide; ChEBI"
+ },
+ {
+  "canonical": "nitrate",
+  "synonyms": [
+   "nitrate",
+   "no3"
+  ],
+  "grounding": "CHEBI:17632",
+  "source_note": "TRANCHE-1 pair census 2026-08-10: every judged surface CORRECT, blind, with corpus sentences. Tranche as a whole FAILED the 85% bar (65.7%); only per-pair-clean CURIEs admitted."
+ },
+ {
+  "canonical": "norepinephrine",
+  "synonyms": [
+   "norepinephrine",
+   "noradrenaline"
+  ],
+  "grounding": null,
+  "source_note": "catecholamine; gut-brain; ChEBI"
+ },
+ {
+  "canonical": "ochratoxin A",
+  "synonyms": [
+   "ochratoxin A",
+   "ochratoxin a"
+  ],
+  "grounding": "CHEBI:7719",
+  "source_note": "finalize (mycotoxin; oncology+renal): nephrotoxic/carcinogenic mycotoxin; gut microbiota hydrolyse to ochratoxin alpha; mirror CHEBI:7719"
+ },
+ {
+  "canonical": "p-cresol",
+  "synonyms": [
+   "p-cresol",
+   "para-cresol",
+   "4-methylphenol"
+  ],
+  "grounding": null,
+  "source_note": "microbial tyrosine metabolite; ChEBI"
+ },
+ {
+  "canonical": "p-cresyl sulfate",
+  "synonyms": [
+   "p-cresyl sulfate",
+   "p-cresyl sulphate",
+   "para-cresyl sulfate",
+   "pCS"
+  ],
+  "grounding": null,
+  "source_note": "uremic microbial metabolite; ChEBI"
+ },
+ {
+  "canonical": "phenol-soluble modulin",
+  "synonyms": [
+   "phenol-soluble modulin",
+   "PSMalpha",
+   "phenol-soluble modulins",
+   "PSMα"
+  ],
+  "grounding": null,
+  "source_note": "staphylococcal peptide-toxin family (PSMalpha/beta/delta-toxin); FPR2 agonist; bare 'PSM' removed (ambiguous: splicing factor, postsynaptic membrane, PSMA, PSF); no single verified ChEBI class CURIE - resolved/skipped by mirror; ChEBI"
+ },
+ {
+  "canonical": "phenyl sulfate",
+  "synonyms": [
+   "phenyl sulfate",
+   "phenylsulfate"
+  ],
+  "grounding": "CHEBI:85289",
+  "source_note": "finalize (uremic toxin): gut-tyrosine-derived; drives albuminuria in diabetic kidney disease (Kikuchi 2019); mirror CHEBI:85289"
+ },
+ {
+  "canonical": "phenylacetic acid",
+  "synonyms": [
+   "phenylacetic acid",
+   "phenylacetate"
+  ],
+  "grounding": null,
+  "source_note": "microbial aromatic metabolite; PAGln precursor; ChEBI"
+ },
+ {
+  "canonical": "phenylacetylglutamine",
+  "synonyms": [
+   "phenylacetylglutamine",
+   "PAGln",
+   "phenylacetyl-glutamine"
+  ],
+  "grounding": null,
+  "source_note": "microbial cardiovascular metabolite; adrenergic-active; ChEBI"
+ },
+ {
+  "canonical": "phosphate(3-)",
+  "synonyms": [
+   "orthophosphate",
+   "phosphate(3-)"
+  ],
+  "grounding": "CHEBI:18367",
+  "source_note": "TRANCHE-1 pair census 2026-08-10: every judged surface CORRECT, blind, with corpus sentences. Tranche as a whole FAILED the 85% bar (65.7%); only per-pair-clean CURIEs admitted. | TIER-3 RECLASS 2026-08-13: blind Opus judge -> Metabolite (Inorganic phosphate is a polyatomic oxoanion (not a bare element) that is continuously produced and consumed by metabolism (ATP hydrolysis, phosphoryl); grounding_correct=yes"
+ },
+ {
+  "canonical": "phylloquinone",
+  "synonyms": [
+   "phylloquinone",
+   "vitamin K1",
+   "phytomenadione",
+   "phytonadione",
+   "vitamin K-1"
+  ],
+  "grounding": "CHEBI:18067",
+  "source_note": "vitamin K1; microbiota produce menaquinones (warfarin interaction); ChEBI; VERIFIED Name=phylloquinone"
+ },
+ {
+  "canonical": "progesterone",
+  "synonyms": [
+   "progesterone",
+   "P4",
+   "pregn-4-ene-3,20-dione"
+  ],
+  "grounding": "CHEBI:17026",
+  "source_note": "progestogen; PGR ligand; ChEBI; VERIFIED Name=progesterone"
+ },
+ {
+  "canonical": "propionate",
+  "synonyms": [
+   "propionate",
+   "propionic acid",
+   "propanoate"
+  ],
+  "grounding": null,
+  "source_note": "SCFA; ChEBI"
+ },
+ {
+  "canonical": "propionic acid",
+  "synonyms": [
+   "c3:0",
+   "propionic acid"
+  ],
+  "grounding": "CHEBI:30768",
+  "source_note": "TRANCHE-1 pair census 2026-08-10: every judged surface CORRECT, blind, with corpus sentences. Tranche as a whole FAILED the 85% bar (65.7%); only per-pair-clean CURIEs admitted."
+ },
+ {
+  "canonical": "putrescine",
+  "synonyms": [
+   "putrescine",
+   "1,4-diaminobutane"
+  ],
+  "grounding": "CHEBI:17148",
+  "source_note": "microbial polyamine (arginine/ornithine decarboxylation); epithelial proliferation + gut-brain; A* top-up 2026-07-21"
+ },
+ {
+  "canonical": "pyruvate",
+  "synonyms": [
+   "pyruvate"
+  ],
+  "grounding": "CHEBI:15361",
+  "source_note": "TRANCHE-1 pair census 2026-08-10: every judged surface CORRECT, blind, with corpus sentences. Tranche as a whole FAILED the 85% bar (65.7%); only per-pair-clean CURIEs admitted."
+ },
+ {
+  "canonical": "reactive oxygen species",
+  "synonyms": [
+   "reactive oxygen species",
+   "ros"
+  ],
+  "grounding": "CHEBI:26523",
+  "source_note": "TRANCHE-1 pair census 2026-08-10: every judged surface CORRECT, blind, with corpus sentences. Tranche as a whole FAILED the 85% bar (65.7%); only per-pair-clean CURIEs admitted. | TIER-3 RECLASS 2026-08-13: blind Opus judge -> Metabolite (The member species (superoxide, H2O2) are genuine metabolic products of respiration and NADPH oxidase so Metabolite is the right bucket by origin, but); grounding_correct=yes"
+ },
+ {
+  "canonical": "riboflavin",
+  "synonyms": [
+   "riboflavin",
+   "vitamin B2",
+   "vitamin B-2",
+   "lactoflavin"
+  ],
+  "grounding": "CHEBI:17015",
+  "source_note": "vitamin B2; microbiota synthesize; MAIT ligand precursor; ChEBI; VERIFIED Name=riboflavin"
+ },
+ {
+  "canonical": "secondary bile acid",
+  "synonyms": [
+   "secondary bile acid",
+   "secondary bile acids"
+  ],
+  "grounding": null,
+  "source_note": "microbial-transformed bile acid; ChEBI"
+ },
+ {
+  "canonical": "serotonin",
+  "synonyms": [
+   "5-ht",
+   "5-hydroxytryptamine",
+   "serotonin"
+  ],
+  "grounding": "CHEBI:28790",
+  "source_note": "tryptophan-derived monoamine; ChEBI | TRANCHE-1 pair census 2026-08-10: every judged surface CORRECT, blind, with corpus sentences. Tranche as a whole FAILED the 85% bar (65.7%); only per-pair-clean CURIEs admitted."
+ },
+ {
+  "canonical": "short-chain fatty acid",
+  "synonyms": [
+   "scfa",
+   "scfas",
+   "short-chain fatty acid",
+   "short-chain fatty acids"
+  ],
+  "grounding": "CHEBI:26666",
+  "source_note": "microbial fermentation product class; ChEBI | TRANCHE-1 pair census 2026-08-10: every judged surface CORRECT, blind, with corpus sentences. Tranche as a whole FAILED the 85% bar (65.7%); only per-pair-clean CURIEs admitted."
+ },
+ {
+  "canonical": "spermidine",
+  "synonyms": [
+   "spermidine"
+  ],
+  "grounding": null,
+  "source_note": "microbial polyamine; ChEBI"
+ },
+ {
+  "canonical": "spermine",
+  "synonyms": [
+   "spermine"
+  ],
+  "grounding": "CHEBI:15746",
+  "source_note": "polyamine (spermidine present); A* top-up 2026-07-21"
+ },
+ {
+  "canonical": "starch",
+  "synonyms": [
+   "amylum",
+   "starch"
+  ],
+  "grounding": "CHEBI:28017",
+  "source_note": "TRANCHE-1 pair census 2026-08-10: every judged surface CORRECT, blind, with corpus sentences. Tranche as a whole FAILED the 85% bar (65.7%); only per-pair-clean CURIEs admitted."
+ },
+ {
+  "canonical": "succinate",
+  "synonyms": [
+   "succinate",
+   "succinic acid"
+  ],
+  "grounding": null,
+  "source_note": "fermentation intermediate; ChEBI"
+ },
+ {
+  "canonical": "succinate(2-)",
+  "synonyms": [
+   "succinate",
+   "succinate(2-)"
+  ],
+  "grounding": "CHEBI:30031",
+  "source_note": "TRANCHE-1 pair census 2026-08-10: every judged surface CORRECT, blind, with corpus sentences. Tranche as a whole FAILED the 85% bar (65.7%); only per-pair-clean CURIEs admitted. | TIER-3 RECLASS 2026-08-13: blind Opus judge -> Metabolite (Dianionic succinate, a TCA-cycle intermediate and a major gut-microbial fermentation product, squarely a metabolite by origin.); grounding_correct=yes"
+ },
+ {
+  "canonical": "taurocholic acid",
+  "synonyms": [
+   "taurocholic acid",
+   "taurocholate"
+  ],
+  "grounding": null,
+  "source_note": "conjugated bile acid; ChEBI"
+ },
+ {
+  "canonical": "tebufenozide",
+  "synonyms": [
+   "tebufenozide"
+  ],
+  "grounding": "CHEBI:38452",
+  "source_note": "TRANCHE-1 pair census 2026-08-10: every judged surface CORRECT, blind, with corpus sentences. Tranche as a whole FAILED the 85% bar (65.7%); only per-pair-clean CURIEs admitted."
+ },
+ {
+  "canonical": "testosterone",
+  "synonyms": [
+   "testosterone",
+   "17beta-hydroxyandrost-4-en-3-one"
+  ],
+  "grounding": "CHEBI:17347",
+  "source_note": "androgen; AR ligand; ChEBI; VERIFIED Name=testosterone"
+ },
+ {
+  "canonical": "thyroxine",
+  "synonyms": [
+   "thyroxine",
+   "T4",
+   "L-thyroxine",
+   "levothyroxine",
+   "3,3',5,5'-tetraiodo-L-thyronine"
+  ],
+  "grounding": "CHEBI:18332",
+  "source_note": "thyroid prohormone; THRA/THRB ligand; ChEBI; VERIFIED Name=L-thyroxine"
+ },
+ {
+  "canonical": "triiodothyronine",
+  "synonyms": [
+   "triiodothyronine",
+   "T3",
+   "3,3',5-triiodo-L-thyronine",
+   "liothyronine",
+   "L-triiodothyronine"
+  ],
+  "grounding": "CHEBI:18258",
+  "source_note": "thyroid hormone; THRA/THRB ligand; ChEBI; VERIFIED Name=3,3',5-triiodo-L-thyronine"
+ },
+ {
+  "canonical": "trimethylamine",
+  "synonyms": [
+   "trimethylamine",
+   "TMA"
+  ],
+  "grounding": null,
+  "source_note": "microbial metabolite; TMAO precursor; ChEBI"
+ },
+ {
+  "canonical": "trimethylamine N-oxide",
+  "synonyms": [
+   "tmao",
+   "trimethylamine N-oxide",
+   "trimethylamine n-oxide",
+   "trimethylamine-n-oxide"
+  ],
+  "grounding": "CHEBI:15724",
+  "source_note": "microbial-host co-metabolite; ChEBI | TRANCHE-1 pair census 2026-08-10: every judged surface CORRECT, blind, with corpus sentences. Tranche as a whole FAILED the 85% bar (65.7%); only per-pair-clean CURIEs admitted."
+ },
+ {
+  "canonical": "tryptamine",
+  "synonyms": [
+   "tryptamine"
+  ],
+  "grounding": "CHEBI:16765",
+  "source_note": "microbial tryptophan-decarboxylation product; gut-brain monoamine; A* top-up 2026-07-21"
+ },
+ {
+  "canonical": "tryptophan",
+  "synonyms": [
+   "tryptophan",
+   "L-tryptophan"
+  ],
+  "grounding": null,
+  "source_note": "aromatic amino acid; indole/kynurenine precursor; ChEBI"
+ },
+ {
+  "canonical": "tyramine",
+  "synonyms": [
+   "tyramine"
+  ],
+  "grounding": null,
+  "source_note": "microbial biogenic amine; ChEBI"
+ },
+ {
+  "canonical": "urolithin A",
+  "synonyms": [
+   "urolithin A",
+   "urolithin-A"
+  ],
+  "grounding": null,
+  "source_note": "microbial ellagitannin metabolite; ChEBI"
+ },
+ {
+  "canonical": "ursodeoxycholic acid",
+  "synonyms": [
+   "ursodeoxycholic acid",
+   "ursodeoxycholate",
+   "UDCA"
+  ],
+  "grounding": "CHEBI:9907",
+  "source_note": "bile acid; ChEBI"
+ },
+ {
+  "canonical": "valerate",
+  "synonyms": [
+   "valerate",
+   "valeric acid",
+   "pentanoate",
+   "pentanoic acid"
+  ],
+  "grounding": null,
+  "source_note": "SCFA; ChEBI"
+ },
+ {
+  "canonical": "zearalenone",
+  "synonyms": [
+   "zearalenone"
+  ],
+  "grounding": "CHEBI:10106",
+  "source_note": "finalize (mycotoxin; estrobolome): estrogenic mycotoxin (ER agonist); gut microbiota biotransform; mirror CHEBI:10106"
+ },
+ {
+  "canonical": "zinc oxide",
+  "synonyms": [
+   "zinc oxide",
+   "zno"
+  ],
+  "grounding": "CHEBI:36560",
+  "source_note": "TRANCHE-1 pair census 2026-08-10: every judged surface CORRECT, blind, with corpus sentences. Tranche as a whole FAILED the 85% bar (65.7%); only per-pair-clean CURIEs admitted."
+ }
+]

@@ -1,0 +1,257 @@
+{
+ "doc": "PER-LANE PRECISION — the single source of truth for how much to trust an edge, keyed by lane.",
+ "why": [
+  "The served graph mixes lanes measured at 92.8% with lanes measured at 67.7%, and NOTHING in the",
+  "app said so. A user reading a Receptor->Cytokine edge had no way to know it sits ~25 points",
+  "below a mechanistic one. Per-edge provenance answers 'where did this come from'; it does not",
+  "answer 'how often is this lane wrong', and the second question is the one a clinician asks.",
+  "",
+  "THIS EXTENDS AN EXISTING MECHANISM RATHER THAN ADDING ONE (anti-accretion). The loader already",
+  "stamps `e.lane_quality` / `e.lane_mis_binding_pct` from the edge record — but only the enzyme",
+  "lane ever carried it, so coverage was 13,573 of 81,424 edges = 16.7%. This file is what that",
+  "mechanism was missing: a populated, lane-keyed table it can read.",
+  "",
+  "IT IS JOINED TO THE LIVE GRAPH, NOT COPIED INTO THE UI. `/api/dashboard/graph_profile`",
+  "counts lanes FROM the served graph and joins this file onto them. So the lane list, the edge",
+  "counts and the composition always describe the graph currently loaded, and a lane that appears",
+  "after a re-bake shows up immediately — as UNMEASURED, which is the honest default, rather than",
+  "silently inheriting a number measured on a different population."
+ ],
+ "rules": [
+  "A lane with NO entry here renders as UNMEASURED. Never infer a rate from a sibling lane.",
+  "`n` and `ci95` are mandatory. A point estimate with no interval is not a measurement.",
+  "`instrument` names WHO judged and HOW, because a rate is only interpretable against its frame.",
+  "When a lane is re-measured, REPLACE its entry and move the old one to `superseded` with a date.",
+  "PER-LANE, NEVER A FAMILY AVERAGE. A first draft of this file assigned the pooled 'mechanistic 92.8%' to Metabolite->Receptor and Enzyme-CATALYZES->Metabolite — lanes that were NOT in any expert sitting. That is the frame error this project keeps recording: a denominator that never contained the lane cannot speak for it. Each entry below now cites the packet it came from, and a lane with no packet is UNMEASURED even when a sibling has a number."
+ ],
+ "lanes": {
+  "micmet": {
+   "display": "Microbe -> Metabolite (MicMet)",
+   "matches": [
+    "Microbe-PRODUCES->Metabolite",
+    "Microbe-CONVERTS->Metabolite"
+   ],
+   "precision_pct": 96.1,
+   "ci95": null,
+   "n": 80,
+   "instrument": "held-out expert, dual-gate, relation_precision_strict; grounding 80/80 (100%)",
+   "measured": "2026-08-09",
+   "source": "an internal audit artifact"
+  },
+  "micenz": {
+   "display": "Microbe -> Enzyme (MicEnz)",
+   "matches": [
+    "Microbe-ENCODES->Enzyme"
+   ],
+   "precision_pct": 91.8,
+   "ci95": null,
+   "n": 80,
+   "instrument": "held-out expert, dual-gate, relation_precision_strict; grounding 80/80 (100%)",
+   "measured": "2026-08-09",
+   "source": "an internal audit artifact"
+  },
+  "metenz": {
+   "display": "Metabolite -> Enzyme (MetEnz)",
+   "matches": [
+    "Metabolite-ACTIVATES->Enzyme",
+    "Metabolite-INHIBITS->Enzyme",
+    "Metabolite-MODULATES->Enzyme"
+   ],
+   "precision_pct": 89.7,
+   "ci95": null,
+   "n": 80,
+   "instrument": "held-out expert, dual-gate, relation_precision_strict",
+   "measured": "2026-08-09",
+   "source": "an internal audit artifact",
+   "note": "ENDPOINT GROUNDING IS THE WEAK HALF HERE: 64/80 = 80%, corroborated by the blind n=60 enzyme audit at 18.33% [10.56, 29.92] mis-binding. Relation precision 89.7% is conditional on the endpoints being right, and 1 in 5 are not."
+  },
+  "cytokine_outcome": {
+   "display": "Cytokine -> Outcome",
+   "matches": [
+    "Cytokine-ASSOCIATED_WITH->Outcome",
+    "Cytokine-POSITIVELY_ASSOCIATED_WITH->Outcome",
+    "Cytokine-NEGATIVELY_ASSOCIATED_WITH->Outcome"
+   ],
+   "precision_pct": 87.1,
+   "ci95": [
+    77.3,
+    93.1
+   ],
+   "n": 70,
+   "instrument": "blind single judge, sentence-only, sampled from SERVED edges; MDR ~4.3% pre-stated",
+   "measured": "2026-08-10",
+   "source": "an internal audit artifact",
+   "corroboration": "Independent held-out expert (an annotator, CytOut n=50) put relation accept at 84.2% [69.6, 92.6] on the clean subset — two instruments, overlapping intervals.",
+   "dominant_defect": "NOT_ASSERTED 8.6%; 4 of 6 are STUDY-AIM sentences read as findings"
+  },
+  "metabolite_outcome": {
+   "display": "Metabolite -> Outcome",
+   "matches": [
+    "Metabolite-ASSOCIATED_WITH->Outcome",
+    "Metabolite-POSITIVELY_ASSOCIATED_WITH->Outcome",
+    "Metabolite-NEGATIVELY_ASSOCIATED_WITH->Outcome"
+   ],
+   "precision_pct": 78.6,
+   "ci95": [
+    64.1,
+    88.3
+   ],
+   "n": 50,
+   "instrument": "held-out expert (an annotator, MetOut), dual-gate, accept on the coherence-screened subset",
+   "measured": "2026-08-06",
+   "source": "an internal audit artifact",
+   "note": "Measured on a PRE-CLEANED subset — the coherence screen removed the IRRELEVANT_PAIR class first, so this is precision given a sendable pair, not over the raw lane."
+  },
+  "receptor_cytokine": {
+   "display": "Receptor <-> Cytokine",
+   "matches": [
+    "Receptor-INDUCES->Cytokine",
+    "Cytokine-ACTIVATES->Receptor",
+    "Cytokine-BINDS->Receptor",
+    "Cytokine-ANTAGONIZES->Receptor"
+   ],
+   "precision_pct": 67.7,
+   "ci95": [
+    55.6,
+    77.8
+   ],
+   "n": 65,
+   "instrument": "blind single judge, sentence-only, verdict space included WRONG_DIRECTION; MDR ~4.6%",
+   "measured": "2026-08-10",
+   "source": "an internal audit artifact",
+   "dominant_defect": "NOT_ASSERTED 23.1%; all 3 WRONG_DIRECTION are decoy receptors read as agonists (IL-22BP, OPG). Weakest measured lane in the served graph."
+  },
+  "pathway_outcome": {
+   "display": "Pathway -> Outcome",
+   "matches": [
+    "Pathway-ASSOCIATED_WITH->Outcome"
+   ],
+   "precision_pct": 82.7,
+   "ci95": [
+    72.6,
+    89.6
+   ],
+   "n": 75,
+   "instrument": "blind single judge, sentence-only, sampled from SERVED edges; verdict space included TAUTOLOGICAL to measure the maintainer-found self-association directly",
+   "measured": "2026-08-10",
+   "source": "an internal audit artifact",
+   "dominant_defect": "NOT_ASSERTED 13.3% [7.4, 22.8] — 6 of 10 are STUDY-AIM/METHODS sentences read as findings (P12), the same class found in the cytokine lane",
+   "note": "TAUTOLOGICAL 0/75 [0.0, 4.9]. Consistent with the deterministic scan (130 of 17,290 = 0.75%, expected ~0.6 items at n=75) — the defect is REAL but RARE and this sample was never powered to resolve it. 0/75 does NOT retract the finding."
+  },
+  "receptor_outcome": {
+   "display": "Receptor -> Outcome",
+   "matches": [
+    "Receptor-ASSOCIATED_WITH->Outcome",
+    "Receptor-POSITIVELY_ASSOCIATED_WITH->Outcome",
+    "Receptor-NEGATIVELY_ASSOCIATED_WITH->Outcome"
+   ],
+   "precision_pct": 72.0,
+   "ci95": [
+    61.0,
+    80.9
+   ],
+   "n": 75,
+   "instrument": "blind single judge, sentence-only, sampled from SERVED edges; two disjoint halves judged independently and pooled; verdict space included WRONG_SIGN and TAUTOLOGICAL; MDR ~4.0% pre-stated",
+   "measured": "2026-08-10",
+   "source": "an internal audit artifact",
+   "dominant_defect": "NOT_ASSERTED 24.0% [15.6, 35.0] — 7 of the 18 are STUDY-AIM/METHODS sentences (P12), the same class found in the cytokine and pathway lanes",
+   "note": "WRONG_SIGN 0/75 [0.0, 4.9] and the verdict WAS exercised — the judge reasoned explicitly about polarity on loss-of-function items ('MR deficiency ameliorates colitis, so MR promotes it'), so this is a measured zero, not an unreachable option. Live served count is 10,287, not the 10,227 previously quoted."
+  },
+  "receptor_pathway": {
+   "display": "Receptor -> Pathway",
+   "matches": [
+    "Receptor-MODULATES->Pathway",
+    "Receptor-TRIGGERS->Pathway"
+   ],
+   "precision_pct": 72.0,
+   "ci95": [
+    61.0,
+    80.9
+   ],
+   "n": 75,
+   "instrument": "blind single judge, sentence-only, sampled from SERVED edges; two disjoint halves judged independently and pooled; verdict space included WRONG_DIRECTION and TAUTOLOGICAL; MDR ~4.0% pre-stated",
+   "measured": "2026-08-10",
+   "source": "an internal audit artifact",
+   "dominant_defect": "NOT_ASSERTED 24.0% [15.6, 35.0] — 4 of the 18 are STUDY-AIM/METHODS sentences (P12); the rest are GO-enrichment / RNA-seq term listings read as mechanism",
+   "note": "IDENTICAL POINT ESTIMATE TO Receptor->Outcome (54/75 both) IS COINCIDENCE, NOT A SHARED CAUSE — the defect MIXES differ: this lane's WRONG_ENTITY are abbreviation collisions on a NON-receptor sense (PD1 = protectin D1; FAS = fatty acid synthase), which is a distinct mechanism from the outcome lane's reagent/study-group errors. WRONG_DIRECTION 0/75 [0.0, 4.9]."
+  },
+  "metabolite_receptor": {
+   "display": "Metabolite -> Receptor",
+   "matches": [
+    "Metabolite-ACTIVATES->Receptor",
+    "Metabolite-BINDS->Receptor",
+    "Metabolite-ANTAGONIZES->Receptor"
+   ],
+   "precision_pct": 74.7,
+   "ci95": [
+    63.8,
+    83.1
+   ],
+   "n": 75,
+   "instrument": "blind single judge, sentence-only, sampled from SERVED edges; two disjoint halves judged independently and pooled; verdict space included WRONG_SIGN and WRONG_DIRECTION; MDR ~4.0% pre-stated",
+   "measured": "2026-08-10",
+   "source": "an internal audit artifact",
+   "dominant_defect": "NOT_ASSERTED 21.3% [13.4, 32.1]. The characteristic shape here is the STIMULUS/TARGET SWAP — the sentence names the metabolite as the injurious or background stimulus while a DIFFERENT molecule acts on the receptor (MR008 RANKL, MR025 LPS, MR038 TMAO). That is specific to a ligand-receptor lane and does not appear in the ->Outcome lanes.",
+   "note": "THIS LANE'S FIRST OWN NUMBER. A first draft of this file assigned it the pooled expert 'mechanistic 92.8%' from a sitting it was NEVER part of; the measured value is ~18 points lower. WRONG_SIGN 0/75 and WRONG_DIRECTION 0/75 [0.0, 4.9] — notable because the judge repeatedly reasoned about sign on inhibition items (MR039, MR069, MR073), so the verdict was exercised and found no violations."
+  },
+  "enzyme_metabolite": {
+   "display": "Enzyme -> Metabolite (CATALYZES)",
+   "matches": [
+    "Enzyme-CATALYZES->Metabolite"
+   ],
+   "precision_pct": 80.0,
+   "ci95": [
+    69.6,
+    87.5
+   ],
+   "n": 75,
+   "instrument": "blind single judge, sentence-only, sampled from SERVED edges; two disjoint halves judged independently and pooled; verdict space included WRONG_DIRECTION; MDR ~4.0% pre-stated",
+   "measured": "2026-08-10",
+   "source": "an internal audit artifact",
+   "dominant_defect": "NOT_ASSERTED 16.0% [9.4, 25.9]. FOUR of the twelve are ONE mechanism — DISTRIBUTIVE-COORDINATION MIS-BINDING (P13): a sentence enumerating several enzymes and several metabolites bound by 'respectively' or an elided list, where the extractor cross-pairs them (EM001, EM005, EM026, EM035). The sentence DOES assert catalysis, just not THIS pairing.",
+   "note": "THIS LANE'S FIRST OWN NUMBER — it too was wrongly assigned the pooled 'mechanistic 92.8%' in a first draft. The BEST-performing lane measured, and P12 is 0/12 here, which is the anchor point of the P12 gradient: study-aim framing is idiomatic for clinical questions and near-absent for textbook catalysis. EM041 was kept SUPPORTED but flagged: the sentence names EC 2.3.1.16 while the edge carries EC 2.3.1.9 — a near-miss EC binding this instrument was not designed to systematically detect."
+  },
+  "residual_microlanes": {
+   "display": "Residual micro-lanes (Cytokine<->Cytokine, Cytokine->Pathway, Metabolite->Cytokine)",
+   "matches": [
+    "Cytokine-ACTIVATES->Cytokine",
+    "Cytokine-INDUCES->Cytokine",
+    "Cytokine-ANTAGONIZES->Cytokine",
+    "Cytokine-BINDS->Cytokine",
+    "Cytokine-TRIGGERS->Pathway",
+    "Cytokine-MODULATES->Pathway",
+    "Metabolite-ANTAGONIZES->Cytokine",
+    "Metabolite-ACTIVATES->Cytokine"
+   ],
+   "precision_pct": 63.6,
+   "ci95": null,
+   "n": 44,
+   "is_census": true,
+   "instrument": "blind single judge, sentence-only, CENSUS of every served edge in these 8 lanes (n=44 = the whole population, not a sample); verdict space included TAUTOLOGICAL, WRONG_SIGN and WRONG_DIRECTION",
+   "measured": "2026-08-10",
+   "source": "an internal audit artifact",
+   "dominant_defect": "NOT_ASSERTED 25.0% (11/44). TAUTOLOGICAL 9.1% (4/44) — the highest tautology rate measured anywhere in the graph.",
+   "note": "ci95 IS DELIBERATELY null. This is a CENSUS: 63.6% is the exact precision of these 44 edges, and an interval would only describe generalisation beyond a population that has been fully enumerated. Reported as one grouped entry because no single lane here exceeds 11 edges — a per-lane rate would be noise. 9.1% TAUTOLOGICAL does NOT extrapolate: these lanes are dominated by RANKL/OPG and IL12B/IL23A, molecules that are both cytokine and receptor-ligand and whose subunits share identifiers, which is precisely where a self-pair is easiest to construct."
+  },
+  "microbe_outcome": {
+   "display": "Microbe -> Outcome",
+   "matches": [
+    "Microbe-ASSOCIATED_WITH->Outcome",
+    "Microbe-POSITIVELY_ASSOCIATED_WITH->Outcome",
+    "Microbe-NEGATIVELY_ASSOCIATED_WITH->Outcome"
+   ],
+   "precision_pct": 90.7,
+   "ci95": [
+    82.0,
+    95.4
+   ],
+   "n": 75,
+   "instrument": "blind judge per half, sentence-only, sampled from SERVED edges; two disjoint halves (MO001-037, MO038-075) judged INDEPENDENTLY by separate judges and pooled; verdict space identical to the four sibling ->Outcome lanes; MDR ~4.0% pre-stated",
+   "measured": "2026-08-17",
+   "source": "an internal audit artifact",
+   "dominant_defect": "NOT_ASSERTED 8.0% (6/75) — 5 of the 6 are STUDY-AIM/METHODS/materials sentences (P12), the same class found in the cytokine, pathway and receptor lanes. WRONG_ENTITY 1.3% (1/75) is a single ASCA antibody-label fragment where the yeast name is part of an assay name.",
+   "note": "THE LAST UNMEASURED SERVED LANE, AND THE LARGEST — 63,402 edges = 39.1% of the graph. It had no entry because it was EXCLUDED from production until 2026-08-15, five days after this table was written, so it was never in an audit frame. TWO CAVEATS TRAVEL WITH THIS NUMBER. (1) The two independently-judged halves differ by 13.6 points (83.8% vs 97.4%) — the pooled figure is the pre-registered readout and stands, but that spread is a property of the instrument and must be quoted with it. (2) At 90.7% this is the HIGHEST-scoring served lane, above every sibling's 72.0–87.1%, on its FIRST measurement. An abundance shift is a simpler claim than a ligand-receptor assertion so a genuinely higher rate is plausible, but treat as PROVISIONAL until a second instrument corroborates. WRONG_SIGN 0/75 [0.0, 4.9] is below MDR — unresolved, not clean."
+  }
+ },
+ "superseded": []
+}

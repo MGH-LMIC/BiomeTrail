@@ -1,0 +1,98 @@
+{
+ "stage_gate_id": "clause_scope_filter",
+ "kind": "threshold",
+ "patch": {
+  "canary_kind": "per_lane_clause_survival_baseline",
+  "gate_id": "clause_scope_filter",
+  "measured_on": "an internal audit artifact (pre-clause input, 2026-07-08)",
+  "reproduce": "scripts/apply_clause_filter.py logic via pair_survives_clause over the pre-clause file",
+  "rows": 2876386,
+  "overall_drop_rate": 0.2092,
+  "per_lane_drop_rate_baseline": {
+   "Metabolite->Outcome": {
+    "raw": 785968,
+    "dropped": 148765,
+    "drop_rate": 0.1893
+   },
+   "Microbe->Metabolite": {
+    "raw": 617935,
+    "dropped": 147566,
+    "drop_rate": 0.2388
+   },
+   "Microbe->Outcome": {
+    "raw": 336456,
+    "dropped": 71028,
+    "drop_rate": 0.2111
+   },
+   "Metabolite->Receptor": {
+    "raw": 285473,
+    "dropped": 50709,
+    "drop_rate": 0.1776
+   },
+   "Enzyme->Metabolite": {
+    "raw": 261716,
+    "dropped": 55728,
+    "drop_rate": 0.2129
+   },
+   "Microbe->Drug": {
+    "raw": 172457,
+    "dropped": 40560,
+    "drop_rate": 0.2352
+   },
+   "Drug->Microbe": {
+    "raw": 172457,
+    "dropped": 40560,
+    "drop_rate": 0.2352
+   },
+   "Pathway->Outcome": {
+    "raw": 129415,
+    "dropped": 25206,
+    "drop_rate": 0.1948
+   },
+   "Receptor->Pathway": {
+    "raw": 49885,
+    "dropped": 9385,
+    "drop_rate": 0.1881
+   },
+   "Microbe->Enzyme": {
+    "raw": 45467,
+    "dropped": 7982,
+    "drop_rate": 0.1756
+   },
+   "Metabolite->Transporter": {
+    "raw": 19157,
+    "dropped": 4326,
+    "drop_rate": 0.2258
+   }
+  },
+  "core_hinge_finding": {
+   "Metabolite->Receptor_drop_rate": 0.1776,
+   "Receptor->Pathway_drop_rate": 0.1881,
+   "overall_drop_rate": 0.2092,
+   "verdict": "FLAT: both core lanes sit BELOW the overall drop rate; the clause leak is a uniform provenance-precision tax, NOT concentrated in association lanes and NOT disproportionately taxing the M->R->P hinge."
+  },
+  "core_dropped_real_estimate": {
+   "Metabolite->Receptor": {
+    "dropped": 50709,
+    "syntactic_distributive_share": 0.72,
+    "syntactic_distributive_est": 36510,
+    "real_distributive_est_at_25p3_merge_precision": 9237,
+    "note": "real estimate uses the DISCONFIRMED pooled 25.3% merge precision as a proxy; per-lane real precision is UNMEASURED at $0 (needs Stage-B/gate-14 semantic judge)."
+   },
+   "Receptor->Pathway": {
+    "dropped": 9385,
+    "syntactic_distributive_share": 0.787,
+    "syntactic_distributive_est": 7382,
+    "real_distributive_est_at_25p3_merge_precision": 1867,
+    "note": "real estimate uses the DISCONFIRMED pooled 25.3% merge precision as a proxy; per-lane real precision is UNMEASURED at $0 (needs Stage-B/gate-14 semantic judge)."
+   }
+  },
+  "drift_tripwire": "re-run the probe on any future pre-clause extraction; ALERT if a core-lane drop_rate moves >5 absolute points from this baseline (a clause-tokenizer or coordination change silently altering hinge provenance)."
+ },
+ "rationale": "Measurement probe (LOCAL-LOGIC, $0, read-only) over the pre-clause file. The clause gate drops 601,815/2,876,386 pairs (20.92%). Per-lane drop rate is FLAT (17.6-23.9%); the CORE hinge lanes are at the LOW end (Metabolite->Receptor 17.76%, Receptor->Pathway 18.81%), both below overall. So the ~12%/~20% leak does NOT disproportionately tax the M->R->P hinge and is NOT concentrated in association lanes. ~72-79% of core drops are syntactically distributive (', and/or' lists), but that is the SAME population the $0 merge recovered at only 25.3% precision (disconfirmed, reverted). No $0 in-scope fix exists; recovering the ~9.2k Met->Rec + ~1.9k Rec->Path real distributive relations is a Stage-B (paid, gate-14, out-of-scope) job. This candidate stages the per-lane survival BASELINE as a drift canary, not a merge.",
+ "predicted_delta": "No graph/edge change (no-op at $0). Pins per-lane clause survival as a drift tripwire so a future clause-tokenizer/coordination change that alters CORE-hinge provenance is caught.",
+ "disconfirmation": "Disconfirmed if a core-lane drop_rate were materially ABOVE the association-lane rates (would mean the hinge IS over-taxed) — Measured FALSE: core lanes 17.76%/18.81% < 20.92% overall. Also disconfirmed if the $0 distributive-merge precision were >=~80% (would make recovery a $0 job) — already Measured FALSE at 25.3% (reverted).",
+ "cost": "$0",
+ "reversibility": "reversible",
+ "target_artifact": "data/self_evolve/clause_scope_filter_survival_canary_candidate.json"
+}

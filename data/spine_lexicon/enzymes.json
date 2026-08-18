@@ -1,0 +1,124 @@
+[
+ {
+  "canonical": "beta-glucuronidase",
+  "synonyms": [
+   "beta-glucuronidase",
+   "β-glucuronidase",
+   "beta glucuronidase",
+   "gut microbial beta-glucuronidase",
+   "bacterial beta-glucuronidase"
+  ],
+  "grounding": "EC:3.2.1.31",
+  "source_note": "TOXICOMICROBIOMICS flagship enzyme (,. Gut bacterial GUS hydrolyses glucuronide conjugates -> reactivates detoxified carcinogens, drugs (SN-38 from irinotecan; PMID 20558668), and ESTROGENS (the estrobolome -> breast/endometrial cancer). EC 3.2.1.31. Already referenced in drugs.json source-notes (SN-38, mycophenolate, lorazepam, oxazepam, morphine, tacrine) but had no node class until."
+ },
+ {
+  "canonical": "bile salt hydrolase",
+  "synonyms": [
+   "bile salt hydrolase",
+   "BSH",
+   "choloylglycine hydrolase",
+   "conjugated bile acid hydrolase"
+  ],
+  "grounding": "EC:3.5.1.24",
+  "source_note": "Deconjugates conjugated bile acids; gateway to secondary bile acids (DCA/LCA) which are tumor-promoting at the colon/liver. EC 3.5.1.24; KEGG KO K01442. Resolves the BSH-as-Metabolite mis-laning (BSH is a protein catalyst, not a metabolite)."
+ },
+ {
+  "canonical": "beta-glucosidase",
+  "synonyms": [
+   "beta-glucosidase",
+   "β-glucosidase",
+   "beta glucosidase"
+  ],
+  "grounding": "EC:3.2.1.21",
+  "source_note": "Releases aglycones from plant/dietary glucosides; activates procarcinogens e.g. cycasin -> methylazoxymethanol (experimental colon carcinogen). EC 3.2.1.21."
+ },
+ {
+  "canonical": "azoreductase",
+  "synonyms": [
+   "azoreductase",
+   "azo reductase",
+   "bacterial azoreductase"
+  ],
+  "grounding": null,
+  "source_note": "Reduces azo bonds: activates azo prodrugs (sulfasalazine/balsalazide/olsalazine -> 5-ASA; PMID 4591011) AND reduces azo dyes to aromatic amines, some genotoxic. EC 1.7.1.- assignment varies -> grounding deferred to the verified mirror lane (exact-match-or-null)."
+ },
+ {
+  "canonical": "nitroreductase",
+  "synonyms": [
+   "nitroreductase",
+   "nitro reductase",
+   "bacterial nitroreductase"
+  ],
+  "grounding": null,
+  "source_note": "Reduces nitro groups: activates nitroaromatic / nitro-PAH procarcinogens and nitro-drugs (chloramphenicol, nifedipine; PMID 31158845) to reactive/mutagenic intermediates. EC 1.-.-.- ambiguous -> grounding deferred."
+ },
+ {
+  "canonical": "tryptophanase",
+  "synonyms": [
+   "tryptophanase",
+   "tryptophan indole-lyase",
+   "TnaA"
+  ],
+  "grounding": "EC:4.1.99.1",
+  "source_note": "Produces indole from tryptophan; indole / indole derivatives are AhR ligands (links the Enzyme lane to the Receptor/AhR axis). EC 4.1.99.1."
+ },
+ {
+  "canonical": "choline trimethylamine-lyase",
+  "synonyms": [
+   "choline trimethylamine-lyase",
+   "choline TMA-lyase",
+   "CutC"
+  ],
+  "grounding": null,
+  "source_note": "choline -> trimethylamine (TMA), the precursor of hepatic TMAO (cardiovascular disease + several cancers). EC 4.3.99.4 -> grounding deferred pending mirror verification."
+ },
+ {
+  "canonical": "bile acid 7-alpha-dehydroxylase",
+  "synonyms": [
+   "bile acid 7-alpha-dehydroxylase",
+   "7-alpha-dehydroxylase",
+   "bile acid 7alpha-dehydratase"
+  ],
+  "grounding": null,
+  "source_note": "bai-operon activity converting primary -> secondary bile acids (DCA/LCA, tumor-promoting). Multi-step pathway, no single clean EC -> grounding deferred."
+ },
+ {
+  "canonical": "histone deacetylase 1",
+  "synonyms": [
+   "histone deacetylase 1",
+   "HDAC1"
+  ],
+  "grounding": "EC:3.5.1.98",
+  "source_note": "HOST class-I HDAC; the epigenetic target of microbe-derived butyrate/propionate (Metabolite-[INHIBITS]->Enzyme, the HDAC arm, I2). butyrate ⊣ HDAC -> H3/H4 hyperacetylation -> FOXP3/Treg (Furusawa 2013 Nature PMID 24226770; Arpaia 2013 PMID 24226773). Microbe-derived-source fence applies. EC:3.5.1.98. First HOST enzyme (2026-07-09 no-V2 scope."
+ },
+ {
+  "canonical": "histone deacetylase 3",
+  "synonyms": [
+   "histone deacetylase 3",
+   "HDAC3"
+  ],
+  "grounding": "EC:3.5.1.98",
+  "source_note": "HOST class-I HDAC; HDAC3-specific intestinal-epithelial axis linking microbiota to IBD; target of butyrate inhibition. EC:3.5.1.98."
+ },
+ {
+  "canonical": "flavin-containing monooxygenase 3",
+  "synonyms": [
+   "flavin-containing monooxygenase 3",
+   "FMO3",
+   "flavin monooxygenase 3",
+   "trimethylamine monooxygenase"
+  ],
+  "grounding": "EC:1.14.13.148",
+  "source_note": "HOST co-metabolism enzyme (I1, Host-[ENCODES]->Enzyme + Enzyme-[CATALYZES]->Metabolite). Oxidizes microbial TRIMETHYLAMINE (TMA) -> TMAO (cardiovascular hero). Microbe-PRODUCES-TMAO is mechanistically WRONG: microbe makes TMA, host FMO3 finishes TMAO (Wang 2011 Nature PMID 21475195; Koeth 2013 Nat Med PMID 23563705). EC:1.14.13.148."
+ },
+ {
+  "canonical": "sulfotransferase 1A1",
+  "synonyms": [
+   "sulfotransferase 1A1",
+   "SULT1A1",
+   "phenol sulfotransferase 1A1"
+  ],
+  "grounding": "EC:2.8.2.1",
+  "source_note": "HOST co-metabolism enzyme (I1). Sulfonates microbial indole -> indoxyl sulfate + p-cresol -> p-cresyl sulfate (gut-kidney uremic toxins). Microbe makes the precursor; host SULT1A1 finishes the circulating toxin. EC:2.8.2.1."
+ }
+]

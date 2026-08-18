@@ -1,0 +1,67 @@
+{
+ "stage_gate_id": "domain_context_gate",
+ "kind": "gate-logic",
+ "round": 3,
+ "seed": 20260709,
+ "sample": {
+  "method": "reservoir sample of the canonical unspent pool, fixed seed; then FULL-POOL measurement for every reported count (no extrapolation).",
+  "pool": "an internal audit artifact",
+  "pool_total_records": 2161354,
+  "reservoir_n": 6000,
+  "reservoir_seed": 20260709,
+  "current_gate_catch_rate_on_reservoir": "37/6000 = 0.617% (all-sentences-off rule)"
+ },
+ "patch": {
+  "target_symbol": "src/domain_relevance.py::OFF_DOMAIN_CUES",
+  "op": "extend (whole-phrase, word-boundary cues)",
+  "add_cues": [
+   "corn silage",
+   "grass silage",
+   "silage inoculant",
+   "silage fermentation",
+   "root nodule",
+   "phyllosphere"
+  ],
+  "off_domain_class": "TWO residual off-domain areas, NOT one clean new class. (1) LIVESTOCK-SILAGE FEED: corn/grass silage, silage inoculants, silage fermentation are ruminant-feed preservation studies (cows/dairy cattle/donkeys ruminal fermentation). This is a GAP-FILL of the round-1 terrestrial-livestock/ruminant-nutrition class (round-1 cues rumen fermentation / feed conversion / carcass / ADG / DMI / broiler / piglet / laying hen MISSED silage). (2) PLANT/PHYTOBIOME clean tail: root nodule (legume N-fixation symbiosis microbiome) + phyllosphere (leaf-surface microbiome). The plant/phytobiome class is a genuinely NEW class, but its DOMINANT cues ('plant pathogen', 'phytopathogen*') are RECALL-UNSAFE (see excluded) because plant-associated bacterial genera are constantly cross-referenced with human-clinical relevance; only the root-nodule + phyllosphere tail is recall-safe.",
+  "shape": "positive-system enumeration; whole-phrase compound cues only (mirrors the existing winemaking / rumen-fermentation / nile-tilapia discipline). Bare single words in these areas ('silage', 'feline', 'canine', 'soil', 'leaf', 'horse', 'drosophila', 'rhizobium') were each VERIFIED recall-UNSAFE and deliberately EXCLUDED (see excluded_recall_unsafe)."
+ },
+ "rationale": "Round 3 of the bounded domain self-evolve loop. Round 2 (aquatic/fish) closed at +224 = 0.0104% (above the 0.005% convergence threshold), so round 3 was warranted. Reservoir-sampled 6000 pool records (seed 20260709); the CURRENT cue set catches 0.617% (all-sentences-off). Mined the 5963 uncaught records across six candidate classes (insect, plant-pathogen/phytobiome, soil/compost, food-spoilage/dairy, veterinary-companion, botanical/herbal-in-vitro). FINDING: every candidate class is dominated by recall-catastrophic homographs or in-domain records: soil->'hydrocarbon' is 'aryl hydrocarbon receptor (AhR)' (a CORE in-domain Spine receptor); botanical->'antimicrobial activity' fires on in-domain 'indole/MCFA exhibits antimicrobial activity' (6988 net-new, catastrophic); veterinary->'horse' is horseradish peroxidase / horse-liver ADH / horse-blood medium (1314 net-new); insect->'drosophila' is the Toll/TLR host-model receptor literature (in-domain); plant->'rhizobium'/'plant pathogen'/'phytopathogen' cross-ref human-clinical genera (Ralstonia/Stenotrophomonas/Salmonella/Erwinia); dairy->'yogurt'/'raw milk'/'leaf extract'/'essential oil' are probiotic isolation-sources / nutraceuticals tested in mice/rats/humans (in-domain). The ONLY recall-safe COMPOUND cues above the threshold were the silage-feed gap-fill; root-nodule + phyllosphere are the recall-safe plant tail. Recall-safety proven two ways: (1) 14-sentence in-domain anchor set (butyrate->FFAR2, F.prausnitzii, bile-acid->TGR5, LPS->TLR4, SCFA, Akkermansia->serotonin/mouse, IPA->PXR, Clostridium bile-acid, Bacteroides fermentation, fibre->DSS-colitis-mice, + a 'robust growth performance in culture' microbial-growth trap, + essential-oil/yogurt/leaf-extract in-domain traps) -> 0 firings for all 6 kept cues. (2) FULL-POOL strict gut-host FP audit (human/mouse/rat/patient/colitis/IBD markers): of the 359 net-new records, only 1 paper (PMID 35737711 -- 'cholesterol-lowering probiotics ISOLATED FROM corn silage' tested in hamsters/rats, an isolation-source FP) is flagged; root nodule / phyllosphere / grass silage / silage inoculant / silage fermentation = 0 gut-host FP.",
+ "measured_net_new_drop": {
+  "per_cue_full_pool": {
+   "corn silage": 274,
+   "grass silage": 34,
+   "silage fermentation": 18,
+   "silage inoculant": 3,
+   "root nodule": 16,
+   "phyllosphere": 44
+  },
+  "combined_union_all_sentences_rule": 359,
+  "net_new_drop_fraction": 0.0001661,
+  "net_new_drop_pct": "0.01661%",
+  "pool_size": 2161354,
+  "extrapolation": "none -- measured over the ENTIRE 2,161,354-record pool, not a sample.",
+  "threshold_records": 108,
+  "threshold_pct": "0.00500%",
+  "verdict_vs_threshold": "ABOVE (359 = 3.32x the 108-record threshold)",
+  "residual_isolation_source_fp": "1 paper (PMID 35737711) among the 359, inflated to ~12 pair-records; a corn-silage-as-isolation-source record (probiotics isolated FROM corn silage, tested in hamsters/rats). Same failure-mode round 2 excluded for 'raw milk'/'yogurt'. Net precision >= 347/359 at pair level; 1 FP paper.",
+  "in_domain_retention": "14/14 anchor sentences kept (100%) for all 6 cues."
+ },
+ "excluded_recall_unsafe": {
+  "note": "Documented for the audit ledger: above-threshold cues in round-3 candidate classes that FAILED recall-safety and are NOT proposed. Their residual is deterministically uncatchable at the cue level and belongs to the deferred LLM relevance tier (gate 14).",
+  "antimicrobial activity": "6988 net-new but RECALL-CATASTROPHIC: fires on in-domain microbial-metabolite biology (PMID 37384526 'Indole is a well-known microbial metabolite that exhibits antimicrobial activity'; PMID 31728192 'medium-chain fatty acids... showed the highest antimicrobial activity').",
+  "horse": "1314 net-new but RECALL-CATASTROPHIC reagent/medium homograph: 'horseradish peroxidase (HRP)', 'horse liver alcohol dehydrogenase', 'defibrinated horse blood' culture medium, 'horse erythrocyte catalase', 'horse' aeroallergen.",
+  "essential oil": "667 net-new but RECALL-UNSAFE: EO is a plant constituent / nutraceutical in mammalian studies (PMID 36234691 beta-caryophyllene 'the main constituent of the essential oils of numerous plants'; EO dietary interventions).",
+  "canine": "863 net-new but RECALL-UNSAFE (and single-word): PMID 37215740 'promote gut health in humans and other species such as poultry, swine, canines, and calves' is an in-domain human-gut-health paper.",
+  "plant pathogen": "103 net-new but RECALL-UNSAFE: cross-refs human-relevant biology (PMID 22022434 'Erwinia, a plant pathogen which can cause septicaemia and nosocomial infections in... humans'; PMID 10369665 plant-pathogen/human-pathogen Klebsiella protein homology; PMID 29636436 P. syringae effector 'ADP-ribosylates mitogen-activated protein kinase kinases').",
+  "phytopathogen / phytopathogenic (prefix)": "147 net-new but RECALL-UNSAFE (same failure mode): plant-pathogen genera are cross-referenced with human clinical infection (PMID 33080836/34199815 Ralstonia phytopathogen 'threat in hospitals for patients'; PMID 35875529 Ralstonia in broiler GIT + 'nosocomial infections in immunocompromised patients'; PMID 28039131 Salmonella/phytopathogen + 'human gastroenteritis'; PMID 35822787 Xanthomonadaceae phytopathogens + human Stenotrophomonas nosocomial).",
+  "silage (bare)": "584 net-new and off-domain, BUT violates the compound-only discipline (single word); superseded by the compound forms 'corn silage'/'grass silage'/'silage inoculant'/'silage fermentation' which carry the recall-safe majority.",
+  "feline (bare)": "427 net-new; single-word, violates compound-only; the clean compound 'companion animal' is only 35 net-new (below threshold).",
+  "hydrocarbon": "recall-CATASTROPHIC: every hit is 'aryl hydrocarbon receptor (AhR)', a core in-domain host receptor on the tryptophan->indole->AhR Spine pathway.",
+  "yogurt / raw milk / leaf extract": "in-domain probiotic isolation-source / dietary intervention tested in mice/rats/humans (anchor traps confirmed 'yogurt' and 'leaf extract' fire on in-domain anchors)."
+ },
+ "disconfirmation": "Regression = any of the 6 cues flags a record whose extracted edge is a human/mammalian mechanistic gut-host claim. Test before apply: run off_domain_reason with the 6 added cues over (a) the frozen 14-record in-domain anchor set -- if retention drops below 14/14, REJECT; and (b) the full pool with a strict human/mouse/rat/patient/colitis/IBD cross-filter -- if any newly-flagged record's edge is a human/rodent-subject gut mechanism (NOT a livestock-feed / legume-nodule / leaf-surface record), REJECT that cue. KNOWN residual watch: the isolation-source pattern 'probiotics/LAB isolated from corn silage... in mice/rats/hamsters' (PMID 35737711) -- 1 such paper observed; if this pattern grows materially, tighten 'corn silage' with an isolation-source negative-lookaround or move it to the LLM tier. Sharpest new disconfirmer: a 'corn silage'/'phyllosphere' record whose only other sentence is a mouse/human colitis mechanism.",
+ "cost": "$0",
+ "reversibility": "reversible (additive cue-list extension; the recall-first PubMed query is untouched; caller LOGS the off_domain reason, never silently drops without a recorded reason).",
+ "verdict": "APPLY ROUND 3. The curated recall-safe COMPOUND set nets 359 records = 0.01661% of the pool, 3.32x ABOVE the 0.005% convergence threshold, at 14/14 anchor retention with 1 documented isolation-source FP paper. HOWEVER (loss-averse disclosure): the above-threshold payload is carried mostly by a round-1 LIVESTOCK gap-fill (silage-feed, ~329 net-new), NOT a genuinely new class; the genuinely-new plant/phytobiome class is mostly recall-UNSAFE deterministically (dominant 'plant pathogen'/'phytopathogen' cues cross-ref human clinical) and only its clean tail (root nodule + phyllosphere = 60 net-new) is safe. SIGNAL: the deterministic-cue self-evolve loop is APPROACHING convergence -- the remaining residual leak (antimicrobial-activity 6988, horse 1314, canine 863, essential-oil 667, plant-pathogen 103, phytopathogen 147) is recall-unsafe HOMOGRAPHS that require the deferred LLM relevance tier (gate 14), not new deterministic compound cues. A round 4 seeking a NEW recall-safe deterministic class is expected to CONVERGE (< 108 net-new).",
+ "target_artifact": "data/self_evolve/domain_context_gate_round3_cue_candidate.json"
+}

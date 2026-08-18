@@ -1,0 +1,154 @@
+{
+ "doc": "Per-lane relation-faithfulness rates, read by the loader and stamped onto every served edge as lane_relation_no_pct / _ci_lo / _ci_hi / _n / _pop / _frame. Hand-authored config (internal notes §10: data/ is config, artifacts/ is machine output and is never read as config).",
+ "STATUS": "POPULATED from PREREG_u — FULL served population, neutral rubric, one frame. Not VOID: flip 94.6% [85.4,98.2], swap 97.2% [90.4,99.2] vs live upper bound 17.2%.",
+ "unblock_condition_SATISFIED": "Was: re-run all twelve lanes neutrally on a sentence containing BOTH surfaces. Done — PREREG_s, 2026-08-04, 848 items / 16 blind Opus judges. All twelve lanes now share ONE frame, so the rates are comparable for the first time and a single max-error slider is honest.",
+ "frame_field_still_matters": "Every lane currently carries the SAME frame, so the field reads as redundant today. Keep it: it is what stops a future lane measured a different way from being silently averaged in. The 21.5% bake-row figure it was built to quarantine is now fully superseded by per-lane served-edge numbers.",
+ "lanes": {
+  "MicMet": {
+   "src_class": "Microbe",
+   "dst_class": "Metabolite",
+   "no_pct": 10.0,
+   "ci_lo": 4.7,
+   "ci_hi": 20.1,
+   "n": 60,
+   "pop": 9694,
+   "frame": "prereg_u/served-edge/synonym-joint/curie-injected",
+   "prereg_s_superseded": 21.7
+  },
+  "MicEnz": {
+   "src_class": "Microbe",
+   "dst_class": "Enzyme",
+   "no_pct": 8.3,
+   "ci_lo": 3.6,
+   "ci_hi": 18.1,
+   "n": 60,
+   "pop": 8644,
+   "frame": "prereg_u/served-edge/synonym-joint/curie-injected",
+   "prereg_s_superseded": 6.7
+  },
+  "EnzMet": {
+   "src_class": "Enzyme",
+   "dst_class": "Metabolite",
+   "no_pct": 10.0,
+   "ci_lo": 4.7,
+   "ci_hi": 20.1,
+   "n": 60,
+   "pop": 661,
+   "frame": "prereg_u/served-edge/synonym-joint/curie-injected",
+   "prereg_s_superseded": 13.3
+  },
+  "MetEnz": {
+   "src_class": "Metabolite",
+   "dst_class": "Enzyme",
+   "no_pct": 30.0,
+   "ci_lo": 19.9,
+   "ci_hi": 42.5,
+   "n": 60,
+   "pop": 1312,
+   "frame": "prereg_u/served-edge/synonym-joint/curie-injected",
+   "prereg_s_superseded": 26.7
+  },
+  "CytRec": {
+   "src_class": "Cytokine",
+   "dst_class": "Receptor",
+   "no_pct": 26.7,
+   "ci_lo": 17.1,
+   "ci_hi": 39.0,
+   "n": 60,
+   "pop": 614,
+   "frame": "prereg_u/served-edge/synonym-joint/curie-injected",
+   "prereg_s_superseded": 30.0
+  },
+  "RecCyt": {
+   "src_class": "Receptor",
+   "dst_class": "Cytokine",
+   "no_pct": 23.3,
+   "ci_lo": 14.4,
+   "ci_hi": 35.4,
+   "n": 60,
+   "pop": 686,
+   "frame": "prereg_u/served-edge/synonym-joint/curie-injected",
+   "prereg_s_superseded": 25.0
+  },
+  "CytOut": {
+   "src_class": "Cytokine",
+   "dst_class": "Outcome",
+   "no_pct": 16.7,
+   "ci_lo": 9.3,
+   "ci_hi": 28.0,
+   "n": 60,
+   "pop": 5947,
+   "frame": "prereg_u/served-edge/synonym-joint/curie-injected",
+   "prereg_s_superseded": 18.6
+  },
+  "MetOut": {
+   "src_class": "Metabolite",
+   "dst_class": "Outcome",
+   "no_pct": 8.3,
+   "ci_lo": 3.6,
+   "ci_hi": 18.1,
+   "n": 60,
+   "pop": 10330,
+   "frame": "prereg_u/served-edge/synonym-joint/curie-injected",
+   "prereg_s_superseded": 10.0
+  },
+  "MetRec": {
+   "src_class": "Metabolite",
+   "dst_class": "Receptor",
+   "no_pct": 8.3,
+   "ci_lo": 3.6,
+   "ci_hi": 18.1,
+   "n": 60,
+   "pop": 583,
+   "frame": "prereg_u/served-edge/synonym-joint/curie-injected",
+   "prereg_s_superseded": 12.1
+  },
+  "RecOut": {
+   "src_class": "Receptor",
+   "dst_class": "Outcome",
+   "no_pct": 10.0,
+   "ci_lo": 4.7,
+   "ci_hi": 20.1,
+   "n": 60,
+   "pop": 7820,
+   "frame": "prereg_u/served-edge/synonym-joint/curie-injected",
+   "prereg_s_superseded": 10.2
+  },
+  "RecPath": {
+   "src_class": "Receptor",
+   "dst_class": "Pathway",
+   "no_pct": 13.3,
+   "ci_lo": 6.9,
+   "ci_hi": 24.2,
+   "n": 60,
+   "pop": 4390,
+   "frame": "prereg_u/served-edge/synonym-joint/curie-injected",
+   "prereg_s_superseded": 10.0
+  },
+  "PathOut": {
+   "src_class": "Pathway",
+   "dst_class": "Outcome",
+   "no_pct": 8.3,
+   "ci_lo": 3.6,
+   "ci_hi": 18.1,
+   "n": 60,
+   "pop": 14748,
+   "frame": "prereg_u/served-edge/synonym-joint/curie-injected",
+   "prereg_s_superseded": 5.0
+  }
+ },
+ "retracted_provisional_values": {
+  "doc": "SUPERSEDED TWICE — first by PREREG_s, now by PREREG_u. Kept only so nobody re-derives them. DO NOT LOAD.",
+  "MicEnz": 5.0,
+  "EnzMet": 11.7,
+  "CytOut": 21.7,
+  "MetEnz": 38.3,
+  "CytRec": 43.3,
+  "RecCyt": 45.0,
+  "PathOut_RecPath_MicMet": "21.5 — different frame again (bake-row, not served-edge)"
+ },
+ "supersedes": "PREREG_s (79% name-predicate subsample) and PREREG_t (underpowered null). The name/synonym split is RETIRED — there is no excluded-population caveat any more.",
+ "frame": "prereg_u/served-edge/synonym-joint/curie-injected",
+ "denominator_caveat": "Population is the FULL served graph: 82,997 of 83,251 edges (99.69%) have a sentence naming both endpoints under the synonym-aware word-bounded predicate. The 254 that do not (0.31%) are a STATED PROVENANCE LIMITATION, not a sampling exclusion: for those the sentence is verbatim and from the cited paper but is not the sentence that licensed both endpoints.",
+ "integrity_caveat": "FOUR judges (batches 02, 06, 11, 12) reported TOTAL_ITEMS_JUDGED=52 for a 53-item batch. The complement rule assigns the unreported item YES, so up to 4 of 720 live items (0.6%) may be counted YES without having been judged. Direction: biases the rate DOWN by at most 0.6pp. Not corrected, because guessing is worse than disclosing; the pooled 14.4% [12.1, 17.2] should be read as 14.4-15.0%. Caught by the scorer's own batch-vs-report check, which is why that check exists."
+}

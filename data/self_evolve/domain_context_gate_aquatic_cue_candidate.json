@@ -1,0 +1,32 @@
+{
+ "stage_gate_id": "domain_context_gate",
+ "kind": "gate-logic",
+ "patch": {
+  "target_symbol": "src/domain_relevance.py::OFF_DOMAIN_CUES",
+  "op": "extend (whole-phrase, word-boundary cues)",
+  "add_cues": [
+   "nile tilapia",
+   "fish intestine",
+   "intestine of fish",
+   "gut of fish",
+   "aquafeed"
+  ],
+  "off_domain_class": "aquatic non-mammalian host (fish + aqua-feed). domain_context_gate.OFF_DOMAIN_MESH already lists 'fishes'/'aquaculture'/'penaeidae'/'shrimp' at the PAPER level, but the 2.16M-pair pool carries NO MeSH, so fish-host edges leak through to Stage-B at the sentence level. These 5 compound cues close that leak at $0 with zero mammalian-subject collateral.",
+  "shape": "positive-system enumeration; whole-phrase compound cues only (mirrors the existing winemaking / rumen-fermentation discipline). Bare single words in this class were VERIFIED recall-UNSAFE and deliberately EXCLUDED (see excluded_recall_unsafe)."
+ },
+ "rationale": "Measured against the full 2,161,354-record canonical pool. The current sentence gate catches 0.70% off-domain (reservoir n=4000); the aquatic-host class is a residual leak with no covering cue. Recall-safety was proven two ways: (1) DISCONFIRMATION anchor set of 11 mammalian/human gut-host sentences (F.prausnitzii->butyrate, SCFA->FFAR2, Clostridium->bile-acid, Akkermansia->serotonin/murine, HFD-pups, LPS->TLR4, bare-fermentation SCFA, IPA->PXR/human, 'fish oil'-in-mouse, 'salmon peptides'-in-rat-colitis, MRS-broth-gavage-mice) -> 0 firings for all 5 cues. (2) Full-pool scan: all 568 records these cues match (net-new + already-caught) were cross-filtered for mammal/human keywords; every one of the 5 kept cues matches only FISH-SUBJECT records (the human/mouse co-mentions are reagents e.g. 'mouse anti-tilapia mAb', or comparative asides), 0 mammalian-subject FP. Bare 'tilapia' was REJECTED: it catches tilapia-byproduct nutraceuticals whose HOST is mammalian (PMID 32219260 tilapia-head glycolipids in DSS-colitis MICE; 35407014 tilapia-head chondroitin sulfate in C57BL/6 MICE; 34945680 tilapia-head hydrolysate in MICE). 'fish gut', 'shrimp gut'/'gut of shrimp', 'litopenaeus', 'penaeus', 'grass carp', 'fish meal', 'aquaculture' were each REJECTED with named PMIDs where the off-domain term is an isolation-source/dietary-ingredient inside a mammalian-subject record.",
+ "predicted_delta": "Measured net-new off-domain records dropped = 224 / 2,161,354 = 0.0104% of pool (nile tilapia 170, fish intestine 26, intestine of fish 14, aquafeed 8, gut of fish 6). 4 additional records already caught by existing cues (no double count). In-domain retention: 11/11 anchors kept (100%); 0 mammalian-subject records dropped in the full-pool cross-filter. Small but clean payload: a NEW off-domain class (aquatic host) at 0 FP.",
+ "disconfirmation": "Regression = any of the 5 cues flags a record whose extracted edge is a human/mammalian mechanistic gut-host claim. Test before apply: run off_domain_reason with the 5 added cues over (a) the frozen 11-record mammalian anchor set -- if retention drops below 11/11, REJECT; and (b) a fresh >=2000-record pool sample cross-filtered for mammal keywords -- if any newly-flagged record's edge is a mouse/rat/human-subject sentence (NOT a fish-subject reagent/aside), REJECT. Specific watch: a 'Nile tilapia [byproduct]... in mice' record would be an FP (bare-tilapia pattern) -- none observed, but it is the sharpest disconfirmer.",
+ "cost": "$0",
+ "reversibility": "reversible",
+ "target_artifact": "data/self_evolve/domain_context_gate_aquatic_cue_candidate.json",
+ "excluded_recall_unsafe": {
+  "note": "Documented for the audit ledger: aquatic-class cues that FAILED recall-safety and are NOT proposed. Their residual is deterministically uncatchable and belongs to the deferred LLM tier (gate 14).",
+  "tilapia": "catches tilapia-derived nutraceuticals tested in mammals (PMID 32219260 DSS-colitis mice; 35407014 NAFLD C57BL/6 mice; 34945680 cognitive-impairment mice).",
+  "fish gut": "3/47 matches are human-comparison records (PMID 39858788 'vitamin B12 in... humans'; 30174665 'human and rodent models'; 21575148 pig/cow/chicken/human-infant multi-host metagenomics).",
+  "shrimp gut / gut of shrimp / litopenaeus / penaeus": "shrimp appears as probiotic isolation-source or dietary material inside mammalian-subject records (PMID 34912891 marine E. faecium in septic RATS; 41007391 litopenaeus record bundling a HUMAN skeletal-muscle SCFA sentence; 40449394 penaeus powder in DSS-colitis MICE).",
+  "grass carp": "used as a dietary protein source in a mouse NAFLD study (PMID 36035222, grass-carp vs pork/beef/chicken diet groups).",
+  "fish meal / fishmeal": "common rodent/poultry feed ingredient (PMID 34712688 rat formula feed; 36139801 mouse standard diet; 26104525 poultry diet).",
+  "aquaculture": "incidental mention in mammalian/clinical records (PMID 29892000 murine TLR4; 32887439 clinical antibiotic-resistance)."
+ }
+}

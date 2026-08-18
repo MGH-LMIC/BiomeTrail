@@ -1,0 +1,64 @@
+{
+ "cost": "$0",
+ "disconfirmation": "Re-measure the same pre/post canary or a fresh extraction: if a core-lane clause-drop rate leaves the [0.15,0.25] band, OR if a Stage-B recovery pass demonstrates coordination-drop recovery precision > 0.253 (beating the disconfirmed $0 merge), the no-op verdict is wrong and clause-scope recovery must reopen. If instead precision stays <=0.253 (as measured), the $0 no-op stands.",
+ "kind": "gate-logic",
+ "patch": {
+  "baseline_per_lane_drop_rate": {
+   "Drug->Microbe": 0.239,
+   "Enzyme->Metabolite": 0.1512,
+   "Metabolite->Outcome": 0.1808,
+   "Metabolite->Receptor": 0.1919,
+   "Microbe->Drug": 0.239,
+   "Microbe->Enzyme": 0.1778,
+   "Microbe->Metabolite": 0.233,
+   "Microbe->Outcome": 0.2056,
+   "Pathway->Outcome": 0.1829,
+   "Receptor->Pathway": 0.1892,
+   "TOTAL": 0.2018
+  },
+  "canary_kind": "per_lane_clause_survival",
+  "core_hinge_drop_triage": {
+   "Metabolite->Receptor": {
+    "dropped": 1198,
+    "enum_distributive_plausible": 545,
+    "enum_frac": 0.455,
+    "gap": 307,
+    "semi_comention": 294,
+    "unlocatable": 52
+   },
+   "Receptor->Pathway": {
+    "dropped": 356,
+    "enum_distributive_plausible": 210,
+    "enum_frac": 0.59,
+    "gap": 105,
+    "semi_comention": 38,
+    "unlocatable": 3
+   }
+  },
+  "measured_on": {
+   "pool": "an internal audit artifact",
+   "pool_reapply_drop": {
+    "Metabolite->Receptor": 0,
+    "Receptor->Pathway": 0,
+    "note": "0/6000 sampled each core lane, 0 across all 11 lanes; pool already clause-scoped at extraction time (funnel shows only empty_text+year_floor drops)."
+   },
+   "pre_post_canary": {
+    "clause": "an internal audit artifact",
+    "noclause": "an internal audit artifact"
+   }
+  },
+  "tripwire": {
+   "core_lane_drop_rate_band": [
+    0.15,
+    0.25
+   ],
+   "note": "enum_frac is a WEAK lexical proxy; manual read of enum drops shows dominant co-mention noise (lps|tlr2 where LPS is TLR4-specific; grounding junk 'program'/'alpha'/'immunosuppressive'). True real-distributive fraction is well below enum_frac and consistent with the already-disconfirmed 25.3% merge precision.",
+   "reopen_stage_b_recovery_if_precision_gt": 0.253
+  }
+ },
+ "predicted_delta": "0 pairs recovered / 0 pairs changed in the pool (no-op at $0). Freezes a per-lane clause-drop baseline (core-hinge band 0.15-0.25) + a reopen-Stage-B trigger (enum-recovery precision > 0.253). Establishes that the ~12% clause leak taxes the core M->R->P hinge at ~19-20%, equal to association lanes -- recovery is a Stage-B (out-of-scope) job.",
+ "rationale": "MEASURE-only lane. (1) The canonical pool is already clause-scoped: re-applying the retroactive clause filter drops 0/6000 sampled pairs on BOTH core lanes (M->R, R->P) and 0 across all 11 lanes; the pool funnel records only empty_text+year_floor drops, so the ~73k distributive relations were removed at extraction time and are ABSENT from the pool (not $0-recoverable from it). (2) Pre/post canary diff (noclause 136032 -> clause 108580) shows the clause guard taxes the CORE hinge at the SAME rate as association lanes: M->R 19.2%, R->P 18.9% vs Met->Outcome 18.1%, Microbe->Outcome 20.6% -- flat ~19-20%, NOT concentrated in association lanes. (3) Core-lane drop triage: 45.5% (M->R) / 59% (R->P) of drops are coordination-shaped (enum-adjacent), but manual read shows that bucket is itself dominated by co-mention noise (wrong-target: lps|tlr2 when LPS is TLR4-specific) and grounding junk -- so true real-distributive recovery precision stays consistent with the already-disconfirmed 25.3% $0 merge. This candidate pins the measured baseline as a drift tripwire, NOT a merge.",
+ "reversibility": "reversible",
+ "stage_gate_id": "clause_scope_filter",
+ "target_artifact": "data/self_evolve/clause_scope_filter_canary_candidate.json"
+}

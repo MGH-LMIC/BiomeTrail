@@ -1,0 +1,31 @@
+{
+ "stage_gate_id": "domain_context_gate",
+ "kind": "gate-logic",
+ "patch": {
+  "target_symbol": "src/domain_relevance.py::OFF_DOMAIN_CUES",
+  "op": "extend (whole-phrase, word-boundary cues)",
+  "add_cues": [
+   "rumen fermentation",
+   "ruminal fermentation",
+   "carcass characteristics",
+   "carcass trait",
+   "carcass yield",
+   "feed conversion ratio",
+   "feed conversion",
+   "feed efficiency",
+   "average daily gain",
+   "dry matter intake",
+   "broiler chicken",
+   "weaned piglet",
+   "laying hen"
+  ],
+  "off_domain_class": "terrestrial livestock husbandry + ruminant nutrition + aquaculture production. Current cues span engineered bioproduction, environmental, plant/soil, food-tech, and MeSH-level aquaculture, but NOT animal-production SENTENCES (MeSH gate is paper-level; the pool has no MeSH, so these leak at sentence level).",
+  "shape": "positive-system enumeration; every cue is a COMPOUND term-of-art (mirrors the existing winemaking / fermentation-reactor discipline) so single-word homographs are avoided."
+ },
+ "rationale": "Measured on a 4000-record reservoir sample of the canonical pool: the current sentence gate catches 0.57% off-domain; a residual livestock/ruminant-production class leaks because no cue covers it. Single-word probes for this class are recall-UNSAFE (verified in-domain FPs on the sample): bare 'rumen' hits 'rumen over-production... impact human host biology'; 'poultry' hits 'poultry WORKERS' occupational-human studies; 'growth performance' hits 'strain exhibited robust growth performance in culture' (microbial growth); 'aquaculture' hits 'not used in aquaculture' (negated); 'shrimp' hits the reagent 'Shrimp Alkaline Phosphatase'. The 13 proposed COMPOUND cues each scored 0 FP against a 10-sentence in-domain anchor set (F.prausnitzii->butyrate, SCFA->FFAR2, bile-acid, TLR2, Akkermansia->serotonin, HFD-pups, probiotic-in-broth, microbial-growth-in-culture) AND 0 in-domain collateral across the 4000-record sample.",
+ "predicted_delta": "+~0.05% net-new off-domain records dropped (Measured: 2/4000 net-new, both genuine ruminant-production studies: Megasphaera rumen fermentation in cattle; lamb growth/carcass characteristics). Extrapolated ~1000/2.16M pool but the CI is WIDE (only 2 sample hits). In-domain retention unchanged (0 anchor-FP, 0 sample collateral).",
+ "disconfirmation": "Regression = any of the 13 cues flags a record whose sentence is a human/mammalian mechanistic gut-host edge. Test: re-run off_domain_reason with the added cues over (a) the frozen 10-record in-domain anchor set and (b) a fresh >=2000-record pool sample; if in-domain retention on the anchor set drops below 100%, OR any newly-flagged record is a human/mouse gut-host sentence, REJECT the cue set.",
+ "cost": "$0",
+ "reversibility": "reversible",
+ "target_artifact": "data/self_evolve/domain_context_gate_cue_candidate.json"
+}

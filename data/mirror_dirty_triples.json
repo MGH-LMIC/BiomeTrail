@@ -1,0 +1,6230 @@
+{
+ "comment": "Confirmed-A_GARBAGE dirty (node_class, surface, curie) triples denied in mirror_v13. UNANIMOUS across 3 blind judges + Opus reconciliation. Triple-keyed: a surface-only deny would delete real bindings (lca->lithocholic acid). H5 in src/mirror_hygiene.py re-blocks these on any rebuild. B_WRONG_SENSE and C_CONTEXT are NOT here (separate approval). Source: an internal audit artifact | 2026-07-20: +2 ligand-name-as-Receptor rows (transforming growth factor->TGFBR3, interferon->IFNLR1) — context-free-certain wrong; 0 gold-TRUE affected, no unmask. | 2026-07-21f: +10 Outcome common-word spurious groundings (plan/pale/cfe/moa/kpi/iatrogenic/is2/ns3/tod/scan 2), blind-audit-confirmed dirty-mirror class (oral->ethanol pattern), operator-approved; gra+inertia HELD (real alternate senses, low count). +8 more (ens=enteric-nervous-system 1074x, toc/ema/st3=gene/drs=doctors/get=verb/uts=university/ohs=hydroxyl), operator-approved — STAGED, automaton rebuild to v25 deferred to joint activation. | 2026-07-22: +1002 always-spurious Outcome (surface,CURIE) triples from the Path-B short-acronym mining (blind-Opus-mined, collision-safe: crc/cdi/nash/park/nec disease survives via full-name surface). Removes ~226k spurious pool occ. TIER-0 of the 3-tier grounding-error architecture. | 2026-07-22b: +3 bare-anatomy/acronym dirty surfaces (settle/pituitary-gland/hard-palate) whose CURIE was PULLED back to in-domain (Tier-1->Tier-0 reclass: the disease is in-domain via its clean full-name surface; only the bare surface is dirty). Applied at re-probe load via is_hygiene_blocked; v26 rebuild deferred to the durable run. | 2026-07-22c: +4 neuro-sense surface(s) of the MONDO:0016241 AHC collision Tier-0'd (block alternating-hemiplegia; the endocrine adrenal-hypoplasia sense stays in-domain). Mirror CURIE-split is the durable fix (deferred to next mirror build). | 2026-07-26d: +10 CONTEXT-FREE-48 recoverable exemplars:57). OPERATOR-APPROVED. Two INDEPENDENT blind judges, unanimous, judged WITH SAMPLED CORPUS SENTENCES ATTACHED — that attachment flipped 4 verdicts KEEP->DENY (ar7, dana, nuc1, toll), because a judge shown only the binding reasons about what the token could mean: an earlier context-free pass KEPT toll->TLR4 on the Drosophila Toll gene. CORRECTED 2026-07-27 — the evidence first recorded here was WRONG. Census of all 9,176 toll->UniProtKB:O00206 occurrences: 86.6% are 'Toll-like receptor' FRAGMENTS (bare 'toll' does not denote TLR4 specifically), 13.2% other, and only 14 = 0.2% are 'E. toll', the OCR corruption of E. coli. The DENY stands and the second judge's stated reason was the family-generic fragment; it was the AGENT's summary that over-generalised one example sentence to the whole set. 11,435 pool rows. era->UniProtKB:P03372 (1,460 rows) and testolin->CHEBI:17347 (1 row) were NOT denied — the judges split, so they are TIER-2 context-dependent and routed to the LLM validator (data/tier2_context_dependent.json), not undecided. See RULE 6. | 2026-07-27: +37 from the 656 RE-AUDIT (family-filtered A*-scoped population, astar_probe._fam_ok, 646 bindings after the 2026-07-26d ten). OPERATOR-APPROVED. Two INDEPENDENT blind judges, corpus sentences attached to BOTH. 2,140 pool rows. THE SECOND VOTE PROTECTED MORE DATA THAN THE FIRST VOTE REMOVED: of 53 first-pass DENYs only 37 survived (69.8% agreement); the 16 demoted to TIER-2 carry 2,279 pool rows against the 37 confirmed denies' 2,140. A single-judge pipeline would have globally denied mca (muricholic acid), gcr (glucocorticoid receptor), thrb, ir-a, era and grl 1172 — every one a real alias with a plausible sense. Re-audit rate 12.4% [10.1%, 15.1%] not-clean, which supersedes the 2026-07 15.5%/11.8%. | 2026-08-05 EMMA-EXPERT: GO:0030277 barrier ruling. External pathologist rejected this CURIE 7/7 (an internal label set, n=91). The CURIE's own GO name 'maintenance of gastrointestinal epithelium' has ZERO served occurrences — all 18,689 come from nine surfaces hand-added 2026-07-10 by data/spine_lexicon/recall_fix_barrier_go_20260710.json. Split by recall-safety: three bare STRUCTURE surfaces denied here (context-free-certain: a structure is not a process); six function/integrity surfaces routed to TIER 2 instead (correct when the sentence says enhanced/restored, inverse when it says impaired/disrupted). A wholesale deny is defensible but NOT taken — 18,689 endpoints is irreversible and internal notes §4 requires a second blind vote. See scripts/apply_barrier_ruling_20260805.py. | 2026-08-05 EMMA-EXPERT E062: bare 'inflammasome(s)' -> Reactome:R-HSA-622312 typed Pathway denied. External pathologist: 'inflammasomes are multiprotein complexes'. Bare, the surface does not identify WHICH inflammasome, so no sound specific CURIE exists; the named forms ('NLRP3 inflammasome',...) are added to the Complex class in mirror_v22 by scripts/migrate_mirror_v21_to_v22.py and carry the recall. | 2026-08-06 EMMA-EXPERT UMBRELLA DENY: 5 (surface,CURIE) pairs where the surface is a bare top-level category name and the external pathologist rejected the binding in EVERY sentence she saw it (WP1541 energy metabolism 3/3, GO:0006006 glucose metabolism 3/3, WP3925 amino acid metabolism 1/1, GO:0045087 innate immunity 1/1, GO:0002520 immune system development 1/1; zero accepts). 11,248 production endpoints. Collision-safe: (surface,CURIE)-keyed, so the CURIE's FORMAL names ('glucose metabolic process') are untouched and specific WikiPathways terms she ACCEPTED (WP4688 serine metabolism, WP400 p38 MAPK signaling) are unaffected. THIS IS A Measured DENY LIST, NOT A PREDICATE (internal notes §4 precedent) — and it is FIT TO THESE LABELS, so any score computed on an annotator's set after applying it is not an independent estimate. The generalizing figure is the guard-arms-only result. n=1 rater, 1-3 observations per CURIE. Held-out validation is an annotator/an annotator's lanes.",
+ "triples": [
+  {
+   "node_class": "Metabolite",
+   "surface": "1-butyrate",
+   "curie": "CHEBI:17968"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "aad",
+   "curie": "CHEBI:37024"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "access",
+   "curie": "CHEBI:34922"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "acid, vitamin a",
+   "curie": "CHEBI:15367"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "advantage",
+   "curie": "CHEBI:5870"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "aerobic glycolysis",
+   "curie": "CHEBI:15956"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "age",
+   "curie": "CHEBI:84123"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "ages",
+   "curie": "CHEBI:84123"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "alanine",
+   "curie": "CHEBI:16449"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "alongside",
+   "curie": "HMDB:HMDB0248179"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "aminate",
+   "curie": "CHEBI:15740"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "amps",
+   "curie": "CHEBI:17709"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "anti inflammatory",
+   "curie": "CHEBI:17650"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "anti-cancer",
+   "curie": "CHEBI:15138"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "anti-diabetic",
+   "curie": "CHEBI:28976"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "anti-inflammatory hormone",
+   "curie": "CHEBI:17650"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "anti-microbial",
+   "curie": "CHEBI:15366"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "anti-oxidant",
+   "curie": "CHEBI:15727"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "anti-tumor",
+   "curie": "CHEBI:15727"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "anti-viral",
+   "curie": "CHEBI:28976"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "antiinflammatory",
+   "curie": "CHEBI:17650"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "antimicrobial agent",
+   "curie": "CHEBI:15366"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "aor",
+   "curie": "CHEBI:16543"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "aphd",
+   "curie": "CHEBI:17026"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "ara",
+   "curie": "CHEBI:15843"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "art",
+   "curie": "CHEBI:18231"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "atlantic",
+   "curie": "CHEBI:16183"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "autumn",
+   "curie": "CHEBI:145500"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "b-lactam",
+   "curie": "CHEBI:16268"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "bmc",
+   "curie": "CHEBI:3392"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "bsh",
+   "curie": "CHEBI:61338"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "bursine",
+   "curie": "CHEBI:15354"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "carbone",
+   "curie": "CHEBI:27594"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "carcinogenic",
+   "curie": "CHEBI:16236"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "cat",
+   "curie": "CHEBI:32402"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "ccl4",
+   "curie": "CHEBI:27385"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "celiac",
+   "curie": "CHEBI:17687"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "cellulose",
+   "curie": "CHEBI:18246"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "cidr",
+   "curie": "CHEBI:17026"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "cn1",
+   "curie": "CHEBI:16990"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "cns",
+   "curie": "CHEBI:45296"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "cobre",
+   "curie": "CHEBI:28694"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "coffee",
+   "curie": "CHEBI:15956"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "coffee bean",
+   "curie": "CHEBI:15956"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "cohort",
+   "curie": "CHEBI:34935"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "compete",
+   "curie": "CHEBI:233301"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "counter",
+   "curie": "CHEBI:38960"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "csf",
+   "curie": "CHEBI:191852"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "cytotoxic",
+   "curie": "CHEBI:5445"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "dana",
+   "curie": "CHEBI:34873"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "dape",
+   "curie": "CHEBI:18127"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "deoxyuridine",
+   "curie": "CHEBI:16450"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "dha",
+   "curie": "CHEBI:16016"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "dio",
+   "curie": "CHEBI:52032"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "donor",
+   "curie": "CHEBI:17499"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "e101",
+   "curie": "CHEBI:17015"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "e290",
+   "curie": "CHEBI:16526"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "edrf",
+   "curie": "CHEBI:16480"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "eisen",
+   "curie": "CHEBI:18248"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "encore",
+   "curie": "CHEBI:16469"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "expansion",
+   "curie": "CHEBI:74926"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "f(-)",
+   "curie": "CHEBI:17051"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "f10",
+   "curie": "CHEBI:27385"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "factor s",
+   "curie": "CHEBI:15956"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "faeces",
+   "curie": "CHEBI:50599"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "fda",
+   "curie": "CHEBI:17877"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "fer",
+   "curie": "CHEBI:18248"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "fha",
+   "curie": "CHEBI:17650"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "fluor",
+   "curie": "CHEBI:24061"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "fluoroquinolone",
+   "curie": "HMDB:HMDB0245869"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "formylate",
+   "curie": "CHEBI:15740"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "gap",
+   "curie": "CHEBI:17138"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "gca",
+   "curie": "CHEBI:17687"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "genotoxic",
+   "curie": "CHEBI:18135"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "ghd",
+   "curie": "CHEBI:16990"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "gi tract",
+   "curie": "CHEBI:16709"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "gis",
+   "curie": "CHEBI:28659"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "gro",
+   "curie": "CHEBI:17754"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "guanosin",
+   "curie": "CHEBI:16750"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "guo",
+   "curie": "CHEBI:16750"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "hemoglobin",
+   "curie": "CHEBI:5656"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "henning",
+   "curie": "CHEBI:18332"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "hierro",
+   "curie": "CHEBI:18248"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "hmbp",
+   "curie": "HMDB:HMDB0033885"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "hold",
+   "curie": "CHEBI:4471"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "hpc",
+   "curie": "CHEBI:16236"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "hsm",
+   "curie": "CHEBI:18295"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "hydrogen",
+   "curie": "CHEBI:18276"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "hyperlipidaemia",
+   "curie": "CHEBI:16113"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "ici",
+   "curie": "CHEBI:151"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "ict",
+   "curie": "CHEBI:151"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "igt",
+   "curie": "CHEBI:17775"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "ihh",
+   "curie": "CHEBI:17347"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "imd",
+   "curie": "CHEBI:5870"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "immunosuppressive",
+   "curie": "CHEBI:15746"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "intra-peritoneal",
+   "curie": "HMDB:HMDB0001394"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "ipa",
+   "curie": "CHEBI:17824"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "iph",
+   "curie": "CHEBI:15882"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "iso",
+   "curie": "CHEBI:167830"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "kidney damage",
+   "curie": "CHEBI:17497"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "kidneys",
+   "curie": "CHEBI:17405"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "kupfer",
+   "curie": "CHEBI:28694"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "l proline",
+   "curie": "CHEBI:17203"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "leu",
+   "curie": "CHEBI:15603"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "leukoderma",
+   "curie": "CHEBI:18243"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "lipid droplet",
+   "curie": "CHEBI:30772"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "liver tissue",
+   "curie": "CHEBI:1189"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "longum",
+   "curie": "CHEBI:1049710"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "lungs",
+   "curie": "CHEBI:27584"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "luteum",
+   "curie": "CHEBI:17026"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "lys",
+   "curie": "CHEBI:18019"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "mag",
+   "curie": "CHEBI:64683"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "magnetite",
+   "curie": "CHEBI:29033"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "man",
+   "curie": "CHEBI:37684"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "manage",
+   "curie": "CHEBI:81767"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "mangan",
+   "curie": "CHEBI:18291"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "nitrogen",
+   "curie": "CHEBI:17997"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "nucleic",
+   "curie": "CHEBI:16450"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "nucleus",
+   "curie": "CHEBI:33252"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "ova",
+   "curie": "HMDB:HMDB0038120"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "pat",
+   "curie": "CHEBI:74926"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "personal hygiene",
+   "curie": "CHEBI:15956"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "phospho",
+   "curie": "CHEBI:48108"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "renal damage",
+   "curie": "CHEBI:17497"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "riboflavina",
+   "curie": "CHEBI:17015"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "rle",
+   "curie": "CHEBI:15428"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "saccharum",
+   "curie": "CHEBI:17992"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "sea",
+   "curie": "LIPIDMAPS:LMFA08040065"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "sem",
+   "curie": "CHEBI:30019"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "septicaemia",
+   "curie": "CHEBI:350682"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "septicemia",
+   "curie": "CHEBI:350682"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "sewage",
+   "curie": "CHEBI:15765"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "signalling molecule",
+   "curie": "CHEBI:1189"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "silver",
+   "curie": "CHEBI:9141"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "sleeping",
+   "curie": "CHEBI:16796"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "sniper",
+   "curie": "CHEBI:38721"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "soda",
+   "curie": "CHEBI:28976"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "sodium",
+   "curie": "CHEBI:26708"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "sodium sulphate",
+   "curie": "CHEBI:32149"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "spf",
+   "curie": "CHEBI:88542"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "ssp",
+   "curie": "CHEBI:8473"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "stein",
+   "curie": "CHEBI:3392"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "subcutaneous",
+   "curie": "HMDB:HMDB0001394"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "sulfur",
+   "curie": "CHEBI:17909"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "sulphate",
+   "curie": "CHEBI:16189"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "sulphur",
+   "curie": "CHEBI:17909"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "tau",
+   "curie": "CHEBI:36355"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "tbi",
+   "curie": "CHEBI:29073"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "tca",
+   "curie": "CHEBI:28865"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "tcm",
+   "curie": "CHEBI:145500"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "tea polyphenol",
+   "curie": "CHEBI:15882"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "teeth",
+   "curie": "CHEBI:17051"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "testes",
+   "curie": "CHEBI:16450"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "testolin",
+   "curie": "CHEBI:17347"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "tetra",
+   "curie": "CHEBI:27385"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "tetrahydro-2h-pyran",
+   "curie": "CHEBI:46941"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "tetrahydropyran",
+   "curie": "CHEBI:46941"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "thp",
+   "curie": "CHEBI:46941"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "thrombocyte",
+   "curie": "CHEBI:27584"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "thyroid",
+   "curie": "CHEBI:9584"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "thyroid gland",
+   "curie": "CHEBI:9584"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "tic disorders",
+   "curie": "CHEBI:17650"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "tmau",
+   "curie": "CHEBI:18139"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "topical",
+   "curie": "CHEBI:16134"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "transform",
+   "curie": "CHEBI:133305"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "tri",
+   "curie": "CHEBI:16602"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "triad",
+   "curie": "CHEBI:46195"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "trp",
+   "curie": "CHEBI:16828"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "trpn",
+   "curie": "CHEBI:16765"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "ure",
+   "curie": "CHEBI:16199"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "uree",
+   "curie": "CHEBI:16199"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "velocity",
+   "curie": "CHEBI:145500"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "wbc",
+   "curie": "CHEBI:15891"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "womb",
+   "curie": "CHEBI:16469"
+  },
+  {
+   "node_class": "Metabolite",
+   "surface": "β-lactam",
+   "curie": "CHEBI:16268"
+  },
+  {
+   "node_class": "Microbe",
+   "surface": "arabia",
+   "curie": "NCBITaxon:2005386"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "aaas",
+   "curie": "MONDO:0800195"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "aae",
+   "curie": "MONDO:0019624"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "aamr",
+   "curie": "DOID:0112321"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "aat3",
+   "curie": "DOID:0070234"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "absd",
+   "curie": "MONDO:0011099"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "acfs",
+   "curie": "MONDO:0010890"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "acls",
+   "curie": "MONDO:0008708"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "acml",
+   "curie": "MONDO:0004653"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "acn",
+   "curie": "DOID:0111252"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "acnes",
+   "curie": "MONDO:0018873"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "acps",
+   "curie": "MONDO:0000078"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "acps 4",
+   "curie": "MONDO:0008711"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "acs1",
+   "curie": "MONDO:0007041"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "acs5",
+   "curie": "MONDO:0007043"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ad1",
+   "curie": "MONDO:0007088"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ad10",
+   "curie": "MONDO:0012321"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ad11",
+   "curie": "MONDO:0012344"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ad14",
+   "curie": "MONDO:0012631"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ad17",
+   "curie": "MONDO:0014036"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ad2",
+   "curie": "MONDO:0007089"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ad3",
+   "curie": "MONDO:0011913"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ad4",
+   "curie": "MONDO:0011743"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ad5",
+   "curie": "MONDO:0011194"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ad8",
+   "curie": "MONDO:0011777"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ad9",
+   "curie": "MONDO:0012153"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ada",
+   "curie": "DOID:5810"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "adca",
+   "curie": "MONDO:0020380"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "adcai",
+   "curie": "MONDO:0019792"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "adoa",
+   "curie": "MONDO:0020250"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "adsa",
+   "curie": "MONDO:0012166"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "aei",
+   "curie": "MONDO:0011870"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "afd",
+   "curie": "DOID:5768"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "afh",
+   "curie": "MONDO:0012809"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "aflp",
+   "curie": "MONDO:0016573"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "afm",
+   "curie": "MONDO:0100115"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "afnd",
+   "curie": "MONDO:0011359"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "afx",
+   "curie": "MONDO:0021134"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "aga1",
+   "curie": "MONDO:0007184"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "aga2",
+   "curie": "MONDO:0010410"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "aga3",
+   "curie": "MONDO:0012899"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "agm",
+   "curie": "MONDO:0011096"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ahb",
+   "curie": "MONDO:0035736"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ahds",
+   "curie": "MONDO:0010354"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ahs",
+   "curie": "MONDO:0008758"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ai3",
+   "curie": "MONDO:0007538"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "aild",
+   "curie": "MONDO:0004977"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "aims",
+   "curie": "DOID:0070600"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ais2",
+   "curie": "MONDO:0012027"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ais3",
+   "curie": "MONDO:0012028"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ake",
+   "curie": "MONDO:0007047"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "als1",
+   "curie": "MONDO:0007103"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "als12",
+   "curie": "MONDO:0013264"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "als15",
+   "curie": "MONDO:0010459"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "als2",
+   "curie": "MONDO:0008780"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "als3",
+   "curie": "DOID:0060195"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "als4",
+   "curie": "MONDO:0011223"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "als5",
+   "curie": "MONDO:0011196"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "als6",
+   "curie": "MONDO:0011951"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "als9",
+   "curie": "MONDO:0012753"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "alsg",
+   "curie": "MONDO:0008397"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "alss",
+   "curie": "MONDO:0008763"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "alternating hemiplegia of childhood",
+   "curie": "MONDO:0016241"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "amacr",
+   "curie": "MONDO:0013681"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "amc",
+   "curie": "MONDO:0007157"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "amcm",
+   "curie": "MONDO:0032778"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "amm",
+   "curie": "MONDO:0009692"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "amoa",
+   "curie": "MONDO:0016703"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "amol",
+   "curie": "HP:0004845"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "amrf",
+   "curie": "MONDO:0009699"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ams",
+   "curie": "MONDO:0008693"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "an2",
+   "curie": "MONDO:0014937"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "an3",
+   "curie": "MONDO:0014938"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ancl",
+   "curie": "MONDO:0019260"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "anes",
+   "curie": "DOID:0112244"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "anm",
+   "curie": "MONDO:0011539"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "anoa",
+   "curie": "MONDO:0060582"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ao2",
+   "curie": "MONDO:0009727"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ao3",
+   "curie": "MONDO:0007168"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "aob",
+   "curie": "HP:0009102"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "aoi",
+   "curie": "MONDO:0007167"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "aop",
+   "curie": "MONDO:0001239"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "aos",
+   "curie": "MONDO:0007034"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "aos1",
+   "curie": "MONDO:0024506"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "apac",
+   "curie": "MONDO:0016505"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "apbd",
+   "curie": "MONDO:0009897"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ape",
+   "curie": "MONDO:0009025"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "apld",
+   "curie": "MONDO:0012104"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "apmf",
+   "curie": "MONDO:0019455"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "aps1",
+   "curie": "MONDO:0009411"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "aps2",
+   "curie": "MONDO:0010012"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "arca",
+   "curie": "MONDO:0015244"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "arca1",
+   "curie": "MONDO:0012549"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "arca2",
+   "curie": "MONDO:0012784"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "arcc1",
+   "curie": "MONDO:0012175"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "arch",
+   "curie": "MONDO:0100544"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "arh",
+   "curie": "MONDO:0011374"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "arhi",
+   "curie": "MONDO:0043765"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "arms",
+   "curie": "MONDO:0009994"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "arsa",
+   "curie": "MONDO:0016828"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "arts",
+   "curie": "MONDO:0010533"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "asan",
+   "curie": "MONDO:0016500"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "asat",
+   "curie": "MONDO:0010524"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "asm",
+   "curie": "MONDO:0020333"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "asod",
+   "curie": "MONDO:0019503"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "aspg1",
+   "curie": "MONDO:0012082"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "asps",
+   "curie": "MONDO:0011655"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "assa",
+   "curie": "MONDO:0010865"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "at v1",
+   "curie": "MONDO:0009623"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "atcs",
+   "curie": "MONDO:0011142"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "atfb",
+   "curie": "DOID:0050650"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "atin",
+   "curie": "MONDO:0800337"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "atos",
+   "curie": "MONDO:0018164"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "axd",
+   "curie": "MONDO:0008752"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "b-pll",
+   "curie": "MONDO:0019461"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "bac",
+   "curie": "MONDO:0004991"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "badi",
+   "curie": "MONDO:0019074"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "bads",
+   "curie": "MONDO:0800300"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "bams",
+   "curie": "MONDO:0011323"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "basd",
+   "curie": "MONDO:0018841"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "bbis",
+   "curie": "MONDO:0013362"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "bbs13",
+   "curie": "MONDO:0014441"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "bcd",
+   "curie": "MONDO:0008865"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "bdmr",
+   "curie": "MONDO:0010886"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "beec",
+   "curie": "MONDO:0700039"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "bends",
+   "curie": "MONDO:0020797"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "bfhd",
+   "curie": "MONDO:0007726"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "bfic",
+   "curie": "DOID:0060169"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "bfis",
+   "curie": "MONDO:0017615"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "bhd",
+   "curie": "MONDO:0800444"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "bhd2",
+   "curie": "MONDO:0800455"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "bins",
+   "curie": "MONDO:0018981"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "bjs",
+   "curie": "DOID:0050677"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "blad",
+   "curie": "MONDO:1010729"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "blc",
+   "curie": "MONDO:0008970"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "blsi",
+   "curie": "DOID:0060009"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "bmrs",
+   "curie": "MONDO:0017393"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "bms",
+   "curie": "MONDO:0006687"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "bofs",
+   "curie": "MONDO:0007235"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "boil",
+   "curie": "HP:0020083"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "borj",
+   "curie": "MONDO:0010537"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "bos",
+   "curie": "DOID:0111536"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "bpes",
+   "curie": "MONDO:0007201"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "bre",
+   "curie": "MONDO:0007295"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "brv",
+   "curie": "MONDO:8000018"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "bsas",
+   "curie": "MONDO:0019075"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "bss",
+   "curie": "DOID:0050693"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "bsyn",
+   "curie": "MONDO:0008876"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "bwgs",
+   "curie": "MONDO:0000811"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "bws",
+   "curie": "MONDO:0007534"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "c3g",
+   "curie": "MONDO:0018013"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "caca",
+   "curie": "MONDO:1012878"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "cacd",
+   "curie": "MONDO:0008982"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "caha",
+   "curie": "MONDO:0016450"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "cain",
+   "curie": "MONDO:0035437"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "cais",
+   "curie": "MONDO:0021023"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "cams",
+   "curie": "MONDO:0015405"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "camt",
+   "curie": "DOID:0090118"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "caped",
+   "curie": "MONDO:0007630"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "capm2",
+   "curie": "MONDO:0012240"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "caps",
+   "curie": "MONDO:0018737"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "carst",
+   "curie": "MONDO:0035441"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "cas",
+   "curie": "MONDO:0011184"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "cass",
+   "curie": "DOID:0111245"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "cavd",
+   "curie": "DOID:0111862"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "cbe",
+   "curie": "MONDO:0035345"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "cca",
+   "curie": "MONDO:0007363"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ccam",
+   "curie": "MONDO:0016580"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "cch",
+   "curie": "MONDO:0006166"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "cchf",
+   "curie": "MONDO:0020501"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ccms",
+   "curie": "DOID:0111248"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ccv",
+   "curie": "MONDO:0017242"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "cda1",
+   "curie": "DOID:0111396"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "cdc",
+   "curie": "MONDO:0005220"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "cdd",
+   "curie": "MONDO:0021021"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "cdhs",
+   "curie": "MONDO:0007395"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "cdmc",
+   "curie": "MONDO:1012843"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "cds",
+   "curie": "MONDO:0000456"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "cec",
+   "curie": "MONDO:0009187"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ced1",
+   "curie": "MONDO:0021093"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "cep",
+   "curie": "MONDO:0009902"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ces",
+   "curie": "MONDO:0007276"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "cesd",
+   "curie": "DOID:14502"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "cevd",
+   "curie": "MONDO:0016503"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "cfc1",
+   "curie": "DOID:0111460"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "cfc2",
+   "curie": "DOID:0111461"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "cfe",
+   "curie": "MONDO:0016019"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "cfns",
+   "curie": "MONDO:0010570"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "cfpd",
+   "curie": "DOID:0111768"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "cft",
+   "curie": "MONDO:0006121"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "cg2",
+   "curie": "MONDO:0800298"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "cg3",
+   "curie": "MONDO:0800364"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "cgk",
+   "curie": "MONDO:0800365"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "cgl1",
+   "curie": "MONDO:0012071"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "chac",
+   "curie": "MONDO:0008695"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "chacs",
+   "curie": "MONDO:0011883"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "chai",
+   "curie": "MONDO:0014493"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "chaos",
+   "curie": "MONDO:1060125"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "chc",
+   "curie": "MONDO:0008494"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ched",
+   "curie": "MONDO:0009019"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "chh",
+   "curie": "DOID:14773"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "childhood alternating hemiplegia",
+   "curie": "MONDO:0016241"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "chle",
+   "curie": "MONDO:0019557"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "chm",
+   "curie": "MONDO:0010557"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "chn1",
+   "curie": "DOID:0110195"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "chn2",
+   "curie": "MONDO:0020765"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "chn3",
+   "curie": "MONDO:0020766"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "chte",
+   "curie": "MONDO:0010475"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "cie",
+   "curie": "MONDO:0019306"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "cip",
+   "curie": "MONDO:0015364"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "cipa",
+   "curie": "DOID:0070146"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "clam",
+   "curie": "MONDO:0011948"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "clc",
+   "curie": "MONDO:0004315"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "cld",
+   "curie": "DOID:0111646"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "cle",
+   "curie": "MONDO:0007536"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "cln3",
+   "curie": "MONDO:0008767"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "cln4",
+   "curie": "MONDO:0008083"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "cln8",
+   "curie": "MONDO:0010830"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "cmh2",
+   "curie": "MONDO:0007266"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "cmh20",
+   "curie": "MONDO:0013477"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "cmn",
+   "curie": "MONDO:0017043"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "cmr1",
+   "curie": "MONDO:1012682"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "cmr2",
+   "curie": "MONDO:1012708"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "cmr3",
+   "curie": "MONDO:1012709"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "cmt",
+   "curie": "MONDO:0015626"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "cmt3",
+   "curie": "MONDO:0007790"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "cmtc",
+   "curie": "MONDO:0009055"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "cmtx",
+   "curie": "MONDO:0010549"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "cnm",
+   "curie": "MONDO:0018947"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "cob1",
+   "curie": "DOID:0111249"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "coca2",
+   "curie": "DOID:0070274"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "cofs",
+   "curie": "MONDO:0008926"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "coh1",
+   "curie": "DOID:0111590"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "cop",
+   "curie": "MONDO:0015264"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "copan",
+   "curie": "MONDO:0014290"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "corn",
+   "curie": "HP:6000789"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "cors",
+   "curie": "MONDO:0009480"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "cove",
+   "curie": "MONDO:0020308"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "cpd2",
+   "curie": "MONDO:0011781"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "cpd4",
+   "curie": "MONDO:0008944"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "cpeo",
+   "curie": "DOID:12558"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "cpi",
+   "curie": "MONDO:0019621"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "cptii",
+   "curie": "MONDO:0015515"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "cpvt",
+   "curie": "MONDO:0017990"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "crabs",
+   "curie": "DOID:13760"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "crbm",
+   "curie": "MONDO:0007315"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "crd1",
+   "curie": "MONDO:0010905"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "crd2",
+   "curie": "MONDO:0007362"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "crie",
+   "curie": "MONDO:0012208"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "crms",
+   "curie": "MONDO:0100627"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "crs",
+   "curie": "MONDO:0017361"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "crs2",
+   "curie": "MONDO:0011481"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "crs3",
+   "curie": "DOID:0061011"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "cscr",
+   "curie": "MONDO:0018616"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "csp",
+   "curie": "MONDO:0005078"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "css",
+   "curie": "MONDO:0015452"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "css1",
+   "curie": "MONDO:0007617"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "css10",
+   "curie": "DOID:0112371"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "css2",
+   "curie": "MONDO:0013819"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "csu",
+   "curie": "HP:0410133"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ctga",
+   "curie": "HP:0011540"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "cti",
+   "curie": "MONDO:0016322"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ctns",
+   "curie": "MONDO:0100151"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "cts1",
+   "curie": "MONDO:0020730"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "cud",
+   "curie": "MONDO:0008919"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "cvd1",
+   "curie": "MONDO:0010753"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "cvt",
+   "curie": "DOID:0111568"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "cwps",
+   "curie": "HP:0500028"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "da1",
+   "curie": "MONDO:0015240"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "da11",
+   "curie": "MONDO:0031045"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "da3",
+   "curie": "DOID:0111607"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "da4",
+   "curie": "DOID:0111610"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "da5",
+   "curie": "DOID:0111608"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "da6",
+   "curie": "DOID:0111609"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "dada2",
+   "curie": "MONDO:0014306"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "dass",
+   "curie": "MONDO:0011018"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "dba1",
+   "curie": "DOID:0111895"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "dba2",
+   "curie": "DOID:0111885"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "dcua",
+   "curie": "DOID:0110590"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ddh",
+   "curie": "HP:0001385"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ddh2",
+   "curie": "MONDO:0014277"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ddls",
+   "curie": "MONDO:0020563"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ddn",
+   "curie": "HP:0032541"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ddsa",
+   "curie": "DOID:0070717"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ddu",
+   "curie": "MONDO:0007447"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "deds",
+   "curie": "MONDO:1010746"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "dfn6",
+   "curie": "DOID:0111735"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "dgi",
+   "curie": "MONDO:0018849"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "dgs",
+   "curie": "MONDO:0008564"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "dhand",
+   "curie": "MONDO:0800476"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "dhs",
+   "curie": "MONDO:0015340"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "di-2",
+   "curie": "MONDO:0007441"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "dida",
+   "curie": "DOID:0070723"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "din",
+   "curie": "MONDO:0004007"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "dis",
+   "curie": "MONDO:0012621"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "dish",
+   "curie": "MONDO:0007127"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "dkca6",
+   "curie": "MONDO:0014690"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "dlm",
+   "curie": "MONDO:0016745"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "dmat",
+   "curie": "DOID:0111187"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "dmsd",
+   "curie": "MONDO:0010580"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "doors",
+   "curie": "DOID:0111627"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "dos",
+   "curie": "DOID:0112339"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "drrd",
+   "curie": "MONDO:0016202"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "drs",
+   "curie": "MONDO:0007473"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "drs1",
+   "curie": "MONDO:0024455"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "dsma",
+   "curie": "MONDO:0018894"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "dsps",
+   "curie": "MONDO:0024377"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "dtds",
+   "curie": "MONDO:0700117"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "dtga",
+   "curie": "MONDO:0019443"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "dyt1",
+   "curie": "MONDO:0007492"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ea1",
+   "curie": "MONDO:0008047"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ea9",
+   "curie": "MONDO:0030064"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ead",
+   "curie": "MONDO:0011281"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "eae",
+   "curie": "MONDO:0500000"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "eaf",
+   "curie": "MONDO:0800496"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "eba",
+   "curie": "MONDO:0018747"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ebss",
+   "curie": "MONDO:0011869"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ecaa",
+   "curie": "MONDO:0044632"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ecd",
+   "curie": "DOID:0050651"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ecdm",
+   "curie": "DOID:0070316"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ed1",
+   "curie": "DOID:0111664"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "edcs",
+   "curie": "MONDO:0013313"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "edm",
+   "curie": "MONDO:0016648"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "eds",
+   "curie": "MONDO:0020066"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "eds x",
+   "curie": "MONDO:0009158"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "edss",
+   "curie": "MONDO:0013311"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "eeb",
+   "curie": "MONDO:0017610"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "eec",
+   "curie": "MONDO:0017919"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "eec1",
+   "curie": "MONDO:0007520"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "eec3",
+   "curie": "MONDO:0011428"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "efts",
+   "curie": "MONDO:0021038"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ehf",
+   "curie": "MONDO:0005737"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ekc",
+   "curie": "DOID:13014"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ekv",
+   "curie": "MONDO:0017851"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "elst",
+   "curie": "MONDO:0006190"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ema",
+   "curie": "MONDO:0015346"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "emas",
+   "curie": "MONDO:0014633"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "eme",
+   "curie": "MONDO:0800491"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ens",
+   "curie": "MONDO:1060148"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "epi",
+   "curie": "DOID:13316"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "epp",
+   "curie": "MONDO:0019263"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "epp1",
+   "curie": "MONDO:0008319"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "eppk1",
+   "curie": "DOID:0070552"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "epv",
+   "curie": "DOID:0111666"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ered",
+   "curie": "MONDO:0007381"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "erms",
+   "curie": "MONDO:0009993"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ers",
+   "curie": "MONDO:0008771"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ess",
+   "curie": "MONDO:0006745"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "etl1",
+   "curie": "MONDO:0700090"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ev1",
+   "curie": "MONDO:0100045"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "evc",
+   "curie": "MONDO:0009162"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "evn",
+   "curie": "MONDO:0016727"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "fa2",
+   "curie": "MONDO:0010351"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "fa3",
+   "curie": "MONDO:0009213"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "face",
+   "curie": "MONDO:0010953"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "facu",
+   "curie": "MONDO:0013766"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "fad",
+   "curie": "MONDO:0100087"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "fad1",
+   "curie": "MONDO:0011584"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "fads",
+   "curie": "MONDO:0008824"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "fads1",
+   "curie": "MONDO:0100101"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "fads2",
+   "curie": "MONDO:0100102"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "fads3",
+   "curie": "MONDO:0100103"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "falls",
+   "curie": "HP:0002527"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "fancf",
+   "curie": "MONDO:0011325"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "fancj",
+   "curie": "MONDO:0012187"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "fancl",
+   "curie": "MONDO:0013566"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "fap1",
+   "curie": "MONDO:0021056"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "fap2",
+   "curie": "MONDO:0012041"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "farr",
+   "curie": "MONDO:0800301"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "favus",
+   "curie": "MONDO:0005983"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "fbd",
+   "curie": "MONDO:0008306"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "fbh",
+   "curie": "DOID:0060699"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "fccs",
+   "curie": "MONDO:0018346"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "fcu",
+   "curie": "MONDO:0018768"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "fdd",
+   "curie": "MONDO:0007297"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "fdfm",
+   "curie": "MONDO:0800028"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "fdh",
+   "curie": "DOID:2120"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "fea",
+   "curie": "MONDO:0004008"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "feb",
+   "curie": "DOID:0111297"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "feb2",
+   "curie": "MONDO:0011231"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "fecd",
+   "curie": "MONDO:0005321"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "feo",
+   "curie": "DOID:0111542"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "feom",
+   "curie": "MONDO:0007614"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "feps",
+   "curie": "MONDO:0018319"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ffs",
+   "curie": "MONDO:0007604"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "fgn",
+   "curie": "MONDO:0019991"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "fgs",
+   "curie": "DOID:1312"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "fh2",
+   "curie": "MONDO:0011576"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "fhl1",
+   "curie": "MONDO:0009974"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "fhl2",
+   "curie": "MONDO:0011337"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "fhs",
+   "curie": "MONDO:0016008"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "fih",
+   "curie": "DOID:0111387"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "fim",
+   "curie": "MONDO:0009689"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "fime",
+   "curie": "MONDO:0011506"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "fipa",
+   "curie": "MONDO:0017824"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "fires",
+   "curie": "MONDO:0015584"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "fl1",
+   "curie": "MONDO:0013088"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "flc",
+   "curie": "MONDO:0006210"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "fld",
+   "curie": "MONDO:0009515"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "flit",
+   "curie": "MONDO:0017289"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "fmd",
+   "curie": "DOID:0111785"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "fmdf",
+   "curie": "MONDO:0008594"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "fmpp",
+   "curie": "MONDO:0008303"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "fop",
+   "curie": "MONDO:0003964"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "fpf",
+   "curie": "DOID:0090018"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "fram",
+   "curie": "MONDO:0013640"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "frda",
+   "curie": "MONDO:0100339"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "frg",
+   "curie": "DOID:0070613"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "fs1",
+   "curie": "MONDO:0008115"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "fs2",
+   "curie": "MONDO:0013691"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "fsp1",
+   "curie": "MONDO:0008437"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "fsp3",
+   "curie": "MONDO:0010878"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "fths",
+   "curie": "DOID:0111789"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ftns",
+   "curie": "MONDO:0015912"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "fws",
+   "curie": "MONDO:0013321"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "g6pd",
+   "curie": "MONDO:0005775"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ga2b",
+   "curie": "MONDO:0700074"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "gan",
+   "curie": "MONDO:0009749"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "gant",
+   "curie": "DOID:9253"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "gcc",
+   "curie": "MONDO:0018017"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "gce",
+   "curie": "DOID:9268"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "gcl",
+   "curie": "MONDO:0018883"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "gcps",
+   "curie": "MONDO:0008287"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "gd1",
+   "curie": "DOID:0110957"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "gdd",
+   "curie": "MONDO:0008151"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "gdhs",
+   "curie": "DOID:0111587"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "get",
+   "curie": "MONDO:0008534"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ggm",
+   "curie": "DOID:0070563"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ghis",
+   "curie": "MONDO:0015892"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "glm1",
+   "curie": "MONDO:0024498"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "glm4",
+   "curie": "MONDO:0011800"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "glm5",
+   "curie": "MONDO:0013094"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "glnd",
+   "curie": "DOID:0070544"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "glnh",
+   "curie": "MONDO:0015564"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "glow",
+   "curie": "MONDO:0018445"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "glsp",
+   "curie": "MONDO:0008795"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "gmn",
+   "curie": "DOID:0111359"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "gps",
+   "curie": "MONDO:0007686"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "gpsc",
+   "curie": "MONDO:0800027"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "gra",
+   "curie": "MONDO:0007080"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "grs",
+   "curie": "DOID:14080"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "gs1",
+   "curie": "MONDO:0008962"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "gs2",
+   "curie": "MONDO:0011872"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "gs3",
+   "curie": "MONDO:0012220"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "gtn",
+   "curie": "MONDO:0018944"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "gts",
+   "curie": "MONDO:0017807"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "guilt",
+   "curie": "HP:6000011"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "h-smd",
+   "curie": "MONDO:0010275"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "habc",
+   "curie": "MONDO:0012905"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "hae",
+   "curie": "MONDO:0019623"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "hane",
+   "curie": "DOID:14735"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "hard palate",
+   "curie": "MONDO:0004719"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "hbh",
+   "curie": "MONDO:0013512"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "hcd",
+   "curie": "MONDO:0019464"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "hci",
+   "curie": "MONDO:0011191"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "hdl1",
+   "curie": "MONDO:0011299"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "hdl2",
+   "curie": "MONDO:0011671"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "hdl3",
+   "curie": "MONDO:0011487"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "hdm",
+   "curie": "MONDO:1010089"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "hed",
+   "curie": "MONDO:0016535"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "helix",
+   "curie": "MONDO:0060564"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "hes",
+   "curie": "MONDO:0015691"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "heus",
+   "curie": "MONDO:0100059"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "hfas",
+   "curie": "MONDO:0016362"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "hfh",
+   "curie": "MONDO:1012666"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "hfrs",
+   "curie": "MONDO:0005784"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "hfs",
+   "curie": "DOID:0111669"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "hfsd",
+   "curie": "MONDO:7770747"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "hga",
+   "curie": "MONDO:0005118"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "hhc3",
+   "curie": "MONDO:0010926"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "hhcs",
+   "curie": "MONDO:0010952"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "hhi",
+   "curie": "MONDO:0017182"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "hit",
+   "curie": "MONDO:0018048"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "hld",
+   "curie": "DOID:0060786"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "hld2",
+   "curie": "MONDO:0012125"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "hlts",
+   "curie": "DOID:0111361"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "hmcs",
+   "curie": "DOID:0111255"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "hmd",
+   "curie": "MONDO:0008017"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "hmn2",
+   "curie": "DOID:0111206"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "hmsn",
+   "curie": "MONDO:0015358"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "hnd",
+   "curie": "MONDO:0008582"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "hnec",
+   "curie": "MONDO:0015072"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "hnp1",
+   "curie": "MONDO:0024633"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "hos",
+   "curie": "MONDO:0007732"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "hp1",
+   "curie": "DOID:0111670"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "hp3",
+   "curie": "DOID:0111672"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "hpah",
+   "curie": "MONDO:0017148"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "hpcd",
+   "curie": "DOID:0111228"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "hpe",
+   "curie": "MONDO:0016296"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "hppd",
+   "curie": "MONDO:0013614"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "hps2",
+   "curie": "MONDO:0011997"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "hrds",
+   "curie": "MONDO:0009426"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "hs1",
+   "curie": "MONDO:0008447"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "hs2",
+   "curie": "MONDO:0000913"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "hs3",
+   "curie": "MONDO:0010053"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "hs4",
+   "curie": "MONDO:0012981"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "hs5",
+   "curie": "MONDO:0012985"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "hsas",
+   "curie": "MONDO:0010611"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "hsn",
+   "curie": "DOID:0050548"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "hsn1",
+   "curie": "DOID:0070162"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "hts",
+   "curie": "MONDO:0011549"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "hypx",
+   "curie": "DOID:0111388"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "iad",
+   "curie": "MONDO:0018807"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "iatrogenic",
+   "curie": "MONDO:0100426"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ibd10",
+   "curie": "MONDO:0012610"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ibd18",
+   "curie": "MONDO:0012841"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ibm",
+   "curie": "MONDO:0007827"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ibm2",
+   "curie": "MONDO:0011603"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "icc",
+   "curie": "MONDO:0003210"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "icd",
+   "curie": "MONDO:0001162"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ich",
+   "curie": "MONDO:0100533"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "icl",
+   "curie": "DOID:0111987"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "icp",
+   "curie": "DOID:0070227"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "icp1",
+   "curie": "DOID:0070228"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "idh",
+   "curie": "MONDO:0017326"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ied",
+   "curie": "MONDO:0013184"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "iel",
+   "curie": "DOID:0111148"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ifd",
+   "curie": "MONDO:0009852"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ighd",
+   "curie": "DOID:0060870"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ihf",
+   "curie": "MONDO:0018221"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ihhs",
+   "curie": "MONDO:0019485"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ihs",
+   "curie": "MONDO:0011218"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "il-7r",
+   "curie": "MONDO:0015701"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ild1",
+   "curie": "MONDO:0030608"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "imam",
+   "curie": "MONDO:0016609"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "imd20",
+   "curie": "DOID:0111941"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "imm",
+   "curie": "MONDO:0020122"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "imt",
+   "curie": "MONDO:0015798"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "inad",
+   "curie": "MONDO:0024457"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "incl",
+   "curie": "MONDO:0019261"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ipah",
+   "curie": "MONDO:0001999"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ipap",
+   "curie": "MONDO:0012579"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ipd",
+   "curie": "MONDO:0013150"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ips",
+   "curie": "MONDO:0012089"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "is1",
+   "curie": "MONDO:0008419"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "is2",
+   "curie": "MONDO:0011820"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "is3",
+   "curie": "MONDO:0012115"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "is4",
+   "curie": "MONDO:0012826"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "is5",
+   "curie": "MONDO:0012827"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ism",
+   "curie": "MONDO:0020331"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ivf",
+   "curie": "MONDO:0100234"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "jeb",
+   "curie": "MONDO:0017612"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "jet",
+   "curie": "MONDO:0017989"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "jhh",
+   "curie": "DOID:0111034"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "jip",
+   "curie": "MONDO:0017380"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "jna",
+   "curie": "MONDO:0017340"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "jns",
+   "curie": "MONDO:1012845"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "jpg",
+   "curie": "MONDO:0009394"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "jpm",
+   "curie": "MONDO:0019734"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "jws",
+   "curie": "MONDO:0007400"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "kand",
+   "curie": "MONDO:0700055"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "kcs",
+   "curie": "DOID:12895"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "keds",
+   "curie": "MONDO:1010788"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "khm",
+   "curie": "DOID:0111339"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "kin",
+   "curie": "MONDO:0013898"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "kins",
+   "curie": "DOID:0112383"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "kms",
+   "curie": "MONDO:0016512"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "kos",
+   "curie": "DOID:0111712"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "kpi",
+   "curie": "MONDO:0017266"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "kuru",
+   "curie": "MONDO:0006825"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "lamb",
+   "curie": "MONDO:0015285"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "lbc",
+   "curie": "MONDO:0100488"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "lca10",
+   "curie": "MONDO:0012723"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "lcc",
+   "curie": "MONDO:0013803"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "lccs",
+   "curie": "MONDO:0017436"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "lcis",
+   "curie": "MONDO:0006270"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "lcps",
+   "curie": "MONDO:0018203"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ldd",
+   "curie": "MONDO:0019002"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "legionella",
+   "curie": "DOID:10457"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "let",
+   "curie": "MONDO:0019560"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "lfl",
+   "curie": "MONDO:0800290"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "lfs",
+   "curie": "MONDO:0018875"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "lfss",
+   "curie": "MONDO:0014165"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "lft",
+   "curie": "HP:6000184"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "lgm",
+   "curie": "DOID:0110668"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "limm",
+   "curie": "MONDO:0010792"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "lks",
+   "curie": "MONDO:0009509"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "lmps",
+   "curie": "MONDO:0009668"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "lms",
+   "curie": "MONDO:0009514"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "lord",
+   "curie": "MONDO:0011579"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "lpd",
+   "curie": "MONDO:0006183"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "lwd",
+   "curie": "MONDO:0007481"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "lws",
+   "curie": "MONDO:0009191"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "lyp",
+   "curie": "MONDO:0020326"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "maa2",
+   "curie": "DOID:0111809"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "macs",
+   "curie": "MONDO:0100004"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "mans",
+   "curie": "MONDO:0859267"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "mat",
+   "curie": "MONDO:0017988"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "mbcs",
+   "curie": "DOID:0111714"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "mbs",
+   "curie": "MONDO:0008006"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "mccd",
+   "curie": "MONDO:0018950"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "mcdk",
+   "curie": "MONDO:0015988"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "mcds",
+   "curie": "MONDO:0007983"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "mchl",
+   "curie": "MONDO:0004633"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "mcm",
+   "curie": "MONDO:0011240"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "mcop1",
+   "curie": "MONDO:0009631"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "mcst",
+   "curie": "MONDO:0006339"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "mdc",
+   "curie": "MONDO:0019950"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "mdcd",
+   "curie": "MONDO:1060117"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "mdds",
+   "curie": "MONDO:0016217"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "mdk",
+   "curie": "MONDO:0007977"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "mdm",
+   "curie": "DOID:0060862"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "mdps",
+   "curie": "MONDO:0030880"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "mec",
+   "curie": "MONDO:0003036"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "mecd",
+   "curie": "MONDO:0007379"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "med1",
+   "curie": "MONDO:0007561"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "med4",
+   "curie": "MONDO:0009189"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "med5",
+   "curie": "MONDO:0011765"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "melim",
+   "curie": "MONDO:1012693"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "men",
+   "curie": "MONDO:0017169"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "mers",
+   "curie": "MONDO:0100116"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "mest",
+   "curie": "MONDO:0002386"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "metag",
+   "curie": "DOID:0112316"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "mfs",
+   "curie": "MONDO:0007947"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "mgch",
+   "curie": "DOID:0070716"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "mgs",
+   "curie": "MONDO:0012657"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "mhac",
+   "curie": "MONDO:0011504"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "mhf",
+   "curie": "MONDO:0020500"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "mhl",
+   "curie": "MONDO:0018308"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "mhp1",
+   "curie": "MONDO:0020756"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "mhpa",
+   "curie": "MONDO:0019335"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "mils",
+   "curie": "MONDO:0016814"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "minat",
+   "curie": "MONDO:0800030"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "miras",
+   "curie": "MONDO:0019791"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "mitch",
+   "curie": "MONDO:0030073"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "mks1",
+   "curie": "MONDO:0009571"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ml 4",
+   "curie": "MONDO:0009653"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "mlc",
+   "curie": "MONDO:0011391"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "mlns",
+   "curie": "DOID:13378"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "mls",
+   "curie": "MONDO:0018945"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "mmad",
+   "curie": "DOID:0111622"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "mmd3",
+   "curie": "MONDO:0013222"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "mmm",
+   "curie": "MONDO:0800305"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "mmn",
+   "curie": "MONDO:0018979"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "mmt",
+   "curie": "MONDO:0015267"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "moa",
+   "curie": "MONDO:0016702"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "moba",
+   "curie": "DOID:0111812"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "mole",
+   "curie": "MONDO:0005073"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "mona",
+   "curie": "MONDO:0009809"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "mono",
+   "curie": "MONDO:0005810"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "mpal",
+   "curie": "MONDO:0020743"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "mpb",
+   "curie": "MONDO:0800201"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "mps1",
+   "curie": "MONDO:0001586"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "mps2",
+   "curie": "MONDO:0010674"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "mrkh",
+   "curie": "MONDO:0017771"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "mrls",
+   "curie": "MONDO:0010515"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "mrs",
+   "curie": "MONDO:0100623"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "mrss",
+   "curie": "MONDO:0010306"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "mrx",
+   "curie": "MONDO:0010656"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "mrx96",
+   "curie": "DOID:0112035"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "mrxe",
+   "curie": "MONDO:0010319"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ms1",
+   "curie": "MONDO:0021571"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ms2",
+   "curie": "MONDO:0012956"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ms3",
+   "curie": "MONDO:0012957"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ms4",
+   "curie": "MONDO:0012958"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "msa1",
+   "curie": "MONDO:0020715"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "msd",
+   "curie": "MONDO:0010088"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "msk",
+   "curie": "MONDO:0015268"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "msmb",
+   "curie": "DOID:0111268"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "msp1",
+   "curie": "DOID:0111385"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "msp2",
+   "curie": "DOID:0111384"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "msp3",
+   "curie": "DOID:0111386"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "msse",
+   "curie": "MONDO:0007566"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "mst",
+   "curie": "MONDO:0008040"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "mtm",
+   "curie": "MONDO:0010683"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "mtm1",
+   "curie": "DOID:0111225"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "muh",
+   "curie": "DOID:0111373"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "mul",
+   "curie": "MONDO:0009664"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "mvd",
+   "curie": "DOID:0060775"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "mws",
+   "curie": "DOID:0050854"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "myp3",
+   "curie": "MONDO:0011300"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "nafd",
+   "curie": "MONDO:0007943"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "nas",
+   "curie": "MONDO:0005566"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "nbmi",
+   "curie": "DOID:0110870"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ncl",
+   "curie": "MONDO:0016295"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ncm",
+   "curie": "MONDO:0009578"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ndm",
+   "curie": "MONDO:0016391"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "nec",
+   "curie": "MONDO:0002120"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "nf3",
+   "curie": "MONDO:0008075"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "nfpa",
+   "curie": "MONDO:0019613"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ngps",
+   "curie": "MONDO:0013523"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "nhd",
+   "curie": "MONDO:0009092"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "nich",
+   "curie": "MONDO:0015403"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "nka",
+   "curie": "MONDO:0011612"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "nmg",
+   "curie": "MONDO:0018326"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "nms",
+   "curie": "MONDO:0019790"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "nns",
+   "curie": "MONDO:0009726"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "norse",
+   "curie": "MONDO:0018199"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "npc2",
+   "curie": "MONDO:0011873"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "nph",
+   "curie": "MONDO:0009366"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "nps1",
+   "curie": "MONDO:0008061"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ns10",
+   "curie": "MONDO:0014693"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ns11",
+   "curie": "DOID:0112169"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ns12",
+   "curie": "DOID:0112170"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ns2",
+   "curie": "MONDO:0011531"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ns3",
+   "curie": "MONDO:0012371"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ns4",
+   "curie": "MONDO:0012547"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ns5",
+   "curie": "MONDO:0012690"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ns6",
+   "curie": "MONDO:0013186"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ns7",
+   "curie": "MONDO:0013379"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ns8",
+   "curie": "MONDO:0014143"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ns9",
+   "curie": "MONDO:0014691"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "nshd",
+   "curie": "MONDO:0004665"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ntos",
+   "curie": "MONDO:0015061"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "nys7",
+   "curie": "MONDO:0013903"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "oal",
+   "curie": "MONDO:0020646"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "oas",
+   "curie": "MONDO:0008800"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "oat",
+   "curie": "DOID:0070311"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "oavs",
+   "curie": "MONDO:0015397"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "oca",
+   "curie": "MONDO:0018910"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "oca2",
+   "curie": "MONDO:0008746"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ocr",
+   "curie": "MONDO:0010645"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "odp",
+   "curie": "MONDO:0007134"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ofd",
+   "curie": "MONDO:0011806"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ofd2",
+   "curie": "MONDO:0009642"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ofmt",
+   "curie": "MONDO:0006330"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ogd",
+   "curie": "MONDO:0008150"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ohs",
+   "curie": "DOID:0111562"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "oi1",
+   "curie": "MONDO:0008146"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "oi13",
+   "curie": "MONDO:0013924"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "oi5",
+   "curie": "MONDO:0012591"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "omcs",
+   "curie": "DOID:0111271"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ompp",
+   "curie": "MONDO:0013021"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "oms",
+   "curie": "MONDO:0015247"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "onh",
+   "curie": "DOID:0111531"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ood",
+   "curie": "MONDO:0020494"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "opa1",
+   "curie": "DOID:0111441"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "opdm",
+   "curie": "MONDO:0025193"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "opmd",
+   "curie": "MONDO:0008116"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "opn",
+   "curie": "MONDO:0044690"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "opta1",
+   "curie": "MONDO:0011877"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "optb",
+   "curie": "MONDO:0019026"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "oras",
+   "curie": "MONDO:0014912"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "orf",
+   "curie": "DOID:8771"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "os4",
+   "curie": "MONDO:0012568"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "os6",
+   "curie": "MONDO:0012894"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "otcs",
+   "curie": "MONDO:0008893"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pacs",
+   "curie": "HP:0006699"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "paediatric alternating hemiplegia",
+   "curie": "MONDO:0016241"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pais",
+   "curie": "MONDO:0010720"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pale",
+   "curie": "MONDO:0015595"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "papa",
+   "curie": "MONDO:0011462"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "papb",
+   "curie": "MONDO:0019674"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "park",
+   "curie": "MONDO:0008199"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "patx",
+   "curie": "MONDO:0011681"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pbc1",
+   "curie": "DOID:0070358"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pbc2",
+   "curie": "DOID:0070359"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pbc3",
+   "curie": "DOID:0070360"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pbc4",
+   "curie": "DOID:0070361"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pbd9",
+   "curie": "MONDO:0008972"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pbl",
+   "curie": "MONDO:0017347"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pcd",
+   "curie": "MONDO:0008932"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pcda",
+   "curie": "HP:0025675"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pch1",
+   "curie": "MONDO:0016396"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pch12",
+   "curie": "MONDO:0032643"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pch2",
+   "curie": "MONDO:0016759"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pcs",
+   "curie": "MONDO:0004762"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pdb6",
+   "curie": "MONDO:0014792"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pdcos",
+   "curie": "MONDO:0013814"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pdhc",
+   "curie": "MONDO:0019169"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pds",
+   "curie": "MONDO:0007526"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pdtc",
+   "curie": "DOID:3972"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ped",
+   "curie": "MONDO:0012805"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pediatric alternating hemiplegia",
+   "curie": "MONDO:0016241"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pel",
+   "curie": "MONDO:0018842"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pepd",
+   "curie": "DOID:0111537"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "peps",
+   "curie": "MONDO:0011796"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "perm",
+   "curie": "MONDO:0018581"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pfe",
+   "curie": "MONDO:0007434"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pffd",
+   "curie": "MONDO:0009221"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pfhb",
+   "curie": "DOID:0111073"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pfhb2",
+   "curie": "MONDO:0007701"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pgbm1",
+   "curie": "MONDO:0014389"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pgl",
+   "curie": "DOID:0060314"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "phgg",
+   "curie": "MONDO:1010030"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "phid",
+   "curie": "DOID:0111278"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pho",
+   "curie": "MONDO:0016620"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "phoad",
+   "curie": "MONDO:0008172"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "php",
+   "curie": "DOID:4184"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "phs",
+   "curie": "MONDO:0007804"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "phsh",
+   "curie": "MONDO:0011176"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pibo",
+   "curie": "MONDO:0800119"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pich",
+   "curie": "MONDO:0018716"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pie",
+   "curie": "MONDO:0000923"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pifp",
+   "curie": "MONDO:0018362"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pig",
+   "curie": "MONDO:0016321"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pila",
+   "curie": "MONDO:0018714"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pin",
+   "curie": "MONDO:0005193"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pituitary",
+   "curie": "MONDO:0021156"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pituitary gland",
+   "curie": "MONDO:0021156"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pkan",
+   "curie": "MONDO:0009319"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pkd2",
+   "curie": "MONDO:0013131"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pkd3",
+   "curie": "MONDO:0010916"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "plan",
+   "curie": "MONDO:0017998"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "plat",
+   "curie": "MONDO:0003806"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "plds",
+   "curie": "MONDO:0700280"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pls",
+   "curie": "MONDO:0009490"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pmc",
+   "curie": "DOID:0111538"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pmd",
+   "curie": "MONDO:0010714"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pmds",
+   "curie": "MONDO:0009857"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pme",
+   "curie": "MONDO:0020074"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pmed",
+   "curie": "MONDO:0018126"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pmis",
+   "curie": "MONDO:0100163"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pmse",
+   "curie": "DOID:0070511"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pndm",
+   "curie": "MONDO:0100164"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pndm1",
+   "curie": "MONDO:0100165"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pndm4",
+   "curie": "MONDO:0030089"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pns",
+   "curie": "MONDO:0018215"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pof19",
+   "curie": "MONDO:0030985"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "poh",
+   "curie": "MONDO:0008153"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pois",
+   "curie": "MONDO:0017213"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pole",
+   "curie": "MONDO:0100021"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "poma",
+   "curie": "MONDO:0015345"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pot",
+   "curie": "MONDO:0016546"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ppc",
+   "curie": "MONDO:0015686"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ppd1",
+   "curie": "MONDO:0008269"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pphp",
+   "curie": "DOID:4183"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pppp",
+   "curie": "MONDO:0008292"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ppr1",
+   "curie": "MONDO:0007559"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ppr3",
+   "curie": "MONDO:0012305"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pres",
+   "curie": "MONDO:0044033"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "prms",
+   "curie": "DOID:0050785"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "prta",
+   "curie": "MONDO:0008369"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "prth",
+   "curie": "MONDO:0007784"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pshb",
+   "curie": "MONDO:0009382"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "psis",
+   "curie": "MONDO:0019828"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pss1",
+   "curie": "DOID:0070520"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pss2",
+   "curie": "DOID:0070521"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pss3",
+   "curie": "DOID:0070522"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pss4",
+   "curie": "DOID:0070523"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ptcd",
+   "curie": "MONDO:0013858"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "puah",
+   "curie": "MONDO:0016504"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pvan",
+   "curie": "DOID:0040086"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pvl",
+   "curie": "HP:0006970"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pwls",
+   "curie": "DOID:0111715"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pws",
+   "curie": "MONDO:0700325"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "pxe",
+   "curie": "MONDO:0009925"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "rad",
+   "curie": "MONDO:0007483"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "rae",
+   "curie": "MONDO:0015057"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "rars",
+   "curie": "MONDO:0019157"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "rb1",
+   "curie": "MONDO:0018160"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "rbs",
+   "curie": "MONDO:0100253"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "rcd2",
+   "curie": "MONDO:0011143"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "rcvs",
+   "curie": "MONDO:0017291"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "rdc",
+   "curie": "DOID:0111548"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "rhd",
+   "curie": "MONDO:0006955"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ring 1",
+   "curie": "MONDO:0015430"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "rls",
+   "curie": "MONDO:0017413"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "rls2",
+   "curie": "MONDO:0012135"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "rls3",
+   "curie": "MONDO:0012492"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "rmc",
+   "curie": "DOID:0070475"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "rmd1",
+   "curie": "MONDO:0010868"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "rp78",
+   "curie": "DOID:0061113"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "rp86",
+   "curie": "DOID:0112143"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "rpd",
+   "curie": "MONDO:1060213"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "rrp",
+   "curie": "MONDO:0018955"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "rsds",
+   "curie": "MONDO:0011441"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "rss",
+   "curie": "MONDO:0011271"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "rtps",
+   "curie": "MONDO:0016473"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "rts",
+   "curie": "MONDO:0010002"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "rts1",
+   "curie": "MONDO:0016368"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "rvcl",
+   "curie": "MONDO:0008641"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "sams",
+   "curie": "MONDO:1012783"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "sao",
+   "curie": "MONDO:0008165"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "sas",
+   "curie": "MONDO:0100147"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "sbma",
+   "curie": "MONDO:0010735"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "sca1",
+   "curie": "MONDO:0008119"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "sca13",
+   "curie": "MONDO:0011529"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "sca4",
+   "curie": "MONDO:0010847"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "sca5",
+   "curie": "MONDO:0010848"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "scae",
+   "curie": "MONDO:0016809"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "scan 2",
+   "curie": "MONDO:0018996"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "scap",
+   "curie": "MONDO:0019392"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "scar",
+   "curie": "MONDO:0005594"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "scar1",
+   "curie": "DOID:0050755"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "scbms",
+   "curie": "MONDO:0014714"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "scd",
+   "curie": "MONDO:0007374"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "scfi",
+   "curie": "MONDO:0014973"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "sch",
+   "curie": "MONDO:0016222"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "scn4",
+   "curie": "MONDO:0012930"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "scra",
+   "curie": "MONDO:0007176"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "scs",
+   "curie": "MONDO:0007042"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "sct",
+   "curie": "MONDO:0010094"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "scts",
+   "curie": "MONDO:0009885"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "sd1d",
+   "curie": "MONDO:0017545"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "sd2",
+   "curie": "MONDO:1012736"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "sd3",
+   "curie": "MONDO:0008514"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "sd5",
+   "curie": "MONDO:0008516"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "sdsl",
+   "curie": "DOID:0112135"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "sed",
+   "curie": "MONDO:0016761"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "sega",
+   "curie": "MONDO:0016693"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "sei",
+   "curie": "MONDO:0007813"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "senda",
+   "curie": "MONDO:0010476"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "sens",
+   "curie": "DOID:0111550"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "settle",
+   "curie": "MONDO:0006466"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "sfd",
+   "curie": "MONDO:0007640"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "sfms",
+   "curie": "MONDO:0010663"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "sfn",
+   "curie": "DOID:0070701"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "sft",
+   "curie": "MONDO:0016238"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "sgbs",
+   "curie": "MONDO:0010731"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "sgf",
+   "curie": "MONDO:0018703"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "sgs",
+   "curie": "MONDO:0008426"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "she",
+   "curie": "MONDO:0100631"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "shfm",
+   "curie": "MONDO:0016576"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "shms",
+   "curie": "MONDO:0014006"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "sifd",
+   "curie": "MONDO:0014487"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "sjs",
+   "curie": "MONDO:0009717"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "sleb3",
+   "curie": "MONDO:0011560"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "sleb5",
+   "curie": "MONDO:0012361"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "slk",
+   "curie": "MONDO:0019504"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "sma",
+   "curie": "MONDO:0019079"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "sma3",
+   "curie": "MONDO:0009672"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "smds",
+   "curie": "DOID:0112298"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "sme",
+   "curie": "MONDO:0100135"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "sms",
+   "curie": "MONDO:0008434"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "snel",
+   "curie": "MONDO:0800339"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "snf",
+   "curie": "DOID:0070482"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "som",
+   "curie": "MONDO:0021203"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "spap",
+   "curie": "MONDO:0018483"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "spd1",
+   "curie": "MONDO:0008513"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "spd3",
+   "curie": "MONDO:0012447"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "spda",
+   "curie": "MONDO:0024512"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "spg16",
+   "curie": "MONDO:0010287"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "spg7",
+   "curie": "MONDO:0011803"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "spmd",
+   "curie": "MONDO:0008409"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "sps",
+   "curie": "DOID:0111382"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "srd",
+   "curie": "MONDO:0012994"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "sred",
+   "curie": "HP:5200288"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "srs",
+   "curie": "MONDO:0008394"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "srs1",
+   "curie": "MONDO:0020796"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "srs2",
+   "curie": "MONDO:0030116"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "srs4",
+   "curie": "MONDO:0030118"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "srs5",
+   "curie": "MONDO:0020795"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ss3",
+   "curie": "MONDO:0012889"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ssadh",
+   "curie": "DOID:0060175"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "sscm",
+   "curie": "MONDO:0009106"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ssm",
+   "curie": "MONDO:0020638"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "sspcs",
+   "curie": "MONDO:0014919"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "sspe",
+   "curie": "MONDO:0009835"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ssps",
+   "curie": "MONDO:0009145"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "st3",
+   "curie": "MONDO:0008614"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "stws",
+   "curie": "MONDO:0800043"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "sua",
+   "curie": "HP:0001195"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "sufe",
+   "curie": "MONDO:0018382"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "svd",
+   "curie": "DOID:0111570"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "svt",
+   "curie": "HP:0004755"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "sws",
+   "curie": "MONDO:0008501"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "t1p",
+   "curie": "MONDO:0008289"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "tarps",
+   "curie": "DOID:0111780"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "tbcd",
+   "curie": "MONDO:0011185"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "tbe",
+   "curie": "MONDO:0017572"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "td1",
+   "curie": "MONDO:0008546"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "td2",
+   "curie": "MONDO:0008547"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "tdd",
+   "curie": "DOID:0111773"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "tdh1",
+   "curie": "MONDO:0020716"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "tdh3",
+   "curie": "MONDO:0010135"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "tdo",
+   "curie": "MONDO:0008592"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "thes",
+   "curie": "DOID:0111414"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "tio",
+   "curie": "MONDO:0018124"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "tmd",
+   "curie": "MONDO:0005473"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "tmip",
+   "curie": "DOID:0111350"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "tmn",
+   "curie": "DOID:0111365"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "toc",
+   "curie": "DOID:0111506"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "tod",
+   "curie": "DOID:0112149"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "tos",
+   "curie": "MONDO:0005979"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "tpha",
+   "curie": "MONDO:0019643"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "traps",
+   "curie": "MONDO:0007727"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "trma",
+   "curie": "MONDO:0009575"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "trps",
+   "curie": "MONDO:0017951"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "trps1",
+   "curie": "MONDO:0008596"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "trs",
+   "curie": "MONDO:8000015"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ts1",
+   "curie": "MONDO:0035678"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "uapa",
+   "curie": "MONDO:0020007"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ubms",
+   "curie": "MONDO:0032934"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "udh",
+   "curie": "MONDO:0006484"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ues",
+   "curie": "MONDO:0005102"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "uhs3",
+   "curie": "MONDO:0014990"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "uld",
+   "curie": "MONDO:0009698"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ums",
+   "curie": "MONDO:0008411"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "upd",
+   "curie": "HP:0032382"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ups",
+   "curie": "MONDO:0002142"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "us1",
+   "curie": "DOID:0110826"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ush",
+   "curie": "MONDO:0019501"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ush1c",
+   "curie": "MONDO:0010171"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ush2a",
+   "curie": "MONDO:0010169"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "uts",
+   "curie": "DOID:0050997"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "vad",
+   "curie": "MONDO:1040011"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "vats",
+   "curie": "MONDO:0016455"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "vf1",
+   "curie": "MONDO:0011376"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "vho",
+   "curie": "MONDO:0030871"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "vibrio cholerae",
+   "curie": "DOID:1498"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "vls",
+   "curie": "MONDO:0600026"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "vmt",
+   "curie": "HP:0031151"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "vscn2",
+   "curie": "MONDO:0030399"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "vsvs",
+   "curie": "DOID:0070054"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "vvs",
+   "curie": "MONDO:0012242"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "vwd",
+   "curie": "MONDO:0024574"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "vws",
+   "curie": "MONDO:0019508"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "wcd",
+   "curie": "MONDO:0018063"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "wdm",
+   "curie": "MONDO:0011466"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "wed",
+   "curie": "DOID:0050425"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "wfs",
+   "curie": "MONDO:0006015"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "wfs1",
+   "curie": "MONDO:0009101"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "whims",
+   "curie": "DOID:0060591"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "wm1",
+   "curie": "MONDO:0100281"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "wm2",
+   "curie": "MONDO:0012491"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "wns",
+   "curie": "MONDO:0007209"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "wound",
+   "curie": "MONDO:0021178"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "wrs",
+   "curie": "MONDO:0009192"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ws1",
+   "curie": "MONDO:0008670"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ws2",
+   "curie": "MONDO:0019517"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "ws3",
+   "curie": "MONDO:0007862"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "wss",
+   "curie": "MONDO:0010208"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "wt1",
+   "curie": "DOID:5183"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "wt6",
+   "curie": "MONDO:0014779"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "wts",
+   "curie": "MONDO:0010665"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "wws",
+   "curie": "MONDO:0000171"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "wzs",
+   "curie": "MONDO:0008490"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "xli",
+   "curie": "MONDO:0010622"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "xp5",
+   "curie": "MONDO:0010213"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "xpa",
+   "curie": "MONDO:0010210"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "xpb",
+   "curie": "MONDO:0012531"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "xpc",
+   "curie": "MONDO:0010211"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "xpd",
+   "curie": "MONDO:0010212"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "xpf",
+   "curie": "MONDO:0010215"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "xpg",
+   "curie": "MONDO:0010216"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "xpv",
+   "curie": "MONDO:0010214"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "xrn",
+   "curie": "DOID:0111798"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "xx/xo",
+   "curie": "MONDO:0020467"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "yaba",
+   "curie": "DOID:8956"
+  },
+  {
+   "node_class": "Outcome",
+   "surface": "yns",
+   "curie": "MONDO:0007921"
+  },
+  {
+   "node_class": "Pathway",
+   "surface": "amino acid metabolism",
+   "curie": "WikiPathways:WP3925"
+  },
+  {
+   "node_class": "Pathway",
+   "surface": "energy metabolism",
+   "curie": "WikiPathways:WP1541"
+  },
+  {
+   "node_class": "Pathway",
+   "surface": "glucose metabolism",
+   "curie": "GO:0006006"
+  },
+  {
+   "node_class": "Pathway",
+   "surface": "gut barrier",
+   "curie": "GO:0030277"
+  },
+  {
+   "node_class": "Pathway",
+   "surface": "immune system development",
+   "curie": "GO:0002520"
+  },
+  {
+   "node_class": "Pathway",
+   "surface": "inflammasome",
+   "curie": "Reactome:R-HSA-622312"
+  },
+  {
+   "node_class": "Pathway",
+   "surface": "inflammasomes",
+   "curie": "Reactome:R-HSA-622312"
+  },
+  {
+   "node_class": "Pathway",
+   "surface": "innate immunity",
+   "curie": "GO:0045087"
+  },
+  {
+   "node_class": "Pathway",
+   "surface": "intestinal barrier",
+   "curie": "GO:0030277"
+  },
+  {
+   "node_class": "Pathway",
+   "surface": "intestinal epithelial barrier",
+   "curie": "GO:0030277"
+  },
+  {
+   "node_class": "Pathway",
+   "surface": "neuro-inflammation",
+   "curie": "WikiPathways:WP4919"
+  },
+  {
+   "node_class": "Pathway",
+   "surface": "neuroinflammation",
+   "curie": "WikiPathways:WP4919"
+  },
+  {
+   "node_class": "Receptor",
+   "surface": "aii",
+   "curie": "UniProtKB:Q96P20"
+  },
+  {
+   "node_class": "Receptor",
+   "surface": "ais",
+   "curie": "UniProtKB:P10275"
+  },
+  {
+   "node_class": "Receptor",
+   "surface": "andr",
+   "curie": "UniProtKB:P10275"
+  },
+  {
+   "node_class": "Receptor",
+   "surface": "ar7",
+   "curie": "UniProtKB:P10827"
+  },
+  {
+   "node_class": "Receptor",
+   "surface": "avp",
+   "curie": "UniProtKB:Q96P20"
+  },
+  {
+   "node_class": "Receptor",
+   "surface": "blau",
+   "curie": "UniProtKB:Q9HC29"
+  },
+  {
+   "node_class": "Receptor",
+   "surface": "estr",
+   "curie": "UniProtKB:P03372"
+  },
+  {
+   "node_class": "Receptor",
+   "surface": "estra",
+   "curie": "UniProtKB:P03372"
+  },
+  {
+   "node_class": "Receptor",
+   "surface": "fcas",
+   "curie": "UniProtKB:Q96P20"
+  },
+  {
+   "node_class": "Receptor",
+   "surface": "fcu",
+   "curie": "UniProtKB:Q96P20"
+  },
+  {
+   "node_class": "Receptor",
+   "surface": "hap",
+   "curie": "UniProtKB:P10826"
+  },
+  {
+   "node_class": "Receptor",
+   "surface": "interferon",
+   "curie": "UniProtKB:Q8IU57"
+  },
+  {
+   "node_class": "Receptor",
+   "surface": "mlr",
+   "curie": "UniProtKB:P08235"
+  },
+  {
+   "node_class": "Receptor",
+   "surface": "muscle",
+   "curie": "UniProtKB:O15146"
+  },
+  {
+   "node_class": "Receptor",
+   "surface": "mws",
+   "curie": "UniProtKB:Q96P20"
+  },
+  {
+   "node_class": "Receptor",
+   "surface": "now",
+   "curie": "UniProtKB:O15218"
+  },
+  {
+   "node_class": "Receptor",
+   "surface": "nuc1",
+   "curie": "UniProtKB:Q07869"
+  },
+  {
+   "node_class": "Receptor",
+   "surface": "rfp",
+   "curie": "UniProtKB:P25090"
+  },
+  {
+   "node_class": "Receptor",
+   "surface": "rvr",
+   "curie": "UniProtKB:P10827"
+  },
+  {
+   "node_class": "Receptor",
+   "surface": "thor",
+   "curie": "UniProtKB:P51449"
+  },
+  {
+   "node_class": "Receptor",
+   "surface": "thr1",
+   "curie": "UniProtKB:P10828"
+  },
+  {
+   "node_class": "Receptor",
+   "surface": "thrb1",
+   "curie": "UniProtKB:P10828"
+  },
+  {
+   "node_class": "Receptor",
+   "surface": "toll",
+   "curie": "UniProtKB:O00206"
+  },
+  {
+   "node_class": "Receptor",
+   "surface": "tor",
+   "curie": "UniProtKB:P51449"
+  },
+  {
+   "node_class": "Receptor",
+   "surface": "transforming growth factor",
+   "curie": "UniProtKB:Q03167"
+  },
+  {
+   "node_class": "Receptor",
+   "surface": "vitamin d (1",
+   "curie": "UniProtKB:P11473"
+  }
+ ],
+ "provenance": {
+  "WP4919_2026-08-04": "neuroinflammation / neuro-inflammation -> WikiPathways:WP4919 is a CLASS-MEMBERSHIP error: a Pathway identifier on what three independent instruments call a Disease/phenotype. (1) operator v3 anchor kit item HA002, grounding_src=wrong, note names WP4919 'a misclassification' and HP:0033429 correct; (2) PubTator3 annotates the span Disease|MESH:D000090862 -> CONTRADICT; (3) the ontology class itself. 2,398 served endpoints affected (2,341 + 57), lanes PathOut 2,065 / RecPath 333. RECALL CONTROL VERIFIED BEFORE THE DENY: the surface retains Outcome/HP:0033429 in the mirror, so this is a collision-safe pair-keyed deny and no entity is lost. Backup: data/mirror_dirty_triples.json.bak_20260804_pre_wp4919 (internal notes §12).",
+  "ORGANISM_AS_OUTCOME_2026-08-10": "2026-08-10 ORGANISM-AS-OUTCOME ruling. Two independent blind Opus judges over 31 corpus sentences drawn from the served edges of the three Outcome nodes whose surface is also a Microbe node name; 96.8% exact inter-judge agreement (30/31). Judges saw ONLY the sentence and answered ORGANISM / DISEASE / AMBIGUOUS with no knowledge of the node class we had assigned. POPULATION FRAMED FROM THE MIRROR, NOT THE GRAPH: 17 surfaces carry BOTH an Outcome (DOID/MONDO/HP) and a Microbe (NCBITaxon) binding; only 3 have produced served edges (32 edges total). DENIED HERE: vibrio cholerae/DOID:1498 (1/1 ORGANISM, both judges) and legionella/DOID:10457 (2/2 ORGANISM, both judges). chlamydia/DOID:11263 was NOT denied -- it went to TIER-2, see data/tier2_context_dependent.json. RECALL CONTROL VERIFIED BEFORE THE DENY: each surface retains its Microbe/NCBITaxon row in the mirror, so these are collision-safe (node_class, surface, curie)-keyed denies and no entity is lost. NOT GENERALISED to the other 14 collisions, and that is a finding rather than caution: several have a CORRECT Outcome arm and a homograph MICROBE arm instead (Scleroderma is an earthball fungus, Nephroma a lichen, Athelia a fungus), so a blanket 'organisms stay Microbes, diseases stay Outcomes' rule would DELETE REAL OUTCOMES. The defect is not one-directional. Backup before this edit: scratchpad/mirror_dirty_triples.BACKUP.json.",
+  "METABOLITE_TRANCHE1_CENSUS_2026-08-10": "2026-08-10 TRANCHE-1 PAIR CENSUS 3 gate 1). 418 of 498 distinct (surface,CURIE) pairs judged blind against up-to-3 deduped corpus sentences each; verdict space CORRECT/WRONG/SENTENCE_DEPENDENT/NO_EVIDENCE. Accept 65.7% [60.8,70.3] -- the TRANCHE FAILED the 85% admission bar, so the tranche was NOT admitted wholesale. These 132 denies are the WRONG verdicts, applied individually. RECALL CONTROL VERIFIED BEFORE THE DENY: for all 132, the CURIE retains at least one OTHER Metabolite surface in mirror_v22 (0 recall-unsafe), so every deny is collision-safe and no entity is lost. Two named contamination sources, both inside ChEBI's own synonym index: NON-ENGLISH synonyms (eisen/German, hierro/Spanish -> CHEBI:18248 iron) and ROLE/APPLICATION strings used as names (carcinogenic -> ethanol, anti-microbial -> acetic acid). Neither is an extraction defect. Backup: scratchpad/mirror_dirty.PRE_CENSUS.json."
+ }
+}

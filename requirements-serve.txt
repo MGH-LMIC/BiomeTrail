@@ -1,0 +1,50 @@
+# SERVING dependencies for `app/backend` — deliberately NOT `requirements.txt`.
+#
+# Why this file exists. `requirements.txt` is the EXTRACTION PIPELINE's dependency set: torch,
+# transformers, gliner, spacy, scispacy, faiss-cpu, opencv, datasets. Installing it on the deploy
+# host is not merely wasteful, it is the difference between a two-minute deploy and an hour of
+# wheel-building on a 2-OCPU ARM box, with a real chance of failure — several of those projects
+# ship no aarch64 wheel and fall back to compiling from source.
+#
+# And the serving backend does not import any of them. Measured 2026-08-17 by walking the import
+# graph from `app/backend/main.py` (module-level imports only, following `src.*`): the transitive
+# local set is main.py + src/{evidence_conflict, evidence_level, hyperparams_config,
+# provenance_atom, spine_ontology, study_quality}.py, and the ONLY third-party module-level import
+# in the whole graph is `fastapi`. Zero heavy deps appear even as deferred imports.
+#
+# The rest below are imported INSIDE functions and therefore do not fail at boot, but are genuinely
+# needed at request time — a deferred import that is missing is a 500 on first use, not a clean
+# start-up error, which is exactly the failure mode worth pinning against.
+#
+#   neo4j        — the graph driver (`main.py`, deferred)
+#   openai       — the ask layer's HTTP client. BOTH providers (Gemini and the Bedrock gateway) are
+#                  called over their OpenAI-COMPATIBLE endpoints, so this is the client library and
+#                  not a vendor choice; `ask_nl.py` says so in its own 503.
+#   google-auth  — RS256 verification for BOTH Google ID tokens and Cloudflare Access assertions
+#   requests     — the Access JWKS fetch in `cf_access.py`
+#   cryptography — pulled in by google-auth; pinned so the JWK->PEM fallback path is reproducible
+#   uvicorn      — the ASGI server itself
+#
+# NOT here, deliberately, though both are reachable in the import graph:
+#   boto3        — `src/model_backends.py` only, for a live Bedrock call through the AWS SDK. The
+#                  ask layer never takes that path; it uses the OpenAI-compatible gateway.
+#   transformers — the `hf_textgen` backend only. Nothing in the serving path constructs it.
+#
+# Versions are the ones the app is actually verified against locally, floored not
+# frozen: a floor keeps security patches reachable, while the upper bound stops a major from
+# landing unannounced on a host nobody is watching.
+#
+# A deferred import is the dangerous kind, and this file learned that the hard way. `openai` is
+# imported inside a request handler, so the process BOOTS cleanly without it and `/api/health`
+# returns 200 — the failure appears only when someone asks a question, as a 503 on a live endpoint.
+# The first version of this file was built from a module-level-only scan and shipped without it.
+# When adding a dependency, walk the FULL import graph (including `from pkg import submodule`,
+# which is where that scan went wrong), not just what is needed to start.
+
+fastapi>=0.135,<1
+uvicorn>=0.40,<1
+neo4j>=5.28,<6
+openai>=2.7,<3
+google-auth>=2.49,<3
+requests>=2.32,<3
+cryptography>=43,<47

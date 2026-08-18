@@ -1,0 +1,400 @@
+[
+ {
+  "canonical": "GLP-1 secretion",
+  "synonyms": [
+   "GLP-1 secretion",
+   "GLP-1 release",
+   "GLP-1 production",
+   "glucagon-like peptide-1 secretion",
+   "glucagon-like peptide 1 secretion",
+   "secretion of GLP-1"
+  ],
+  "grounding": null,
+  "source_note": "incretin secretion; GO/Reactome"
+ },
+ {
+  "canonical": "PYY secretion",
+  "synonyms": [
+   "PYY secretion",
+   "PYY release",
+   "peptide YY secretion",
+   "peptide tyrosine tyrosine secretion"
+  ],
+  "grounding": null,
+  "source_note": "gut hormone secretion; GO/Reactome"
+ },
+ {
+  "canonical": "incretin secretion",
+  "synonyms": [
+   "incretin secretion",
+   "incretin response",
+   "incretin effect"
+  ],
+  "grounding": null,
+  "source_note": "gut hormone axis; GO/Reactome"
+ },
+ {
+  "canonical": "insulin secretion",
+  "synonyms": [
+   "insulin secretion",
+   "insulin release",
+   "glucose-stimulated insulin secretion",
+   "GSIS"
+  ],
+  "grounding": null,
+  "source_note": "GO/Reactome"
+ },
+ {
+  "canonical": "insulin signaling",
+  "synonyms": [
+   "insulin signaling",
+   "insulin signalling",
+   "insulin signaling pathway"
+  ],
+  "grounding": null,
+  "source_note": "GO/Reactome"
+ },
+ {
+  "canonical": "leptin signaling",
+  "synonyms": [
+   "leptin signaling",
+   "leptin signalling",
+   "leptin signaling pathway"
+  ],
+  "grounding": null,
+  "source_note": "GO/Reactome; LEPR-JAK2-STAT3 axis"
+ },
+ {
+  "canonical": "intestinal gluconeogenesis",
+  "synonyms": [
+   "intestinal gluconeogenesis",
+   "intestinal glucose production"
+  ],
+  "grounding": null,
+  "source_note": "SCFA-induced; GO/Reactome"
+ },
+ {
+  "canonical": "AMPK signaling",
+  "synonyms": [
+   "AMPK signaling",
+   "AMPK signalling",
+   "AMPK pathway",
+   "AMPK activation",
+   "AMP-activated protein kinase signaling"
+  ],
+  "grounding": null,
+  "source_note": "energy-sensing; GO/Reactome"
+ },
+ {
+  "canonical": "mTOR signaling",
+  "synonyms": [
+   "mTOR signaling",
+   "mTOR signalling",
+   "mTOR pathway",
+   "mammalian target of rapamycin signaling"
+  ],
+  "grounding": null,
+  "source_note": "GO/Reactome"
+ },
+ {
+  "canonical": "regulatory T cell differentiation",
+  "synonyms": [
+   "regulatory T cell differentiation",
+   "regulatory T-cell differentiation",
+   "Treg differentiation",
+   "Treg cell differentiation",
+   "induction of regulatory T cells"
+  ],
+  "grounding": null,
+  "source_note": "SCFA-induced immune; GO/Reactome"
+ },
+ {
+  "canonical": "Th17 differentiation",
+  "synonyms": [
+   "Th17 differentiation",
+   "Th17 cell differentiation",
+   "T helper 17 differentiation"
+  ],
+  "grounding": null,
+  "source_note": "immune; GO/Reactome"
+ },
+ {
+  "canonical": "NLRP3 inflammasome activation",
+  "synonyms": [
+   "NLRP3 inflammasome activation",
+   "inflammasome activation",
+   "NLRP3 activation"
+  ],
+  "grounding": null,
+  "source_note": "innate immune; GO/Reactome"
+ },
+ {
+  "canonical": "NF-κB signaling",
+  "synonyms": [
+   "NF-κB signaling",
+   "NF-kB signaling",
+   "NF-kappaB signaling",
+   "NFkB signalling",
+   "nuclear factor kappa B signaling",
+   "NF-κB activation"
+  ],
+  "grounding": null,
+  "source_note": "inflammatory; GO/Reactome"
+ },
+ {
+  "canonical": "intestinal barrier function",
+  "synonyms": [
+   "intestinal barrier function",
+   "gut barrier function",
+   "intestinal barrier integrity",
+   "gut barrier integrity",
+   "intestinal epithelial barrier function"
+  ],
+  "grounding": null,
+  "source_note": "epithelial homeostasis; GO/Reactome"
+ },
+ {
+  "canonical": "intestinal permeability",
+  "synonyms": [
+   "intestinal permeability",
+   "gut permeability",
+   "intestinal hyperpermeability"
+  ],
+  "grounding": null,
+  "source_note": "barrier phenotype; GO/Reactome"
+ },
+ {
+  "canonical": "mucus secretion",
+  "synonyms": [
+   "mucus secretion",
+   "mucin secretion",
+   "mucin production"
+  ],
+  "grounding": null,
+  "source_note": "goblet-cell; GO/Reactome"
+ },
+ {
+  "canonical": "bile acid signaling",
+  "synonyms": [
+   "bile acid signaling",
+   "bile acid signalling",
+   "bile acid signaling pathway"
+  ],
+  "grounding": null,
+  "source_note": "FXR/TGR5 axis; GO/Reactome"
+ },
+ {
+  "canonical": "fatty acid oxidation",
+  "synonyms": [
+   "fatty acid oxidation",
+   "beta-oxidation",
+   "β-oxidation",
+   "fatty acid β-oxidation"
+  ],
+  "grounding": null,
+  "source_note": "lipid catabolism; GO/Reactome"
+ },
+ {
+  "canonical": "lipogenesis",
+  "synonyms": [
+   "lipogenesis",
+   "de novo lipogenesis",
+   "DNL"
+  ],
+  "grounding": null,
+  "source_note": "hepatic lipid synthesis; GO/Reactome"
+ },
+ {
+  "canonical": "serotonin biosynthesis",
+  "synonyms": [
+   "serotonin biosynthesis",
+   "serotonin synthesis",
+   "5-HT biosynthesis",
+   "serotonin production"
+  ],
+  "grounding": null,
+  "source_note": "enterochromaffin; gut-brain; GO/Reactome"
+ },
+ {
+  "canonical": "GABAergic signaling",
+  "synonyms": [
+   "GABAergic signaling",
+   "GABAergic signalling",
+   "GABA signaling",
+   "GABA signalling"
+  ],
+  "grounding": null,
+  "source_note": "inhibitory neurotransmission; gut-brain; GO/Reactome"
+ },
+ {
+  "canonical": "dopaminergic signaling",
+  "synonyms": [
+   "dopaminergic signaling",
+   "dopaminergic signalling",
+   "dopamine signaling"
+  ],
+  "grounding": null,
+  "source_note": "gut-brain; GO/Reactome"
+ },
+ {
+  "canonical": "neuroinflammation",
+  "synonyms": [
+   "neuroinflammation",
+   "neuro-inflammation",
+   "neuroinflammatory response"
+  ],
+  "grounding": null,
+  "source_note": "CNS immune; gut-brain; GO/Reactome"
+ },
+ {
+  "canonical": "microglial activation",
+  "synonyms": [
+   "microglial activation",
+   "microglia activation"
+  ],
+  "grounding": null,
+  "source_note": "CNS innate immune; gut-brain; GO/Reactome"
+ },
+ {
+  "canonical": "BDNF signaling",
+  "synonyms": [
+   "BDNF signaling",
+   "BDNF signalling",
+   "brain-derived neurotrophic factor signaling",
+   "BDNF expression"
+  ],
+  "grounding": null,
+  "source_note": "neurotrophin; gut-brain; GO/Reactome"
+ },
+ {
+  "canonical": "blood-brain barrier integrity",
+  "synonyms": [
+   "blood-brain barrier integrity",
+   "blood brain barrier integrity",
+   "BBB integrity",
+   "blood-brain barrier permeability"
+  ],
+  "grounding": null,
+  "source_note": "gut-brain; GO/Reactome"
+ },
+ {
+  "canonical": "vagus nerve signaling",
+  "synonyms": [
+   "vagus nerve signaling",
+   "vagal signaling",
+   "vagal afferent signaling",
+   "vagus nerve stimulation"
+  ],
+  "grounding": null,
+  "source_note": "gut-brain neural relay; GO/Reactome"
+ },
+ {
+  "canonical": "HPA axis activation",
+  "synonyms": [
+   "HPA axis activation",
+   "hypothalamic-pituitary-adrenal axis activation",
+   "HPA axis"
+  ],
+  "grounding": null,
+  "source_note": "stress neuroendocrine; gut-brain; GO/Reactome"
+ },
+ {
+  "canonical": "kynurenine pathway",
+  "synonyms": [
+   "kynurenine pathway",
+   "kynurenine signaling",
+   "tryptophan-kynurenine pathway"
+  ],
+  "grounding": null,
+  "source_note": "tryptophan catabolism; gut-brain/immune; GO/Reactome"
+ },
+ {
+  "canonical": "platelet aggregation",
+  "synonyms": [
+   "platelet aggregation",
+   "platelet hyperreactivity",
+   "platelet activation"
+  ],
+  "grounding": null,
+  "source_note": "TMAO-linked; cardiovascular; GO/Reactome"
+ },
+ {
+  "canonical": "foam cell formation",
+  "synonyms": [
+   "foam cell formation",
+   "macrophage foam cell formation"
+  ],
+  "grounding": null,
+  "source_note": "atherogenesis; cardiovascular; GO/Reactome"
+ },
+ {
+  "canonical": "reverse cholesterol transport",
+  "synonyms": [
+   "reverse cholesterol transport",
+   "cholesterol efflux"
+  ],
+  "grounding": null,
+  "source_note": "lipid handling; cardiovascular; GO/Reactome"
+ },
+ {
+  "canonical": "immune checkpoint signaling",
+  "synonyms": [
+   "immune checkpoint signaling",
+   "immune checkpoint signalling",
+   "PD-1 signaling",
+   "PD-1/PD-L1 signaling"
+  ],
+  "grounding": null,
+  "source_note": "T-cell exhaustion; immunotherapy/pharmacomicrobiomics; GO/Reactome"
+ },
+ {
+  "canonical": "drug metabolism",
+  "synonyms": [
+   "drug metabolism",
+   "microbial drug metabolism"
+  ],
+  "grounding": null,
+  "source_note": "pharmacomicrobiomics; GO/Reactome. 'xenobiotic metabolism' removed as a synonym: it is BROADER than drug metabolism (drugs are a subset of xenobiotics), and collapsing them caused the AhR->drug-metabolism entity-mismatch FP."
+ },
+ {
+  "canonical": "T cell activation",
+  "synonyms": [
+   "T cell activation",
+   "T-cell activation",
+   "T lymphocyte activation"
+  ],
+  "grounding": null,
+  "source_note": "adaptive immune; immunotherapy; GO/Reactome"
+ },
+ {
+  "canonical": "IL-10 production",
+  "synonyms": [
+   "IL-10 production",
+   "interleukin-10 production",
+   "IL-10 secretion"
+  ],
+  "grounding": null,
+  "source_note": "anti-inflammatory cytokine; immune; GO/Reactome"
+ },
+ {
+  "canonical": "IL-22 production",
+  "synonyms": [
+   "IL-22 production",
+   "interleukin-22 production",
+   "IL-22 secretion"
+  ],
+  "grounding": null,
+  "source_note": "barrier-protective cytokine; immune; GO/Reactome"
+ },
+ {
+  "canonical": "macrophage polarization",
+  "synonyms": [
+   "macrophage polarization",
+   "macrophage polarisation",
+   "M1 macrophage polarization",
+   "M2 macrophage polarization"
+  ],
+  "grounding": null,
+  "source_note": "innate immune; GO/Reactome"
+ }
+]

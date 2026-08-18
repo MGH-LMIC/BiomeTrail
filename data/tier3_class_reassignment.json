@@ -1,0 +1,2183 @@
+{
+ "doc": "TIER-3 node-class reassignment rules. Grounding is CORRECT, node_class is WRONG.",
+ "contract": [
+  "REASSIGN, NEVER DELETE. Deleting a row costs recall permanently and invisibly; the schema",
+  "already carries the right class to move it to (internal notes §4).",
+  "DEFAULT-DENY, positive system: only an accession listed here is touched. An unlisted CURIE is",
+  "left exactly as the mirror has it. Applied by src/class_reassign.apply_reassignments.",
+  "`curie` is matched AFTER alias collapse (src.class_validity.PREFIX_ALIASES), so a rule written",
+  "as UniProt:X also matches a UniProtKB:X row and vice versa.",
+  "`also_valid` records a genuine second role that the one-class-per-node schema cannot hold.",
+  "Losing it would destroy real biology to fit a storage constraint."
+ ],
+ "verdicts": {
+  "KEEP_A": "source A's class is correct, source B's is wrong",
+  "KEEP_B": "source B's class is correct, source A's is wrong",
+  "DUAL_ROLE": "both classes are biologically real; assigned_class is the primary, also_valid holds the rest",
+  "NEITHER": "both sources are wrong; assigned_class names the correct class"
+ },
+ "pending": {
+  "count": 6,
+  "kit": "an internal audit artifact",
+  "why_not_applied": [
+   "188 of 188 adjudicated 2026-08-13 by 4 independent blind Opus judges (47/batch), 0 UNSURE.",
+   "182 APPLIED. 6 HELD, and they are held for two DIFFERENT reasons that must not be merged:",
+   "(a) 4 verdicts are OTHER — the correct class is not in the 12-class schema at all (CLDN4 O14493",
+   "tight-junction sealing protein, PGRMC2 O15173 heme chaperone, CUL5 Q93034 E3-ligase scaffold",
+   "whose VACM-1 'receptor' alias is a legacy misannotation, Q9BSG5). Reassigning them to a",
+   "wrong-but-valid class is worse than leaving them; this is a SCHEMA gap, not a class call.",
+   "(b) 2 are low-confidence translocon subunits (SEC62 Q99442, TOMM22 Q9NS69) where the judge",
+   "flagged that 'Transporter' may not match the schema's solute-carrier intent, and said so",
+   "rather than guessing. Route these, do not auto-apply.",
+   "71.3% (134/188) carry a genuine SECOND class. A blanket lane-precedence rule — the 08-11",
+   "census's prescription — would have destroyed every one of them."
+  ],
+  "measured_2026-08-13": {
+   "mirror": "an internal audit artifact",
+   "n_rows": 2807342,
+   "L0_identity_defects": 188,
+   "span_two_prefix_spellings": 184,
+   "same_prefix_both_classes": 4,
+   "UniProt_lane": {
+    "rows": 11933,
+    "TranscriptionFactor": 6022,
+    "Transporter": 5909,
+    "Receptor": 2
+   },
+   "UniProtKB_lane": {
+    "rows": 9380,
+    "Receptor": 8499,
+    "Cytokine": 861,
+    "Metabolite": 20
+   },
+   "second_order_consequence": "the two spellings are two SEPARATE NODES in the served graph; reassigning class does not merge them, and namespace unification is a separate change with its own blast radius"
+  },
+  "census_correction": {
+   "artifact": "an internal audit artifact",
+   "claim": "next[0] = 'repair the 185 UniProt/UniProtKB prefix splits (deterministic, $0)'",
+   "status": "OBSERVATION CONFIRMED (184/188 span two spellings), DISPOSITION REFUTED",
+   "why": "find_identity_conflicts groups by normalize_curie, which collapses UniProt into UniProtKB. Collapsing the spelling is what CREATES the single identifier carrying two classes — it REVEALS the conflict rather than repairing it. After unification the class choice remains open, so the repair is not deterministic and not zero-judgement."
+  },
+  "verdict_distribution": {
+   "DUAL_ROLE": 133,
+   "KEEP_A": 46,
+   "NEITHER": 3
+  }
+ },
+ "rules": [
+  {
+   "curie": "CHEBI:34674",
+   "assigned_class": "Drug",
+   "verdict": "NEITHER",
+   "rationale": "dextran sulfate. The grounding is right about the chemical and wrong that it is a Metabolite: it is industrially synthesised and no metabolism produces it. Classified by ORIGIN, not by its corpus role as a colitis-induction agent.",
+   "also_valid": [],
+   "source": "internal notes §4 (operator-documented TIER-3 exemplar, not an agent's unaided call)",
+   "adjudicated_by": "operator-documented",
+   "adjudicated_on": "2026-08-11"
+  },
+  {
+   "curie": "UniProtKB:A5X5Y0",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "HTR3E is a subunit of the 5-HT3 serotonin receptor, a cys-loop ligand-gated cation channel, so it is both a ligand receptor and a conductance path.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-001; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:A8MPY1",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "GABRR3 (rho-3) assembles into GABA-A/GABA-A-rho receptors, cys-loop GABA-gated chloride channels.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-002; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:A9YTQ3",
+   "assigned_class": "TranscriptionFactor",
+   "verdict": "KEEP_A",
+   "rationale": "AHRR is a bHLH-PAS DNA-binding transcriptional repressor that competes with AHR for ARNT; it binds no ligand despite the word 'receptor' in its name.",
+   "also_valid": [],
+   "source": "blind Opus adjudication, batch T3-003; conflict was Receptor/TranscriptionFactor",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:O00482",
+   "assigned_class": "TranscriptionFactor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "NR5A2/LRH-1 is a largely constitutively active nuclear-receptor-superfamily DNA-binding factor (FTF/CYP7A promoter-binding factor) whose only known ligands are bound phospholipids, so the transcriptional role is primary and the ligand-receptor role secondary.",
+   "also_valid": [
+    "Receptor"
+   ],
+   "source": "blind Opus adjudication, batch T3-004; conflict was Receptor/TranscriptionFactor",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:O00591",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "GABRP is a subunit of the GABA-A receptor, a GABA-gated chloride channel.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-005; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:O14764",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "GABRD is the delta subunit of the GABA-A receptor, a GABA-gated chloride channel.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-007; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:O14788",
+   "assigned_class": "Cytokine",
+   "verdict": "KEEP_A",
+   "rationale": "TNFSF11/RANKL is a TNF-superfamily ligand (membrane-bound and shed soluble forms) that signals through RANK; it is the ligand, not the receptor.",
+   "also_valid": [],
+   "source": "blind Opus adjudication, batch T3-008; conflict was Cytokine/Receptor",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:O15162",
+   "assigned_class": "Transporter",
+   "verdict": "NEITHER",
+   "rationale": "PLSCR1 is annotated as a Ca2+-dependent phospholipid scramblase, i.e. a bidirectional lipid translocator across the bilayer, though its scramblase activity is debated relative to TMEM16F/XKR8.",
+   "also_valid": [],
+   "source": "blind Opus adjudication, batch T3-009; conflict was Receptor/TranscriptionFactor",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:O15399",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "GRIN2D/GluN2D is a glutamate-binding subunit of the NMDA receptor, a glutamate/glycine-gated cation channel.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-011; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:O15547",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "P2RX6 is a P2X purinoceptor subunit, an ATP-gated trimeric cation channel.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-012; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:O43424",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "GRID2/GluD2 is an ionotropic-glutamate-receptor-family subunit that forms a cation pore but acts physiologically as a Cbln1/neurexin-binding synaptic receptor rather than a glutamate-gated channel.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-013; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:O60391",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "GRIN3B/GluN3B is an NMDA-receptor subunit forming glycine-gated cation-conducting channels.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-014; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:O60706",
+   "assigned_class": "Transporter",
+   "verdict": "KEEP_A",
+   "rationale": "ABCC9/SUR2 is an ATP-binding-cassette (ABCC) membrane protein serving as the regulatory subunit of the KATP channel complex; 'sulfonylurea receptor' names a drug-binding site, not a signalling receptor.",
+   "also_valid": [],
+   "source": "blind Opus adjudication, batch T3-015; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:O75311",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "GLRA3 is an alpha subunit of the glycine receptor, a cys-loop glycine-gated chloride channel.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-016; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:O75469",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "NR1I2/PXR is a ligand-activated nuclear receptor (xenobiotics, indole metabolites) that heterodimerizes with RXR and binds DNA directly.",
+   "also_valid": [
+    "TranscriptionFactor"
+   ],
+   "source": "blind Opus adjudication, batch T3-017; conflict was Receptor/TranscriptionFactor",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:O75581",
+   "assigned_class": "Receptor",
+   "verdict": "KEEP_A",
+   "rationale": "LRP6 is a single-pass transmembrane Wnt co-receptor that signals with Frizzled; it does not conduct ions or act as a transcription factor.",
+   "also_valid": [],
+   "source": "blind Opus adjudication, batch T3-018; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:O75762",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "TRPA1 is a chemical/electrophile-gated non-selective cation channel, i.e. both a chemosensory receptor and a conductance path.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-019; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:O94886",
+   "assigned_class": "Transporter",
+   "verdict": "KEEP_A",
+   "rationale": "TMEM63A is an OSCA/TMEM63-family mechanosensitive cation channel gated by membrane tension, not by a chemical ligand.",
+   "also_valid": [],
+   "source": "blind Opus adjudication, batch T3-020; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:O95264",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "HTR3B is a subunit of the 5-HT3 receptor, a serotonin-gated cation channel.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-021; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:O95477",
+   "assigned_class": "Transporter",
+   "verdict": "KEEP_A",
+   "rationale": "ABCA1 is an ATP-driven lipid floppase/efflux transporter moving cholesterol and phospholipid to apoA-I.",
+   "also_valid": [],
+   "source": "blind Opus adjudication, batch T3-022; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:O95718",
+   "assigned_class": "TranscriptionFactor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "ESRRB is an orphan nuclear receptor that binds ERRE DNA elements constitutively and does not bind estrogen, so its functional identity is a DNA-binding transcription factor within the nuclear-receptor superfamily.",
+   "also_valid": [
+    "Receptor"
+   ],
+   "source": "blind Opus adjudication, batch T3-023; conflict was Receptor/TranscriptionFactor",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P02708",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "CHRNA1 is the ligand-binding alpha subunit of the muscle nicotinic acetylcholine receptor, an ACh-gated cation channel.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-024; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P02775",
+   "assigned_class": "Cytokine",
+   "verdict": "KEEP_A",
+   "rationale": "PPBP/CXCL7 (NAP-2, beta-thromboglobulin) is a secreted CXC chemokine acting on CXCR1/2.",
+   "also_valid": [],
+   "source": "blind Opus adjudication, batch T3-025; conflict was Cytokine/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P03372",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "ESR1 is the estradiol-activated nuclear receptor NR3A1, a ligand-activated DNA-binding transcription factor.",
+   "also_valid": [
+    "TranscriptionFactor"
+   ],
+   "source": "blind Opus adjudication, batch T3-026; conflict was Receptor/TranscriptionFactor",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P04150",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "NR3C1 is the cortisol-activated glucocorticoid nuclear receptor that translocates and binds GRE DNA elements.",
+   "also_valid": [
+    "TranscriptionFactor"
+   ],
+   "source": "blind Opus adjudication, batch T3-027; conflict was Receptor/TranscriptionFactor",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P06401",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "PGR/NR3C3 is the progesterone-activated nuclear receptor, a ligand-activated DNA-binding transcription factor.",
+   "also_valid": [
+    "TranscriptionFactor"
+   ],
+   "source": "blind Opus adjudication, batch T3-028; conflict was Receptor/TranscriptionFactor",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P07510",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "CHRNG is the gamma subunit of the fetal muscle nicotinic acetylcholine receptor, an ACh-gated cation channel.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-029; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P08195",
+   "assigned_class": "Transporter",
+   "verdict": "KEEP_A",
+   "rationale": "SLC3A2/4F2hc is the disulfide-linked heavy chain of heteromeric amino-acid transporters (with LAT1/y+LAT etc.), required for their surface trafficking and function.",
+   "also_valid": [],
+   "source": "blind Opus adjudication, batch T3-030; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P08235",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "NR3C2 is the aldosterone/cortisol-activated mineralocorticoid nuclear receptor, a ligand-activated DNA-binding transcription factor.",
+   "also_valid": [
+    "TranscriptionFactor"
+   ],
+   "source": "blind Opus adjudication, batch T3-031; conflict was Receptor/TranscriptionFactor",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P08910",
+   "assigned_class": "Enzyme",
+   "verdict": "NEITHER",
+   "rationale": "ABHD2 is an alpha/beta-hydrolase-fold monoacylglycerol lipase (2-AG hydrolase); progesterone allosterically activates the catalytic activity rather than making it a receptor.",
+   "also_valid": [],
+   "source": "blind Opus adjudication, batch T3-032; conflict was Receptor/TranscriptionFactor",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P10275",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "AR/NR3C4 is the testosterone/DHT-activated nuclear receptor, a ligand-activated DNA-binding transcription factor.",
+   "also_valid": [
+    "TranscriptionFactor"
+   ],
+   "source": "blind Opus adjudication, batch T3-033; conflict was Receptor/TranscriptionFactor",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P10276",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "RARA/NR1B1 is the all-trans-retinoic-acid-activated nuclear receptor that binds RARE elements as an RXR heterodimer.",
+   "also_valid": [
+    "TranscriptionFactor"
+   ],
+   "source": "blind Opus adjudication, batch T3-034; conflict was Receptor/TranscriptionFactor",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P10588",
+   "assigned_class": "TranscriptionFactor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "NR2F6/EAR-2 is an orphan nuclear receptor with no established endogenous ligand that functions as a DNA-binding transcriptional repressor.",
+   "also_valid": [
+    "Receptor"
+   ],
+   "source": "blind Opus adjudication, batch T3-035; conflict was Receptor/TranscriptionFactor",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P10589",
+   "assigned_class": "TranscriptionFactor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "NR2F1/COUP-TF1 is an orphan nuclear receptor acting as a constitutive DNA-binding transcriptional regulator of developmental programs.",
+   "also_valid": [
+    "Receptor"
+   ],
+   "source": "blind Opus adjudication, batch T3-036; conflict was Receptor/TranscriptionFactor",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P10826",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "RARB/NR1B2 is a retinoic-acid-activated nuclear receptor binding RARE elements as an RXR heterodimer.",
+   "also_valid": [
+    "TranscriptionFactor"
+   ],
+   "source": "blind Opus adjudication, batch T3-037; conflict was Receptor/TranscriptionFactor",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P10827",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "THRA/NR1A1 is the triiodothyronine-activated thyroid hormone nuclear receptor that binds TRE DNA elements.",
+   "also_valid": [
+    "TranscriptionFactor"
+   ],
+   "source": "blind Opus adjudication, batch T3-038; conflict was Receptor/TranscriptionFactor",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P10828",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "THRB/NR1A2 is the T3-activated thyroid hormone nuclear receptor, a ligand-activated DNA-binding transcription factor.",
+   "also_valid": [
+    "TranscriptionFactor"
+   ],
+   "source": "blind Opus adjudication, batch T3-039; conflict was Receptor/TranscriptionFactor",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P11230",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "CHRNB1 is a structural subunit of the muscle nicotinic acetylcholine receptor, an ACh-gated cation channel.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-040; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P11473",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "VDR/NR1I1 is the 1,25-(OH)2-vitamin-D3- and lithocholic-acid-activated nuclear receptor binding VDRE elements as an RXR heterodimer.",
+   "also_valid": [
+    "TranscriptionFactor"
+   ],
+   "source": "blind Opus adjudication, batch T3-041; conflict was Receptor/TranscriptionFactor",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P11474",
+   "assigned_class": "TranscriptionFactor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "ESRRA/ERR-alpha is an orphan nuclear receptor that is constitutively active on ERRE elements via PGC-1 coactivators and binds no estrogen.",
+   "also_valid": [
+    "Receptor"
+   ],
+   "source": "blind Opus adjudication, batch T3-042; conflict was Receptor/TranscriptionFactor",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P13056",
+   "assigned_class": "TranscriptionFactor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "NR2C1/TR2 is an orphan nuclear receptor with no known endogenous ligand functioning as a DNA-binding transcriptional repressor.",
+   "also_valid": [
+    "Receptor"
+   ],
+   "source": "blind Opus adjudication, batch T3-043; conflict was Receptor/TranscriptionFactor",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P13631",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "RARG/NR1B3 is a retinoic-acid-activated nuclear receptor binding RARE elements as an RXR heterodimer.",
+   "also_valid": [
+    "TranscriptionFactor"
+   ],
+   "source": "blind Opus adjudication, batch T3-044; conflict was Receptor/TranscriptionFactor",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P14867",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "GABRA1 is the alpha-1 subunit of the GABA-A receptor, a GABA-gated chloride channel.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-045; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P16671",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "CD36 is a class-B scavenger receptor that both signals on ligand binding (oxLDL, thrombospondin, lipids) and translocates long-chain fatty acids across the membrane.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-046; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P17787",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "CHRNB2 is a subunit of neuronal nicotinic acetylcholine receptors, ACh-gated cation channels.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-047; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P18505",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "GABRB1 is a subunit of the GABA-A receptor, a pentameric GABA-gated chloride channel, so it is simultaneously a ligand-binding receptor and an anion conductance path.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-048; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P18507",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "GABRG2 is a GABA-A receptor gamma-2 subunit of the GABA-gated pentameric chloride channel (benzodiazepine-site-forming), hence receptor plus ion conductance path.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-049; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P19793",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "RXRA is a 9-cis-retinoid-binding nuclear receptor (NR2B1) that acts as a ligand-activated, DNA-binding transcription factor and obligate heterodimer partner.",
+   "also_valid": [
+    "TranscriptionFactor"
+   ],
+   "source": "blind Opus adjudication, batch T3-050; conflict was Receptor/TranscriptionFactor",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P20393",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "NR1D1/Rev-erb-alpha is a heme-binding nuclear receptor whose ligand occupancy drives NCoR/HDAC3-dependent transcriptional repression of clock and metabolic genes.",
+   "also_valid": [
+    "TranscriptionFactor"
+   ],
+   "source": "blind Opus adjudication, batch T3-051; conflict was Receptor/TranscriptionFactor",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P21817",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "RYR1 is an intracellular Ca2+/ryanodine-gated sarcoplasmic-reticulum calcium-release channel — a genuine ligand-gated receptor that is itself the conductance path; primary-class ordering between the two is contestable.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-052; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P22736",
+   "assigned_class": "TranscriptionFactor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "NR4A1/Nur77 is an immediate-early orphan nuclear receptor whose ligand-binding pocket is occluded by bulky side chains, so it functions as a largely ligand-independent DNA-binding transcription factor within the NR superfamily.",
+   "also_valid": [
+    "Receptor"
+   ],
+   "source": "blind Opus adjudication, batch T3-053; conflict was Receptor/TranscriptionFactor",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P23415",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "GLRA1 is the glycine-binding alpha-1 subunit of the strychnine-sensitive glycine receptor, a glycine-gated chloride channel.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-054; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P23416",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "GLRA2 is a glycine-binding alpha subunit of the neonatal glycine receptor, a glycine-gated chloride channel.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-055; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P24046",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "GABRR1 (rho-1, 'GABA-C') forms homopentameric GABA-gated chloride channels, so it is both the ligand-binding receptor and the anion channel.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-056; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P24468",
+   "assigned_class": "TranscriptionFactor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "NR2F2/COUP-TFII is an orphan nuclear receptor with no established endogenous ligand that acts as a direct-repeat DNA-binding transcriptional regulator.",
+   "also_valid": [
+    "Receptor"
+   ],
+   "source": "blind Opus adjudication, batch T3-057; conflict was Receptor/TranscriptionFactor",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P27540",
+   "assigned_class": "TranscriptionFactor",
+   "verdict": "KEEP_A",
+   "rationale": "ARNT/HIF-1beta is a bHLH-PAS dimerization partner that binds DNA with AHR or HIF-alpha and binds no ligand itself — the word 'receptor' in its name refers to its partner, not to it.",
+   "also_valid": [],
+   "source": "blind Opus adjudication, batch T3-058; conflict was Receptor/TranscriptionFactor",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P28472",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "GABRB3 is a beta subunit of the pentameric GABA-gated chloride channel, contributing GABA-binding interfaces and the conduction pore.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-059; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P28476",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "GABRR2 (rho-2) is a GABA-gated chloride channel subunit of the rho-type GABA-A/'GABA-C' receptor.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-060; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P28702",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "P28702 is RXRB, a retinoid-binding nuclear receptor acting as a ligand-activated transcription factor; the mirror's 'nuclear receptor co-regulator 1/RCOR-1' surfaces are alias noise, not the molecule.",
+   "also_valid": [
+    "TranscriptionFactor"
+   ],
+   "source": "blind Opus adjudication, batch T3-061; conflict was Receptor/TranscriptionFactor",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P29460",
+   "assigned_class": "Cytokine",
+   "verdict": "KEEP_A",
+   "rationale": "IL12B is the secreted p40 cytokine chain shared by IL-12 and IL-23; the chain itself is a cytokine, not the assembled heterodimer.",
+   "also_valid": [],
+   "source": "blind Opus adjudication, batch T3-062; conflict was Cytokine/Receptor",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P30532",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "CHRNA5 is an accessory alpha subunit of neuronal nicotinic acetylcholine receptors, ACh-gated cation channels.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-063; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P30825",
+   "assigned_class": "Transporter",
+   "verdict": "KEEP_A",
+   "rationale": "SLC7A1/CAT-1 is the high-affinity system y+ cationic amino acid transporter; the 'ecotropic retrovirus receptor' aliases record a hijacked viral-entry binding role, not an endogenous ligand receptor.",
+   "also_valid": [],
+   "source": "blind Opus adjudication, batch T3-064; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P30926",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "CHRNB4 is a structural beta subunit of neuronal nicotinic acetylcholine receptors, ACh-gated cation channels.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-065; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P31644",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "GABRA5 is a GABA-binding alpha subunit of the pentameric GABA-gated chloride channel.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-066; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P32297",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "CHRNA3 is an ACh-binding alpha subunit of neuronal nicotinic acetylcholine receptors, ligand-gated cation channels.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-067; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P34903",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "GABRA3 is a GABA-binding alpha subunit of the pentameric GABA-gated chloride channel.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-068; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P35372",
+   "assigned_class": "Receptor",
+   "verdict": "KEEP_A",
+   "rationale": "OPRM1 is the mu-opioid receptor, a class-A G-protein-coupled receptor for endogenous opioid peptides; it conducts nothing itself.",
+   "also_valid": [],
+   "source": "blind Opus adjudication, batch T3-069; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P35398",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "RORA is an adopted-orphan nuclear receptor with cholesterol/oxysterol ligands crystallized in its LBD, acting as a ligand-modulated DNA-binding transcription factor.",
+   "also_valid": [
+    "TranscriptionFactor"
+   ],
+   "source": "blind Opus adjudication, batch T3-070; conflict was Receptor/TranscriptionFactor",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P35869",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "AHR is a bHLH-PAS cytosolic receptor that directly binds ligands (dioxins, microbial indole metabolites) and then dimerizes with ARNT to transactivate XRE genes — unlike AHRR, it is a true receptor as well as a TF.",
+   "also_valid": [
+    "TranscriptionFactor"
+   ],
+   "source": "blind Opus adjudication, batch T3-071; conflict was Receptor/TranscriptionFactor",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P36544",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "CHRNA7 forms homopentameric alpha7 nicotinic acetylcholine receptors, highly Ca2+-permeable ACh-gated cation channels.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-072; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P36956",
+   "assigned_class": "TranscriptionFactor",
+   "verdict": "KEEP_A",
+   "rationale": "SREBF1 is a membrane-tethered bHLH-leucine-zipper precursor whose proteolytically released N-terminal domain binds sterol regulatory elements to drive lipogenic transcription.",
+   "also_valid": [],
+   "source": "blind Opus adjudication, batch T3-073; conflict was Receptor/TranscriptionFactor",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P37088",
+   "assigned_class": "Transporter",
+   "verdict": "KEEP_A",
+   "rationale": "SCNN1A is the alpha subunit of the constitutively open, amiloride-sensitive epithelial sodium channel — a non-voltage-gated, non-ligand-gated Na+ conductance path, not a receptor.",
+   "also_valid": [],
+   "source": "blind Opus adjudication, batch T3-074; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P37231",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "PPARG is a fatty-acid/eicosanoid-binding nuclear receptor (NR1C3) that heterodimerizes with RXR and transactivates PPRE-containing genes.",
+   "also_valid": [
+    "TranscriptionFactor"
+   ],
+   "source": "blind Opus adjudication, batch T3-075; conflict was Receptor/TranscriptionFactor",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P39086",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "GRIK1/GluK1 is a kainate-type ionotropic glutamate receptor subunit — glutamate-binding and cation-conducting in the same molecule.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-076; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P40763",
+   "assigned_class": "TranscriptionFactor",
+   "verdict": "KEEP_A",
+   "rationale": "STAT3 is a latent cytoplasmic SH2-domain transcription factor that dimerizes on tyrosine phosphorylation and binds GAS elements; it is a signal transducer, not a ligand receptor.",
+   "also_valid": [],
+   "source": "blind Opus adjudication, batch T3-077; conflict was Receptor/TranscriptionFactor",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P41235",
+   "assigned_class": "TranscriptionFactor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "HNF4A is a nuclear-receptor-superfamily member (NR2A1) whose bound fatty acid is essentially a non-exchangeable structural cofactor, so its operative identity is a constitutive DNA-binding transcription factor.",
+   "also_valid": [
+    "Receptor"
+   ],
+   "source": "blind Opus adjudication, batch T3-078; conflict was Receptor/TranscriptionFactor",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P42261",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "GRIA1/GluA1 is an AMPA-type ionotropic glutamate receptor subunit: glutamate binding site plus the cation-permeable pore.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-079; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P42262",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "GRIA2/GluA2 is an AMPA-type ionotropic glutamate receptor subunit whose Q/R-edited pore residue sets Ca2+ permeability — receptor and conductance path in one.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-080; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P42263",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "GRIA3/GluA3 is an AMPA-type ionotropic glutamate receptor subunit, glutamate-gated and cation-conducting.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-081; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P43354",
+   "assigned_class": "TranscriptionFactor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "NR4A2/NURR1 is an orphan nuclear receptor with a filled, ligand-inaccessible pocket that transactivates NBRE targets constitutively, i.e. functionally a transcription factor.",
+   "also_valid": [
+    "Receptor"
+   ],
+   "source": "blind Opus adjudication, batch T3-082; conflict was Receptor/TranscriptionFactor",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P43681",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "CHRNA4 is an ACh-binding alpha subunit of the alpha4beta2 neuronal nicotinic acetylcholine receptor, a ligand-gated cation channel.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-083; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P46098",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "HTR3A is the only ionotropic serotonin receptor — a 5-HT-gated cation channel of the Cys-loop family.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-084; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P47869",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "GABRA2 is a GABA-binding alpha subunit of the pentameric GABA-gated chloride channel.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-085; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P47870",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "GABRB2 is a beta subunit of the GABA-gated chloride channel, contributing GABA-binding interfaces and pore lining.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-086; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P48058",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "GRIA4/GluA4 is an AMPA-type ionotropic glutamate receptor subunit, glutamate-gated and cation-conducting.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-087; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P48167",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "GLRB is the obligatory beta subunit of the heteropentameric glycine receptor, forming part of the glycine-binding interfaces and the chloride pore (plus gephyrin anchoring).",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-088; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P48169",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "GABRA4 is a GABA-binding alpha subunit of extrasynaptic GABA-gated chloride channels.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-089; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P48443",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "RXRG is a retinoid-binding nuclear receptor (NR2B3) functioning as a ligand-activated transcription factor and heterodimer partner.",
+   "also_valid": [
+    "TranscriptionFactor"
+   ],
+   "source": "blind Opus adjudication, batch T3-090; conflict was Receptor/TranscriptionFactor",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P49116",
+   "assigned_class": "TranscriptionFactor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "NR2C2/TR4 is an orphan nuclear receptor with no consensus endogenous ligand that binds DR-type response elements as a transcriptional regulator.",
+   "also_valid": [
+    "Receptor"
+   ],
+   "source": "blind Opus adjudication, batch T3-091; conflict was Receptor/TranscriptionFactor",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P51168",
+   "assigned_class": "Transporter",
+   "verdict": "KEEP_A",
+   "rationale": "SCNN1B is the beta subunit of the amiloride-sensitive epithelial sodium channel, a constitutively conducting non-gated Na+ channel.",
+   "also_valid": [],
+   "source": "blind Opus adjudication, batch T3-092; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P51170",
+   "assigned_class": "Transporter",
+   "verdict": "KEEP_A",
+   "rationale": "SCNN1G is the gamma subunit of the amiloride-sensitive epithelial sodium channel, a constitutively conducting non-gated Na+ channel.",
+   "also_valid": [],
+   "source": "blind Opus adjudication, batch T3-093; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P51172",
+   "assigned_class": "Transporter",
+   "verdict": "KEEP_A",
+   "rationale": "SCNN1D is the delta subunit of the amiloride-sensitive epithelial sodium channel, a constitutively conducting non-gated Na+ channel.",
+   "also_valid": [],
+   "source": "blind Opus adjudication, batch T3-094; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P51449",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "RORC/RORgammat is a sterol-ligand-activated nuclear receptor with a canonical LBD that acts directly as a DNA-binding transcription factor.",
+   "also_valid": [
+    "TranscriptionFactor"
+   ],
+   "source": "blind Opus adjudication, batch T3-095; conflict was Receptor/TranscriptionFactor",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P51575",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "P2X1 is an ATP-gated trimeric cation channel - an extracellular-ligand receptor that is itself the conductance path.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-096; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P55055",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "LXRbeta (NR1H2) is an oxysterol-activated nuclear receptor that heterodimerizes with RXR and transactivates DNA directly.",
+   "also_valid": [
+    "TranscriptionFactor"
+   ],
+   "source": "blind Opus adjudication, batch T3-097; conflict was Receptor/TranscriptionFactor",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P56373",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "P2X3 is an ATP-gated cation channel: ligand recognition and ion conductance reside in the same molecule.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-098; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P62508",
+   "assigned_class": "TranscriptionFactor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "ERRgamma (ESRRG, NR3B3) is a constitutively active orphan nuclear receptor with no established endogenous ligand, so its operative function is ligand-independent DNA-binding transcriptional regulation.",
+   "also_valid": [
+    "Receptor"
+   ],
+   "source": "blind Opus adjudication, batch T3-099; conflict was Receptor/TranscriptionFactor",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P78334",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "GABRE is an epsilon subunit of the GABA-A receptor, a GABA-gated chloride channel (Cys-loop ligand-gated ion channel).",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-100; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:P78348",
+   "assigned_class": "Transporter",
+   "verdict": "DUAL_ROLE",
+   "rationale": "ASIC1 is a proton-gated Na+ channel of the ENaC/degenerin family - an ion-conducting channel whose gating stimulus (extracellular H+) also makes a receptor reading defensible.",
+   "also_valid": [
+    "Receptor"
+   ],
+   "source": "blind Opus adjudication, batch T3-101; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q01118",
+   "assigned_class": "Transporter",
+   "verdict": "KEEP_A",
+   "rationale": "SCN7A/Nax is an atypical voltage-gated-family sodium channel acting as a Na+-concentration-sensitive conductance, with no chemical-ligand receptor function.",
+   "also_valid": [],
+   "source": "blind Opus adjudication, batch T3-102; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q03181",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "PPARbeta/delta (NR1C2) is a fatty-acid-ligand-activated nuclear receptor that binds PPREs as an RXR heterodimer.",
+   "also_valid": [
+    "TranscriptionFactor"
+   ],
+   "source": "blind Opus adjudication, batch T3-103; conflict was Receptor/TranscriptionFactor",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q04844",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "CHRNE is the epsilon subunit of the muscle nicotinic acetylcholine receptor, an ACh-gated cation channel.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-104; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q05586",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "GRIN1/NR1 is the obligatory subunit of the NMDA receptor, a glutamate- and glycine-gated Ca2+-permeable ion channel.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-105; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q05901",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "CHRNB3 is a neuronal nicotinic acetylcholine receptor beta subunit within an ACh-gated cation channel pentamer.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-106; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q06710",
+   "assigned_class": "TranscriptionFactor",
+   "verdict": "KEEP_A",
+   "rationale": "PAX8 is a paired-box DNA-binding transcription factor; it has no ligand-binding or transport function.",
+   "also_valid": [],
+   "source": "blind Opus adjudication, batch T3-107; conflict was Receptor/TranscriptionFactor",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q07001",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "CHRND is the delta subunit of the muscle nicotinic acetylcholine receptor, an ACh-gated cation channel.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-108; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q07869",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "PPARalpha (NR1C1) is a fatty-acid/eicosanoid-activated nuclear receptor that directly transactivates PPRE-containing promoters.",
+   "also_valid": [
+    "TranscriptionFactor"
+   ],
+   "source": "blind Opus adjudication, batch T3-109; conflict was Receptor/TranscriptionFactor",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q08357",
+   "assigned_class": "Transporter",
+   "verdict": "KEEP_A",
+   "rationale": "SLC20A2/PiT-2 is a Na+-dependent inorganic phosphate symporter; 'gibbon ape leukemia virus receptor 2' is a viral hijack role, not its molecular function.",
+   "also_valid": [],
+   "source": "blind Opus adjudication, batch T3-110; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q09428",
+   "assigned_class": "Transporter",
+   "verdict": "DUAL_ROLE",
+   "rationale": "ABCC8/SUR1 is an ATP-binding-cassette (ABCC) membrane protein serving as the regulatory subunit of the KATP channel complex; its sulfonylurea-binding site is a genuine drug-receptor site, hence the dual entry.",
+   "also_valid": [
+    "Receptor"
+   ],
+   "source": "blind Opus adjudication, batch T3-111; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q0D2K0",
+   "assigned_class": "Transporter",
+   "verdict": "KEEP_A",
+   "rationale": "NIPAL4/ichthyin is a NIPA-family membrane magnesium transporter.",
+   "also_valid": [],
+   "source": "blind Opus adjudication, batch T3-112; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q12879",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "GRIN2A/GluN2A is the glutamate-binding subunit of the NMDA receptor, a ligand-gated Ca2+-permeable channel.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-113; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q13002",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "GRIK2/GluK2 is a kainate-type ionotropic glutamate receptor subunit forming a glutamate-gated cation channel.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-114; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q13003",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "GRIK3/GluK3 is a kainate-type ionotropic glutamate receptor subunit forming a glutamate-gated cation channel.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-115; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q13133",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "LXRalpha (NR1H3) is an oxysterol-activated nuclear receptor that binds LXREs directly as an RXR heterodimer.",
+   "also_valid": [
+    "TranscriptionFactor"
+   ],
+   "source": "blind Opus adjudication, batch T3-116; conflict was Receptor/TranscriptionFactor",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q13224",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "GRIN2B/GluN2B is a glutamate-binding NMDA receptor subunit within a ligand-gated Ca2+-permeable channel.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-117; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q13285",
+   "assigned_class": "TranscriptionFactor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "SF-1/NR5A1 is a nuclear-receptor-family DNA-binding regulator of steroidogenic genes that acts largely constitutively (phospholipids occupy its LBD), so transcriptional regulation is its operative function.",
+   "also_valid": [
+    "Receptor"
+   ],
+   "source": "blind Opus adjudication, batch T3-118; conflict was Receptor/TranscriptionFactor",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q14432",
+   "assigned_class": "Enzyme",
+   "verdict": "NEITHER",
+   "rationale": "PDE3A is a cGMP-inhibited cyclic-nucleotide phosphodiesterase (EC 3.1.4.17) that hydrolyses cAMP/cGMP.",
+   "also_valid": [],
+   "source": "blind Opus adjudication, batch T3-119; conflict was Receptor/TranscriptionFactor",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q14541",
+   "assigned_class": "TranscriptionFactor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "HNF4gamma (NR2A2) is a nuclear-receptor-fold transcription factor that functions essentially constitutively, its LBD occupied by a near-irreversibly bound fatty acid acting as a structural cofactor rather than a regulatory ligand.",
+   "also_valid": [
+    "Receptor"
+   ],
+   "source": "blind Opus adjudication, batch T3-120; conflict was Receptor/TranscriptionFactor",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q14571",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "ITPR2 is an IP3-gated ER Ca2+-release channel: a diffusible second-messenger ligand opens the pore in the same molecule.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-121; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q14573",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "ITPR3 is an IP3-gated ER Ca2+-release channel, combining second-messenger recognition with the conductance path.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-122; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q14643",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "ITPR1 is an IP3-gated ER Ca2+-release channel; note the surface list contains a truncated fragment ('inositol 1') that is a span-hygiene issue, not a class issue.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-123; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q14957",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "GRIN2C/GluN2C is a glutamate-binding NMDA receptor subunit within a ligand-gated cation channel.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-124; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q14973",
+   "assigned_class": "Transporter",
+   "verdict": "KEEP_A",
+   "rationale": "SLC10A1/NTCP is a Na+-dependent bile-acid cotransporter; its role as the HBV entry receptor is a viral hijack of that transporter, not its molecular function.",
+   "also_valid": [],
+   "source": "blind Opus adjudication, batch T3-125; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q14994",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "CAR/NR1I3 is a xenobiotic- and androstane-ligand-modulated nuclear receptor that binds DNA as an RXR heterodimer to drive detoxification genes.",
+   "also_valid": [
+    "TranscriptionFactor"
+   ],
+   "source": "blind Opus adjudication, batch T3-126; conflict was Receptor/TranscriptionFactor",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q14995",
+   "assigned_class": "TranscriptionFactor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "REV-ERBbeta (NR1D2) is a DNA-binding transcriptional repressor lacking the AF-2 helix required for coactivator-based nuclear-receptor signalling, though heme binding in its LBD is a genuine ligand interaction.",
+   "also_valid": [
+    "Receptor"
+   ],
+   "source": "blind Opus adjudication, batch T3-127; conflict was Receptor/TranscriptionFactor",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q15406",
+   "assigned_class": "TranscriptionFactor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "GCNF/NR6A1 is an orphan nuclear receptor with no identified endogenous ligand that functions as a sequence-specific transcriptional repressor.",
+   "also_valid": [
+    "Receptor"
+   ],
+   "source": "blind Opus adjudication, batch T3-128; conflict was Receptor/TranscriptionFactor",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q15413",
+   "assigned_class": "Transporter",
+   "verdict": "DUAL_ROLE",
+   "rationale": "RyR3 is an intracellular Ca2+-release channel gated principally by Ca2+ itself and by conformational coupling; 'ryanodine receptor' names a plant-alkaloid pharmacological binding site, so the channel function leads.",
+   "also_valid": [
+    "Receptor"
+   ],
+   "source": "blind Opus adjudication, batch T3-129; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q15758",
+   "assigned_class": "Transporter",
+   "verdict": "KEEP_A",
+   "rationale": "SLC1A5/ASCT2 is a Na+-dependent neutral amino acid antiporter; the RD114/baboon-M7-virus receptor aliases are viral hijack roles.",
+   "also_valid": [],
+   "source": "blind Opus adjudication, batch T3-130; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q15822",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "CHRNA2 is a neuronal nicotinic acetylcholine receptor alpha subunit forming part of an ACh-gated cation channel.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-131; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q15825",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "CHRNA6 is a neuronal nicotinic acetylcholine receptor alpha subunit within an ACh-gated cation channel.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-132; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q16099",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "GRIK4/KA1 is a high-affinity kainate-binding ionotropic glutamate receptor subunit of a glutamate-gated cation channel.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-133; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q16445",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "GABRA6 is an alpha6 subunit of the GABA-A receptor, a GABA-gated chloride channel.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-134; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q16478",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "GRIK5/KA2 is a high-affinity kainate-binding ionotropic glutamate receptor subunit of a glutamate-gated cation channel.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-135; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q16515",
+   "assigned_class": "Transporter",
+   "verdict": "DUAL_ROLE",
+   "rationale": "ASIC2 is a proton-gated ENaC/degenerin-family Na+ channel - an ion-conducting channel whose H+ gating also supports a receptor reading.",
+   "also_valid": [
+    "Receptor"
+   ],
+   "source": "blind Opus adjudication, batch T3-136; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q401N2",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "ZACN/ZAC is a Cys-loop-family zinc- and proton-activated ligand-gated cation channel; the 'zac1' alias must not be confused with the unrelated PLAGL1/ZAC1 transcription factor.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-137; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q494W8",
+   "assigned_class": "Receptor",
+   "verdict": "KEEP_A",
+   "rationale": "CHRFAM7A (dupalpha7) is a human-specific CHRNA7-FAM7A fusion that co-assembles into alpha7 nicotinic receptor pentamers as a dominant-negative subunit; it is a receptor subunit but conducts no current on its own, so Transporter is deliberately not co-asserted.",
+   "also_valid": [],
+   "source": "blind Opus adjudication, batch T3-138; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q5T3F8",
+   "assigned_class": "Transporter",
+   "verdict": "KEEP_A",
+   "rationale": "TMEM63B is a mechanically (membrane-tension) gated cation channel of the OSCA/TMEM63 family, with no chemical-ligand binding function.",
+   "also_valid": [],
+   "source": "blind Opus adjudication, batch T3-139; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q5TGU0",
+   "assigned_class": "Transporter",
+   "verdict": "KEEP_A",
+   "rationale": "TSPO2 is an erythroid TSPO-family membrane cholesterol-binding translocator that mediates intracellular cholesterol redistribution; the 'peripheral benzodiazepine receptor-like' name is inherited nomenclature and TSPO2 does not bind the benzodiazepine ligands.",
+   "also_valid": [],
+   "source": "blind Opus adjudication, batch T3-140; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q70Z44",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "HTR3D is a 5-HT3 serotonin receptor subunit of the Cys-loop family, contributing to a serotonin-gated cation channel (functional only in heteromers with 5-HT3A).",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-141; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q7Z4N2",
+   "assigned_class": "Transporter",
+   "verdict": "KEEP_A",
+   "rationale": "TRPM1/melastatin-1 is a Ca2+-permeable TRP cation channel gated downstream of mGluR6 in ON-bipolar cells; the 'transient receptor potential' string is a Drosophila-mutant naming artifact, not a ligand-receptor function.",
+   "also_valid": [],
+   "source": "blind Opus adjudication, batch T3-142; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q86WK9",
+   "assigned_class": "Receptor",
+   "verdict": "KEEP_A",
+   "rationale": "PAQR7/mPRalpha is a 7TM PAQR-family membrane progestin receptor that binds progesterone at the cell surface and initiates G-protein-coupled signaling.",
+   "also_valid": [],
+   "source": "blind Opus adjudication, batch T3-143; conflict was Receptor/TranscriptionFactor",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q86WV6",
+   "assigned_class": "Receptor",
+   "verdict": "KEEP_A",
+   "rationale": "STING1/TMEM173 is the ER-resident direct sensor (intracellular pattern-recognition receptor) that binds cyclic dinucleotides 2'3'-cGAMP and bacterial c-di-GMP/c-di-AMP to trigger TBK1-IRF3 signaling.",
+   "also_valid": [],
+   "source": "blind Opus adjudication, batch T3-144; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q8IZY2",
+   "assigned_class": "Transporter",
+   "verdict": "KEEP_A",
+   "rationale": "ABCA7 is an ATP-binding-cassette phospholipid-translocating membrane transporter; its ATPase activity is the energizing step of transport, not a separate catalytic role.",
+   "also_valid": [],
+   "source": "blind Opus adjudication, batch T3-145; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q8N1C3",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "GABRG1 is a subunit of the GABA-A receptor, a GABA-gated chloride channel — genuinely both a neurotransmitter receptor and an anion conductance path.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-146; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q8NER1",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "TRPV1 is directly ligand-gated by vanilloids/endovanilloids and protons (the capsaicin receptor) and is itself the non-selective cation channel it gates.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-147; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q8TCU5",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "GRIN3A/GluN3A is a subunit of the ionotropic NMDA receptor, a glutamate/glycine-gated cation channel — receptor and conductance path in one molecule.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-148; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q8TEZ7",
+   "assigned_class": "Receptor",
+   "verdict": "KEEP_A",
+   "rationale": "PAQR8/mPRbeta is a PAQR-family membrane progestin receptor that binds progesterone at the plasma membrane and transduces rapid non-genomic steroid signaling.",
+   "also_valid": [],
+   "source": "blind Opus adjudication, batch T3-149; conflict was Receptor/TranscriptionFactor",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q8WUG5",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "SLC22A17/24p3R is the endocytic cell-surface receptor for lipocalin-2 (NGAL) delivering siderophore-bound iron; its SLC22 family membership supports a secondary organic-cation transport role that is less firmly demonstrated.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-150; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q8WUM9",
+   "assigned_class": "Transporter",
+   "verdict": "KEEP_A",
+   "rationale": "SLC20A1/PiT-1 is a sodium-dependent inorganic-phosphate symporter; the 'gibbon ape leukemia virus receptor' alias records a virus-hijacked entry-point role, not an endogenous receptor function.",
+   "also_valid": [],
+   "source": "blind Opus adjudication, batch T3-151; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q8WXA8",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "HTR3C is a subunit of the 5-HT3 receptor, the only ionotropic serotonin receptor — a serotonin-gated cation channel.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-152; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q92570",
+   "assigned_class": "TranscriptionFactor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "NR4A3/NOR-1 is a DNA-binding NBRE/NurRE transcription factor whose nuclear-receptor ligand-binding pocket is occluded by bulky side chains, so it acts constitutively and ligand-independently despite superfamily membership.",
+   "also_valid": [
+    "Receptor"
+   ],
+   "source": "blind Opus adjudication, batch T3-153; conflict was Receptor/TranscriptionFactor",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q92731",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "ESR2/ERbeta is a bona fide estradiol-binding nuclear hormone receptor that is, by the same molecule, a ligand-activated ERE-binding transcription factor.",
+   "also_valid": [
+    "TranscriptionFactor"
+   ],
+   "source": "blind Opus adjudication, batch T3-154; conflict was Receptor/TranscriptionFactor",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q92736",
+   "assigned_class": "Transporter",
+   "verdict": "DUAL_ROLE",
+   "rationale": "RYR2 is the cardiac sarcoplasmic-reticulum Ca2+-release channel; it is genuinely ligand-gated (Ca2+-induced Ca2+ release, ryanodine/caffeine binding), so the receptor role is real but its molecular identity is the conductance path.",
+   "also_valid": [
+    "Receptor"
+   ],
+   "source": "blind Opus adjudication, batch T3-155; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q92753",
+   "assigned_class": "TranscriptionFactor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "RORB/NR1F2 is a ROR-response-element-binding nuclear-receptor-superfamily transcription factor that is largely constitutively active with only weakly established lipid/retinoid ligands.",
+   "also_valid": [
+    "Receptor"
+   ],
+   "source": "blind Opus adjudication, batch T3-156; conflict was Receptor/TranscriptionFactor",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q93086",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "P2RX5 is an ATP-gated trimeric P2X ionotropic purinoceptor — extracellular-ATP receptor and cation channel in the same protein.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-158; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q96RI1",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "NR1H4/FXR is the bile-acid-activated nuclear receptor (CDCA and microbial secondary bile acids as ligands) that heterodimerizes with RXR to drive transcription.",
+   "also_valid": [
+    "TranscriptionFactor"
+   ],
+   "source": "blind Opus adjudication, batch T3-159; conflict was Receptor/TranscriptionFactor",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q99527",
+   "assigned_class": "Receptor",
+   "verdict": "KEEP_A",
+   "rationale": "GPER1/GPR30 is a seven-transmembrane G-protein-coupled receptor that binds estrogen and mediates rapid non-genomic estrogenic signaling.",
+   "also_valid": [],
+   "source": "blind Opus adjudication, batch T3-161; conflict was Receptor/TranscriptionFactor",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q99571",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "P2RX4 is an ATP-gated ionotropic purinoceptor — a ligand-gated non-selective cation channel.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-162; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q99572",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "P2RX7 is an ATP-gated ionotropic purinoceptor whose sustained activation opens a large-conductance pore; receptor and conductance path are the same molecule.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-163; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q99801",
+   "assigned_class": "TranscriptionFactor",
+   "verdict": "KEEP_A",
+   "rationale": "NKX3-1 is an NK-family homeodomain DNA-binding transcription factor (prostate-specific tumour suppressor).",
+   "also_valid": [],
+   "source": "blind Opus adjudication, batch T3-164; conflict was Receptor/TranscriptionFactor",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q99928",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "GABRG3 is a subunit of the GABA-A receptor, a GABA-gated chloride channel — both neurotransmitter receptor and anion conductance path.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-165; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q9BX79",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "STRA6 is the cell-surface receptor for holo-RBP4 that both signals (JAK2/STAT5) and itself conducts retinol across the membrane, so receptor and transporter are both literally true.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-167; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q9GZQ4",
+   "assigned_class": "Receptor",
+   "verdict": "KEEP_A",
+   "rationale": "NMUR2 is a class-A G-protein-coupled receptor for the neuropeptide neuromedin-U.",
+   "also_valid": [],
+   "source": "blind Opus adjudication, batch T3-168; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q9GZZ6",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "CHRNA10 is a subunit of the nicotinic acetylcholine receptor, a Cys-loop acetylcholine-gated cation channel.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-169; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q9H255",
+   "assigned_class": "Receptor",
+   "verdict": "KEEP_A",
+   "rationale": "OR51E2/PSGR is a class-A odorant G-protein-coupled receptor activated by short-chain fatty acids (propionate/acetate) outside olfactory tissue.",
+   "also_valid": [],
+   "source": "blind Opus adjudication, batch T3-170; conflict was Receptor/TranscriptionFactor",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q9HAB3",
+   "assigned_class": "Transporter",
+   "verdict": "KEEP_A",
+   "rationale": "SLC52A2/RFVT3 is a riboflavin (vitamin B2) membrane transporter; the 'PERV-A receptor' alias is a retrovirus-hijacked entry route, not an endogenous receptor role.",
+   "also_valid": [],
+   "source": "blind Opus adjudication, batch T3-171; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q9HBA0",
+   "assigned_class": "Transporter",
+   "verdict": "DUAL_ROLE",
+   "rationale": "TRPV4 is a Ca2+-permeable non-selective cation channel gated by osmotic/mechanical and thermal stimuli, with genuine direct lipid-ligand gating (5,6-EET, 4alpha-PDD) supporting a secondary chemoreceptor role.",
+   "also_valid": [
+    "Receptor"
+   ],
+   "source": "blind Opus adjudication, batch T3-172; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q9NUM3",
+   "assigned_class": "Transporter",
+   "verdict": "DUAL_ROLE",
+   "rationale": "SLC39A9/ZIP9 is a ZIP-family zinc importer whose separately documented role as a Gs-coupled membrane androgen receptor is a real dual function, not a naming artifact.",
+   "also_valid": [
+    "Receptor"
+   ],
+   "source": "blind Opus adjudication, batch T3-174; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q9NWF4",
+   "assigned_class": "Transporter",
+   "verdict": "KEEP_A",
+   "rationale": "SLC52A1/RFVT1 is a riboflavin membrane transporter; the 'PERV-A receptor 2' alias records virus-hijacked entry, not endogenous receptor function.",
+   "also_valid": [],
+   "source": "blind Opus adjudication, batch T3-175; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q9NZQ8",
+   "assigned_class": "Transporter",
+   "verdict": "KEEP_A",
+   "rationale": "TRPM5 is a Ca2+-activated monovalent-selective cation channel acting as the downstream effector of taste transduction; it binds no tastant itself, so the 'receptor potential' string does not make it a receptor.",
+   "also_valid": [],
+   "source": "blind Opus adjudication, batch T3-176; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q9P0L9",
+   "assigned_class": "Transporter",
+   "verdict": "KEEP_A",
+   "rationale": "PKD2L1/TRPP3 is a polycystin-family Ca2+-permeable non-selective cation channel; its proposed sour/alkali chemosensory role is exerted as a channel, not through a defined ligand-binding receptor site.",
+   "also_valid": [],
+   "source": "blind Opus adjudication, batch T3-177; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q9P1W3",
+   "assigned_class": "Transporter",
+   "verdict": "KEEP_A",
+   "rationale": "TMEM63C is a CSC1/OSCA-family mechanically/osmotically gated Ca2+-permeable cation channel — a conductance path, not a ligand receptor.",
+   "also_valid": [],
+   "source": "blind Opus adjudication, batch T3-178; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q9P2Y4",
+   "assigned_class": "TranscriptionFactor",
+   "verdict": "KEEP_A",
+   "rationale": "ZNF219 is a C2H2 zinc-finger sequence-specific DNA-binding transcriptional regulator.",
+   "also_valid": [],
+   "source": "blind Opus adjudication, batch T3-179; conflict was Receptor/TranscriptionFactor",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q9UBL9",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "P2RX2 is an ATP-gated ionotropic purinoceptor — ligand-binding receptor and cation channel in one protein.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-180; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q9UGM1",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "CHRNA9 is a subunit of the nicotinic acetylcholine receptor, a Cys-loop acetylcholine-gated cation channel.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-181; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q9UHC3",
+   "assigned_class": "Transporter",
+   "verdict": "DUAL_ROLE",
+   "rationale": "ASIC3 is a DEG/ENaC-family amiloride-sensitive Na+ channel gated by extracellular protons, i.e. a proton-ligand-gated channel that is the sensory receptor for tissue acidosis.",
+   "also_valid": [
+    "Receptor"
+   ],
+   "source": "blind Opus adjudication, batch T3-182; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q9ULK0",
+   "assigned_class": "Receptor",
+   "verdict": "KEEP_A",
+   "rationale": "GRID1/GluD1 is a delta-family ionotropic glutamate receptor subunit that signals as a Cbln1-neurexin trans-synaptic organizer; it is not gated by glutamate and conducts poorly, so the channel class is not asserted.",
+   "also_valid": [],
+   "source": "blind Opus adjudication, batch T3-183; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q9UN88",
+   "assigned_class": "Receptor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "GABRQ is the theta subunit of the GABA-A receptor, a GABA-gated chloride channel.",
+   "also_valid": [
+    "Transporter"
+   ],
+   "source": "blind Opus adjudication, batch T3-184; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q9Y2W7",
+   "assigned_class": "TranscriptionFactor",
+   "verdict": "KEEP_A",
+   "rationale": "KCNIP3/DREAM/calsenilin is an EF-hand Ca2+ sensor that binds DRE sites as a Ca2+-regulated transcriptional repressor; its KChIP3 role is an auxiliary Kv4 subunit, not itself a conductance path.",
+   "also_valid": [],
+   "source": "blind Opus adjudication, batch T3-185; conflict was TranscriptionFactor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q9Y466",
+   "assigned_class": "TranscriptionFactor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "NR2E1/TLX is an orphan nuclear-receptor-superfamily protein acting as a DNA-binding transcriptional repressor in neural stem cells with no established endogenous ligand.",
+   "also_valid": [
+    "Receptor"
+   ],
+   "source": "blind Opus adjudication, batch T3-186; conflict was Receptor/TranscriptionFactor",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q9Y5X4",
+   "assigned_class": "TranscriptionFactor",
+   "verdict": "DUAL_ROLE",
+   "rationale": "NR2E3/PNR is an orphan nuclear-receptor-superfamily DNA-binding transcription factor that represses cone genes in rod photoreceptors; no physiological ligand is established.",
+   "also_valid": [
+    "Receptor"
+   ],
+   "source": "blind Opus adjudication, batch T3-187; conflict was Receptor/TranscriptionFactor",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  },
+  {
+   "curie": "UniProtKB:Q9Y5Y0",
+   "assigned_class": "Transporter",
+   "verdict": "KEEP_A",
+   "rationale": "FLVCR1/SLC49A1 is an MFS-family membrane exporter of heme and of choline/ethanolamine; the 'feline leukemia virus subgroup C receptor' alias is virus-hijacked entry, not an endogenous receptor role.",
+   "also_valid": [],
+   "source": "blind Opus adjudication, batch T3-188; conflict was Receptor/Transporter",
+   "adjudicated_by": "blind-opus-grounding-judge",
+   "adjudicated_on": "2026-08-13"
+  }
+ ],
+ "adjudication_2026-08-13": {
+  "n_adjudicated": 188,
+  "applied": 182,
+  "held": 6,
+  "primary_class": {
+   "Receptor": 115,
+   "Transporter": 34,
+   "TranscriptionFactor": 28,
+   "Cytokine": 3,
+   "Enzyme": 2
+  },
+  "dual_role_rate": 0.7308,
+  "method": "4 independent blind Opus judges, 47 items each, no lane attribution shown, full 12-class menu + OTHER + UNSURE so the correct answer was always reachable (frame #24)",
+  "lexicon_23": {
+   "admissible_to_ingest": 9,
+   "would_be_wrong_as_Metabolite": 15
+  }
+ }
+}

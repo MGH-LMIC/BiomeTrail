@@ -1,0 +1,474 @@
+{
+ "doc": "SINGLE SOURCE OF TRUTH for the SanoMap Stage-A gate hierarchy. Hand-authored config (data/ per the Workspace Protocol). scripts/build_gate_map.py RENDERS this into the visual gate map; tests/test_gate_registry.py TRIPWIRES it — if a gate's file/symbol is renamed or removed the build fails until this registry (and the regenerated map) catch up. THAT is the 'auto-update when we change' contract: drift cannot pass silently. When gating changes: edit this file -> run scripts/build_gate_map.py -> the artifact refreshes.",
+ "updated": "2026-07-26",
+ "pool": {
+  "canonical": "an internal audit artifact",
+  "prior": "an internal audit artifact",
+  "chain": "raw 5,134,408 -> genus_expand -> spec 2,876,386 -> clause 2,274,571 -> class_gate C/M/O/Q 2,164,830 -> T10 metadata 2,161,354",
+  "raw_extract": 5134408,
+  "clean": 2274571,
+  "classgate_kept": 2164830,
+  "classgate_dropped": 109741,
+  "classgate_drop_rate": 0.0482,
+  "final_unspent": 2161354,
+  "t10_dropped": 3476,
+  "extraction_env_doc": "HISTORICAL record of the env the CURRENT pool was extracted under. It is NOT the go-forward config. SANOMAP_DOMAIN_GATE=1 below is now RETIRED (gate order 2, project decision 2026-07-26) and pinned OFF in src/hyperparams_config.py::RETIRED_FLAGS — the next extraction will NOT carry it.",
+  "extraction_env": [
+   "SANOMAP_DOMAIN_GATE=1 [HISTORICAL — RETIRED 2026-07-26, see gate order 2]",
+   "SANOMAP_SKIP_GROUNDING_VALIDATION=1",
+   "SANOMAP_SBD_MODE=abbrev",
+   "SANOMAP_NER_HARDENED=1",
+   "--attribution-prefilter",
+   "automaton v11"
+  ]
+ },
+ "status_legend": {
+  "ran": "applied to the canonical pool (free gate, wired into the extraction/spec/clause path that ran)",
+  "zero_cost_applied": "free gate UNBUNDLED from the paid path and now applied to the pool at $0",
+  "deferred_paid": "intentionally deferred — a paid gate; the pool is its INPUT (prof-gated Stage-B)",
+  "serve_time": "load-time gate; fires at the Neo4j graph build, needs a re-load (not a pair-pool op)",
+  "not_applied_zero_cost_gap": "a free gate that is built + recall-safe but NOT applied to the pool",
+  "recall_unsafe_disabled": "a free gate Measured recall-unsafe and deliberately kept OFF. A drop is IRRECOVERABLE, so the gate must not run until its FIRING PREDICATE is fixed — not merely until its data is refreshed.",
+  "retired": "RETIRED — the gate's FIRING PREDICATE was measured invalid, not merely mis-tuned. It is permanently off. Distinct from `recall_unsafe_disabled`, which means 'correct idea, unsafe today': a retired gate is not waiting on better data, because no data refresh can make its predicate correct.",
+  "candidate_evidence_only": "CANDIDATE — a real defect is EVIDENCED and recorded, but NO gate is implemented and none may be implemented without an project decision. It occupies an order so the defect cannot be forgotten, and it is inert by construction (no symbol, no wiring)."
+ },
+ "gates": [
+  {
+   "order": 1,
+   "id": "harvest_boolean",
+   "name": "Harvest boolean query",
+   "stage": "harvest",
+   "cost": "zero",
+   "default_state": "on",
+   "pool_status": "ran",
+   "file": "deliverables/week3to5/our_scope_and_checkpoint.md",
+   "symbol": null,
+   "section": "§1 / §D-1",
+   "note": "(microbiome anchor) AND (axis-1..8) NOT reviews AND english; deterministic, replayable, no code gate (query documented in §1)."
+  },
+  {
+   "order": 2,
+   "id": "domain_context_gate",
+   "name": "Domain-context gate (off-domain paper drop)",
+   "stage": "harvest",
+   "cost": "zero",
+   "default_state": "off",
+   "pool_status": "recall_unsafe_disabled",
+   "pool_status_choice": "`recall_unsafe_disabled`, NOT `retired`. The distinction is load-bearing and was made deliberately: `retired` means the FIRING PREDICATE is invalid and no data refresh can fix it (classgate_rule_p asks 'is this ChEBI id newer than my dump?'). This gate's predicate is SOUND in kind — 'is this paper off-domain?' is a real question — it is MIS-CALIBRATED on both arms, and a better lexicon could in principle fix it. So it is disabled-on-measurement with a stated re-enable condition, which is exactly what `recall_unsafe_disabled` means. Calling it `retired` would misrepresent the failure mode and quietly close a repair path the maintainer left open.",
+   "file": "src/domain_context_gate.py",
+   "symbol": "def paper_domain_verdict",
+   "section": "§1 / §D-2",
+   "note": "RETIRED 2026-07-26 — project decision: the deterministic paper-level domain gate is OFF. HISTORY (do not erase): it DID run on the v23 pool (SANOMAP_DOMAIN_GATE=1 at extraction; 32,633 off-domain papers skipped), so the existing 8,552,068-pair pool was built WITH it on — turning it off does NOT retro-add those papers; realizing them requires a re-extraction. ENFORCEMENT: the flag is PINNED, not merely defaulted — src/hyperparams_config.py::RETIRED_FLAGS['SANOMAP_DOMAIN_GATE'] returns False regardless of the environment and raises a RuntimeWarning if a shell exports it. A default alone was NOT enough: FLAG_DEFAULTS already said False while run_v23_pass.sh:47 and run_v17_chain.sh:64 both exported it to 1 — the same silent-shell-override class as the automaton v23-vs-v25 pin and --attribution-prefilter. Production callers must route through src/domain_context_gate.py::domain_gate_enabled. SCOPE: this retires the PAPER-level gate only. The SAME off_domain_reason lexicon is applied a second time at SENTENCE level via src/spine_relation.py run_* `domain_gate=` (default True; scripts/astar_emit.py passes domain_gate=True). That call site was NOT measured by this audit and is NOT covered by this ruling — it is an open, operator-gated question. The repair mechanism src/domain_relevance.py::production_metric_veto is SUPERSEDED-BY-THE-OFF-RULING (annotated in place, not deleted): it is a HALF-repair — it moved the drop arm to 11.7-12.5% and did nothing for the keep arm, and the 12.5%/11.7% figures below ARE the post-veto numbers.",
+   "ruling": {
+    "decision": "OFF",
+    "decided": "2026-07-26",
+    "decided_by": "operator",
+    "rationale": "The two error arms are not symmetric. A false KEEP survives into the pool and is then filtered downstream — specificity gate (100% drop-precision — Measured ONLY ON THE LANES IT APPLIES TO; the `chebi_generic_class` / granularity reasons are LANE-SCOPED and do not fire on the mechanistic lanes, so the figure is not a whole-pool drop-precision, 2026-07-27), clause gate (108/110), Stage-B RE — so it costs money and nothing else. A false DROP happens BEFORE sentence segmentation: the paper never enters the pool, is never sampled, and can only be found by re-running the corpus. It is permanent and invisible. A gate whose recoverable arm is 38.3% and whose unrecoverable arm is 11.7-12.5% is on the wrong side of that asymmetry at any price the recovered pairs actually cost. Supersedes the 2026-07-26 'RULING: REPAIR' recorded at:298, which was written against a FULL-POOL $261 cost frame; the A*-scoped increment is ~+$29-$50 (see recosting_20260726 below).",
+    "measurements": {
+     "false_drop": {
+      "loose_rubric": 0.125,
+      "strict_rubric": 0.117,
+      "bar": 0.1,
+      "verdict": "FAILS on both rubrics",
+      "n": 120,
+      "sampling": "uniform over the 32,633 gate drops",
+      "rubrics": 2,
+      "cohens_kappa": 0.77,
+      "blind": true
+     },
+     "false_keep": {
+      "point": 0.383,
+      "ci95": [
+       0.301,
+       0.473
+      ],
+      "n": 120,
+      "sampling": "uniform over the gate keeps",
+      "judges": 3,
+      "blind": true
+     },
+     "pairs_per_paper": {
+      "junk": 39.5,
+      "in_domain": 58.5,
+      "ratio": 0.68
+     },
+     "corpus_effect_of_off": {
+      "papers_returned": 32633,
+      "full_pool_pairs_returned": 1360000,
+      "full_pool_pct": 0.159,
+      "real_pairs_among_them": [
+       206000,
+       223000
+      ],
+      "full_pool_extra_stage_b_usd": 261,
+      "usd_per_real_pair_recovered": 0.0012
+     }
+    },
+    "do_not_re_enable_without": "ALL THREE, freshly measured and BLIND-AUDITED by an independent verifier (proposer != verifier; self-report does not count): (1) false-DROP point estimate <= 10% AND the upper 95% bound <= 15%, on n >= 120 uniformly sampled drops from the CURRENT corpus — the 2026-07-26 measurement was 12.5% loose / 11.7% strict and FAILED; (2) false-KEEP point estimate <= 20%, on n >= 120 uniformly sampled keeps — the 2026-07-26 measurement was 38.3% [30.1%, 47.3%]; (3) a stated arithmetic case that the gate's DOLLAR saving exceeds the value of the pairs it destroys, at the then-current A*-scoped cost per candidate — the 2026-07-26 case failed because the pairs it destroys cost only ~$0.0012-$0.0014 each to keep. Re-enabling is a DELETE of the RETIRED_FLAGS entry in src/hyperparams_config.py: that diff must carry these three numbers. Restoring the shell exports WITHOUT deleting the pin is not re-enabling — it is a no-op that raises a RuntimeWarning."
+   },
+   "recosting_20260726": {
+    "doc": "A*-SCOPED re-cost of turning the gate off. The $261 / $406-542 figures are FULL-POOL and do not apply: A* is FAMILY-FILTERED (scripts/astar_probe.py::_fam_ok) over 7 declared lanes with a MAX_PER_METABOLITE diversity cap, and touches only ~5.4% of the pool.",
+    "astar_scope_share_of_pool": {
+     "astar_candidates_current_pool": 461531,
+     "pool": 8552068,
+     "share": 0.05397,
+     "source": "an internal audit artifact raw_lane_totals_seen, summed over the 7 ACTIVE lanes (Suppresses excluded — retired 2026-07-26)",
+     "measured": true
+    },
+    "unit_costs": {
+     "stage_a_grounding_validation_usd_per_candidate": 0.000538,
+     "stage_a_basis": "Measured: $0.00026952/grounding-unit (probe smoke.json) x 1.996 units/candidate (2,275 distinct units / 1,140 candidates)",
+     "stage_b_usd_per_pair": 0.000192,
+     "stage_b_basis": "operator-supplied rate; probe cross-check sb_cost_per_call = $0.0001749",
+     "validation_yield_7_active_lanes": 0.758,
+     "validation_yield_basis": "Measured: 758 validated / 1,000 raw across the 7 active lanes (final_summary.json)",
+     "blended_usd_per_candidate": 0.000684
+    },
+    "baseline_astar_7_lanes": {
+     "candidates": 461531,
+     "stage_a_usd": 248,
+     "stage_b_usd": 67,
+     "total_usd": 316,
+     "probe_blended_crosscheck_usd": 341,
+     "servable_edges": 234689,
+     "servable_basis": "per-lane accept_rates_measured_20260721 x family-filtered lane sizes"
+    },
+    "increment_from_turning_the_gate_off": {
+     "pool_pairs_returned_band": [
+      519000,
+      1360000
+     ],
+     "astar_candidates_band": [
+      28000,
+      73390
+     ],
+     "total_usd_band": [
+      19,
+      50
+     ],
+     "servable_edges_band": [
+      14000,
+      37319
+     ],
+     "usd_per_new_servable_edge": [
+      0.00134,
+      0.00136
+     ],
+     "extrapolated": true,
+     "assumption": "The returning papers are assumed to have the SAME A*-lane/family composition as the current pool (5.397%). Unverified; the returning set is livestock/aquaculture-adjacent, so its SCFA/MicMet share is plausibly HIGHER and its Pathway share lower.",
+     "dominant_uncertainty": "Whether the measured 41.9 blended pairs/paper is per CORPUS paper or per OA-FULLTEXT paper. Only 91,647 of 241,436 v23 papers (38.0%) had OA full text, and pairs are extracted from full text WHEN PRESENT, ELSE title+abstract (run_stage_a_pairs.py:17/:319) — the earlier wording 'from full text only' was FALSE against the code and is corrected 2026-08-06; measured, 63% of distinct PMIDs in a 1.5M-row pool slice have no cached full text. The projection below is unaffected in direction. If the figure is per-OA-paper, the realized increment is ~32,633 x 0.380 x 41.9 = ~519k pairs (+6.1%), not 1.36M (+15.9%). The error can only make the increment SMALLER, so the $50 upper bound holds either way."
+    },
+    "new_astar_total_usd": [
+     335,
+     366
+    ],
+    "stale_estimate_superseded": [
+     406,
+     542
+    ],
+    "bar2_400_usd": "PASS at both ends of the band"
+   }
+  },
+  {
+   "order": 3,
+   "id": "sbd_clean_text",
+   "name": "SBD abbrev-aware + clean text (offset-exact)",
+   "stage": "sentence",
+   "cost": "zero",
+   "default_state": "on",
+   "pool_status": "ran",
+   "file": "src/text_ner_minerva.py",
+   "symbol": "def split_sentences",
+   "section": "§2 / §D-3",
+   "note": "SANOMAP_SBD_MODE=abbrev; protected-token veto; every unit a verbatim substring (length-preserving lowercasing for the match, offsets preserved for provenance)."
+  },
+  {
+   "order": 4,
+   "id": "citation_attribution_prefilter",
+   "name": "Citation-attribution prefilter (secondary-sentence zero-out)",
+   "stage": "sentence",
+   "cost": "zero",
+   "default_state": "opt-in",
+   "pool_status": "ran",
+   "file": "src/citation_attribution.py",
+   "symbol": "def attribution_prefilter_enabled",
+   "section": "§5.2 / §D-4",
+   "note": "--attribution-prefilter at extraction; adverb×verb prior-work grid marks a sentence secondary and zeroes its spans."
+  },
+  {
+   "order": 5,
+   "id": "ner_dict_surface_hygiene",
+   "name": "NER dict match + surface hygiene (is_usable_surface)",
+   "stage": "ner",
+   "cost": "zero",
+   "default_state": "on",
+   "pool_status": "ran",
+   "file": "src/dict_ner.py",
+   "symbol": "def is_usable_surface",
+   "section": "§3 / §D-5",
+   "note": "Aho-Corasick over the whole grounding vocab; build-time drop of sub-3-char / pure-number / SMILES / stopword surfaces. Plus AMBIGUOUS_ABBREV deny-set."
+  },
+  {
+   "order": 6,
+   "id": "ner_homograph_gate",
+   "name": "NER homograph context gate (unicode-boundary, ≤4-char common word)",
+   "stage": "ner",
+   "cost": "zero",
+   "default_state": "retired",
+   "pool_status": "retired",
+   "file": "src/dict_ner.py",
+   "symbol": "_HOMOGRAPH_MAX_LEN",
+   "section": "§3 / §D-6",
+   "note": "RETIRED 2026-07-26 (operator-directed, on measurement). REMOVED from the active stack: DictionaryMatcher.match no longer calls _homograph_gate_keep; tests/test_ner_homograph_context.py carries retirement LOCKS incl. an anti-regression spy asserting it is not called. SANOMAP_NER_HARDENED STILL GOVERNS TWO OTHER FIXES (offset-safe fold + Unicode boundary) and STAYS ON — do NOT turn the flag off to disable this gate, that would silently revert them.",
+   "recall_safety": "RETIRED on TWO independent measurements. (1) STRUCTURALLY NEAR-INERT: eligibility predicate (<=4 chars AND single token AND in a 248-word common-English frozenset) reaches 4 of the 1,051 confirmed-dirty surfaces in data/mirror_dirty_triples.json = 0.38%, and 1 of 33 dirty surfaces named across STATUS/NEXT_STEPS; fires on 434 of 800,002 pool endpoints (0.79% even eligible). (2) WRONG WHEN IT FIRES: 98/120 = 81.7% [73.8%, 87.6%] false drops, TWO independent blind raters at Cohen's kappa = 1.000 (100% agreement, all 120 items). It suppressed `iron` the metal, `his` histidine residues, `pro` proline, `camp` cyclic AMP; its only correct drops were `pro-inflammatory`, `de Man Rogosa Sharpe`, `men`/`women`. Agreed damage ~354 mentions = 0.044% of endpoints. A gate both inert AND inaccurate has no repair path: widening its reach multiplies an 81.7% error rate.",
+   "replaced_by": "TIER-0 mirror hygiene — src/mirror_hygiene.py + data/mirror_dirty_triples.json, (surface,CURIE)-keyed at BUILD time (registry order 21). Strictly better on this class: collision-safe (denies `ens`->rhinitis while the disease's full-name surface still grounds), evidence-backed per binding, and needs no sentence-level trigger lexicon. Context-only ambiguity neither can resolve is TIER-2, the LLM judge. [anti-accretion rule: a retired mechanism must name what bounds its failure mode]",
+   "evidence": "scratchpad gate_drops/ner_homograph_gate.json + gate_verdicts/ner_homograph_gate.json"
+  },
+  {
+   "order": 7,
+   "id": "grounding_exact_or_null",
+   "name": "Grounding = exact-match-or-null (offline mirror)",
+   "stage": "grounding",
+   "cost": "zero",
+   "default_state": "on",
+   "pool_status": "ran",
+   "file": "an internal audit artifact",
+   "symbol": null,
+   "section": "§3 / §D-7",
+   "note": "surface->CURIE via the offline SQLite mirror; a miss yields NO node, never an invented ID. v10 = v9 + 7 barrier-function GO Pathway surfaces (intestinal/gut barrier[ function]/intestinal epithelial barrier/epithelial barrier integrity -> GO:0030277; regulation of tight junction -> GO:2000810) attacking the v15 Pathway/GO ungrounded residual; grounding table CHANGED (+7) so the NER automaton was REBUILT to ner_automaton_v16 (carries the T6 conjugate-fold `canonical` table forward).\n\n RECALL-UNSAFE — NOT SIGNED OFF (measured 2026-07-14, n=100). The 2026-07-13 read (7/36 = 19.4%, Wilson [9.8%, 35.0%]) was a COIN, not a pass: 0.6pp under the bar on a CI 25pp wide. Topped the sample up to n=100 with a DISJOINT reservoir draw (scripts/sample_ungrounded_topup.py, seed 20260714, the original 36 excluded; the union of a 36-draw and a 64-draw from the remainder is a clean SRS of 100 from the 89,191). The full-pool pass re-derived the ungrounded population as EXACTLY 89,191, so the gate has not moved.\nRESULT: 17/100 = 17.0% false-drop, Wilson 95% CI [10.9%, 25.5%]. Sign-off rule was 'point < 20% AND upper < 25%'. Point 17.0% PASSES; upper 25.5% FAILS BY 0.5 pp. => NOT signed off. A drop is IRRECOVERABLE and 89,191 pairs ride on this gate.\nROOT CAUSE IS *NOT* THE GATE — IT IS VOCABULARY COVERAGE. The gate faithfully drops what the mirror cannot ground. Of the 17 false drops, the UNGROUNDED endpoint is: Pathway 11 (64.7%), Outcome 3 (17.6%), Microbe 2 (11.8%), Metabolite 1 (5.9%). The lost edges are dominated by REAL, SPECIFIC GO-BP pathways absent from the mirror's Pathway lane: 'nf-κb signaling' (x3), 'th17 cell differentiation' (x2), 'ampk signaling', 'm2 macrophage polarization', 'mucin production', 'intestinal permeability', 'endothelial dysfunction'; plus Outcomes 'insulin sensitivity' (x2) / 'leptin resistance', Microbe 'bacteroides vulgatus' (x2), Metabolite 'iald' (indole-3-aldehyde). This CONVERGES with the known Pathway-lane defect (the lane grounds over-broad GO umbrellas while the specific pathways the corpus actually names are ungrounded).\nPROPOSED, NOT APPLIED (operator-gated): REBUILD THE PATHWAY/GO GROUNDING LANE — add the specific GO-BP terms the corpus names (NF-kB signal transduction GO:0038061, T-helper 17 cell differentiation GO:0072539, and the AMPK / macrophage-polarization / mucus-secretion families), then RE-MEASURE at n=100. Expected effect, arithmetically: removing the 11 Pathway false drops takes the rate to 6/100 = 6.0%, Wilson [2.8%, 12.5%] — which clears BOTH bars with margin. DO NOT loosen the gate: a permissive ungrounded gate would emit nodes with NO ontology id, which breaks the grounding invariant that every node carries a CURIE. The fix belongs in the vocabulary, not the threshold.\nSECONDARY (out of scope, flagged): 3 NER class-mistypings surfaced in the same sample (LCA, DSS typed Receptor; CRS typed Outcome) — a distinct failure mode from vocabulary coverage. Also: subcode 'generic_head' sits at 16.7% [7.9%, 31.9%] (n=36, population only 3,017) — its upper CI is 31.9%, so it is the next gate that cannot be signed off on its current n.\n\n MIRROR v11 — the ungrounded gate's #1 recall leak, CLOSED ADDITIVELY. +2,981 surface rows onto CURIEs v10 ALREADY held; 0 removed (2,817,458 -> 2,820,439; additivity asserted in scripts/build_pathway_lane_curation.py). ROOT CAUSE: src/grounding_mirror_sources.py ingests OBO label + EXACT synonyms ONLY, so the colloquial surfaces the corpus writes ('NF-κB signaling', 'Th17 cell differentiation', 'mucin production') never entered the mirror — while scripts/build_ner_dictionary.py DOES match them, because the automaton unions data/spine_lexicon/, whose 41 Pathway entries every one carry \"grounding\": null. NER matched -> the pair entered the pool -> the mirror could not ground it -> this gate dropped it. That is why 64.7% of its false drops had a Pathway endpoint. Tranches: 91 synonym-closure (a lexicon entry's own CURIE propagated to its co-synonyms — zero new judgment), 29 curated GO (every CURIE verified non-obsolete + namespace=biological_process in go-basic.obo AND already a Pathway CURIE in v10 — NO NEW CURIEs MINTED), 2,861 legacy binomials (NCBI reclassified Bacteroides->Phocaeicola vulgatus etc. and the mirror ingests scientific-name only, so the name the LITERATURE writes was lost). AUTOMATON STAYS v17, PROVEN: 120/120 tranche-1/2 surfaces already exist in ner_automaton_v17, so no rebuild and no re-extraction; 0/2,861 tranche-3 surfaces exist in v17, so they are INERT for the current pool. Refused mappings recorded in the curation's excluded_traps (data/spine_lexicon/recall_fix_pathway_lane_20260714.json).\n\n POST-FIX RE-MEASURE (2026-07-14, mirror_v11, FRESH independent draw seed 20260715, n=100): **12/100 = 12.0% false-drop, Wilson 95% CI [7.0%, 19.8%]** (was 17/100 = 17.0%, CI [10.9%, 25.5%]). an internal audit artifact\n STILL RECALL-UNSAFE — REFUTED against the pre-registered bar (point <=10% AND upper CI <=15%): the point estimate 12.0% exceeds 10% and the upper bound 19.8% exceeds 15%. BOTH fail. The gate is NOT signed off and was NOT loosened to force a pass.\nWHAT THE FIX DID: mirror_v11's +2,981 additive surfaces cut ungrounded drops 89,191 -> 57,213 (-35.9%) and moved +23,311 pairs into SURVIVORS. The funnel conserves EXACTLY: -31,978 ungrounded = +8,635 specificity +32 classgate +23,311 survives (an internal audit artifact). Pathway fell from 64.7% of false drops to a residual described below.\n THE RESIDUAL IS 100% PREDICTED — ALL 12 remaining false drops are surfaces the curation DELIBERATELY REFUSED to ground (data/spine_lexicon/recall_fix_pathway_lane_20260714.json `excluded_traps`), because every available CURIE would have been a fabrication:\n 'insulin sensitivity' x4 (UV0004/0010/0035/0070) — HP:0000855 is insulin RESISTANCE, the exact INVERSE. Grounding it would invert the biology of every edge built on it.\n 'intestinal permeability' / 'gut permeability' x4 (UV0012/0024/0067/0098) — the semantic INVERSE of GO:0030277 (maintenance of gastrointestinal epithelium). the maintainer's own 2026-07-11 barrier precedent excluded it for the same reason.\n 'endothelial activation' (UV0061), 'hpa axis' (UV0080), 'ampk signaling' (UV0084) — no sound GO biological_process term exists (GO:0061762 is CAMKK-AMPK specifically, a different claim).\n=> The binding constraint is NO LONGER a mirror-coverage gap that more surfaces can close. It is a genuine ONTOLOGY gap: the spine has no vocabulary for (a) NORMAL physiological traits ('insulin sensitivity' is not a disease, so MONDO/DOID/HP do not name it) and (b) barrier DYSFUNCTION (the inverse of a GO maintenance term).\nPROPOSED, NOT IMPLEMENTED (project decision — it is a SCHEMA question, not a data one): (1) decide whether the Outcome lane admits physiological MEASURES as well as diseases/phenotypes; (2) decide whether a Pathway may be a DYSFUNCTION term (barrier failure) or only a process; (3) if either is admitted, source the terms and re-measure. Until then the ungrounded gate stays recall-unsafe by measurement, and 57,213 pairs ride on it.\n\n════════════════════════════════════════════════════════════════════════════════════════════\n DECISIVE TEST, 2026-07-14 — THE METRIC WAS MIS-SPECIFIED. THE GATE IS NOT BROKEN.\n an internal audit artifact\n\nTHE MIS-SPECIFICATION. The drop-judge schema is {relationship_real, both_endpoints_specific,\nshould_be_in_graph, failure_reason}. It asks whether the BIOLOGY is real. It NEVER asks whether a\nsound CURIE exists. But this gate does not decide biology — it decides GROUNDABILITY, and it\nSTRUCTURALLY CANNOT emit a node with no CURIE (the every-node-carries-an-ontology-id invariant).\nSo a pair whose biology is real but whose endpoint has no groundable CURIE was scored a \"false drop\"\nwhile the gate behaved exactly as designed. ⇒ 17.0% and 12.0% were VOCABULARY-COVERAGE metrics\nwearing a GATE-QUALITY costume. That is why \"fixing the gate\" failed TWICE: there was nothing to fix.\n\nRE-JUDGED the SAME n=100 sample with ONE added question — \"does a sound CURIE exist for this\nendpoint, under a namespace this class admits?\" — by 4 independent COLD judges (no hypothesis, no\nprior counts, forbidden from reading the existing verdicts), reporting TWO soundness bars so the\nresult does not depend on a bar the author chose.\n\n false drops (biology) 18/100 [11.7%, 26.7%] (fresh judges MORE liberal than the\n original 12 — and all 6 extra ones\n land in the VOCAB bucket, not the gate)\n A. GATE GENUINELY BROKEN 3/100 = 3.0% [1.0%, 8.5%] PASSES the bar\n B. VOCABULARY GAP (gate correct) 15/100 = 15.0% [9.3%, 23.3%]\n ── after the 2 fixes below 1/100 = 1.0% [0.2%, 5.4%] \n\nBUCKET A, all three:\n UV0061 'endothelial activation' → GO:0042118 — surface-alias gap. FIXED (mirror_v12).\n UV0084 'ampk signaling' → WikiPathways:WP1403 — surface-alias gap. FIXED (mirror_v12).\n UV0022 'pcs' → CHEBI:82914 — NOT build-time fixable. See below.\n\n WHY THE CURATION MISSED WP1403 — AND WHY AN INDEPENDENT JUDGE MISSED IT AGAIN.\nThe 2026-07-14 pathway curation evaluated GO:0061762 (CAMKK-AMPK, correctly rejected as\nhyper-specific) and concluded \"no sound term exists\" — WITHOUT querying the sibling ADMITTED\nnamespace. One of the 4 fresh judges made the IDENTICAL error, independently. Cause, mechanical:\n 'ampk' is NOT a substring of 'amp activated protein kinase signaling'.\nA substring search for the ACRONYM can never find the SPELLED-OUT name. The term was sitting in the\nsame database both curators were querying. ⇒ This is a CURATION-INSTRUMENT defect, not an ontology\ngap. (The author's correction of UV0084 was applied AGAINST his own pre-committed prediction.)\n\n UV0022 IS THE ARCHITECTURE, ON ONE ROW. 'pcs' means SIX things in this very sample:\n p-cresyl sulfate (CHEBI:82914) · phosphatidylcholines (CHEBI:64482 — also real!) · Platelet\n Concentrates · Paneth cells · Principal Components (a STATISTICS term) · a peer reviewer's INITIALS.\n (And the mirror already binds it, wrongly, to Outcome→MONDO:0004762 pelvic congestion syndrome.)\nA build-time binding would manufacture FALSE EDGES in 5 of the 6 contexts. ⇒ UV0022 CANNOT be fixed\nat build time. It REQUIRES per-mention, in-context judgment — the runtime model tier that EXISTS\n(src/grounding_validator.py, measured P 90.3% / R 98.5% / leak 2.0%, n=121) and is SWITCHED OFF\n(scripts/run_v17_chain.sh:63 exports SANOMAP_SKIP_GROUNDING_VALIDATION=1).\n\n THE BAR CHOICE IS THE ENTIRE DECISION — AND THE LENIENT BAR IS THE FABRICATION PATH.\n STRICT (the project's OWN standard, per excluded_traps): 3/100 [1.0%, 8.5%] → PASS\n LENIENT (accept the nearest thing): 15/100 [9.3%, 23.3%] → REFUTED\nThe lenient bar \"passes\" only by grounding:\n 'intestinal/gut permeability' (×5) → GO:0030277 'maintenance of GI epithelium' = THE SEMANTIC INVERSE\n 'insulin sensitivity' (×3) → HP:0000855 'Insulin RESISTANCE' = THE EXACT INVERSE\n 'secondary bile acids' (×2) → CHEBI:3098 (the parent class the specificity gate then drops)\n 'thrombosis' → WP4927 'COVID 19 thrombosis and anticoagulation'\n⇒ It would invert the biology of every signed edge built on those nodes. the maintainer's own\n2026-07-11 barrier curation ALREADY refused exactly these. THE STRICT BAR IS THE STANDARD.\n\n THE 15% VOCABULARY LOSS IS REAL. We ARE losing ~15 real edges per 100 drops. It is NOT the gate's\nfault and CANNOT be fixed by loosening the gate. Sound remedies: (a) admit a namespace that actually\nholds the concept, or (b) accept the loss. NOT (c) loosen the gate. NOT (d) ground to the inverse.\n\n SIGN-OFF NOT TAKEN BY THE AUTHOR. The metric definition was changed by the same party that then\nmeasured a pass. He does not get to grade his own exam. Evidence recorded; pool_status is\nOPERATOR-GATED.",
+   "recall_safety": "RE-Measured 2026-07-14 UNDER A CORRECTED METRIC. The 12.0% figure conflated 'the gate erred' with 'the vocabulary lacks a term'. Split: GATE GENUINELY BROKEN 3/100 = 3.0% Wilson [1.0%, 8.5%] (PASSES the point<=10% AND upper<=15% bar; 1/100 = 1.0% [0.2%, 5.4%] after the mirror_v12 fixes) vs VOCABULARY GAP 15/100 = 15.0% [9.3%, 23.3%] (the gate is CORRECT — it cannot emit an ungrounded node). SIGN-OFF OPERATOR-GATED: the author redefined the metric and must not also grade it.",
+   "evidence": "an internal audit artifact + an internal audit artifact + an internal audit artifact (2026-07-14 decisive test)"
+  },
+  {
+   "order": 8,
+   "id": "specificity_screen",
+   "name": "Specificity screen (is_dirty_synonym_surface + endpoint_specificity_reasons)",
+   "stage": "grounding",
+   "cost": "zero",
+   "default_state": "on",
+   "pool_status": "ran",
+   "file": "src/grounding_specificity.py",
+   "symbol": "def is_dirty_synonym_surface",
+   "section": "§3 / §A.1(iii) / §D-8",
+   "note": "finalize_spec_only ran it: null-CURIE gate + protein-role homographs + bare-EC + atpase/kinase + production_semantic_config (taxonomic-rank, classify, is_text_noise_surface)."
+  },
+  {
+   "order": 9,
+   "id": "genus_regrounding",
+   "name": "Genus-abbrev re-grounding (null-CURIE recovery)",
+   "stage": "grounding",
+   "cost": "zero",
+   "default_state": "on",
+   "pool_status": "ran",
+   "file": "scripts/apply_genus_expansion.py",
+   "symbol": "def main",
+   "section": "clean-chain step 1",
+   "note": "recovered 294,996 null genus-abbrev microbe CURIEs (98.5%, incl. e.coli) BEFORE the spec gate could null-drop them."
+  },
+  {
+   "order": 10,
+   "id": "clause_scope_filter",
+   "name": "Clause-scope cartesian filter (C-2a)",
+   "stage": "grounding",
+   "cost": "zero",
+   "default_state": "on",
+   "pool_status": "ran",
+   "file": "scripts/apply_clause_filter.py",
+   "symbol": "def pair_survives_clause",
+   "section": "§5.2 / clean-chain step 3",
+   "note": "dropped cross-clause co-mention cartesian pairs (2,876,386 -> 2,274,571); clause_spans + _clause_scoped_provenance."
+  },
+  {
+   "order": 11,
+   "id": "classgate_cmoq",
+   "name": "Class gate — rules C/M/O/Q ($0, unbundled)",
+   "stage": "grounding-validator",
+   "cost": "zero",
+   "default_state": "opt-in",
+   "pool_status": "zero_cost_applied",
+   "file": "scripts/run_stage_a_pairs.py",
+   "symbol": "def _class_gate_predicate",
+   "section": "§A.1(i) / §D-9",
+   "note": "UNBUNDLED 2026-07-08 from the paid validator (build_class_gate enable_rule_p=False): disease-word->ChEBI (C), modifier/organism->disease-code (M/O), macromolecule->metabolite (Q). Applied at $0: dropped 109,741 (4.82%) [C 62,790 / M-O 39,781 / Q 7,170]. Rule C hardened by recall-safe disease-set hygiene (subtract ChEBI name/synonym surfaces) after a blind audit caught azole->CHEBI:19203 wrongly dropped; 5,502 chemical-class pairs recovered. scripts/apply_class_gate.py."
+  },
+  {
+   "order": 12,
+   "id": "classgate_rule_p",
+   "name": "Class gate — rule P (empty-label CHEBI)",
+   "stage": "grounding-validator",
+   "cost": "zero",
+   "default_state": "retired",
+   "pool_status": "retired",
+   "file": "src/grounding_validator.py",
+   "symbol": "def build_class_gate",
+   "section": "§A.1(i-P)",
+   "note": "RETIRED 2026-07-14 (operator-directed; Jun: 'retire, not fix'). Never applied to any pool. The evidence is in an internal audit artifact (scripts/dryrun_classgate_rule_p.py, 3 arms, $0). THREE reasons, in the order they were established:\n\n(a) THE PREDICATE IS THE WRONG QUESTION. Rule P drops a ChEBI grounding whose CURIE `describe_curie` cannot name. The describer reads an internal audit artifact; the CURIEs come from the mirror. So rule P's firing set is EXACTLY {ChEBI CURIEs the mirror grounds to} MINUS {ChEBI CURIEs the.obo can name} = 399 CURIEs, 0.3% of the mirror's 155,148, with median ChEBI id 562,298 against the labeler's 132,344. It is asking 'IS THIS ChEBI ID NEWER THAN MY DUMP?' — not 'is this grounding usable'. Newer ChEBI ids skew toward recently-curated REAL compounds. No data refresh fixes that; rebuilding chebi_id2name.json from its ACTUAL source (chebi.obo, dated 2026-06-20 — OLDER than the 2026-07-04 labeler it produced) WAS EXECUTED and resolves 0 of the 47 fired CURIEs.\n\n(b) EVERY CURIE IT FIRES ON IS A REAL COMPOUND — 47/47 = 100% false-drop on distinct CURIEs. Urolithin A (CHEBI:1280327), urolithin B (CHEBI:1050862), enterodiol (CHEBI:544560), 9-HODE (CHEBI:68946), vescalagin (CHEBI:704619), di-O-caffeoylquinic acids (CHEBI:521395/390480), vildagliptin (CHEBI:334541), temsirolimus (CHEBI:775133), isocarboxazid (CHEBI:775119), lisdexamfetamine (CHEBI:775173). INCLUDING THE TWO THIS REGISTRY PREVIOUSLY CALLED 'unambiguously correct drops': CHEBI:350682 IS 3,5-diiodothyronine (a real thyroid-hormone metabolite), NOT 'septicemia'; and CHEBI:1049710 IS sulfalene/kelfizine (a real sulfonamide drug), NOT 'longum'. That claim was wrong and is retracted here.\n\n(c) THE REAL SEAM IS THE SURFACE->CURIE MAPPING, NOT THE CURIE. What is dirty about septicemia and longum is that the MIRROR MAPS THOSE SURFACES to those (perfectly real) compounds: 'septicemia'->3,5-diiodothyronine and 'longum' (the B. longum species epithet)->sulfalene. That is a build-time surface-hygiene defect, and it belongs to src/mirror_hygiene.py — which was VERIFIED on 2026-07-14 NOT to catch either one. It is registered as its own open item (order 21), evidence-only.\n\nWHY NOT 'FIX' IT: rebuilding the labeler from the mirror would name every mirror CURIE BY CONSTRUCTION (a CURIE is in the mirror because it has >=1 surface), so the firing set collapses to 0 and the gate never fires — retirement wearing a rebuild's clothes. A per-CURIE allow-list was also REJECTED: 47 exceptions to an invalid predicate hides the defect instead of removing it.\n\nCODE: enable_rule_p=False remains the ONLY value passed anywhere (src/stagea_gate_stack.py:build_predicates, scripts/run_stage_a_pairs.py, scripts/capture_stagea_drops.py, scripts/sample_drop_reaudit.py, src/dual_grounding.py). The `enable_rule_p` parameter in src/grounding_validator.py:build_class_gate is left IN PLACE (dead but importable) rather than deleted, so no importer breaks; it carries a 'retired 2026-07-14' comment pointing here.",
+   "evidence": "an internal audit artifact",
+   "false_drop_rate_distinct_curies": "47/47 = 100%"
+  },
+  {
+   "order": 13,
+   "id": "metadata_emptytext_drop",
+   "name": "Metadata empty-text/title-only + year-floor drop (T10)",
+   "stage": "grounding-validator",
+   "cost": "zero",
+   "default_state": "on",
+   "pool_status": "ran",
+   "file": "scripts/retro_clean_pairs.py",
+   "symbol": "def build_meta",
+   "section": "§1 (T10)",
+   "note": "APPLIED 2026-07-08 to the class-gated pool: dropped 3,476 (empty-text/title-only 3,104 + pre-1960 year-floor 856; dirty-synonym ~0 = subsumed by v11 build hygiene). Title-derived pairs carry no verifiable sentence span. -> pairs_v4_final_unspent.jsonl = 2,161,354, 100% both-grounded."
+  },
+  {
+   "order": 14,
+   "id": "grounding_validator_triage_llm",
+   "name": "Stage-A grounding validator — triage + LLM last-gate",
+   "stage": "grounding-validator",
+   "cost": "paid",
+   "default_state": "off",
+   "pool_status": "deferred_paid",
+   "file": "src/grounding_validator.py",
+   "symbol": "def needs_validation",
+   "section": "§A / §D-9",
+   "note": "needs_validation triage -> paid Gemini-2-vote last-gate (P0.903/R0.985 on blind_121). Pool ran --skip-validation; deferred to the prof-gated spend."
+  },
+  {
+   "order": 15,
+   "id": "stageb_re_pass1",
+   "name": "Stage-B RE pass-1 (classify accept/reject)",
+   "stage": "stage-b",
+   "cost": "paid",
+   "default_state": "off",
+   "pool_status": "deferred_paid",
+   "file": "src/spine_relation.py",
+   "symbol": "def classify_pair",
+   "section": "§4 / §D-10",
+   "note": "closed letter-menu accept/reject on the verbatim sentence; the precision gate. Pool is its INPUT. ~$300 prof-gated slice."
+  },
+  {
+   "order": 16,
+   "id": "stageb_cue_gates",
+   "name": "Stage-B cue gates (negation/hedge/name-drop)",
+   "stage": "stage-b",
+   "cost": "paid",
+   "default_state": "off",
+   "pool_status": "deferred_paid",
+   "file": "src/spine_relation.py",
+   "symbol": "def build_prompt",
+   "section": "§4 / §D-11",
+   "note": "deterministic recall-first negation/hedge/name-drop screens at the Stage-B runner."
+  },
+  {
+   "order": 17,
+   "id": "stageb_re_pass2",
+   "name": "Stage-B RE pass-2 (type + cite)",
+   "stage": "stage-b",
+   "cost": "paid",
+   "default_state": "off",
+   "pool_status": "deferred_paid",
+   "file": "src/spine_relation.py",
+   "symbol": "def classify_type_cite",
+   "section": "§4 / §D-12",
+   "note": "edge-type letter + 1-based citing-sentence index (citation stays literal)."
+  },
+  {
+   "order": 18,
+   "id": "assembly_entailment",
+   "name": "Assembly — mechanistic-entailment fact-check",
+   "stage": "assembly",
+   "cost": "paid",
+   "default_state": "off",
+   "pool_status": "deferred_paid",
+   "file": "src/spine_relation.py",
+   "symbol": "def verify_entailment",
+   "section": "§4 / §D-13",
+   "note": "the accept->reject faithfulness flip (the un-measured novelty, T11-d)."
+  },
+  {
+   "order": 19,
+   "id": "loadtime_strength_tripwire",
+   "name": "Load-time strength + C-6 modal tripwire",
+   "stage": "serve",
+   "cost": "zero",
+   "default_state": "on",
+   "pool_status": "serve_time",
+   "file": "src/study_quality.py",
+   "symbol": "modal_tripwire_enabled_by_default",
+   "section": "§5.5 / §D-14",
+   "note": "evidence-strength score + modal-fraction tripwire; fires at build_served_graph/neo4j_load_spine, needs a re-load. Currently hard-fails the degenerate v3-era 288-slice by design."
+  },
+  {
+   "order": 20,
+   "id": "loadtime_contradiction_merge",
+   "name": "Load-time contradiction surfacing + entity MERGE",
+   "stage": "serve",
+   "cost": "zero",
+   "default_state": "off",
+   "pool_status": "serve_time",
+   "file": "scripts/neo4j_load_spine.py",
+   "symbol": "def merge_statement",
+   "section": "§5.3 / §5.4 / §D-14",
+   "note": "net_support contradiction (T8) + conjugate-fold entity MERGE (T6, butyrate==butyric acid); node-identity, never a hot flip."
+  },
+  {
+   "order": 21,
+   "id": "mirror_dirty_surface_mapping",
+   "name": "Mirror hygiene — dirty SURFACE->CURIE mappings (disease word / species epithet -> a real compound)",
+   "stage": "grounding",
+   "cost": "zero",
+   "default_state": "not_implemented",
+   "pool_status": "zero_cost_applied",
+   "file": "src/mirror_hygiene.py",
+   "symbol": "def hygiene_block",
+   "section": "§A.1(i-P) successor",
+   "evidence": "an internal audit artifact + pipeline-state audit 2026-07-14 (sub-classes A/B/C; 'lca'/'dss'/'crs' verified against an internal audit artifact)",
+   "note": "A_GARBAGE DENIED in mirror_v13. The 2026-07-14 audit adjudicated the homograph leak into A_GARBAGE (deny) / B_WRONG_SENSE (remap) / C_CONTEXT (never deny). STEP 1 (operator-approved) denied A ONLY, and ONLY after an independent re-review guard: the original 50 A_GARBAGE were re-judged by a blind panel (judge 1 returned rescuing 23; judges 2-3 wedged) + Opus Tier-3, requiring judge1==A AND opus==A. Result: 22 CONFIRMED denied (206,415 pool pairs), 28 RECLASSIFIED OUT (kept in mirror; real entities bound to wrong CURIEs, e.g. cat/mpa/acylcarnitine/sodium-methoxide, -> B/C, separate approval). mirror_v13 = v12 - 22 rows (additivity asserted, v12 retained). H5 in src/mirror_hygiene.py re-blocks the 22 on any rebuild (triple-keyed: lca->lithocholic-acid survives). Leak 34.4% -> 29.4% [24.4%,34.3%]. B_WRONG_SENSE (needs new CURIEs) and C_CONTEXT (runtime validator) remain candidate_evidence_only. Evidence: an internal audit artifact{agarbage_reconciled,mirror_v13_build,leak_after_v13}.json."
+  },
+  {
+   "order": 22,
+   "id": "metabolite_outcome_context_gate",
+   "name": "Metabolite->Outcome sentence-context gate (induction-model / KEGG-pathway-name / excluded-actor / negation)",
+   "stage": "grounding",
+   "cost": "zero",
+   "default_state": "off",
+   "pool_status": "not_applied_zero_cost_gap",
+   "file": "src/faithfulness_cues.py",
+   "symbol": "def metabolite_outcome_context_reason",
+   "section": "Metabolite->Outcome lane faithfulness audit 2026-07-21",
+   "evidence": "scratchpad/{outcome_lane_audit,measure_gate}.py; served slice_scfa Metabolite->Outcome lane + an internal label set",
+   "note": "The served Metabolite->Outcome lane audit (108/296 distinct edges read) measured ~15% reject with grounding ~0 (100% CHEBI/MONDO). This gate rejects the DETERMINISTICALLY-detectable subset ONLY, SCOPED to Metabolite->Outcome, each cue recall-fenced (contract: 0 fires on TRUE edges): (1) INDUCTION-MODEL context-source ('<met>-induced <disease>' / '<met> enema') POSITIVE-SYSTEM scoped to the SCFA irritant set -- acetate/acetic acid share ONE CHEBI node with legit protective edges, so the fix is a SENTENCE gate, never node denial; the SCFA scope is load-bearing (the TRUE 'hydrocortisone enema -> CMV colitis' clinical edge must survive). RECALL FENCE: metabolite must be immediately before '-induced' AND the induced object a disease term, so 'DSS-induced colitis, acetate attenuated' (different inducer, protective actor) and 'acetate-induced hyperO-GlcNAcylation' (molecular mechanism) both KEEP. (2) KEGG-PATHWAY-NAME ('butanoate/propanoate metabolism' as a metabolite surface). (3) EXCLUDED-ACTOR ('...but not <met>...') + reused negation_reason. Measured: served lane 10/440 candidate drops -> 6 triples lost (ALL correct, net-clean-drops=0) + 1 triple provenance-cleaned (acetic acid->colitis keeps its clean biomarker sentence); 530-gold 0/305 TRUE dropped, 1 FALSE dropped. Lifts served-lane acceptable ~85% -> ~87% (the deterministic subset is SMALL; the recall fence correctly spares the protective-actor 'X-induced' sentences that a raw context-source count over-flagged). Residual ~13% (semantic polarity flips, alcohol/IV/TCA context-source, faithfulness) is the INHERENT floor -- reader-checkable via provenance, not gate-able cheaply. Built+tested (tests/test_faithfulness_cues.py) + measured; BITES AT THE NEXT A* EXTRACTION (not wired into the frozen served graph)."
+  }
+ ],
+ "astar_lanes": {
+  "doc": "A* probe lane declaration, mirrored here so a DROP decision cannot live only in prose. scripts/astar_probe.py::LANES is the runtime source; this block is the record the tripwire reads. ADDED 2026-07-26 after SUPPRESSES was found declared-in-code while:51 recorded it as DROPPED — the same doc-code drift class as the automaton v23-vs-v25 shell pin.",
+  "updated": "2026-07-26",
+  "active": [
+   "MetOut_broad",
+   "MetOut_scfa",
+   "RecOut",
+   "PathOut",
+   "MicMet",
+   "MetRec",
+   "RecPath"
+  ],
+  "retired": {
+   "Suppresses": {
+    "lane": "Metabolite->Microbe",
+    "retired": "2026-07-26",
+    "decided": "2026-07-21:51) — but NEVER APPLIED to scripts/astar_probe.py until now",
+    "measurement": "an internal audit artifact: raw 140 -> validated 135 -> servable 19 = 13.6% accept, the LOWEST of all 8 lanes (next lowest PathOut 47.1%). ~74% direction-reversed: SUPPRESSES is emitted as the reverse of Microbe->Metabolite, so the lane is structurally polluted by inverted pairs. Saves ~$64 of the A* spend.",
+    "do_not_re_add_without": "a fresh measurement showing accept >= 45% AND the direction-reversal fixed"
+   }
+  },
+  "accept_rates_measured_20260721": {
+   "MetOut_scfa": 0.617,
+   "MetOut_broad": 0.555,
+   "RecOut": 0.536,
+   "MicMet": 0.525,
+   "MetRec": 0.488,
+   "RecPath": 0.475,
+   "PathOut": 0.471,
+   "Suppresses": 0.136
+  }
+ }
+}

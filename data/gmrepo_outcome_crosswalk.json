@@ -1,0 +1,200 @@
+{
+ "doc": "GMrepo UMLS-CUI phenotype -> SanoMap Outcome CURIE crosswalk. Hand-authored, 29 rows, one per GMrepo phenotype. This is the join that unblocks any GMrepo<->SanoMap analysis at the DISEASE node; the MICROBE node already joins cleanly on tax_id <-> NCBITaxon:.",
+ "rule_shape": "POSITIVE SYSTEM — every one of the 29 GMrepo phenotypes appears below EXACTLY ONCE, either mapped or explicitly excluded with a reason. There is no default-map and no silent omission. A new GMrepo phenotype is a new conscious decision, not an inherited permission. (Rule-shape named deliberately per the project's governing rule: an unconscious choice constructs the opposite system.)",
+ "why_hand_authored": [
+  "29 phenotypes is ENUMERABLE, so it is enumerated (frame rule 3). A fuzzy name matcher would be",
+  "a one-line deterministic rule of exactly the kind this project has measured failing three times",
+  "(species-epithet 28.6% false-drop, sentence-merge, truncation trim) — and its failures here would",
+  "be silent mis-joins, which is the worst possible failure for a validation instrument.",
+  "",
+  "EXCLUSION IS NOT A GAP, IT IS THE GRANULARITY GATE. Seven GMrepo phenotypes are UMLS CATEGORY",
+  "UMBRELLAS ('Lung Diseases', 'Cardiovascular Diseases'). src/minerva_join.py already rules that a",
+  "term subsuming many narrower concepts must NOT be a direct edge endpoint, because asserting a",
+  "molecular mechanism against an entire disease category is the precision failure the whole SanoMap",
+  "thesis exists to prevent. The same rule is applied here rather than re-litigated."
+ ],
+ "degree_note": "`sanomap_degree` is the served in-degree of the Outcome node at crosswalk time. It is recorded so a later reader can tell whether a weak result came from a thin Outcome rather than from the biology. It is NOT a quality score.",
+ "healthy_control_cui": "C0018684",
+ "mapped": {
+  "C0028754": {
+   "gmrepo": "Obesity",
+   "outcome_id": "MONDO:0011122",
+   "outcome_name": "obesity",
+   "sanomap_degree": 998,
+   "gmrepo_cases": 496
+  },
+  "C0009404": {
+   "gmrepo": "Colorectal Neoplasms",
+   "outcome_id": "MONDO:0005575",
+   "outcome_name": "colorectal cancer",
+   "sanomap_degree": 367,
+   "gmrepo_cases": 114
+  },
+  "C0020538": {
+   "gmrepo": "Hypertension",
+   "outcome_id": "DOID:10763",
+   "outcome_name": "hypertension",
+   "sanomap_degree": 266,
+   "gmrepo_cases": 100
+  },
+  "C0021390": {
+   "gmrepo": "Inflammatory Bowel Diseases",
+   "outcome_id": "MONDO:0005265",
+   "outcome_name": "ibd",
+   "sanomap_degree": 940,
+   "gmrepo_cases": 28,
+   "note": "A substring search for 'inflammatory bowel' MISSES this node — it is named `ibd`. The first crosswalk draft matched MONDO:0009960 'inflammatory bowel disease 1', a Mendelian subtype with degree 2. Search names AND abbreviations."
+  },
+  "C0011849": {
+   "gmrepo": "Diabetes Mellitus",
+   "outcome_id": "MONDO:0005015",
+   "outcome_name": "diabetes",
+   "sanomap_degree": 492,
+   "gmrepo_cases": 20,
+   "note": "Mapped to `diabetes`, NOT `type 2 diabetes mellitus` (degree 582). GMrepo's label is unqualified, so taking the higher-degree T2D node would silently narrow the phenotype and inherit a specificity the cohort does not have."
+  },
+  "C0009806": {
+   "gmrepo": "Constipation",
+   "outcome_id": "MONDO:0002203",
+   "outcome_name": "constipation",
+   "sanomap_degree": 204,
+   "gmrepo_cases": 233
+  },
+  "C0524528": {
+   "gmrepo": "Autism Spectrum Disorder",
+   "outcome_id": "MONDO:0005258",
+   "outcome_name": "autism spectrum disorder",
+   "sanomap_degree": 48,
+   "gmrepo_cases": 81,
+   "note": "Exact-granularity match chosen over the higher-degree `autism` (MONDO:0005260, degree 155). Power was traded for correctness of the phenotype; if this lane comes out underpowered, that is the reason and it is a known cost, not a surprise."
+  },
+  "C0009062": {
+   "gmrepo": "Clostridium Infections",
+   "outcome_id": "MONDO:0000705",
+   "outcome_name": "cdi",
+   "sanomap_degree": 425,
+   "gmrepo_cases": 31
+  },
+  "C0002395": {
+   "gmrepo": "Alzheimer Disease",
+   "outcome_id": "MONDO:0004975",
+   "outcome_name": "alzheimer disease",
+   "sanomap_degree": 117,
+   "gmrepo_cases": 35
+  },
+  "C0022104": {
+   "gmrepo": "Irritable Bowel Syndrome",
+   "outcome_id": "MONDO:0005052",
+   "outcome_name": "irritable bowel syndrome",
+   "sanomap_degree": 108,
+   "gmrepo_cases": 67
+  },
+  "C1263846": {
+   "gmrepo": "Attention Deficit Disorder with Hyperactivity",
+   "outcome_id": "DOID:1094",
+   "outcome_name": "adhd",
+   "sanomap_degree": 103,
+   "gmrepo_cases": 106
+  },
+  "C0149931": {
+   "gmrepo": "Migraine Disorders",
+   "outcome_id": "MONDO:0005277",
+   "outcome_name": "migraine",
+   "sanomap_degree": 80,
+   "gmrepo_cases": 124
+  },
+  "C0007570": {
+   "gmrepo": "Celiac Disease",
+   "outcome_id": "MONDO:0005130",
+   "outcome_name": "celiac disease",
+   "sanomap_degree": 42,
+   "gmrepo_cases": 14
+  },
+  "C0338656": {
+   "gmrepo": "Cognitive Dysfunction",
+   "outcome_id": "DOID:0080832",
+   "outcome_name": "mild cognitive impairment",
+   "sanomap_degree": 43,
+   "gmrepo_cases": 32
+  },
+  "C0005586": {
+   "gmrepo": "Bipolar Disorder",
+   "outcome_id": "MONDO:0004985",
+   "outcome_name": "bipolar disorder",
+   "sanomap_degree": 28,
+   "gmrepo_cases": 248
+  }
+ },
+ "excluded": {
+  "C0018684": {
+   "gmrepo": "Health",
+   "reason": "CONTROL_ARM",
+   "detail": "This is the healthy reference group, not a case phenotype."
+  },
+  "C0004364": {
+   "gmrepo": "Autoimmune Diseases",
+   "reason": "UMBRELLA_CATEGORY",
+   "detail": "Subsumes many distinct diseases. src/minerva_join.py::is_too_broad forbids a category as a direct edge endpoint."
+  },
+  "C0024115": {
+   "gmrepo": "Lung Diseases",
+   "reason": "UMBRELLA_CATEGORY",
+   "detail": "Same rule."
+  },
+  "C0021831": {
+   "gmrepo": "Intestinal Diseases",
+   "reason": "UMBRELLA_CATEGORY",
+   "detail": "Same rule. Note this makes the intestinal signal flow through IBS/IBD/constipation instead, which are mapped."
+  },
+  "C0007222": {
+   "gmrepo": "Cardiovascular Diseases",
+   "reason": "UMBRELLA_CATEGORY",
+   "detail": "Same rule. `atherosclerotic cardiovascular disease` (MONDO:1060134) exists but is NARROWER than the GMrepo label; mapping to it would assert a specificity the cohort does not have."
+  },
+  "C0022658": {
+   "gmrepo": "Kidney Diseases",
+   "reason": "UMBRELLA_CATEGORY",
+   "detail": "Same rule."
+  },
+  "C0023895": {
+   "gmrepo": "Liver Diseases",
+   "reason": "UMBRELLA_CATEGORY",
+   "detail": "Same rule."
+  },
+  "C0040128": {
+   "gmrepo": "Thyroid Diseases",
+   "reason": "UMBRELLA_CATEGORY",
+   "detail": "Same rule; hypo- and hyperthyroidism have OPPOSING physiology, so a single mapping would merge opposite directions."
+  },
+  "C0011991": {
+   "gmrepo": "Diarrhea",
+   "reason": "NO_MATCHING_GRANULARITY",
+   "detail": "SanoMap carries only chronic / acute / secretory diarrhea. GMrepo's label is unqualified; picking one subtype would be a guess."
+  },
+  "C0014544": {
+   "gmrepo": "Epilepsy",
+   "reason": "NO_MATCHING_GRANULARITY",
+   "detail": "SanoMap carries only temporal-lobe and focal epilepsy (degree 6 and 2)."
+  },
+  "C0015674": {
+   "gmrepo": "Fatigue Syndrome, Chronic",
+   "reason": "NO_SANOMAP_OUTCOME",
+   "detail": "No CFS/ME Outcome node exists; `fatigue` (HP:0012378) is a symptom, not this disease."
+  },
+  "C1696708": {
+   "gmrepo": "Prehypertension",
+   "reason": "NO_SANOMAP_OUTCOME",
+   "detail": "No prehypertension node. NOT folded into hypertension — that would merge a pre-disease state with the disease."
+  },
+  "C0028756": {
+   "gmrepo": "Obesity, Morbid",
+   "reason": "UNDERPOWERED",
+   "detail": "n=2 cases. NOT merged into Obesity — a distinct phenotype with n=2 is missing data, not a subgroup."
+  },
+  "C0008313": {
+   "gmrepo": "Cholangitis, Sclerosing",
+   "reason": "UNDERPOWERED",
+   "detail": "n=5 cases."
+  }
+ }
+}

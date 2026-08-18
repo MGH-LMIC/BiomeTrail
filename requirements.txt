@@ -1,0 +1,95 @@
+# SanoMap Metabolome Hub — Python dependencies
+#
+# Pinning policy:
+#   - Hard-pin only where a known incompatibility exists (transformers).
+#   - Otherwise use lower bounds compatible with the project's smoke-tested
+#     conda base environment (Python 3.10, M2/MPS, 8 GB unified memory).
+#   - Optional groups marked with a section header so a minimal install can
+#     skip heavy GPU/UMLS deps.
+
+# --- Core (always required) -------------------------------------------------
+numpy>=1.24,<3
+pillow>=10.0
+requests>=2.31
+
+# --- NER + relation extraction ---------------------------------------------
+# transformers 5.0.0.dev pre-release ships ModernBERT support; we lower-bound
+# at 4.45 because that is the first stable release with ModernBERT model_type
+# registration, and upper-bound at <6 to avoid silent breakage on a future
+# major bump.
+transformers>=4.45,<6
+torch>=2.0,<3
+huggingface_hub>=0.24
+
+# --- Hybrid spine NER (open-vocab recall x grounding-gate precision) --------
+# GLiNER (zero-shot NER, all four spine classes) and scispaCy bc5cdr (chemical/
+# disease) propose candidate spans; src/hybrid_ner.py keeps only those that ground
+# via the Stage-8 adapters. gliner pulls datasets transitively; datasets>=3 is
+# required because <3 imports HfFolder (removed in modern huggingface_hub).
+gliner>=0.2
+datasets>=3
+
+# --- Sentence segmentation (overnight T1: abbreviation-aware SBD) -----------
+# pysbd is the preferred sentence-boundary backend for src/sentence_segmenter.py
+# (offset-safe char_span segmentation of scientific prose). The import is GUARDED
+# (try/except -> pure-python rule scanner fallback), so pysbd is OPTIONAL for
+# correctness but REQUIRED to reproduce the tuned segmentation the pipeline ships
+# behind SANOMAP_SBD_MODE. Declared so a clean install is deterministic.
+pysbd>=0.3,<0.4
+
+# --- Abbreviation-definition pre-pass (src/abbrev_resolver.py) --------------
+# Schwartz-Hearst (2003) abbreviation-definition resolver — the deterministic
+# cascade stage BEFORE the LLM grounding validator (the same stage PubTator runs
+# via Ab3P and scispaCy via AbbreviationDetector). Pure-Python, MIT, only depends
+# on `regex` (already present); deliberately NOT scispaCy's AbbreviationDetector
+# so abbreviation resolution stays decoupled from scispaCy's pinned spaCy matrix.
+abbreviations>=0.2,<0.3
+
+# --- Dict-first NER: mirror-vocabulary Aho-Corasick gazetteer) -----
+# pyahocorasick compiles the ~2.4M screened grounding-mirror surfaces (ChEBI/HMDB/NCBITaxon/
+# UniProt/GO/MONDO) into a trie for instant exact-match + grounding (~834 papers/s); GLiNER then
+# only fills the gaps ("new concepts"). Build once: scripts/build_ner_dictionary.py ->
+# artifacts/grounding/ner_automaton.pkl. See src/dict_ner.py.
+pyahocorasick>=2.0
+
+# --- Vision Track (figure analysis) ----------------------------------------
+opencv-python>=4.8
+
+# --- UMLS normalization (Task 1, optional but standard) --------------------
+# scispacy 0.6.x ships the en_core_sci_lg + UMLS linker integration the
+# project depends on. Pin to >=0.6 to ensure the linker registration API
+# matches the code path in src/text_ner_minerva.py:189.
+spacy>=3.7,<4
+scispacy>=0.6
+
+# --- Dense retrieval (Task 2) ----------------------------------------------
+# faiss-cpu is OPTIONAL: src/feature_retrieval.py falls back to a numpy
+# cosine search at current corpus scale (~30k sentences). Install for
+# production runs >100k sentences or when index latency matters.
+# Pinning here so production deploys are reproducible.
+faiss-cpu>=1.8,<2
+
+# --- Graph integration (Fork 1 — live Neo4j) -------------------------------
+# Used by scripts/neo4j_load.py and the read-only query layer. The export
+# builder has NO dependency on this — only
+# the live-load path does, so a CSV/Cypher-only workflow can skip it.
+# Pinned to the 5.x driver line (Bolt protocol stable; matches neo4j:5).
+neo4j>=5,<6
+
+# --- Testing ---------------------------------------------------------------
+pytest>=8.0
+# hypothesis drives the property-based "Verified Construction Contract"
+# (tests/test_formal_invariants.py — the executable counterpart of the Lean theorems in
+# formal/; see the project documentation).
+hypothesis>=6.0
+
+# --- Notes -----------------------------------------------------------------
+# Not in this file (managed via conda or runtime-only):
+#   - pdflatex / basictex (system package, used only for proposal compile)
+#   - en_core_sci_lg model (download via:
+#       pip install https://s3-us-west-2.amazonaws.com/ai2-s2-scispacy/releases/v0.5.4/en_core_sci_lg-0.5.4.tar.gz
+#     — version-pinned with the scispacy release used)
+#   - en_ner_bc5cdr_md model (hybrid NER chemical/disease proposer; download via:
+#       pip install https://s3-us-west-2.amazonaws.com/ai2-s2-scispacy/releases/v0.5.4/en_ner_bc5cdr_md-0.5.4.tar.gz)
+#   - GLiNER weights (urchade/gliner_medium-v2.1) auto-download from HuggingFace on
+#     first GlinerProposer.propose() — no manual step.

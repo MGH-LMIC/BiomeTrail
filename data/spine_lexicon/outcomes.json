@@ -1,0 +1,329 @@
+[
+ {
+  "canonical": "insulin resistance",
+  "synonyms": [
+   "insulin resistance",
+   "insulin resistant",
+   "insulin-resistant"
+  ],
+  "grounding": null,
+  "source_note": "metabolic phenotype; ligand-collision home for 'insulin'; MONDO/EFO/HP; stage-8 grounds"
+ },
+ {
+  "canonical": "insulin sensitivity",
+  "synonyms": [
+   "insulin sensitivity",
+   "insulin sensitive",
+   "insulin-sensitive"
+  ],
+  "grounding": null,
+  "source_note": "metabolic phenotype (inverse of insulin resistance); EFO/HP; stage-8 grounds"
+ },
+ {
+  "canonical": "insulin deficiency",
+  "synonyms": [
+   "insulin deficiency",
+   "insulin deficient"
+  ],
+  "grounding": null,
+  "source_note": "metabolic phenotype; ligand-collision home for 'insulin'; MONDO; stage-8 grounds"
+ },
+ {
+  "canonical": "leptin resistance",
+  "synonyms": [
+   "leptin resistance",
+   "leptin resistant",
+   "leptin-resistant"
+  ],
+  "grounding": null,
+  "source_note": "metabolic phenotype; ligand-collision home for 'leptin'; MONDO/EFO; stage-8 grounds"
+ },
+ {
+  "canonical": "leptin deficiency",
+  "synonyms": [
+   "leptin deficiency",
+   "leptin deficient",
+   "congenital leptin deficiency"
+  ],
+  "grounding": null,
+  "source_note": "monogenic obesity phenotype; ligand-collision home for 'leptin'; MONDO; stage-8 grounds"
+ },
+ {
+  "canonical": "type 2 diabetes",
+  "synonyms": [
+   "type 2 diabetes",
+   "type 2 diabetes mellitus",
+   "type II diabetes",
+   "T2D",
+   "T2DM"
+  ],
+  "grounding": null,
+  "source_note": "PoC metabolic-axis outcome; MONDO:0005148 / DOID:9352 (verify at stage-8)"
+ },
+ {
+  "canonical": "type 1 diabetes",
+  "synonyms": [
+   "type 1 diabetes",
+   "type 1 diabetes mellitus",
+   "type I diabetes",
+   "T1D",
+   "T1DM"
+  ],
+  "grounding": null,
+  "source_note": "autoimmune diabetes; MONDO/DOID; stage-8 grounds"
+ },
+ {
+  "canonical": "MASLD",
+  "synonyms": [
+   "MASLD",
+   "metabolic dysfunction-associated steatotic liver disease",
+   "NAFLD",
+   "nonalcoholic fatty liver disease",
+   "non-alcoholic fatty liver disease"
+  ],
+  "grounding": null,
+  "source_note": "PoC metabolic-axis outcome (NAFLD renamed MASLD 2023); MONDO/DOID; stage-8 grounds"
+ },
+ {
+  "canonical": "MASH",
+  "synonyms": [
+   "MASH",
+   "metabolic dysfunction-associated steatohepatitis",
+   "NASH",
+   "nonalcoholic steatohepatitis",
+   "non-alcoholic steatohepatitis"
+  ],
+  "grounding": null,
+  "source_note": "advanced MASLD (NASH renamed MASH); MONDO/DOID; stage-8 grounds"
+ },
+ {
+  "canonical": "obesity",
+  "synonyms": [
+   "obesity",
+   "obese"
+  ],
+  "grounding": null,
+  "source_note": "PoC metabolic-axis outcome; MONDO:0011122 / DOID:9970 (verify at stage-8)"
+ },
+ {
+  "canonical": "metabolic syndrome",
+  "synonyms": [
+   "metabolic syndrome"
+  ],
+  "grounding": null,
+  "source_note": "PoC metabolic-axis outcome; MONDO/DOID; 'MetS' abbrev omitted (ambiguity); stage-8 grounds"
+ },
+ {
+  "canonical": "glucose intolerance",
+  "synonyms": [
+   "glucose intolerance",
+   "impaired glucose tolerance",
+   "hyperglycemia",
+   "hyperglycaemia"
+  ],
+  "grounding": null,
+  "source_note": "dysglycemia phenotypes feeding the metabolic axis; MONDO/HP; stage-8 grounds"
+ },
+ {
+  "canonical": "neoplasms",
+  "synonyms": [
+   "neoplasms"
+  ],
+  "grounding": "MONDO:0005070",
+  "source_note": "MINERVA umbrella-join: plural of 'neoplasm'; CURIE = our mirror's singular grounding"
+ },
+ {
+  "canonical": "bacterial infections",
+  "synonyms": [
+   "bacterial infections"
+  ],
+  "grounding": "MONDO:0005113",
+  "source_note": "MINERVA umbrella-join: plural of 'bacterial infection'; mirror CURIE"
+ },
+ {
+  "canonical": "cardiovascular diseases",
+  "synonyms": [
+   "cardiovascular diseases"
+  ],
+  "grounding": "MONDO:0004995",
+  "source_note": "MINERVA umbrella-join: plural of 'cardiovascular disease'; mirror CURIE"
+ },
+ {
+  "canonical": "gastrointestinal diseases",
+  "synonyms": [
+   "gastrointestinal diseases"
+  ],
+  "grounding": "DOID:77",
+  "source_note": "MINERVA umbrella-join: plural of 'gastrointestinal disease'; mirror CURIE"
+ },
+ {
+  "canonical": "opportunistic infections",
+  "synonyms": [
+   "opportunistic infections"
+  ],
+  "grounding": "HP:0031690",
+  "source_note": "MINERVA umbrella-join: plural of 'opportunistic infection'; mirror CURIE"
+ },
+ {
+  "canonical": "infections, hospital",
+  "synonyms": [
+   "infections, hospital",
+   "hospital infections",
+   "nosocomial infections"
+  ],
+  "grounding": "MONDO:0043544",
+  "source_note": "MINERVA umbrella-join: hospital/nosocomial infection; mirror CURIE"
+ },
+ {
+  "canonical": "colorectal cancer",
+  "synonyms": [
+   "colorectal cancer",
+   "colorectal carcinoma",
+   "colorectal neoplasms"
+  ],
+  "grounding": "MONDO:0005575",
+  "source_note": "Tier-1 oncology endpoint; secondary-bile-acid / Fusobacterium / colibactin axes; mirror MONDO:0005575"
+ },
+ {
+  "canonical": "hepatocellular carcinoma",
+  "synonyms": [
+   "hepatocellular carcinoma",
+   "HCC",
+   "liver cancer"
+  ],
+  "grounding": "MONDO:0007256",
+  "source_note": "Tier-1 oncology endpoint; gut-liver axis (secondary bile acids, LPS); mirror MONDO:0007256"
+ },
+ {
+  "canonical": "gastric cancer",
+  "synonyms": [
+   "gastric cancer",
+   "gastric carcinoma",
+   "stomach cancer"
+  ],
+  "grounding": "MONDO:0001056",
+  "source_note": "Tier-1 oncology endpoint; nitrosamine / N-nitroso carcinogenesis; mirror MONDO:0001056"
+ },
+ {
+  "canonical": "breast cancer",
+  "synonyms": [
+   "breast cancer",
+   "breast carcinoma"
+  ],
+  "grounding": "MONDO:0007254",
+  "source_note": "Tier-1 oncology endpoint; estrobolome (beta-glucuronidase deconjugates estrogens); mirror MONDO:0007254"
+ },
+ {
+  "canonical": "chronic kidney disease",
+  "synonyms": [
+   "chronic kidney disease",
+   "chronic renal failure",
+   "chronic kidney failure"
+  ],
+  "grounding": "MONDO:0005300",
+  "source_note": "Tier-1 gut-kidney endpoint; uremic toxins (indoxyl sulfate->AhR, p-cresyl sulfate); mirror MONDO:0005300"
+ },
+ {
+  "canonical": "hepatic encephalopathy",
+  "synonyms": [
+   "hepatic encephalopathy"
+  ],
+  "grounding": "MONDO:0001711",
+  "source_note": "Tier-1 gut-liver endpoint; gut-derived ammonia; mirror MONDO:0001711"
+ },
+ {
+  "canonical": "Clostridioides difficile infection",
+  "synonyms": [
+   "Clostridioides difficile infection",
+   "Clostridium difficile infection",
+   "C. difficile infection",
+   "pseudomembranous colitis"
+  ],
+  "grounding": "MONDO:0000705",
+  "source_note": "Tier-1 colonization-resistance endpoint; secondary bile acids (DCA/LCA) suppress C. difficile germination; mirror MONDO:0000705"
+ },
+ {
+  "canonical": "pancreatic cancer",
+  "synonyms": [
+   "pancreatic cancer",
+   "pancreatic carcinoma",
+   "pancreatic ductal adenocarcinoma"
+  ],
+  "grounding": "MONDO:0009831",
+  "source_note": "finalize oncology endpoint; gut/oral microbiome (Fusobacterium) link; mirror MONDO:0009831"
+ },
+ {
+  "canonical": "endometrial cancer",
+  "synonyms": [
+   "endometrial cancer",
+   "endometrial carcinoma",
+   "uterine cancer"
+  ],
+  "grounding": "MONDO:0011962",
+  "source_note": "finalize oncology endpoint; estrobolome (beta-glucuronidase deconjugates estrogens); mirror MONDO:0011962"
+ },
+ {
+  "canonical": "cholangiocarcinoma",
+  "synonyms": [
+   "cholangiocarcinoma",
+   "bile duct cancer",
+   "biliary tract cancer"
+  ],
+  "grounding": "MONDO:0019087",
+  "source_note": "finalize oncology endpoint; bile-acid / biliary microbiome axis; mirror MONDO:0019087"
+ },
+ {
+  "canonical": "esophageal adenocarcinoma",
+  "synonyms": [
+   "esophageal adenocarcinoma",
+   "oesophageal adenocarcinoma"
+  ],
+  "grounding": "MONDO:0005028",
+  "source_note": "finalize oncology endpoint; microbiome-Barrett's axis; mirror MONDO:0005028"
+ },
+ {
+  "canonical": "diabetic nephropathy",
+  "synonyms": [
+   "diabetic nephropathy",
+   "diabetic kidney disease"
+  ],
+  "grounding": "MONDO:0005016",
+  "source_note": "finalize gut-kidney endpoint; phenyl-sulfate-driven albuminuria; mirror MONDO:0005016"
+ },
+ {
+  "canonical": "end-stage renal disease",
+  "synonyms": [
+   "end-stage renal disease",
+   "end stage renal disease",
+   "ESRD",
+   "end-stage kidney disease"
+  ],
+  "grounding": "MONDO:0004375",
+  "source_note": "finalize gut-kidney endpoint; uremic-toxin accumulation; mirror MONDO:0004375"
+ },
+ {
+  "canonical": "IgA nephropathy",
+  "synonyms": [
+   "IgA nephropathy",
+   "Berger disease"
+  ],
+  "grounding": "MONDO:0005342",
+  "source_note": "finalize gut-kidney endpoint; gut-mucosal (galactose-deficient IgA1) axis; mirror MONDO:0005342"
+ },
+ {
+  "canonical": "atherosclerosis",
+  "synonyms": [
+   "atherosclerosis"
+  ],
+  "grounding": "MONDO:0005311",
+  "source_note": "reclassed from the Pathway seed to the Outcome lane (2026-07-16, mirror_v19): a disease, not a pathway. Mirror MONDO:0005311. Process synonyms (atherogenesis, atherosclerotic plaque formation) intentionally dropped — ungrounded, not the disease."
+ },
+ {
+  "canonical": "thrombosis",
+  "synonyms": [
+   "thrombosis"
+  ],
+  "grounding": "MONDO:0000831",
+  "source_note": "reclassed from the Pathway seed to the Outcome lane (2026-07-16, mirror_v19): a disease, not a pathway. Mirror MONDO:0000831. Process synonym 'thrombus formation' intentionally dropped. (endothelial dysfunction has no clean Outcome id -> denied, not reclassed.)"
+ }
+]

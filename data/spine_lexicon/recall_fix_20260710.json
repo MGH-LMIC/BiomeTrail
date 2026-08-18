@@ -1,0 +1,282 @@
+{
+ "doc": "Negative-space-audit recall fixes. Applied to mirror_v7 by scripts/apply_recall_fix.py (reproducible). adds = verified-existing CURIEs (missing surface variants); removes = spurious disease->Metabolite homograph groundings (Outcome grounding stays). removes are populated by the wf_23d1b18b disease-typemap classification (Opus-adjudicated).",
+ "provenance": "2026-07-10; adds verified against mirror_v7 (CURIE already present); removes = Sonnet-classify + Opus-adjudicate of the 56 dual-grounded surfaces, keep genuine metabolites (e.g. fad->CHEBI:16238).",
+ "adds": [
+  {
+   "surface": "short-chain fatty acid",
+   "node_class": "Metabolite",
+   "curie": "CHEBI:26666",
+   "note": "SCFA singular; CHEBI:26666 already maps scfa/scfas/short-chain fatty acids"
+  },
+  {
+   "surface": "short chain fatty acids",
+   "node_class": "Metabolite",
+   "curie": "CHEBI:26666",
+   "note": "SCFA no-hyphen variant"
+  },
+  {
+   "surface": "lactobacilli",
+   "node_class": "Microbe",
+   "curie": "NCBITaxon:1578",
+   "note": "vernacular plural of Lactobacillus (NCBITaxon:1578 present)"
+  },
+  {
+   "surface": "bifidobacteria",
+   "node_class": "Microbe",
+   "curie": "NCBITaxon:1678",
+   "note": "vernacular plural of Bifidobacterium (NCBITaxon:1678 present)"
+  },
+  {
+   "surface": "obese",
+   "node_class": "Outcome",
+   "curie": "MONDO:0011122",
+   "note": "adjective form of obesity (MONDO:0011122 present)"
+  }
+ ],
+ "removes": [
+  {
+   "surface": "adrenomyeloneuropathy",
+   "curie": "CHEBI:17964",
+   "note": "disease homograph (Opus-adjudicated wf_23d1b18b); Outcome grounding retained"
+  },
+  {
+   "surface": "anaemia",
+   "curie": "CHEBI:17964",
+   "note": "disease homograph (Opus-adjudicated wf_23d1b18b); Outcome grounding retained"
+  },
+  {
+   "surface": "chaos",
+   "curie": "CHEBI:17759",
+   "note": "disease homograph (Opus-adjudicated wf_23d1b18b); Outcome grounding retained"
+  },
+  {
+   "surface": "d2hga1",
+   "curie": "CHEBI:16865",
+   "note": "disease homograph (Opus-adjudicated wf_23d1b18b); Outcome grounding retained"
+  },
+  {
+   "surface": "drepanocytosis",
+   "curie": "CHEBI:17588",
+   "note": "disease homograph (Opus-adjudicated wf_23d1b18b); Outcome grounding retained"
+  },
+  {
+   "surface": "gallstones",
+   "curie": "CHEBI:16113",
+   "note": "disease homograph (Opus-adjudicated wf_23d1b18b); Outcome grounding retained"
+  },
+  {
+   "surface": "hydroxykynureninuria",
+   "curie": "CHEBI:10072",
+   "note": "disease homograph (Opus-adjudicated wf_23d1b18b); Outcome grounding retained"
+  },
+  {
+   "surface": "hyperalaninemia",
+   "curie": "CHEBI:16958",
+   "note": "disease homograph (Opus-adjudicated wf_23d1b18b); Outcome grounding retained"
+  },
+  {
+   "surface": "hyperlysinuria",
+   "curie": "CHEBI:16855",
+   "note": "disease homograph (Opus-adjudicated wf_23d1b18b); Outcome grounding retained"
+  },
+  {
+   "surface": "hypoglycaemia",
+   "curie": "CHEBI:30772",
+   "note": "disease homograph (Opus-adjudicated wf_23d1b18b); Outcome grounding retained"
+  },
+  {
+   "surface": "mcadd",
+   "curie": "CHEBI:89192",
+   "note": "disease homograph (Opus-adjudicated wf_23d1b18b); Outcome grounding retained"
+  },
+  {
+   "surface": "mps iva",
+   "curie": "HMDB:HMDB0001165",
+   "note": "disease homograph (Opus-adjudicated wf_23d1b18b); Outcome grounding retained"
+  },
+  {
+   "surface": "nephropathy",
+   "curie": "CHEBI:50599",
+   "note": "disease homograph (Opus-adjudicated wf_23d1b18b); Outcome grounding retained"
+  },
+  {
+   "surface": "pentosuria",
+   "curie": "CHEBI:17140",
+   "note": "disease homograph (Opus-adjudicated wf_23d1b18b); Outcome grounding retained"
+  },
+  {
+   "surface": "phosphoethanolaminuria",
+   "curie": "CHEBI:17405",
+   "note": "disease homograph (Opus-adjudicated wf_23d1b18b); Outcome grounding retained"
+  },
+  {
+   "surface": "shingles",
+   "curie": "CHEBI:705435",
+   "note": "disease homograph (Opus-adjudicated wf_23d1b18b); Outcome grounding retained"
+  },
+  {
+   "surface": "thyrotoxicosis",
+   "curie": "CHEBI:18258",
+   "note": "disease homograph (Opus-adjudicated wf_23d1b18b); Outcome grounding retained"
+  },
+  {
+   "surface": "xanthinuria",
+   "curie": "CHEBI:17368",
+   "note": "disease homograph (Opus-adjudicated wf_23d1b18b); Outcome grounding retained"
+  },
+  {
+   "surface": "anorexia",
+   "curie": "CHEBI:17650",
+   "note": "disease homograph (Opus-adjudicated wf_23d1b18b); Outcome grounding retained"
+  },
+  {
+   "surface": "cholangioma",
+   "curie": "CHEBI:16020",
+   "note": "disease homograph (Opus-adjudicated wf_23d1b18b); Outcome grounding retained"
+  },
+  {
+   "surface": "depression",
+   "curie": "CHEBI:545959",
+   "note": "disease homograph (Opus-adjudicated wf_23d1b18b); Outcome grounding retained"
+  },
+  {
+   "surface": "dyslipidemia",
+   "curie": "CHEBI:16113",
+   "note": "disease homograph (Opus-adjudicated wf_23d1b18b); Outcome grounding retained"
+  },
+  {
+   "surface": "glycogenosis",
+   "curie": "CHEBI:17687",
+   "note": "disease homograph (Opus-adjudicated wf_23d1b18b); Outcome grounding retained"
+  },
+  {
+   "surface": "hypercalciuria",
+   "curie": "CHEBI:28940",
+   "note": "disease homograph (Opus-adjudicated wf_23d1b18b); Outcome grounding retained"
+  },
+  {
+   "surface": "hypocalciuria",
+   "curie": "CHEBI:17051",
+   "note": "disease homograph (Opus-adjudicated wf_23d1b18b); Outcome grounding retained"
+  },
+  {
+   "surface": "mopd 1",
+   "curie": "HMDB:HMDB0036133",
+   "note": "disease homograph (Opus-adjudicated wf_23d1b18b); Outcome grounding retained"
+  },
+  {
+   "surface": "mucoviscidosis",
+   "curie": "CHEBI:17687",
+   "note": "disease homograph (Opus-adjudicated wf_23d1b18b); Outcome grounding retained"
+  },
+  {
+   "surface": "nephrosis",
+   "curie": "CHEBI:18295",
+   "note": "disease homograph (Opus-adjudicated wf_23d1b18b); Outcome grounding retained"
+  },
+  {
+   "surface": "phaeochromocytoma",
+   "curie": "CHEBI:28918",
+   "note": "disease homograph (Opus-adjudicated wf_23d1b18b); Outcome grounding retained"
+  },
+  {
+   "surface": "sleepiness",
+   "curie": "CHEBI:17336",
+   "note": "disease homograph (Opus-adjudicated wf_23d1b18b); Outcome grounding retained"
+  },
+  {
+   "surface": "zoster",
+   "curie": "CHEBI:705435",
+   "note": "disease homograph (Opus-adjudicated wf_23d1b18b); Outcome grounding retained"
+  },
+  {
+   "surface": "albuminuria",
+   "curie": "CHEBI:18332",
+   "note": "disease homograph (Opus-adjudicated wf_23d1b18b); Outcome grounding retained"
+  },
+  {
+   "surface": "bilharzia",
+   "curie": "CHEBI:88947",
+   "note": "disease homograph (Opus-adjudicated wf_23d1b18b); Outcome grounding retained"
+  },
+  {
+   "surface": "cystinosis",
+   "curie": "CHEBI:16113",
+   "note": "disease homograph (Opus-adjudicated wf_23d1b18b); Outcome grounding retained"
+  },
+  {
+   "surface": "diarrhoea",
+   "curie": "CHEBI:18012",
+   "note": "disease homograph (Opus-adjudicated wf_23d1b18b); Outcome grounding retained"
+  },
+  {
+   "surface": "homg3",
+   "curie": "CHEBI:29108",
+   "note": "disease homograph (Opus-adjudicated wf_23d1b18b); Outcome grounding retained"
+  },
+  {
+   "surface": "hyperadrenocorticism",
+   "curie": "CHEBI:16422",
+   "note": "disease homograph (Opus-adjudicated wf_23d1b18b); Outcome grounding retained"
+  },
+  {
+   "surface": "hyperchloriduria",
+   "curie": "CHEBI:17996",
+   "note": "disease homograph (Opus-adjudicated wf_23d1b18b); Outcome grounding retained"
+  },
+  {
+   "surface": "hyperlipoproteinemia",
+   "curie": "CHEBI:16113",
+   "note": "disease homograph (Opus-adjudicated wf_23d1b18b); Outcome grounding retained"
+  },
+  {
+   "surface": "hypocortisolism",
+   "curie": "CHEBI:28918",
+   "note": "disease homograph (Opus-adjudicated wf_23d1b18b); Outcome grounding retained"
+  },
+  {
+   "surface": "leukaemia",
+   "curie": "CHEBI:15725",
+   "note": "disease homograph (Opus-adjudicated wf_23d1b18b); Outcome grounding retained"
+  },
+  {
+   "surface": "mopd1",
+   "curie": "HMDB:HMDB0036133",
+   "note": "disease homograph (Opus-adjudicated wf_23d1b18b); Outcome grounding retained"
+  },
+  {
+   "surface": "myelomeningocele",
+   "curie": "CHEBI:18101",
+   "note": "disease homograph (Opus-adjudicated wf_23d1b18b); Outcome grounding retained"
+  },
+  {
+   "surface": "niddm",
+   "curie": "CHEBI:50599",
+   "note": "disease homograph (Opus-adjudicated wf_23d1b18b); Outcome grounding retained"
+  },
+  {
+   "surface": "phosphene",
+   "curie": "CHEBI:30278",
+   "note": "disease homograph (Opus-adjudicated wf_23d1b18b); Outcome grounding retained"
+  },
+  {
+   "surface": "podagra",
+   "curie": "CHEBI:17775",
+   "note": "disease homograph (Opus-adjudicated wf_23d1b18b); Outcome grounding retained"
+  },
+  {
+   "surface": "somnolence",
+   "curie": "CHEBI:17336",
+   "note": "disease homograph (Opus-adjudicated wf_23d1b18b); Outcome grounding retained"
+  },
+  {
+   "surface": "vlcad",
+   "curie": "CHEBI:57589",
+   "note": "disease homograph (Opus-adjudicated wf_23d1b18b); Outcome grounding retained"
+  }
+ ],
+ "keep_note": "KEEP (genuine metabolites, untouched): hyperglycinemia, hydroxyprolinuria, hyperglycinuria, ketoadipicaciduria, phytosterolemia, valinemia, fad",
+ "uncertain_operator": [
+  "aica-ribosiduria"
+ ]
+}
