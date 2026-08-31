@@ -1,4 +1,4 @@
-"""Google sign-in and per-endpoint gating for the SanoMap app.
+"""Google sign-in and per-endpoint gating for the evidence-graph app.
 
 What sign-in actually protects — and what it cannot
 The graph topology cannot be protected while it is rendered client-side. ``/api/graph/full`` is
@@ -45,7 +45,7 @@ from fastapi import HTTPException, Request, Response
 
 from . import cf_access, envfile
 
-COOKIE = "sanomap_session"
+COOKIE = "evidence_graph_session"
 _CLIENT_ID_ENV = "GOOGLE_CLIENT_ID"
 
 # Google tokens live ~1 h; the cookie must not outlive the credential it carries.
@@ -220,7 +220,7 @@ def _is_https(request: Request) -> bool:
     Derived from the request rather than an environment flag, for two reasons. It is correct by
     construction — the connection already knows — so a deployment cannot be misconfigured into
     marking cookies Secure over plain http (where the browser would silently refuse to store them)
-    or failing to mark them Secure in production. And it avoids minting a `SANOMAP_*` flag: this
+    or failing to mark them Secure in production. And it avoids minting a `EVIDENCE_GRAPH_*` flag: this
     repo requires every such flag to be registered in `src/hyperparams_config.FLAG_DEFAULTS`
 , and an app-layer transport
     detail is not a pipeline hyperparameter.

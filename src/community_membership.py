@@ -54,14 +54,14 @@ _COLLECTIVE_RE = re.compile(r"(?:" + "|".join(COLLECTIVE_MARKERS) + r")", re.IGN
 # This is the count invariant, applied uniformly — categorically not a per-marker deny-list. Recall-safe
 # by construction: the guard downgrades ONLY when the count is KNOWN to be < 2; an unknown count (None)
 # never downgrades, so no real collective is lost for want of a count. DEFAULT-OFF (env
-# ``SANOMAP_COMMUNITY_COUNT_GUARD``) so the deployed recall-first measurement is reproducible byte-for-byte.
+# ``EVIDENCE_GRAPH_COMMUNITY_COUNT_GUARD``) so the deployed recall-first measurement is reproducible byte-for-byte.
 _MIN_MICROBES_FOR_COLLECTIVE = HP.Relation.MIN_MICROBES_FOR_COLLECTIVE  # was 2
 
 
 def _count_guard_enabled(flag: bool | None) -> bool:
-    """None -> env ``SANOMAP_COMMUNITY_COUNT_GUARD`` (default off/legacy). Any of on/1/true/count enables."""
+    """None -> env ``EVIDENCE_GRAPH_COMMUNITY_COUNT_GUARD`` (default off/legacy). Any of on/1/true/count enables."""
     if flag is None:
-        raw = os.environ.get("SANOMAP_COMMUNITY_COUNT_GUARD", "")
+        raw = os.environ.get("EVIDENCE_GRAPH_COMMUNITY_COUNT_GUARD", "")
         return raw.strip().lower() in {"1", "on", "true", "yes", "count", "guard"}
     return bool(flag)
 
@@ -74,7 +74,7 @@ def classify_membership(
     is the recall-safe null hypothesis: most multi-microbe sentences are co-occurrence/abundance lists,
     not joint-action claims, and the binary cartesian fan-out is correct for those.
 
-    ``count_guard`` (None -> env ``SANOMAP_COMMUNITY_COUNT_GUARD``, default off) additionally requires
+    ``count_guard`` (None -> env ``EVIDENCE_GRAPH_COMMUNITY_COUNT_GUARD``, default off) additionally requires
     ``n_microbes`` >= 2 before a marker match is allowed to be 'collective' — a group action needs a
     group. Recall-safe: a marker with an UNKNOWN count (``n_microbes`` None) is never downgraded."""
     if not sentence:

@@ -14,7 +14,7 @@ from src.hyperparams_config import HP
 POSITIVE = "positive"
 NEGATIVE = "negative"
 UNRELATED = "unrelated"
-# DEPRECATED / RETIRED: SanoMap does NOT use Gemini; the verifier is the AWS Bedrock
+# DEPRECATED / RETIRED: The evidence graph does NOT use Gemini; the verifier is the AWS Bedrock
 # gateway model `gpt-oss-120b` (BEDROCK_BASE_URL / BEDROCK_API_KEY). This constant and the
 # is_gemini_* helpers below are LOAD-BEARING and kept: they back the base-url/model-id consistency
 # assertion (a `gemini-*` id pointed at a non-Gemini URL must still raise) and the `gemini` family

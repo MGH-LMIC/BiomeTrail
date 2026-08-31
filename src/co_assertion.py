@@ -25,16 +25,16 @@ from src.hyperparams_config import FLAG_DEFAULTS, resolve_flag
 # DIFFERENT targets ("Roseburia produces butyrate and Bacteroides produces acetate" fabricates a
 # Roseburia<->Bacteroides clique on unrelated products). Including the dst in the key encodes
 # SHARED-TARGET co-action, not mere co-mention — the same shift the co-action showcase lane needs.
-# DEFAULT-OFF (env ``SANOMAP_CO_ASSERT_DST``); the deployed audit metadata is reproduced byte-for-byte.
+# DEFAULT-OFF (env ``EVIDENCE_GRAPH_CO_ASSERT_DST``); the deployed audit metadata is reproduced byte-for-byte.
 def _include_dst_enabled(flag: bool | None) -> bool:
-    """None -> the registry default for ``SANOMAP_CO_ASSERT_DST`` (now ON), env-overridable.
+    """None -> the registry default for ``EVIDENCE_GRAPH_CO_ASSERT_DST`` (now ON), env-overridable.
 
     Resolved through ``resolve_flag``/``FLAG_DEFAULTS`` rather than a bare ``os.environ`` read: the
     flag was already registered in FLAG_DEFAULTS, but this module read the env directly, so the
     registry entry was DECORATIVE and free to drift from actual behavior. Routing through the
     resolver makes the registry authoritative — which is what the flag-registry test polices."""
     if flag is None:
-        return resolve_flag("SANOMAP_CO_ASSERT_DST", bool(FLAG_DEFAULTS["SANOMAP_CO_ASSERT_DST"]))
+        return resolve_flag("EVIDENCE_GRAPH_CO_ASSERT_DST", bool(FLAG_DEFAULTS["EVIDENCE_GRAPH_CO_ASSERT_DST"]))
     return bool(flag)
 
 

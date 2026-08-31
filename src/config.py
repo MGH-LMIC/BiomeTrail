@@ -97,21 +97,26 @@ _G = "artifacts/grounding"
 # an internal label set): recall control 127/130 = 97.7% KEPT — IDENTICAL to v20/v26, zero
 # newly-broken correct bindings — while wrong bindings removed went 2/41 = 4.9% -> 10/41 = 24.4%
 # [13.8%, 39.3%]. an internal audit artifact
-# Reversible: export SANOMAP_MIRROR=.../mirror_v20.sqlite (v20 untouched on disk).
+# Reversible: export EVIDENCE_GRAPH_MIRROR=.../mirror_v20.sqlite (v20 untouched on disk).
 # Superseded same day by v22 = v21 + 10 inflammasome-family colloquial Complex surfaces
 # . v21 was DELETED 2026-08-06: it is a pure INTERMEDIATE,
 # reproducible on demand by `python scripts/migrate_mirror_v20_to_v21.py` from v20 (retained), and
 # nothing reads it as a production input — only the two migration scripts touch it. Keeping three
 # mirrors on disk while two docs disagreed about which was "the rollback" was itself the confusion.
 # The rollback is v20 (+ ner_automaton_v26); the regeneration path to v21 is one command.
-CANONICAL_MIRROR = os.environ.get("SANOMAP_MIRROR", f"{_G}/mirror_v22.sqlite")
+# PROMOTED 2026-08-18 (v22 -> v23). v23 was BUILT 2026-08-13 and left unpromoted for 5 days, so the
+# served graph and every Stage-A path kept running on the PRE-adjudication vocabulary. It carries
+# (a) the TIER-3 class adjudication — 188/188 UniProt class conflicts judged by 4 independent blind
+# Opus judges, 182 applied; UniProt-accession conflicts 188 -> 11 — and (b) nothing else: row count
+# 2,807,342 -> 2,807,100 (-242). v22 retained as the ONE rollback.
+CANONICAL_MIRROR = os.environ.get("EVIDENCE_GRAPH_MIRROR", f"{_G}/mirror_v23.sqlite")
 # v13 = v12 MINUS 22 confirmed-A_GARBAGE dirty (class,surface,curie) triples
 # (206,415 pool pairs): cohort->propyzamide, donor->hydrogen-donor, muscle->MUSK, now->a protein, ...
 # The original 50 A_GARBAGE were re-reviewed (blind judge + Opus); 28 were RECLASSIFIED to B/C (real
 # entities bound to wrong CURIEs) and KEPT — only 22 unanimous-garbage triples were denied. Triple-keyed
 # (lca->lithocholic-acid survives). Additivity asserted (build_mirror_v13.py); H5 in src/mirror_hygiene.py
 # re-blocks on rebuild (data/mirror_dirty_triples.json). Reversible: mirror_v12 retained; export
-# SANOMAP_MIRROR=.../mirror_v12.sqlite to roll back. NOTE: the SERVED pool (pairs_v17_final, v12-grounded)
+# EVIDENCE_GRAPH_MIRROR=.../mirror_v12.sqlite to roll back. NOTE: the SERVED pool (pairs_v17_final, v12-grounded)
 # is unchanged — realizing the deny in the served graph needs a re-extraction (operator-gated).
 # v17 = v16 vocabulary REBUILT with build-time mirror hygiene (src/mirror_hygiene.py):
 # 1,006 dirty rows blocked at the source (adjective 'oral'->ethanol / 'fecal'->feces; HP frequency
@@ -122,9 +127,9 @@ CANONICAL_MIRROR = os.environ.get("SANOMAP_MIRROR", f"{_G}/mirror_v22.sqlite")
 # ROLLBACK (changed 2026-07-13): ner_automaton_v3..v16 were DELETED in the artifact cleanup — only the
 # canonical pair (v17 + mirror_v10) is kept on disk. v16 is not a file any more; it is a REBUILD, and the
 # rebuild is exact because v16 IS v17 without the hygiene screen:
-#     SANOMAP_MIRROR_HYGIENE=0 python scripts/build_ner_dictionary.py \
+#     EVIDENCE_GRAPH_MIRROR_HYGIENE=0 python scripts/build_ner_dictionary.py \
 #         --db artifacts/grounding/mirror_v10.sqlite --out artifacts/grounding/ner_automaton_v16.pkl
-# then point at it with SANOMAP_AUTOMATON. (ner_automaton_v3 + mirror_v3 ARE retained: scripts/f8_measure.py
+# then point at it with EVIDENCE_GRAPH_AUTOMATON. (ner_automaton_v3 + mirror_v3 ARE retained: scripts/f8_measure.py
 # pins v3 as a FROZEN benchmark, and mirror_v3 cannot be rebuilt byte-identically — its upstream ontology
 # releases have moved on — so deleting the pair would have made that benchmark unreproducible forever.)
 # v18 = NER automaton REBUILT from mirror_v14. Realizes the
@@ -179,7 +184,7 @@ CANONICAL_MIRROR = os.environ.get("SANOMAP_MIRROR", f"{_G}/mirror_v22.sqlite")
 #
 # NOT fixed by this promotion and still measured open: UMBRELLA (5), GENE_NOT_PROTEIN (3),
 # bare SPAN_DEFECT (3), CIRCULAR (2). Those need the span-extension and gene-context guards.
-# v26 = the one rollback: export SANOMAP_AUTOMATON=.../ner_automaton_v26.pkl (and the mirror with it).
+# v26 = the one rollback: export EVIDENCE_GRAPH_AUTOMATON=.../ner_automaton_v26.pkl (and the mirror with it).
 # Superseded same day by v28 = mirror_v22 compiled. Complex 6,918 surfaces (v27: 6,908).
 # Re-validated on the same expert set: recall control UNCHANGED at 127/130 = 97.7% (zero
 # newly-broken correct bindings), wrong bindings removed 10/41 = 24.4% -> 11/41 = 26.8%
@@ -187,7 +192,19 @@ CANONICAL_MIRROR = os.environ.get("SANOMAP_MIRROR", f"{_G}/mirror_v22.sqlite")
 # measured 542 -> 0 endpoints on the 85-paper Stage-A slice.
 # Complex STILL mints 0 endpoints: Reactome's "The NLRP3 inflammasome" (article included) is
 # LONGER than the GO-derived "nlrp3 inflammasome", so leftmost-longest picks Pathway. That is an
-CANONICAL_AUTOMATON = os.environ.get("SANOMAP_AUTOMATON", f"{_G}/ner_automaton_v28.pkl")
+# PROMOTED 2026-08-18 (v28 -> v29), the automaton compiled from mirror_v23.
+# This is what realizes the 2026-08-10 ORGANISM-AS-OUTCOME DENY. v28 was built 2026-08-05 —
+# BEFORE that ruling — so `(Outcome, vibrio cholerae, DOID:1498)` and `(Outcome, legionella,
+# DOID:10457)` were denied in data/mirror_dirty_triples.json and still matched at NER time for 8
+# days. Verified by probe: v28 gives vibrio cholerae -> [Microbe, Outcome/DOID:1498]; v29 gives
+# [Microbe] only, with the NCBITaxon arm intact (the deny is (class,surface,curie)-keyed, so it is
+# collision-safe by construction). v28 retained as the ONE rollback.
+# v30 = v29 + the `candida glabrata` Outcome deny COMPILED. Key-diff v29->v30:
+# 2,439,611 -> 2,439,611 distinct surfaces, 0 lost / 0 gained, exactly ONE arm-set change
+# ('candida glabrata' loses Outcome/MONDO:0022636, keeps Microbe/NCBITaxon:5478). v29 = rollback.
+# The rebuild is NOT optional bookkeeping: tests/test_deny_realized_in_canonical_automaton.py fails
+# whenever a denied triple is still matchable here, which is the gate the 2026-08-10 ruling lacked.
+CANONICAL_AUTOMATON = os.environ.get("EVIDENCE_GRAPH_AUTOMATON", f"{_G}/ner_automaton_v30.pkl")
 
 # --- Canonical extraction inputs ---
 # READ `CORPUS_COUNTS` below before quoting any paper count, and before assuming this constant
@@ -213,12 +230,12 @@ CANONICAL_AUTOMATON = os.environ.get("SANOMAP_AUTOMATON", f"{_G}/ner_automaton_v
 #
 # The caches that matter are retained. `download_pmc_fulltext` skips on `--text-dir`, not on the
 # JSONL it emits, so the deleted index was never the thing that made a re-fetch cheap:
-#   artifacts/full_text/jats_xml        82,412 files
-#   artifacts/full_text/text_tablefree  93,350 files
+#   artifacts/full_text/jats_xml        90,656 files (live count, 2026-08-19)
+#   artifacts/full_text/text_tablefree  100,343 files (live count, 2026-08-19)
 # Regenerate a CURRENT (v23) corpus index when one is actually needed:
 #   python -m src.download_pmc_fulltext --papers <CORPUS_HARVEST_MANIFEST> \
 #          --output artifacts/papers_v23_union_fulltext.jsonl --text-dir <TEXT_DIR>
-TEXT_DIR = os.environ.get("SANOMAP_TEXT_DIR", "artifacts/full_text/text_tablefree")
+TEXT_DIR = os.environ.get("EVIDENCE_GRAPH_TEXT_DIR", "artifacts/full_text/text_tablefree")
 
 # The v23 PMID manifest is the ONLY surviving first-party record of the production harvest.
 CORPUS_HARVEST_MANIFEST = "artifacts/manifests/harvest_pubmed_20260717T030713Z.pmids.txt"
@@ -229,8 +246,9 @@ CORPUS_HARVEST_MANIFEST = "artifacts/manifests/harvest_pubmed_20260717T030713Z.p
 CORPUS_HARVEST_MANIFEST_JSON = "artifacts/manifests/harvest_pubmed_20260717T030713Z.json"
 CORPUS_FULLTEXT_MANIFEST_JSON = "artifacts/manifests/download_pmc_fulltext_20260717T101923Z.json"
 
-# PMID -> PMCID. Rebuilt 2026-08-06 by scripts/build_pmid_pmc_crosswalk.py from cached JATS headers
-# (82,412 pairs, 0 conflicts) AFTER the deleted v17 corpus index took the only on-disk mapping with
+# PMID -> PMCID. Rebuilt 2026-08-06 by scripts/build_pmid_pmc_crosswalk.py from the then-cached JATS
+# headers (82,412 pairs, 0 conflicts; a historical build count, not the current cache census) AFTER
+# the deleted v17 corpus index took the only on-disk mapping with
 # it — `paper_nodes.jsonl` carries pmid and no PMC id. Needed by anything that has a served row and
 # wants its source text, because both full-text caches are PMC-keyed while every edge is PMID-keyed.
 PMID_PMC_CROSSWALK = "artifacts/pmid_pmc_crosswalk.json"
@@ -312,19 +330,20 @@ CORPUS_COUNTS: dict[str, dict] = {
                  "`downloaded: 10953`, and the file-date histogram (jats_xml stops at 2026-07-07; "
                  "text_tablefree gained 4 on 07-16 + 10,949 on 07-17). CONSEQUENCE: any repair that "
                  "needs the source XML — e.g. the JATS-flatten space injection — structurally "
-                 "cannot reach these, capping such fixes at 82,412/93,350 = 88.3%. The PMID->PMC "
-                 "crosswalk is built from JATS and so misses them too.",
+                 "could not reach these at that time, capping the 2026-07-17 repair frame at "
+                 "82,412/93,350 = 88.3%. The live caches have since grown, so this historical "
+                 "ratio must not be used as the current repair ceiling.",
         "artifact": "artifacts/manifests/download_pmc_fulltext_20260717T101923Z.json",
         "as_of": "2026-07-17",
         "verifiable": False,
     },
     "jats_on_disk": {
-        "value": 82_412,
+        "value": 90_656,
         "frame": "JATS XML files currently cached on disk. LOWER than fulltext_oa_v23 because the "
                  "cache is a live directory, not a frozen record — do not read a gap between these "
                  "two as data loss without checking mtimes.",
         "artifact": "artifacts/full_text/jats_xml",
-        "as_of": "2026-08-06",
+        "as_of": "2026-08-19",
         "verifiable": True,        # directory entry count
     },
     "legacy_v17_index": {
@@ -340,14 +359,14 @@ CORPUS_COUNTS: dict[str, dict] = {
         "verifiable": False
     },
     "text_tablefree_on_disk": {
-        "value": 93_350,
+        "value": 100_343,
         "frame": "table-free TEXT files on disk (`artifacts/full_text/text_tablefree`). A THIRD "
                  "full-text-ish number, distinct from both fulltext_oa_v23 (91,647 papers) and "
-                 "jats_on_disk (82,412 XML files) — it is the post-parse text tier, and it is "
+                 "jats_on_disk (90,656 XML files) — it is the post-parse text tier, and it is "
                  "LARGER than the JATS count because it accumulated across parses. Any census "
                  "described as 'full-corpus' must say WHICH of these three it walked.",
         "artifact": "artifacts/full_text/text_tablefree",
-        "as_of": "2026-08-06",
+        "as_of": "2026-08-19",
         "verifiable": True,
     },
     "papers_contributing_to_pool_v27": {
@@ -455,7 +474,8 @@ _RETIRED_CONSTANTS: dict[str, str] = {
         "WHAT TO USE INSTEAD:\n"
         "  * corpus SIZE -> config.CORPUS_PAPERS (241,436) or config.CORPUS_COUNTS\n"
         "  * the PMID list -> config.CORPUS_HARVEST_MANIFEST\n"
-        "  * cached full text -> config.TEXT_DIR (93,350 files) / artifacts/full_text/jats_xml\n"
+        "  * cached full text -> config.TEXT_DIR (live count in CORPUS_COUNTS) / "
+        "artifacts/full_text/jats_xml\n"
         "  * a corpus INDEX -> regenerate one; there is no current index on disk:\n"
         "      python -m src.download_pmc_fulltext --papers <CORPUS_HARVEST_MANIFEST> \\\n"
         "             --output artifacts/papers_v23_union_fulltext.jsonl --text-dir <TEXT_DIR>\n"

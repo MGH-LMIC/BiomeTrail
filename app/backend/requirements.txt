@@ -1,4 +1,4 @@
-# SanoMap Spine Explorer — backend
+# Evidence-graph Spine Explorer — backend
 fastapi>=0.110
 uvicorn[standard]>=0.29
 neo4j>=5.14

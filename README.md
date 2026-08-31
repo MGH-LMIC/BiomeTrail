@@ -1,22 +1,23 @@
-# SanoMap
+# the evidence graph
 
 **A provenance-gated evidence graph over the microbe-host interface.**
 
-SanoMap assembles a knowledge graph across the human microbiome, mycobiome and metabolite-host
+The evidence graph assembles a knowledge graph across the human microbiome, mycobiome and metabolite-host
 signalling axis in which **every edge is built from a source sentence and carries that sentence
 verbatim, together with its PMID and a content hash**. The graph organises published biology; it
 does not generate it.
 
     Microbe -> Metabolite/Ligand -> Host Receptor -> Pathway -> Outcome/Disease
 
-**Live demo: https://sanomap.site**
+The maintained deployment sits behind an identity proxy and is not publicly reachable;
+the instructions below build the graph and serve it locally.
 
 ---
 
 ## Why sentence-level provenance
 
 Most biomedical knowledge graphs are assembled by harmonising databases, and the evidence behind an
-edge collapses to a source-database tag. SanoMap runs relation extraction over source sentences and
+edge collapses to a source-database tag. The evidence graph runs relation extraction over source sentences and
 keeps the sentence, so a multi-hop answer can be checked hop by hop against the text that stated it.
 
 Sentence-level provenance is **not** novel on its own, and this repository does not claim it is.
@@ -94,11 +95,11 @@ Instruments and sample sizes are recorded per lane in that file.
 
 | Lane | Precision | n | 95% CI |
 |---|---|---|---|
-| Microbe -> Metabolite | 96.1% | 80 | not computed |
-| Microbe -> Enzyme | 91.8% | 80 | not computed |
-| Metabolite -> Enzyme | 89.7% | 80 | not computed |
+| Microbe -> Metabolite | 96.1% | 77 | [89.2, 98.7] |
+| Microbe -> Enzyme | 91.8% | 73 | [83.2, 96.2] |
+| Metabolite -> Enzyme | 89.7% | 58 | [79.2, 95.2] |
 | Cytokine -> Outcome | 87.1% | 70 | [77.3, 93.1] |
-| Metabolite -> Outcome | 78.6% | 50 | [64.1, 88.3] |
+| Metabolite -> Outcome | 78.6% | 42 | [64.1, 88.3] |
 | Receptor <-> Cytokine | 67.7% | 65 | [55.6, 77.8] |
 | Pathway -> Outcome | 82.7% | 75 | [72.6, 89.6] |
 | Receptor -> Outcome | 72.0% | 75 | [61.0, 80.9] |
@@ -145,7 +146,7 @@ Requires Docker, Python 3.10+ and Node 20+.
 **1. Neo4j**
 
 ```bash
-docker run -d --name sanomap-neo4j \
+docker run -d --name evidence-graph-neo4j \
   -p 7474:7474 -p 7687:7687 \
   -e NEO4J_AUTH=neo4j/please-change-me \
   neo4j:5
@@ -173,7 +174,7 @@ uvicorn app.backend.main:app --port 8078
 ```bash
 cd app/frontend
 npm install
-SANOMAP_DEV_API=http://127.0.0.1:8078 npm run dev     # dev server on :5273
+EVIDENCE_GRAPH_DEV_API=http://127.0.0.1:8078 npm run dev     # dev server on :5273
 ```
 
 For a production bundle, `npm run build` writes `app/frontend/dist/`, which the backend mounts and
@@ -187,7 +188,7 @@ built graph and the grounding mirror are **not redistributed in this repository*
 for why and for how to rebuild them from primary sources. To explore the populated graph without
 building it, use the live demo.
 
-Optional environment variables: `SANOMAP_MIRROR` (path to a grounding mirror SQLite file),
+Optional environment variables: `EVIDENCE_GRAPH_MIRROR` (path to a grounding mirror SQLite file),
 `GEMINI_API_KEY` or a user-supplied key for the ask layer, `ALLOWED_ORIGINS`, `REQUIRE_HTTPS`.
 See `.env.example`.
 
@@ -222,12 +223,12 @@ non-commercial). Read them before redistributing any data artifact.
 ## Citation
 
 ```bibtex
-@software{sanomap2026,
-  title  = {SanoMap: a provenance-gated evidence graph over the microbe-host interface},
+@software{evidence_graph2026,
+  title  = {the evidence graph: a provenance-gated evidence graph over the microbe-host interface},
   author = {Lee, Junseong and Kulkarni, Niranjan and Skybova, Emma and Kim, Victoria and
             Choi, Jonathan and Kim, Young-Tak and Kim, Hyunji and Do, Synho},
   year   = {2026},
-  url    = {https://github.com/MGH-LMIC/Sanomap}
+  url    = {https://github.com/MGH-LMIC/the evidence graph}
 }
 ```
 

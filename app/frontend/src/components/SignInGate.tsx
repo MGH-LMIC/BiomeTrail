@@ -111,7 +111,7 @@ export function SignInGate(props: { clientId: string; onSignedIn: (me: AuthMe) =
             was dropped 2026-08-15: it named five classes while the graph serves eight, so it
             understated the object it was describing. */}
         <div className="ed-kicker">Provenance-gated biomedical knowledge graph</div>
-        <h1 className="ed-title" style={{ fontSize: 34, marginTop: "var(--s2)" }}>SanoMap</h1>
+        <h1 className="ed-title" style={{ fontSize: 34, marginTop: "var(--s2)" }}>BiomeTrail</h1>
         <p className="ed-lede" style={{ marginTop: "var(--s3)" }}>
           A cited knowledge graph of the microbe–host interface, linking gut microbes and their
           metabolites to the host proteins, pathways and clinical outcomes they act on. Every edge

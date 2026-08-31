@@ -84,7 +84,7 @@ _PRIOR_WORK_ATTRIB = re.compile(
 )
 
 # env flag controlling the EXTRACTION-time prefilter (default OFF -> legacy, no diversion)
-_PREFILTER_ENV = "SANOMAP_ATTRIBUTION_PREFILTER"
+_PREFILTER_ENV = "EVIDENCE_GRAPH_ATTRIBUTION_PREFILTER"
 _TRUEISH = frozenset({"1", "true", "on", "yes"})
 
 
@@ -227,7 +227,7 @@ def divert_attributed_spans(
     "previously found only in ... [31]" restatement is caught here, not just by the fixed cue list.
 
     ``diverted`` is a list of ``{"index", "sentence", "cues"}`` audit records. Default-OFF: with
-    ``enabled`` unset/False the spans pass through byte-for-byte (env ``SANOMAP_ATTRIBUTION_PREFILTER``
+    ``enabled`` unset/False the spans pass through byte-for-byte (env ``EVIDENCE_GRAPH_ATTRIBUTION_PREFILTER``
     overrides when ``enabled`` is ``None``)."""
     if not attribution_prefilter_enabled(enabled):
         return list(per_sentence_spans), []

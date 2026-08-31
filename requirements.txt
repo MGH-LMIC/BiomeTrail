@@ -1,4 +1,4 @@
-# SanoMap Metabolome Hub — Python dependencies
+# the evidence graph Metabolome Hub — Python dependencies
 #
 # Pinning policy:
 #   - Hard-pin only where a known incompatibility exists (transformers).
@@ -34,7 +34,7 @@ datasets>=3
 # (offset-safe char_span segmentation of scientific prose). The import is GUARDED
 # (try/except -> pure-python rule scanner fallback), so pysbd is OPTIONAL for
 # correctness but REQUIRED to reproduce the tuned segmentation the pipeline ships
-# behind SANOMAP_SBD_MODE. Declared so a clean install is deterministic.
+# behind EVIDENCE_GRAPH_SBD_MODE. Declared so a clean install is deterministic.
 pysbd>=0.3,<0.4
 
 # --- Abbreviation-definition pre-pass (src/abbrev_resolver.py) --------------

@@ -80,7 +80,7 @@ from collections import Counter
 from src.hyperparams_config import HP, FLAG_DEFAULTS, RETIRED_FLAGS, resolve_flag
 
 # env flag governing the mechanistic assay-tier term — PINNED OFF (RETIRED_FLAGS, 2026-07-26)
-_MECH_ASSAY_FLAG = "SANOMAP_MECH_ASSAY_DISCRIMINATOR"
+_MECH_ASSAY_FLAG = "EVIDENCE_GRAPH_MECH_ASSAY_DISCRIMINATOR"
 
 # AUDIT INSTRUMENT — sample-size regex. Not a scoring input (dropped 2026-07-13).
 # Measured BROKEN as a sample-size source: 0/369 hits on evidence sentences, 1/40 on abstracts, and
@@ -407,7 +407,7 @@ def score_edge(
     }
 
 
-# Evidence Strength Score (numeric) — SanoMap's answer to Chirumbolo critique #3
+# Evidence Strength Score (numeric) — the evidence graph's answer to Chirumbolo critique #3
 # A per-edge methodological reliability score in [0,1], from three prestige-FREE signals
 # (corroboration, mechanistic assay tier, sample size) plus a hedge discount (relation uncertainty,
 # critique #2). EXPLICITLY NOT journal impact factor. CORROBORATION LEADS because it is the
@@ -501,10 +501,10 @@ def _mech_discriminator(edge_type: str | None, sentence_support: int) -> float:
 
 def _verb_discriminator_enabled(flag: bool | None) -> bool:
     """Mechanistic verb-directness discriminator. Explicit ``flag`` wins; else env
-    ``SANOMAP_STRENGTH_VERB_DISCRIMINATOR`` (DEFAULT ON). Off -> legacy corroboration-only score."""
+    ``EVIDENCE_GRAPH_STRENGTH_VERB_DISCRIMINATOR`` (DEFAULT ON). Off -> legacy corroboration-only score."""
     if flag is not None:
         return flag
-    return os.environ.get("SANOMAP_STRENGTH_VERB_DISCRIMINATOR", "on").strip().lower() not in _STRENGTH_OFF
+    return os.environ.get("EVIDENCE_GRAPH_STRENGTH_VERB_DISCRIMINATOR", "on").strip().lower() not in _STRENGTH_OFF
 
 
 def evidence_strength_score(
@@ -559,7 +559,7 @@ def evidence_strength_score(
         unlabeled corpus scores byte-for-byte as it did before.
       * association + NO tier -> the design term floors at T1/5 = 0.2, the SAME value the retired MeSH
         term produced for an unranked paper.
-      * ``SANOMAP_MECH_ASSAY_DISCRIMINATOR=0`` -> the tier is ignored entirely (env-reversible).
+      * ``EVIDENCE_GRAPH_MECH_ASSAY_DISCRIMINATOR=0`` -> the tier is ignored entirely (env-reversible).
 """
     corr = min(1.0, math.log(pmid_support + 1) / math.log(_CORR_CAP + 1)) if pmid_support > 0 else 0.0
     if mechanistic:
@@ -617,7 +617,7 @@ def assert_strength_responsive(*, corr_counts, scores) -> dict:
 # degenerate distribution (e.g. 91.2% of edges on one value — the actual pre-Phase-1.1 served-graph
 # pathology) slips past it. This tripwire generalises to a MODAL FRACTION: fire when one value covers
 # more than ``max_modal_fraction`` of a corpus of >= ``min_n`` edges. It is wired into BOTH build paths
-# (build_served_graph + neo4j_load_spine) but DEFAULT-OFF (env SANOMAP_STRENGTH_MODAL_TRIPWIRE), so a
+# (build_served_graph + neo4j_load_spine) but DEFAULT-OFF (env EVIDENCE_GRAPH_STRENGTH_MODAL_TRIPWIRE), so a
 # RECALIBRATED (Task 4, 2026-07-02): the retired 0.90 ceiling sat ABOVE the observed default-path
 # modal fraction (0.585 — single-PMID mechanistic edges collapsing to one value), so the guard never
 # fired at its real operating point. 0.70 would ALSO miss 0.585; 0.50 sits between the healthy realized
@@ -631,16 +631,16 @@ _MODAL_TRIPWIRE_MIN_N = HP.EvidenceStrength.MODAL_TRIPWIRE_MIN_N    # 8: ... but
 def _modal_tripwire_enabled(flag: bool | None) -> bool:
     if flag is not None:
         return flag
-    return _env_flag("SANOMAP_STRENGTH_MODAL_TRIPWIRE")
+    return _env_flag("EVIDENCE_GRAPH_STRENGTH_MODAL_TRIPWIRE")
 
 
 def modal_tripwire_enabled_by_default() -> bool:
-    """    degeneracy tripwire is ON unless ``SANOMAP_STRENGTH_MODAL_TRIPWIRE`` is EXPLICITLY falsey
+    """    degeneracy tripwire is ON unless ``EVIDENCE_GRAPH_STRENGTH_MODAL_TRIPWIRE`` is EXPLICITLY falsey
     (0/false/off/no). A strength score frozen onto one modal value while its corroboration inputs
     vary must FAIL the build loud, not pass silently. Still env-reversible for a legitimately thin
     single-value load. (The function-level ``enabled`` default stays OFF so unit tests and audit-only
     callers are unaffected; only the served-graph build + Neo4j load opt into this default-ON.)"""
-    v = os.getenv("SANOMAP_STRENGTH_MODAL_TRIPWIRE", "1").strip().lower()
+    v = os.getenv("EVIDENCE_GRAPH_STRENGTH_MODAL_TRIPWIRE", "1").strip().lower()
     return v not in {"0", "false", "off", "no", ""}
 
 
@@ -662,7 +662,7 @@ def assert_strength_not_degenerate(
     honest thin data, not degeneracy, and the tripwire never fires. When ``input_signals`` is ``None``
     the modal fraction alone governs (a pure uniform-value detector).
 
-    DEFAULT-OFF: with ``enabled`` None it reads env ``SANOMAP_STRENGTH_MODAL_TRIPWIRE``, so wiring it"""
+    DEFAULT-OFF: with ``enabled`` None it reads env ``EVIDENCE_GRAPH_STRENGTH_MODAL_TRIPWIRE``, so wiring it"""
     audit = audit_strength_distribution(scores)
     if not _modal_tripwire_enabled(enabled):
         return audit

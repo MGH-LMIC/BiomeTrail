@@ -31,7 +31,7 @@ from src.hyperparams_config import HP
 from src.spine_ontology import NodeClass
 from src.text_norm import normalize_key
 
-_UA = "sanomap-metabolome-hub/0.1 (metabolite-receptor spine grounding)"
+_UA = "biometrail-hub/0.1 (metabolite-receptor spine grounding)"
 _WS = re.compile(r"\s+")
 
 

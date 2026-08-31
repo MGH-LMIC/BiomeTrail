@@ -1,7 +1,7 @@
 """Gemini native Batch API wrappers for the 94k relation-extraction run.
 
 DEPRECATED / RETIRED.
-SanoMap does NOT use Gemini. The Stage-B verifier is the AWS Bedrock gateway model
+The evidence graph does NOT use Gemini. The Stage-B verifier is the AWS Bedrock gateway model
 `gpt-oss-120b` (BEDROCK_BASE_URL / BEDROCK_API_KEY). No default run path resolves here any
 more: scripts/run_spine_batch.py's DEFAULT_MODEL and --api-key-env were repointed to Bedrock,
 and src/cost_meter.py's default price table no longer carries a Gemini entry.

@@ -1,6 +1,6 @@
 # Spine Ontology — Metabolite–Receptor Spine
 
-The schema contract for the SanoMap metabolite–receptor knowledge graph.
+The schema contract for the evidence graph metabolite–receptor knowledge graph.
 Executable form: `src/spine_ontology.py` (node/edge enums, edge grammar,
 provenance validation). Tests: `tests/test_spine_ontology.py`.
 
@@ -138,7 +138,7 @@ categories are a graded similarity *score* (BioNLP BB) and an out-of-scope *excl
 of which is a label admitting the edge at the general node.
 
 > ### EVIDENCE NOTE — status upgraded 2026-07-26 after the disconfirmer was retrieved
-> This was drafted as **SanoMap policy** because the BioNLP Bacteria Biotope 2019 annotation guidelines
+> This was drafted as **The evidence graph policy** because the BioNLP Bacteria Biotope 2019 annotation guidelines
 > were then retrieved** (Bossy, Nédellec, Jourde, Ba, Chaix, Deléger, INRA, 2019-05-29; linked from the
 > BB-2019 task site) and they **support rules 1, 3 and 4 as FIELD CONVENTION**:
 > - §2.3.2 *Partial coreference*: where a later mention uses a **higher and shorter taxon name** for an
@@ -151,7 +151,7 @@ of which is a label admitting the edge at the general node.
 >   *reference* holds the specific taxon.
 > ** RULE 2 is not field convention and must not be cited as such.** BB's rule is per-entity-occurrence
 > and makes **no subject/object distinction** — BB would score an object-position generalisation WRONG
-> too. So rule 2 is a *deliberate SanoMap leniency*, **more permissive than the field**, resting on a
+> too. So rule 2 is a *deliberate the evidence graph leniency*, **more permissive than the field**, resting on a
 > monotonicity argument constructed in-house from the GO true-path rule. No primary-source ChEBI/OBO
 > policy on chemical class-vs-member annotation was found. If rule 2 is ever challenged, the fallback
 > is "broader is always wrong", which would reclassify a further tranche of gold beyond the 72 conceded.
@@ -305,8 +305,10 @@ be wrong/context-dependent — not textbook-invariant "provenance theater"). Ful
 The gate is a **TRUST layer over the whole interface map**, not a difficulty filter: it verifies EVERY edge's
 PMID+verbatim provenance (obvious edges pass easily but are still verified + present = comprehensive; hard edges
 get discriminating work). `corroboration_tier`/`evidence_level` already tier canonical-scaffold vs hard-won-jewel
-for app surfacing. So SanoMap harmonizes obvious + differentiated by **comprehensive-at-the-interface +
+for app surfacing. So the evidence graph harmonizes obvious + differentiated by **comprehensive-at-the-interface +
 provenance-gated-everywhere**, not by excluding the obvious.
+
+**SUPERSEDED 2026-08-20 — re-measured: 12 declared node classes but **8 SERVED**; **45** admissible triples, **30** produced (960,321 rows, 9 bake dirs, 0 violations at emit), **30** served. The 46/19/11 below was the 2026-07-26 census and every number in it has moved. an internal audit artifact · `the project documentation` §7.**
 
 **46-Triple grammar census (2026-07-26, $0).** Of the 46 admissible triples, **19 have ever been
 produced · 11 appear in the served graph · 8 have NO pair-generation path**; 34 of 46 *could* be written by

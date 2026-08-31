@@ -73,7 +73,7 @@ def _flag(explicit: Optional[bool], env_name: str, *, default: bool = False) -> 
     """Resolve a behavior flag: an explicit bool wins; else read ``env_name`` ({1,true,yes,on} -> True,
     {0,false,no,off} -> False); unset -> ``default``. ``default`` is False for the legacy default-OFF
     knobs; a knob whose deployment decision is default-ON (T6 canonicalize, gated on its real-OBO test)
-    passes ``default=True`` and stays env-overridable to off (``SANOMAP_GROUNDING_CANONICALIZE=0``)."""
+    passes ``default=True`` and stays env-overridable to off (``EVIDENCE_GRAPH_GROUNDING_CANONICALIZE=0``)."""
     if explicit is not None:
         return bool(explicit)
     v = os.getenv(env_name, "").strip().lower()
@@ -198,13 +198,13 @@ def load_rows(conn: sqlite3.Connection, rows: Iterable, *, detect_homonyms=None)
     (``insert or ignore``) — so feed sources in namespace-priority order. Returns the
     number of rows actually inserted.
 
-    ``detect_homonyms`` (None -> env SANOMAP_GROUNDING_DETECT_HOMONYMS, default OFF): when
+    ``detect_homonyms`` (None -> env EVIDENCE_GRAPH_GROUNDING_DETECT_HOMONYMS, default OFF): when
     enabled, a collision on a *different* CURIE for the same (class, surface) is RECORDED in
     the ``homonym`` table (both the stored and the incoming CURIE) — the grounding table is
     untouched (still first-seen), so the load is byte-for-byte reproducible; only the extra
     homonym rows are added. The collision SELECT runs only on the minority ``rowcount==0``
     path, so the common (insert) path is unchanged. Default-OFF -> legacy behavior exactly."""
-    detect = _flag(detect_homonyms, "SANOMAP_GROUNDING_DETECT_HOMONYMS")
+    detect = _flag(detect_homonyms, "EVIDENCE_GRAPH_GROUNDING_DETECT_HOMONYMS")
     inserted = 0
     cur = conn.cursor()
     for node_class, surface, curie in rows:
@@ -347,15 +347,15 @@ class SqliteGroundingAdapter:
 
         Knobs (each None -> its env var):
 
-          ``hold_homonyms`` (env SANOMAP_GROUNDING_HOLD_HOMONYMS, default-OFF): a KNOWN homonym
+          ``hold_homonyms`` (env EVIDENCE_GRAPH_GROUNDING_HOLD_HOMONYMS, default-OFF): a KNOWN homonym
             (recorded grounding to >1 CURIE) returns None — HELD for context disambiguation instead
             of an arbitrary first-seen id. Checked before any lookup.
 
-          ``canonicalize`` (env SANOMAP_GROUNDING_CANONICALIZE, default-ON): fold the resolved CURIE
+          ``canonicalize`` (env EVIDENCE_GRAPH_GROUNDING_CANONICALIZE, default-ON): fold the resolved CURIE
             through the ``canonical`` map (conjugate acid -> base). A no-op on a mirror WITHOUT a
             ``canonical`` table (every fixture mirror). Override off with =0.
 
-          ``normalize`` (env SANOMAP_GROUNDING_NORMALIZE, default-ON): enable step 3. Recall-safe and
+          ``normalize`` (env EVIDENCE_GRAPH_GROUNDING_NORMALIZE, default-ON): enable step 3. Recall-safe and
             behavior-ADDITIVE (only fires on a miss, only ADDS groundings). A signed-inverse surface
             ('intestinal permeability', 'insulin sensitivity') is HARD-BLOCKED from step 3 so it can
             never be normalized to its base concept's CURIE (that would invert edge polarity). Set =0
@@ -366,10 +366,10 @@ class SqliteGroundingAdapter:
         cls = _class_value(node_class)
         conn = self._conn()
         # HOLD homonyms (opt-in): an ambiguous surface is held for disambiguation, not collapsed.
-        if _flag(hold_homonyms, "SANOMAP_GROUNDING_HOLD_HOMONYMS"):
+        if _flag(hold_homonyms, "EVIDENCE_GRAPH_GROUNDING_HOLD_HOMONYMS"):
             if len(homonym_curies(conn, cls, s)) > 1:
                 return None
-        do_canonical = _flag(canonicalize, "SANOMAP_GROUNDING_CANONICALIZE", default=True)
+        do_canonical = _flag(canonicalize, "EVIDENCE_GRAPH_GROUNDING_CANONICALIZE", default=True)
 
         def _finish(curie: str) -> str:
             # Registry-prefix canonicalisation at the read path. Distinct from
@@ -399,7 +399,7 @@ class SqliteGroundingAdapter:
                 return _finish(hit)
         # 3. Structural normalization (Lane 1). Recall-safe, behavior-additive. Signed-inverse
         # surfaces are hard-blocked so no orthography/sibling transform can reach a base CURIE.
-        if _flag(normalize, "SANOMAP_GROUNDING_NORMALIZE", default=True) and not is_signed_inverse(s):
+        if _flag(normalize, "EVIDENCE_GRAPH_GROUNDING_NORMALIZE", default=True) and not is_signed_inverse(s):
             for variant in normalization_variants(s):
                 hit = _lookup(variant)
                 if hit:

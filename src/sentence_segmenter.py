@@ -392,7 +392,7 @@ def clause_spans(text: str, start: int = 0, end: int | None = None) -> list[tupl
     # truncations were 33-45 word sentences, so they were cut HERE, by `provenance_scope="clause"`.
     # Diagnosing this from the segmenter alone would have found nothing; the reproduction had to be
     # run against `clause_spans` directly. See `_split_on_pattern` for the two suppressed classes.
-    guarded = resolve_flag("SANOMAP_ENUM_GUARD", FLAG_DEFAULTS["SANOMAP_ENUM_GUARD"])
+    guarded = resolve_flag("EVIDENCE_GRAPH_ENUM_GUARD", FLAG_DEFAULTS["EVIDENCE_GRAPH_ENUM_GUARD"])
     cuts: set[int] = set()
     for pattern in (_SEMI, _ENUM):
         for m in pattern.finditer(text, start, end):
@@ -567,7 +567,7 @@ def _clause_split(text: str, s: int, e: int, max_words: int) -> list[tuple[int, 
         if _wc(text, a, b) <= max_words:
             result.append((a, b))
             continue
-        for a2, b2 in _split_on_pattern(text, a, b, _ENUM, enum_guard=resolve_flag("SANOMAP_ENUM_GUARD", FLAG_DEFAULTS["SANOMAP_ENUM_GUARD"])):
+        for a2, b2 in _split_on_pattern(text, a, b, _ENUM, enum_guard=resolve_flag("EVIDENCE_GRAPH_ENUM_GUARD", FLAG_DEFAULTS["EVIDENCE_GRAPH_ENUM_GUARD"])):
             if _wc(text, a2, b2) <= max_words:
                 result.append((a2, b2))
             else:
@@ -613,7 +613,7 @@ def segment_sentence_spans(
     # exceed max_words), so it ships only behind a measured two-arm comparison — §2c, a one-line
     # deterministic rule fails exactly where its convention is violated, and the arm that must be
     # measured is the one the convention says cannot happen.
-    if resolve_flag("SANOMAP_SBD_REPAIR_TILES", FLAG_DEFAULTS["SANOMAP_SBD_REPAIR_TILES"]):
+    if resolve_flag("EVIDENCE_GRAPH_SBD_REPAIR_TILES", FLAG_DEFAULTS["EVIDENCE_GRAPH_SBD_REPAIR_TILES"]):
         spans = repair_mid_clause_tiles(text, spans)
     return spans
 

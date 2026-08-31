@@ -18,7 +18,7 @@ Seams (the real machinery the design note names):
 
 Recall-safe by construction: the router's DEFAULT action is KEEP_ALL and it never drops the last
 survivor; a class is removed ONLY when the adjudicated removes-list OR the recall-safe class-gate fires.
-Reversible: ``SANOMAP_DUAL_GROUNDING=0`` restores the raw fan-out (default ON = the resolver active).
+Reversible: ``EVIDENCE_GRAPH_DUAL_GROUNDING=0`` restores the raw fan-out (default ON = the resolver active).
 """
 from __future__ import annotations
 
@@ -89,9 +89,9 @@ def resolve_span_candidates(surface: str, candidates: list, sentence: str = "",
       * role polysemy (simvastatin = Drug + Metabolite, one ChEBI family) is kept in FULL;
       * an adjudicated disease homograph's spurious Metabolite is dropped (the Outcome is retained);
       * a genuinely ambiguous surface with no matching trigger falls to the recall-safe KEEP_ALL default.
-    No-op (raw fan-out) for a single candidate or when ``SANOMAP_DUAL_GROUNDING`` is off (default ON)."""
+    No-op (raw fan-out) for a single candidate or when ``EVIDENCE_GRAPH_DUAL_GROUNDING`` is off (default ON)."""
     cands = list(candidates or [])
-    if len(cands) <= 1 or not resolve_flag("SANOMAP_DUAL_GROUNDING", default=True):
+    if len(cands) <= 1 or not resolve_flag("EVIDENCE_GRAPH_DUAL_GROUNDING", default=True):
         return cands
     res = resolve_class_overlap(
         surface, cands, sentence_context=sentence or "", ner_assigned_class=ner_class,

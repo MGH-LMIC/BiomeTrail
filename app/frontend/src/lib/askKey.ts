@@ -24,7 +24,7 @@
  * Safari private mode. A storage layer must never be able to break the feature it decorates.
  */
 
-const KEY = "sanomap.ask.gemini_key.v1";
+const KEY = "evidence_graph.ask.gemini_key.v1";
 
 function storage(): Storage | null {
   try {

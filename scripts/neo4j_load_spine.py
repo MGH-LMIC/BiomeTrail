@@ -54,7 +54,7 @@ MAX_SENTENCES = 25  # cap evidence list size per relationship
 # path. When on, a signed edge whose opposing lane also exists on the same (src_id, dst_id) is stamped
 # `contradicted`/`contradicting_pmids`/`net_support`; when off the merge params are byte-for-byte the
 # pre-T8 legacy shape (the served graph is reproducible). Same switch gates the app surfacing.
-_CONFLICT_SURFACING_ENV = "SANOMAP_CONFLICT_SURFACING"
+_CONFLICT_SURFACING_ENV = "EVIDENCE_GRAPH_CONFLICT_SURFACING"
 _TRUTHY = {"1", "true", "on", "yes"}
 
 
@@ -68,10 +68,10 @@ def conflict_surfacing_enabled(flag: bool | None = None) -> bool:
 # T8 measure-first: a REPORT-ONLY switch that computes + prints the build-time contradiction_rate
 # (the direction-review V1 trigger metric) WITHOUT stamping the graph. This is the "measure the rate on
 # the first v15 batch before deciding whether to surface" lane: the heavier app-side surfacing stays
-# gated on SANOMAP_CONFLICT_SURFACING, but the rate is observable at $0 with report-only on. Because
+# gated on EVIDENCE_GRAPH_CONFLICT_SURFACING, but the rate is observable at $0 with report-only on. Because
 # merge_statement's stamp is guarded on conflict_surfacing_enabled() alone, passing a computed cmap under
 # report-only mode never mutates the served edges.
-_CONFLICT_REPORT_ENV = "SANOMAP_CONFLICT_REPORT"
+_CONFLICT_REPORT_ENV = "EVIDENCE_GRAPH_CONFLICT_REPORT"
 
 
 def conflict_report_enabled(flag: bool | None = None) -> bool:
@@ -87,7 +87,7 @@ def conflict_report_enabled(flag: bool | None = None) -> bool:
 # load into Neo4j too, DEMOTED + TAGGED (every edge already carries `e.provenance_tier` and the
 # citation markers in `e.citation_context`, so a query filters on the tier instead of the graph
 # hiding the edge). Default OFF reproduces the byte-for-byte current divert (reversible served graph).
-_LOAD_SECONDARY_ENV = "SANOMAP_LOAD_SECONDARY"
+_LOAD_SECONDARY_ENV = "EVIDENCE_GRAPH_LOAD_SECONDARY"
 
 
 def load_secondary_enabled(flag: bool | None = None) -> bool:
@@ -371,7 +371,7 @@ def merge_statement(key: tuple, evidence: dict, *,
     type are validated against the ontology (closed set) before interpolation;
     all values are parameters (no injection).
 
-    T8: when ``conflict_surfacing`` resolves ON (flag/env ``SANOMAP_CONFLICT_SURFACING``) AND a
+    T8: when ``conflict_surfacing`` resolves ON (flag/env ``EVIDENCE_GRAPH_CONFLICT_SURFACING``) AND a
     ``ContradictionInfo`` is supplied for this triple, three DESCRIPTIVE contradiction scalars are
     additionally stamped (``contradicted``/``contradicting_pmids``/``net_support``). Default OFF ->
     the params + cypher are byte-for-byte the pre-T8 shape (reproducible served graph).
@@ -879,8 +879,8 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--edges", default=SPINE_EDGES_VERIFIED)
     # No hardcoded URI default. This used to default to
-    # `neo4j://localhost:7687`, which on this machine is `sanomap-neo4j` — NOT the served graph.
-    # The served graph is `sanomap-neo4j-v2` on :7688. A default that silently points a WRITE at
+    # `neo4j://localhost:7687`, which on this machine is `neo4j` — NOT the served graph.
+    # The served graph is `neo4j` on:7688. A default that silently points a WRITE at
     # the wrong database is the same shape as the automaton-version pin that shipped three times:
     # correct code, wrong target, and nothing in the output says so. Caught by hand on 2026-08-04
     # while merging the cytokine increment; the next person would not necessarily catch it.
@@ -1059,11 +1059,11 @@ def main(argv=None) -> int:
     groups = aggregate_edges(edges, pubtypes=pubtypes, refmap=refmap, papers=papers)
 
     # --- P2 citation-provenance gate: divert attributed-only (SECONDARY) triples to audit-only ----- #
-    # Elastic-provenance (SANOMAP_LOAD_SECONDARY): when ON, SKIP the divert — SECONDARY triples LOAD
+    # Elastic-provenance (EVIDENCE_GRAPH_LOAD_SECONDARY): when ON, SKIP the divert — SECONDARY triples LOAD
     # too, demoted+tagged (e.provenance_tier='SECONDARY'). Default OFF = byte-for-byte current divert.
     if load_secondary_enabled():
         n_secondary = sum(1 for g in groups.values() if g.get("provenance_class") == "secondary")
-        print(f"provenance gate  : SANOMAP_LOAD_SECONDARY on — {n_secondary} SECONDARY triples KEPT "
+        print(f"provenance gate  : EVIDENCE_GRAPH_LOAD_SECONDARY on — {n_secondary} SECONDARY triples KEPT "
               f"(demoted+tagged e.provenance_tier='SECONDARY'), not diverted")
     elif not args.no_provenance_gate:
         groups, attributed_only = partition_by_provenance(groups)
@@ -1083,7 +1083,7 @@ def main(argv=None) -> int:
                     }) + "\n")
             print(f"attributed-only  -> {sec_path}")
 
-    # T8 conflict surfacing (default-OFF via SANOMAP_CONFLICT_SURFACING): stamp the descriptive
+    # T8 conflict surfacing (default-OFF via EVIDENCE_GRAPH_CONFLICT_SURFACING): stamp the descriptive
     # contradiction scalars on signed edges + report the build-time contradiction rate (the direction
     # review's V1 trigger metric — ship the heavier surfacing only if it clears ~3%). Off by default ->
     # cmap is empty and the served merge params are byte-for-byte the pre-T8 shape.
@@ -1106,7 +1106,7 @@ def main(argv=None) -> int:
     # `_stamp_conflict` guard in merge_statement). Under report-only mode cmap is populated for the
     # rate print above but the served edges are byte-for-byte the pre-T8 shape (never mutated).
     statements = [merge_statement(k, ev, contradiction=cmap.get(k)) for k, ev in groups.items()]
-    # T7 build-time degeneracy tripwire (DEFAULT-OFF via SANOMAP_STRENGTH_MODAL_TRIPWIRE): fail loud
+    # T7 build-time degeneracy tripwire (DEFAULT-OFF via EVIDENCE_GRAPH_STRENGTH_MODAL_TRIPWIRE): fail loud
     # BEFORE any network write if the strength score collapsed onto one modal value while its
     # corroboration inputs vary (a weight masquerading as a signal). Off by default so a legitimately
     # thin single-PMID corpus loads unchanged; the honest-thin-data guard (input_signals) also skips
@@ -1129,8 +1129,8 @@ def main(argv=None) -> int:
         print("ERROR: no Neo4j URI. This script WRITES; it will not guess a target.\n"
               "       Set NEO4J_URI or pass --uri explicitly.\n"
               "       On this machine two graphs run and they are NOT interchangeable:\n"
-              "         neo4j://localhost:7688 -> sanomap-neo4j-v2 (THE SERVED GRAPH)\n"
-              "         neo4j://localhost:7687 -> sanomap-neo4j (older; was the silent default)\n"
+              "         neo4j://localhost:7688 -> neo4j (THE SERVED GRAPH)\n"
+              "         neo4j://localhost:7687 -> neo4j (older; was the silent default)\n"
               "       Confirm with: docker ps --format '{{.Names}} | {{.Ports}}'",
               file=sys.stderr)
         return 2

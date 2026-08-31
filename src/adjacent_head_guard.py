@@ -37,7 +37,7 @@ The recall fence — every arm is scoped by NODE CLASS, and that scoping is the 
   ARM 2 GENIC, **Receptor/Cytokine/Transporter/Enzyme only**, and only when the gene word is the
         IMMEDIATELY NEXT token. "TLR4 gene" is the gene; "TLR4 signalling requires the gene X" is
         not caught, by design — a cue elsewhere in the sentence is not evidence about THIS span.
-        SanoMap models no Gene class (HGNC=0 rows in the mirror), so a genic mention is out of
+        The evidence graph models no Gene class (HGNC=0 rows in the mirror), so a genic mention is out of
         scope; saying so is more honest than minting a protein node for it.
   ARM 3 RETYPE-TO-PATHWAY, **DEFAULT OFF.** "TLR2 signaling" should arguably be a Pathway span, and
         wrong. An unsure is not a verdict, and the project documentation routes context-dependent calls to the
@@ -140,7 +140,7 @@ QUALIFIER_SUFFIXES = frozenset({
 VIA_TOKENS = frozenset({"through", "via", "by"})
 
 # --- ARM 13: a Pathway span of the shape "<CYTOKINE> production|secretion|release". The sentence
-# is about the MEDIATOR, which SanoMap models as its own Cytokine class with its own UniProt
+# is about the MEDIATOR, which the evidence graph models as its own Cytokine class with its own UniProt
 # identity — typing the event as a Pathway asserts a mechanism the sentence does not name.
 # Checked against every Pathway span the expert ACCEPTED (serine metabolism, beta-oxidation,
 # lysine biosynthesis, complement activation, acute-phase response, ...): none has this shape,
@@ -160,7 +160,7 @@ _DROPS: list = []
 
 
 def guard_enabled(flag: Optional[bool] = None) -> bool:
-    """``None`` -> the registered ``SANOMAP_ADJACENT_HEAD_GUARD`` default, resolved at CALL time.
+    """``None`` -> the registered ``EVIDENCE_GRAPH_ADJACENT_HEAD_GUARD`` default, resolved at CALL time.
 
     Goes through ``resolve_flag`` rather than ``os.environ``: ``tests/test_flag_resolver_wiring.py``
     hard-fails on a registered flag read directly from the environment, because a pin that bypasses
@@ -168,8 +168,8 @@ def guard_enabled(flag: Optional[bool] = None) -> bool:
     if flag is not None:
         return bool(flag)
     from src.hyperparams_config import FLAG_DEFAULTS, resolve_flag  # noqa: PLC0415 (call-time)
-    return resolve_flag("SANOMAP_ADJACENT_HEAD_GUARD",
-                        FLAG_DEFAULTS["SANOMAP_ADJACENT_HEAD_GUARD"])
+    return resolve_flag("EVIDENCE_GRAPH_ADJACENT_HEAD_GUARD",
+                        FLAG_DEFAULTS["EVIDENCE_GRAPH_ADJACENT_HEAD_GUARD"])
 
 
 def retype_arm_enabled(flag: Optional[bool] = None) -> bool:
@@ -177,8 +177,8 @@ def retype_arm_enabled(flag: Optional[bool] = None) -> bool:
     if flag is not None:
         return bool(flag)
     from src.hyperparams_config import FLAG_DEFAULTS, resolve_flag  # noqa: PLC0415 (call-time)
-    return resolve_flag("SANOMAP_ADJACENT_HEAD_GUARD_RETYPE",
-                        FLAG_DEFAULTS["SANOMAP_ADJACENT_HEAD_GUARD_RETYPE"])
+    return resolve_flag("EVIDENCE_GRAPH_ADJACENT_HEAD_GUARD_RETYPE",
+                        FLAG_DEFAULTS["EVIDENCE_GRAPH_ADJACENT_HEAD_GUARD_RETYPE"])
 
 
 def next_token_after(sentence: str, end: int) -> Optional[str]:
@@ -399,7 +399,7 @@ def classify(surface: str, node_class: Optional[str], sentence: str, end: int, *
     if nxt in GENIC_HEADS and cls in GENIC_CLASSES:
         return ("genic", nxt,
                 f"{cls} span {surface!r} is immediately followed by {nxt!r}; the sentence is about "
-                f"the GENE, and SanoMap models no Gene class (mirror holds 0 HGNC rows), so the "
+                f"the GENE, and the evidence graph models no Gene class (mirror holds 0 HGNC rows), so the "
                 f"mention is out of scope rather than a protein node")
     if retype_arm_enabled(retype) and nxt in RETYPE_HEADS and cls in RETYPE_CLASSES:
         return ("retype_pathway", nxt,

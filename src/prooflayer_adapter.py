@@ -1,4 +1,4 @@
-"""SanoMap -> ProofLayer source adapter: serve the spine through a re-checkable receipt layer.
+"""the evidence graph -> ProofLayer source adapter: serve the spine through a re-checkable receipt layer.
 
 Why a subclass exists (the one load-bearing mismatch)
 ProofLayer's stock ``Neo4jSourceAdapter`` assumes **NODE-borne provenance**: its
@@ -6,7 +6,7 @@ ProofLayer's stock ``Neo4jSourceAdapter`` assumes **NODE-borne provenance**: its
 ``text_prop`` / ``source_id_prop`` off that node's properties (see the ``prooflayer.neo4j.yaml``
 starter: ``match: (n:Evidence)``, ``text_prop: abstract``, ``source_id_prop: pmid``).
 
-SanoMap's provenance is **EDGE-borne**. Measured against the live graph, a spine node carries
+The evidence graph's provenance is **EDGE-borne**. Measured against the live graph, a spine node carries
 exactly ``{id, name, grounding, taxon_rank}`` — no text, no PMID, no citation. Every claim's
 evidence lives on the RELATIONSHIP, in the index-aligned arrays the loader writes
 (``scripts/neo4j_load_spine.py::merge_statement``)::
@@ -19,10 +19,10 @@ source sentence. Pointed at the spine, the stock adapter returns 0 bundles -> ``
 in the graph. The bridge is therefore NOT cosmetic: it re-seats the evidence unit from *node* to
 *(pmid, sentence) provenance pair*.
 
-THE MAPPING (SanoMap provenance pair -> ProofLayer SourceBundle)
+THE MAPPING (the evidence graph provenance pair -> ProofLayer SourceBundle)
 ProofLayer's ``SourceBundle`` is ``{source_id, text, snapshot_hash}`` and its grounding primitive
 (``rederive_support_label``) labels a claim by whether its entities appear in the union of the
-bundles' ``text``. SanoMap's atomic provenance unit maps onto that with no loss and no invention:
+bundles' ``text``. The evidence graph's atomic provenance unit maps onto that with no loss and no invention:
 
     source_id     := the PMID                       (the citable source)
     text          := the VERBATIM source sentence   (never a distillation/summary)
@@ -59,7 +59,7 @@ verify-answer`` **CLI** cannot instantiate a custom adapter. The Python seam doe
 This module therefore drives ProofLayer from Python and leaves the prooflayer repo untouched; the
 receipt it writes is re-checkable by the stock ``prooflayer verify`` CLI.
 
-Tunables live in ``src/hyperparams_config.py`` (``HP.ProofLayer`` + ``SANOMAP_PROOFLAYER_PRIMARY_ONLY``);
+Tunables live in ``src/hyperparams_config.py`` (``HP.ProofLayer`` + ``EVIDENCE_GRAPH_PROOFLAYER_PRIMARY_ONLY``);
 paths in ``src/config.py``. The ProofLayer wire format is a frozen contract, never a tunable.
 """
 from __future__ import annotations
@@ -85,7 +85,7 @@ from src.spine_graph_queries import assert_read_only
 # a PMID. Used only to populate Source.reference so a receipt's citations are clickable.
 PUBMED_URL_BASE = "https://pubmed.ncbi.nlm.nih.gov/"
 
-_PRIMARY_ONLY_FLAG = "SANOMAP_PROOFLAYER_PRIMARY_ONLY"
+_PRIMARY_ONLY_FLAG = "EVIDENCE_GRAPH_PROOFLAYER_PRIMARY_ONLY"
 
 # Positive enumeration of the retrieval scopes (HP.ProofLayer.EDGE_SCOPE).
 #   "endpoints" — an edge cites a claim only if BOTH endpoints are among the claim's entities.
@@ -103,7 +103,7 @@ def primary_only_enabled(flag: bool | None = None) -> bool:
 def admissible_provenance_tiers(primary_only: bool | None = None) -> frozenset[str]:
     """The ``e.provenance_tier`` values admissible as receipt evidence (positive enumeration).
 
-    Default ``{PRIMARY, CITED_PROXY}``; ``SANOMAP_PROOFLAYER_PRIMARY_ONLY`` narrows to ``{PRIMARY}``.
+    Default ``{PRIMARY, CITED_PROXY}``; ``EVIDENCE_GRAPH_PROOFLAYER_PRIMARY_ONLY`` narrows to ``{PRIMARY}``.
     SECONDARY (attributed-only restatement) is never admissible — its multi-PMID corroboration is
     citation-inflated, which is why the loader diverts it from the primary graph in the first place.
 """
@@ -148,15 +148,15 @@ _FETCH_BY_ENTITIES_CYPHER = (
 assert_read_only(_FETCH_BY_ENTITIES_CYPHER)
 
 
-def sanomap_neo4j_config(uri: str = "bolt://localhost:7687") -> Neo4jConfig:
-    """The ``Neo4jConfig`` describing SanoMap's EDGE-borne evidence shape.
+def evidence_graph_neo4j_config(uri: str = "bolt://localhost:7687") -> Neo4jConfig:
+    """The ``Neo4jConfig`` describing the evidence graph's EDGE-borne evidence shape.
 
     ``evidence.match`` is a RELATIONSHIP pattern, not a node pattern — that single line is the whole
     node-vs-edge mismatch, stated in config. ``text_prop`` / ``source_id_prop`` name the edge's
     index-aligned arrays rather than scalar node properties.
 
     ``date_prop`` is declared for contract completeness (``load_config`` requires all six keys
-    non-empty) but SanoMap edges carry NO publication date — only the PMID. This adapter never reads
+    non-empty) but the evidence graph edges carry NO publication date — only the PMID. This adapter never reads
     it, and a ``STALE_SOURCE`` review tier is therefore NOT derivable today; the policy pack
     (``data/prooflayer_policy.json``) leaves the review tier empty rather than declaring a code that
     can never fire.
@@ -174,8 +174,8 @@ def sanomap_neo4j_config(uri: str = "bolt://localhost:7687") -> Neo4jConfig:
     })
 
 
-class SanoMapSourceAdapter(Neo4jSourceAdapter):
-    """Reads SanoMap's EDGE-borne (PMID, verbatim sentence) provenance as ProofLayer evidence.
+class EvidenceGraphSourceAdapter(Neo4jSourceAdapter):
+    """Reads the evidence graph's EDGE-borne (PMID, verbatim sentence) provenance as ProofLayer evidence.
 
     Overrides exactly the three methods whose stock behaviour assumes node-borne provenance;
     everything else (session handling, config) is inherited unchanged. This is the subclass seam
@@ -204,7 +204,7 @@ class SanoMapSourceAdapter(Neo4jSourceAdapter):
         """One SourceBundle per distinct (PMID, verbatim sentence) pair supporting these entities.
 
         Returns the ProofLayer ``SourceBundle`` keys (``source_id`` / ``text`` / ``snapshot_hash``)
-        plus SanoMap provenance metadata on the same dict. Extra keys are inert to the ProofLayer
+        plus the evidence graph provenance metadata on the same dict. Extra keys are inert to the ProofLayer
         core (it reads only the three) and carry the edge identity the receipt payload needs.
 """
         norm = tuple(sorted({e.strip().lower() for e in entities if e and e.strip()}))
@@ -253,7 +253,7 @@ class SanoMapSourceAdapter(Neo4jSourceAdapter):
                 "source_id": pmid,
                 "text": sentence,
                 "snapshot_hash": hash_text(sentence),
-                # --- SanoMap provenance metadata (inert to the core) ---
+                # --- the evidence graph provenance metadata (inert to the core) ---
                 "sentence_sha1": str(row.get("sentence_sha1") or ""),
                 "edges": [edge],
                 "edge_type": row.get("edge_type"),
@@ -277,9 +277,9 @@ class SanoMapSourceAdapter(Neo4jSourceAdapter):
         """Bind claims to the VERBATIM SENTENCE that supports them.
 
         Stock ``bind`` searches for ``claim.value`` verbatim inside the source text — correct when
-        the source is an abstract and the claim is a phrase lifted from it, useless here: a SanoMap
+        the source is an abstract and the claim is a phrase lifted from it, useless here: an evidence graph
         claim ("LPS activates TLR4") is a rendering of an EDGE, and is essentially never a literal
-        substring of the sentence the edge was extracted from. The SanoMap evidence quote is the
+        substring of the sentence the edge was extracted from. The evidence graph evidence quote is the
         source sentence ITSELF, which is the artifact the provenance rule protects.
 
         A source supports a claim iff at least one of the claim's grounded entities occurs in its
@@ -310,7 +310,7 @@ class SanoMapSourceAdapter(Neo4jSourceAdapter):
     def provenance_assurance(self, props: dict) -> str:
         """SOURCE_BOUND iff these EDGE properties carry a PMID and a verbatim sentence.
 
-        Stock reads ``citation_prop``/``source_id_prop`` off a NODE's props; a SanoMap node has
+        Stock reads ``citation_prop``/``source_id_prop`` off a NODE's props; an evidence graph node has
         neither, so the inherited method would label every node NOT_VERIFIED. Here ``props`` is an
         EDGE's property map (``e.ev_pmids`` / ``e.ev_sentences``).
 """
@@ -322,14 +322,14 @@ class SanoMapSourceAdapter(Neo4jSourceAdapter):
 
 def build_spine_receipt(
     answer: dict,
-    adapter: SanoMapSourceAdapter,
+    adapter: EvidenceGraphSourceAdapter,
     policy,
     *,
     created_at: str,
     code_version: str,
     data_origin: DataOrigin = DataOrigin.REAL_UNSERVED,
 ):
-    """ProofLayer's answer receipt + the SanoMap provenance its node-shaped builder cannot carry.
+    """ProofLayer's answer receipt + the evidence graph provenance its node-shaped builder cannot carry.
 
     ProofLayer's ``build_answer_receipt`` owns grounding, reason codes, and the (Lean-proven) verdict
     grid — it is called, never re-implemented. We then attach the verbatim sentences, the claim ->
@@ -413,8 +413,8 @@ def build_spine_receipt(
 
 
 __all__ = [
-    "SanoMapSourceAdapter",
-    "sanomap_neo4j_config",
+    "EvidenceGraphSourceAdapter",
+    "evidence_graph_neo4j_config",
     "build_spine_receipt",
     "admissible_provenance_tiers",
     "primary_only_enabled",

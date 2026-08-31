@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { api } from "../lib/api";
 import type { EvidencePayload, FullNode, RawLink } from "../lib/api";
-import { CLASS_COLOR, strengthColor } from "../lib/spine";
+import { CLASS_COLOR, strengthColor, classLabel, type DualRole } from "../lib/spine";
 import type { SpineClass } from "../lib/spine";
 import { openCurie } from "../lib/curie";
 
@@ -24,17 +24,48 @@ import { openCurie } from "../lib/curie";
  *     the pipeline honours.
  */
 
+/**
+ * Put the relation the reader CLICKED at the top of the drill-down.
+ *  The bug this fixes was visible in a published figure before it was visible in the app.
+ * `/api/evidence` matches on the PAIR, so it returns every edge_type between the two entities in
+ * whatever order Cypher walked them — and that is almost never the one the reader clicked. The
+ * header renders `link.edge_type`, the body rendered `edges[0]`, so clicking a
+ * `NEGATIVELY ASSOCIATED WITH` link on the graph opened a drawer whose title said
+ * Negatively associated with and whose first receipt was an `ASSOCIATED_WITH` row with a fraction
+ * of the support. Measured on `acetate → colitis`: the clicked relation carries 40
+ * supporting sentences, `ASSOCIATED_WITH` carries 3, and `ASSOCIATED_WITH` was painted first.
+ * The consequence is not cosmetic. The reader asked a specific question by clicking a specific
+ * relation, and the first sentence they read answered a different one — on a surface whose entire
+ * purpose is letting them check a claim against its source.
+ * Nothing is hidden or dropped. Every other edge_type still renders, in the order the API sent
+ * them; only the clicked one is lifted. Re-ranking by "quality" is deliberately NOT done here —
+ * sorting receipts by how good they look is how a provenance surface starts lying.
+ */
+export function rowsClickedFirst<T extends { edge_type?: string }>(
+  rows: readonly T[],
+  clicked?: string,
+): T[] {
+  if (!clicked) return [...rows];
+  const i = rows.findIndex((e) => e.edge_type === clicked);
+  if (i <= 0) return [...rows];
+  return [rows[i], ...rows.slice(0, i), ...rows.slice(i + 1)];
+}
+
 /** Colour-coded entity badge. Colour is the node's CLASS colour from the graph palette, so the
  *  badge and the sphere the user just clicked are visibly the same thing. */
 function EntityBadge(props: { name: string; node?: FullNode; align?: "start" | "end" }) {
   const { name, node, align = "start" } = props;
   const cls = (node?.node_class ?? "Unknown") as SpineClass;
   const color = CLASS_COLOR[cls] ?? CLASS_COLOR.Unknown;
+  // The badge states the primary class and DISCLOSES a judge-confirmed second role rather than
+  // picking one — `zip-9` is a zinc transporter AND a membrane androgen receptor. Colour stays on
+  // the primary so the badge and the sphere the user clicked remain visibly the same thing.
+  const label = classLabel(cls, node as DualRole | undefined);
   const curie = node?.grounding;
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 4, minWidth: 0,
                   alignItems: align === "end" ? "flex-end" : "flex-start" }}>
-      <span className="ed-kicker" style={{ color }}>{cls}</span>
+      <span className="ed-kicker" style={{ color }}>{label}</span>
       <span style={{
         fontSize: 16, fontWeight: 600, letterSpacing: "-.012em", lineHeight: 1.25,
         color: "var(--ink)", wordBreak: "break-word",
@@ -95,7 +126,7 @@ export function EvidenceDrawer(props: {
 
   if (!link) return null;
 
-  const rows = data?.edges ?? [];
+  const rows = rowsClickedFirst(data?.edges ?? [], link.edge_type);
   const noEvidence = !busy && !err && rows.length > 0 &&
     rows.every((e) => !(e.sentences?.length) && !(e.ev_sentences?.length));
 
@@ -124,7 +155,7 @@ export function EvidenceDrawer(props: {
         padding: "var(--s4)",
       }}>
         <div style={{ display: "flex", alignItems: "flex-start", gap: "var(--s3)" }}>
-          <div className="ed-kicker" style={{ flex: 1 }}>Evidence · PMID + verbatim sentence</div>
+          <div className="ed-kicker" style={{ flex: 1 }}>Evidence · the paper and the sentence itself</div>
           <button className="btn" onClick={onClose} aria-label="Close evidence"
                   style={{ padding: "2px 8px", lineHeight: 1.2 }}>×</button>
         </div>
@@ -274,7 +305,7 @@ export function EvidenceDrawer(props: {
                                                       borderColor: "var(--warn)", color: "var(--warn)" }}
                             title={"No audit exists for this KIND of edge, so we cannot say how "
                                    + "often it is wrong. This is a gap in measurement, not a "
-                                   + "verdict on this edge — and a rate is never borrowed from a "
+                                   + "judgement on this edge — and a rate is never borrowed from a "
                                    + "similar lane."}>
                         lane not yet audited
                       </span>

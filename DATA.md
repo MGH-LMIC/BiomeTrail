@@ -79,7 +79,7 @@ The serving backend degrades cleanly rather than failing:
    LIPID MAPS, HPO, ExplorEnz, Disease Ontology, UniProt, Reactome, WikiPathways -- and HMDB and
    GtoPdb only if their terms fit your use.
 2. Build the mirror with `scripts/build_grounding_mirror.py` (see also
-   `scripts/build_mirror_v23.py`). Point the serving layer at the result with the `SANOMAP_MIRROR`
+   `scripts/build_mirror_v23.py`). Point the serving layer at the result with the `EVIDENCE_GRAPH_MIRROR`
    environment variable.
 3. Load a graph with `scripts/neo4j_load_spine.py`. Use `--dry-run` first; it validates schema,
    gates, aggregation and paper coverage without connecting.

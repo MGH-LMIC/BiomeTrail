@@ -31,7 +31,7 @@ from src.hyperparams_config import HP
 logger = logging.getLogger(__name__)
 
 _DEFAULT_RETRY_CODES = frozenset({429, 500, 502, 503, 504})
-_UA = "sanomap-metabolome-hub/0.1 (metabolite-receptor spine grounding)"
+_UA = "biometrail-hub/0.1 (metabolite-receptor spine grounding)"
 
 
 def _compute_delay(

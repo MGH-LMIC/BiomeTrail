@@ -46,7 +46,12 @@ export function SearchBox(props: {
   const choose = (r: { name: string }) => { onPick(r.name); setOpen(false); };
 
   return (
-    <div ref={box} style={{ position: "relative", width: 260 }}>
+    /* A HARD `width: 260` here was the root cause of the header overflow, not the focus chip.
+     * A fixed width cannot participate in flex shrinking, so when the focus chip appeared the
+     * header had exactly one elastic item left and every pixel of the deficit landed on it: the
+     * chip collapsed to "focused: x" while this field kept its full 260px, and before that the
+     * nav buttons wrapped. Making the field responsive gives the row somewhere to give. */
+    <div ref={box} style={{ position: "relative", width: "clamp(150px, 17vw, 260px)" }}>
       <input
         className="field" value={q} placeholder="Search — butyrate, TLR4, CHEBI:17968"
         onChange={(e) => setQ(e.target.value)}

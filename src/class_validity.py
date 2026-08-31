@@ -230,6 +230,84 @@ def find_prefix_class_violations(rows: Iterable[tuple[str, str, str]]) -> list[F
     return out
 
 
+# L3 — the identifier's own ontology contradicts our class. WIRED 2026-08-19.
+#
+# This layer was declared in the module docstring and had no implementing function. It is
+# DECLARED-NOT-WIRED in the layer table of the very instrument the section exists
+# to describe — the docstring named the layer, named its cost, named its disposition, and even
+# named the infrastructure (`app/backend/chebi_roles.py`), and nothing called any of it. It was
+# found because an operator opened the served graph and read `zinc · Metabolite · CHEBI:27363`
+# off the entity card, next to the ChEBI roles that say `micronutrient / food component /
+# nutrient` and say nothing about metabolism.
+#
+# The obvious predicate is recall-catastrophic and was measured before being rejected.
+# "Flag a CHEBI Metabolite whose role closure lacks the role `metabolite`" flags **7 of 7** recall
+# canaries — butyrate, acetate, propionate, lithocholic acid, indole, TMAO, p-cresyl sulfate — and
+# would have deleted the short-chain fatty acid lane this project is built on. ChEBI does not use a
+# bare `metabolite` role at all. It uses ORGANISM-QUALIFIED ones: `human metabolite`,
+# `bacterial metabolite`, `fungal metabolite`, `Escherichia coli metabolite`, `gut flora
+# metabolite`, `mouse metabolite`, `Saccharomyces cerevisiae metabolite`.
+#
+# The shipped predicate therefore asks whether ANY role in the closure ENDS IN "metabolite".
+# Measured on the same two arms: 7/7 canaries pass, and zinc, calcium, magnesium, selenium,
+# arsenic, oxygen and mercury flag.
+#
+# And the answer is not uniform across elements, which is why this flags rather than drops.
+# ChEBI asserts `bacterial metabolite` / `Escherichia coli metabolite` on IRON, COPPER and WATER,
+# and `fungal metabolite` on POTASSIUM. Those are ChEBI's considered positions, not artefacts, and
+# an element-name blocklist — the rule shape this layer was nearly given — would have overridden
+# them with a hand-written list. Deferring to the ontology is the whole point of an L3.
+#
+# THREE OUTCOMES, and the third is not a violation:
+#   · closure contains a `* metabolite` role      -> consistent, no finding
+#   · roles recorded, none of them a metabolite   -> FLAG
+#   · NO roles recorded for the identifier at all -> UNASSESSABLE, no finding. Silence is absence
+#     of evidence, not evidence of absence — the same rule the forest plot's ANTAGONIZES band
+#     applies. `cadmium` and `lead` land here and are reported separately, never as violations.
+
+#: Roles whose presence CONFIRMS metabolite membership. Suffix match on the closure, because ChEBI
+#: qualifies every one of them by organism and the qualifier set is open.
+_METABOLITE_ROLE_SUFFIX = "metabolite"
+
+#: L3 is scoped to prefixes whose ontology we actually parse. ChEBI only, today.
+_L3_PREFIXES = frozenset({"CHEBI"})
+
+
+def _role_closure(curie: str) -> list[str] | None:
+    """Every role name ChEBI asserts on `curie`, direct + inherited. None when unparseable."""
+    try:
+        from app.backend.chebi_roles import roles_for
+    except Exception:                                     # ontology dump absent in this checkout
+        return None
+    rec = roles_for(curie)
+    if not rec:
+        return None
+    return [str(r).lower() for r in (list(rec.get("direct") or []) + list(rec.get("inherited") or []))]
+
+
+def find_ontology_role_violations(rows: Iterable[tuple[str, str, str]]) -> list[Finding]:
+    """L3 — we call it a Metabolite and its own ontology records roles, none of them metabolic.
+
+    FLAGS. Never drops: `oxygen` flags here and is a substrate of respiration, which is a judgement
+    a role list cannot make. The finding says the ontology does not corroborate the class, which is
+    a question for a judge, not a verdict.
+"""
+    out: list[Finding] = []
+    for cls, surface, curie in rows:
+        if cls != "Metabolite" or curie_prefix(curie) not in _L3_PREFIXES:
+            continue
+        closure = _role_closure(normalize_curie(curie))
+        if not closure:                                   # unassessable, per the docstring
+            continue
+        if any(r.endswith(_METABOLITE_ROLE_SUFFIX) for r in closure):
+            continue
+        out.append(Finding(
+            layer="L3", disposition="FLAG", surface=surface, curie=curie, asserted_class=cls,
+            reason="ChEBI records roles for this identifier and none of them is a metabolite role",
+            detail={"roles": sorted(set(closure))[:12]}))
+    return out
+
+
 # L2 — the semantic question, prepared for the judge. Context-FREE by construction.
 #: The 12 classes a judge may choose from. Enumerated here so the judge picks a TARGET rather
 #: than merely rejecting — "not a Metabolite" is not actionable; "it is a Cytokine" is.
@@ -413,7 +491,12 @@ def iter_mirror_rows(mirror_path: str, limit: int | None = None
 
 
 def audit(rows: Sequence[tuple[str, str, str]]) -> dict:
-    """Run the deterministic layers and return a report. L2/L3 are prepared, not executed.
+    """Run the deterministic layers and return a report. L2 is prepared; L3 now EXECUTES.
+
+     L3 is called here, and that line is the whole point. The layer table above has
+    described L3 since this module was written and no caller invoked it, so the instrument built to
+    find class errors carried one of its own. Adding the function without adding this call would
+    have reproduced the defect exactly.
 
     `canaries_flagged` is the recall arm and it is reported ALWAYS, including when empty — a zero
     is `0/n`, not "clean". A canary appearing as a DEFECT is a stop-ship;
@@ -422,10 +505,11 @@ def audit(rows: Sequence[tuple[str, str, str]]) -> dict:
     l0 = find_identity_conflicts(rows)
     l0b = find_surface_class_collisions(rows)
     l1 = find_prefix_class_violations(rows)
+    l3 = find_ontology_role_violations(rows)
 
     def _hits(c: str) -> list[str]:
         out = []
-        for f in (l0 + l0b + l1):
+        for f in (l0 + l0b + l1 + l3):
             if f.surface == c or c in f.detail.get("surfaces", []):
                 out.append(f"{f.layer}:{f.disposition}")
         return out
@@ -437,6 +521,7 @@ def audit(rows: Sequence[tuple[str, str, str]]) -> dict:
         "L0_identity_defects": l0,
         "L0b_surface_collisions": l0b,
         "L1_admissibility_flags": l1,
+        "L3_ontology_role_flags": l3,
         "canaries": canaries,
         "canaries_hard_failed": hard,
         "recall_safe": not hard,

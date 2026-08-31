@@ -6,7 +6,7 @@ Two mechanisms:
       each owning module re-aliases its public name to the field (``NAME = HP.Group.NAME``) so the
       literal has ONE home and every existing importer/test is unaffected.
   (2) env-toggle DEFAULTS live in ``FLAG_DEFAULTS`` and are resolved at CALL time via ``resolve_flag``
-      (never import-time -> monkeypatch-safe; the 24 SANOMAP_ flags keep their per-call semantics).
+      (never import-time -> monkeypatch-safe; the 24 EVIDENCE_GRAPH_ flags keep their per-call semantics).
 
 STAYS PUT (deliberately NOT here, per the inventory verdicts in
   - coupled ``_MAX`` normalisers (== max(dict.values())): ``_MECH_ASSAY_TIER_MAX``,
@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import os
 from dataclasses import dataclass, field
+from pathlib import Path
 
 from src.spine_ontology import NodeClass  # for the Relation-lane frozensets (copied verbatim)
 
@@ -36,7 +37,7 @@ _FALSE = {"0", "false", "off", "no"}
 # The failure mode this exists to block. A default in ``FLAG_DEFAULTS`` is only a default: any shell
 # that exports the variable silently wins. This project has been burned by exactly that pattern twice
 # (the automaton v23-vs-v25 shell pin; ``--attribution-prefilter``), and a third time was live until
-# today — ``SANOMAP_DOMAIN_GATE`` was registered default-False below while BOTH production shells
+# today — ``EVIDENCE_GRAPH_DOMAIN_GATE`` was registered default-False below while BOTH production shells
 # exported it to 1. A decision recorded only as a default is therefore not recorded at all.
 #
 # THE MECHANISM. A flag listed here resolves to its PINNED value regardless of the environment.
@@ -50,7 +51,7 @@ _FALSE = {"0", "false", "off", "no"}
 #
 # name -> (pinned_value, ruling)
 RETIRED_FLAGS: dict[str, tuple[bool, str]] = {
-    "SANOMAP_DOMAIN_GATE": (
+    "EVIDENCE_GRAPH_DOMAIN_GATE": (
         False,
         "project decision 2026-07-26 — the deterministic paper-level domain gate (registry order 2) is "
         "OFF. Measured, blind-audited: false-DROP 12.5% loose / 11.7% strict (n=120 uniform drops, two "
@@ -62,7 +63,7 @@ RETIRED_FLAGS: dict[str, tuple[bool, str]] = {
         "Do not re-enable without the condition recorded in data/gate_registry.json order 2 "
         "(`do_not_re_enable_without`)."
     ),
-    "SANOMAP_MECH_ASSAY_DISCRIMINATOR": (
+    "EVIDENCE_GRAPH_MECH_ASSAY_DISCRIMINATOR": (
         False,
         "project decision 2026-07-26 — the mechanistic assay-tier term (study_quality, weight "
         "_W_MECH_ASSAY = 0.30) is OFF. THE EVIDENCE IS REFUTED, NOT MERELY ABSENT: a `has_tier` "
@@ -82,7 +83,7 @@ RETIRED_FLAGS: dict[str, tuple[bool, str]] = {
         "baked onto an edge. Do not re-enable without a measurement on a gold that contains more "
         "than one study-quality-relevant negative."
     ),
-    "SANOMAP_SENTENCE_DOMAIN_GATE": (
+    "EVIDENCE_GRAPH_SENTENCE_DOMAIN_GATE": (
         False,
         "project decision 2026-07-26 — the SENTENCE-level domain gate "
         "(`spine_relation._pair_off_domain_reason`, reached through the `domain_gate=` keyword of the "
@@ -107,7 +108,7 @@ RETIRED_FLAGS: dict[str, tuple[bool, str]] = {
         "1/29, `sediment` 2/26. Do not re-enable without a measured false-drop rate at or below 10% on "
         "a frame that reports the Outcome lanes SEPARATELY."
     ),
-    "SANOMAP_ATTRIBUTION_PREFILTER": (
+    "EVIDENCE_GRAPH_ATTRIBUTION_PREFILTER": (
         False,
         "project decision 2026-07-26 — the citation-attribution prefilter (registry order 4) is OFF for "
         "the A* bake. Measured on the actual v23 corpus (papers_v23_union_fulltext.jsonl, reservoir of "
@@ -273,7 +274,7 @@ class _Relation:
     # mechanistic lane — i.e. gate everything. Added because the "mechanistic lanes are precise
     # enough without the gate" assumption was REFUTED by a 40-edge audit of the served slice:
     # mechanistic lanes still ran ~14% clearly-unfaithful (wrong agent, indirect chain,
-    # class->member substitution, control mentions). Selected by SANOMAP_ENTAILMENT_ALL_LANES;
+    # class->member substitution, control mentions). Selected by EVIDENCE_GRAPH_ENTAILMENT_ALL_LANES;
     # the constant is inert until that flag (or an explicit caller) selects it.
     ALL_ENTAILMENT_LANES: frozenset = frozenset({
         NodeClass.OUTCOME, NodeClass.METABOLITE, NodeClass.RECEPTOR,
@@ -281,7 +282,7 @@ class _Relation:
     # scripts/run_spine_batch.py durable run-config
     POLL_INTERVAL: int = 60                    # --poll-interval
     THINKING_BUDGET: int | None = None         # --thinking-budget
-    # RETIRED 2026-07-19: was "gemini-3.5-flash". SanoMap does NOT use Gemini; the Stage-B
+    # RETIRED 2026-07-19: was "gemini-3.5-flash". The evidence graph does NOT use Gemini; the Stage-B
     # verifier is the AWS Bedrock gateway model gpt-oss-120b. Repointed so no default
     # invocation resolves to a Gemini model id.
     BATCH_DEFAULT_MODEL: str = "gpt-oss-120b"  # DEFAULT_MODEL
@@ -510,7 +511,7 @@ class _ExternalFacts:
 
 @dataclass(frozen=True)
 class _ProofLayer:
-    """src/prooflayer_adapter.py — SanoMap -> ProofLayer receipt adapter.
+    """src/prooflayer_adapter.py — the evidence graph -> ProofLayer receipt adapter.
 
     Only the knobs that change WHICH provenance reaches a receipt. The ProofLayer wire format
     (canonical-JSON, sha256, verdict grid) is a FROZEN contract, never a tunable — it lives in the
@@ -524,8 +525,8 @@ class _ProofLayer:
     # POSITIVE ENUMERATION of the provenance tiers admissible as receipt evidence. The loader stamps
     # e.provenance_tier PRIMARY (the citing paper's own finding) | CITED_PROXY (marker-only support,
     # kept but excluded from primary_support) | SECONDARY (attributed restatement — diverted from the
-    # primary graph unless SANOMAP_LOAD_SECONDARY is on). SECONDARY is NOT admissible: its apparent
-    # multi-PMID corroboration is citation-inflated. SANOMAP_PROOFLAYER_PRIMARY_ONLY narrows this
+    # primary graph unless EVIDENCE_GRAPH_LOAD_SECONDARY is on). SECONDARY is NOT admissible: its apparent
+    # multi-PMID corroboration is citation-inflated. EVIDENCE_GRAPH_PROOFLAYER_PRIMARY_ONLY narrows this
     # further to PRIMARY alone.
     ADMISSIBLE_PROVENANCE_TIERS: frozenset = frozenset({"PRIMARY", "CITED_PROXY"})
     # Which edges may cite a claim. "endpoints" (default) = an edge is evidence only if BOTH of its
@@ -563,25 +564,25 @@ class _HP:
 HP = _HP()
 
 
-# Env-flag DEFAULTS — the 24 distinct SANOMAP_* toggles, each recorded with its TRUE current default
+# Env-flag DEFAULTS — the 24 distinct EVIDENCE_GRAPH_* toggles, each recorded with its TRUE current default
 # (read from the flag's live resolver in the source module). Boolean flags -> bool; the 3 string/enum
 # flags -> their default string; the dual-default flag -> its base (function-level) default, documented.
 # Consumers resolve booleans at call time via ``resolve_flag(name, FLAG_DEFAULTS[name])``.
 FLAG_DEFAULTS: dict[str, object] = {
     # --- default-OFF booleans (unset -> False) ---
-    "SANOMAP_CONFLICT_SURFACING": False,        # neo4j_load_spine.conflict_surfacing_enabled (T8)
-    "SANOMAP_CONFLICT_REPORT": False,           # neo4j_load_spine.conflict_report_enabled
-    "SANOMAP_LOAD_SECONDARY": False,            # neo4j_load_spine.load_secondary_enabled
-    "SANOMAP_NER_HARDENED": False,              # dict_ner.ner_hardened_enabled (T5)
+    "EVIDENCE_GRAPH_CONFLICT_SURFACING": False,        # neo4j_load_spine.conflict_surfacing_enabled (T8)
+    "EVIDENCE_GRAPH_CONFLICT_REPORT": False,           # neo4j_load_spine.conflict_report_enabled
+    "EVIDENCE_GRAPH_LOAD_SECONDARY": False,            # neo4j_load_spine.load_secondary_enabled
+    "EVIDENCE_GRAPH_NER_HARDENED": False,              # dict_ner.ner_hardened_enabled (T5)
     # spine_relation.build_prompt: the v2 lenient clause. Default OFF until the gold census says it
     # raises recall WITHOUT costing precision — a pass-1 prompt that accepts more is trivially
     # "better" on recall and is exactly how a provenance-gated graph fills with non-mechanism.
-    "SANOMAP_PASS1_LENIENT_V2": False,          # spine_relation.build_prompt lenient clause version
+    "EVIDENCE_GRAPH_PASS1_LENIENT_V2": False,          # spine_relation.build_prompt lenient clause version
     # grounding_specificity.metabolite_slot_reason — a Metabolite endpoint must be small-molecule
     # grounded (CHEBI/HMDB/LIPIDMAPS) and must not be a host peptide hormone whatever the namespace.
     # A*-scoped candidates: 13,277 UniProtKB-in-metabolite-slot + 3,452 GLP-1 (CHEBI:80270) = 16,729.
-    "SANOMAP_METABOLITE_CLASS_GATE": True,
-    "SANOMAP_ATTRIBUTION_PREFILTER": False,     # citation_attribution.attribution_prefilter_enabled (T3)
+    "EVIDENCE_GRAPH_METABOLITE_CLASS_GATE": True,
+    "EVIDENCE_GRAPH_ATTRIBUTION_PREFILTER": False,     # citation_attribution.attribution_prefilter_enabled (T3)
     # abbrev_resolver.divert_abbrev_mismatch_spans — DOCUMENT-SCOPE abbreviation prefilter, wired
     # 2026-08-04 into `spine_relation.group_pairs_by_distinct` (the shared chokepoint).
     # DEFAULT TRUE, and the reasons are asymmetric to the usual posture:
@@ -594,7 +595,7 @@ FLAG_DEFAULTS: dict[str, object] = {
     # precision 10/10, 0/21 false fires, 2026-07-25). That is THIN for a drop gate. The captured
     # drops owe a blind audit before the next paid bake; if false-drop exceeds 10% this flag is
     # pinned OFF in RETIRED_FLAGS rather than tuned.
-    "SANOMAP_ABBREV_PREFILTER": True,           # abbrev_resolver.abbrev_prefilter_enabled
+    "EVIDENCE_GRAPH_ABBREV_PREFILTER": True,           # abbrev_resolver.abbrev_prefilter_enabled
     # ADJACENT-HEAD-NOUN GUARD — adjacent_head_guard.guard_enabled. Default ON.
     # Two arms, each scoped by node class, which is the recall argument: INVERTING fires only on
     # Pathway/Complex ("intestinal barrier DYSFUNCTION" -> the CURIE asserts the intact process),
@@ -602,81 +603,81 @@ FLAG_DEFAULTS: dict[str, object] = {
     # Shipped after the contextual validator was measured against the external expert's 182
     # endpoints and caught 2 of the 31 surviving errors (100% recall-safe, 22.0% catch) —
     # an internal audit artifact
-    "SANOMAP_ADJACENT_HEAD_GUARD": True,        # adjacent_head_guard.guard_enabled
+    "EVIDENCE_GRAPH_ADJACENT_HEAD_GUARD": True,        # adjacent_head_guard.guard_enabled
     # ARM 3 (receptor + 'signaling|pathway' -> the span is the Pathway). DEFAULT OFF: the expert
     # marked 5 of those 6 items UNSURE and only 1 WRONG, and an unsure is not a verdict. Wired and
     # measurable so the decision is a flag flip with evidence, not a code change.
-    "SANOMAP_ADJACENT_HEAD_GUARD_RETYPE": False,  # adjacent_head_guard.retype_arm_enabled
+    "EVIDENCE_GRAPH_ADJACENT_HEAD_GUARD_RETYPE": False,  # adjacent_head_guard.retype_arm_enabled
     # registry record; the PIN is what enforces it, because a default alone was silently overridden by
-    # `export SANOMAP_DOMAIN_GATE=1` in run_v23_pass.sh / run_v17_chain.sh.
-    "SANOMAP_DOMAIN_GATE": False,               # run_stage_a_* domain gate — PINNED OFF (RETIRED_FLAGS)
+    # `export EVIDENCE_GRAPH_DOMAIN_GATE=1` in run_v23_pass.sh / run_v17_chain.sh.
+    "EVIDENCE_GRAPH_DOMAIN_GATE": False,               # run_stage_a_* domain gate — PINNED OFF (RETIRED_FLAGS)
     # The SECOND application of the same off_domain_reason lexicon, at SENTENCE level, reached via the
     # run_* `domain_gate=` keyword. Measured separately (43.2% false-drop, n=400 blind) and PINNED OFF.
     # The pin lives INSIDE spine_relation._pair_off_domain_reason, so `domain_gate=True` is inert.
-    "SANOMAP_SENTENCE_DOMAIN_GATE": False,      # PINNED OFF (RETIRED_FLAGS)
-    "SANOMAP_SKIP_GROUNDING_VALIDATION": False, # run_stage_a_* skip paid validator (bare-truthiness)
-    "SANOMAP_FUSED_EXTRACTION": False,          # run_spine_batch.fused_enabled (1-pass classify_multi vs 2-pass)
-    "SANOMAP_CLASS_GATE": False,                # run_stage_a_pairs free precision rules (bare-truthiness)
-    "SANOMAP_BRANDNAME_GATE": False,            # grounding_specificity brandname deny (bare-truthiness)
+    "EVIDENCE_GRAPH_SENTENCE_DOMAIN_GATE": False,      # PINNED OFF (RETIRED_FLAGS)
+    "EVIDENCE_GRAPH_SKIP_GROUNDING_VALIDATION": False, # run_stage_a_* skip paid validator (bare-truthiness)
+    "EVIDENCE_GRAPH_FUSED_EXTRACTION": False,          # run_spine_batch.fused_enabled (1-pass classify_multi vs 2-pass)
+    "EVIDENCE_GRAPH_CLASS_GATE": False,                # run_stage_a_pairs free precision rules (bare-truthiness)
+    "EVIDENCE_GRAPH_BRANDNAME_GATE": False,            # grounding_specificity brandname deny (bare-truthiness)
     # 2026-07-20: flipped OFF->ON (operator-approved). With it off the co-assertion key ignored the
     # dst, so "Roseburia produces butyrate and Bacteroides produces acetate" recorded a FABRICATED
     # roseburia<->bacteroides clique on unrelated products. It was default-off only to reproduce the
     # deployed audit metadata byte-for-byte; the served graph is being rebuilt from a fresh subset
     # run, so that compat reason has expired and the correct semantics become the default.
-    "SANOMAP_CO_ASSERT_DST": True,              # co_assertion._include_dst_enabled
+    "EVIDENCE_GRAPH_CO_ASSERT_DST": True,              # co_assertion._include_dst_enabled
     # hand receptor lexicon (45 CURIEs) with the mirror-derived set MINUS the 135 class-denylisted
     # gene segments, lifting the family from 45 to ~1,793. DEFAULT TRUE because the scope change is
     # approved, not experimental.
     # Every number computed before this flip used the hand-only family (79 served receptor
-    # nodes). Re-run a historical measurement with SANOMAP_RECEPTOR_FAMILY_UNION=0 rather than by
+    # nodes). Re-run a historical measurement with EVIDENCE_GRAPH_RECEPTOR_FAMILY_UNION=0 rather than by
     # editing code — that is the whole reason this is a registered flag and not a hardcoded union.
-    "SANOMAP_RECEPTOR_FAMILY_UNION": True,      # astar_probe.load_families receptor family v2
-    "SANOMAP_COMMUNITY_COUNT_GUARD": False,     # community_membership._count_guard_enabled (T9)
-    "SANOMAP_MECH_ASSAY_DISCRIMINATOR": False,  # study_quality._mech_assay_discriminator_enabled (T7)
-    "SANOMAP_METABOLIC_DIRECTION": False,       # spine_relation._direction_detect_enabled (T9)
-    "SANOMAP_ENTAILMENT_ALL_LANES": False,      # spine_relation.resolve_entailment_lanes — gate ALL lanes, not Outcome-only
-    "SANOMAP_JATS_PROSE_FAITHFUL": False,       # download_pmc_fulltext._resolve_prose_faithful
-    "SANOMAP_HARVEST_REPRODUCIBLE": False,      # harvest_pubmed._harvest_reproducible_enabled
-    "SANOMAP_GROUNDING_DETECT_HOMONYMS": False, # grounding_mirror._flag (build path, default=False)
-    "SANOMAP_GROUNDING_HOLD_HOMONYMS": False,   # grounding_mirror._flag (resolve path, default=False)
-    "SANOMAP_OBO_BROAD_SYNONYMS": False,        # build_grounding_mirror OBO RELATED/BROAD/NARROW ingest (Lane 1 class 4; default EXACT-only)
-    "SANOMAP_PROOFLAYER_PRIMARY_ONLY": False,   # prooflayer_adapter.primary_only_enabled: narrow receipt evidence to e.provenance_tier='PRIMARY' (drop CITED_PROXY marker-only support); default OFF = HP.ProofLayer.ADMISSIBLE_PROVENANCE_TIERS
+    "EVIDENCE_GRAPH_RECEPTOR_FAMILY_UNION": True,      # astar_probe.load_families receptor family v2
+    "EVIDENCE_GRAPH_COMMUNITY_COUNT_GUARD": False,     # community_membership._count_guard_enabled (T9)
+    "EVIDENCE_GRAPH_MECH_ASSAY_DISCRIMINATOR": False,  # study_quality._mech_assay_discriminator_enabled (T7)
+    "EVIDENCE_GRAPH_METABOLIC_DIRECTION": False,       # spine_relation._direction_detect_enabled (T9)
+    "EVIDENCE_GRAPH_ENTAILMENT_ALL_LANES": False,      # spine_relation.resolve_entailment_lanes — gate ALL lanes, not Outcome-only
+    "EVIDENCE_GRAPH_JATS_PROSE_FAITHFUL": False,       # download_pmc_fulltext._resolve_prose_faithful
+    "EVIDENCE_GRAPH_HARVEST_REPRODUCIBLE": False,      # harvest_pubmed._harvest_reproducible_enabled
+    "EVIDENCE_GRAPH_GROUNDING_DETECT_HOMONYMS": False, # grounding_mirror._flag (build path, default=False)
+    "EVIDENCE_GRAPH_GROUNDING_HOLD_HOMONYMS": False,   # grounding_mirror._flag (resolve path, default=False)
+    "EVIDENCE_GRAPH_OBO_BROAD_SYNONYMS": False,        # build_grounding_mirror OBO RELATED/BROAD/NARROW ingest (Lane 1 class 4; default EXACT-only)
+    "EVIDENCE_GRAPH_PROOFLAYER_PRIMARY_ONLY": False,   # prooflayer_adapter.primary_only_enabled: narrow receipt evidence to e.provenance_tier='PRIMARY' (drop CITED_PROXY marker-only support); default OFF = HP.ProofLayer.ADMISSIBLE_PROVENANCE_TIERS
     # --- default-ON booleans (unset -> True) ---
-    "SANOMAP_SEMANTIC_GATE": True,              # grounding_specificity kill-switch (default "on" -> enabled)
-    "SANOMAP_STRENGTH_VERB_DISCRIMINATOR": True,  # study_quality._verb_discriminator_enabled (default "on")
-    "SANOMAP_GROUNDING_CANONICALIZE": True,     # grounding_mirror._flag(..., default=True) (T6 CURIE fold)
-    "SANOMAP_GROUNDING_NORMALIZE": True,        # grounding_mirror._flag(..., default=True) (Lane 1 query-time structural normalization)
-    "SANOMAP_PARTNER_RESCUE": True,             # grounding_specificity.partner_context_rescues (Lane 2: cognate-receptor + generic-GO pass-through; default ON)
-    "SANOMAP_DUAL_GROUNDING": True,             # dual_grounding.resolve_span_candidates (Lane 3: context-aware class-overlap resolver in _to_spine_spans; default ON)
-    "SANOMAP_TAXON_RANK_TAG": True,             # grounding_specificity: KEEP high-rank taxa + emit a rank tag (roll-up sub-layer) instead of dropping; default ON, =0 restores the legacy order+ drop
-    "SANOMAP_MIRROR_HYGIENE": True,             # mirror_hygiene.hygiene_block: block dirty vocab at BUILD time (adjective/HP-modifier/generic-head/enzyme-morph); measured 1,007 rows @ ZERO gold-recall cost; default ON
-    "SANOMAP_ENUM_GUARD": True,                 # sentence_segmenter: suppress an `_ENUM` clause cut that is inside brackets or closes a coordinated list. Default ON — it only ever REMOVES cuts, so it can add text back to a truncated provenance sentence but never take any away
-    "SANOMAP_SBD_REPAIR_TILES": False,          # sentence_segmenter.repair_mid_clause_tiles: merge an over-split mid-clause tile (lowercase start / unbalanced closer) back into its predecessor. Default OFF pending the two-arm measurement — it changes what Stage-B READS, since a repaired unit may exceed SEGMENTER_MAX_WORDS
+    "EVIDENCE_GRAPH_SEMANTIC_GATE": True,              # grounding_specificity kill-switch (default "on" -> enabled)
+    "EVIDENCE_GRAPH_STRENGTH_VERB_DISCRIMINATOR": True,  # study_quality._verb_discriminator_enabled (default "on")
+    "EVIDENCE_GRAPH_GROUNDING_CANONICALIZE": True,     # grounding_mirror._flag(..., default=True) (T6 CURIE fold)
+    "EVIDENCE_GRAPH_GROUNDING_NORMALIZE": True,        # grounding_mirror._flag(..., default=True) (Lane 1 query-time structural normalization)
+    "EVIDENCE_GRAPH_PARTNER_RESCUE": True,             # grounding_specificity.partner_context_rescues (Lane 2: cognate-receptor + generic-GO pass-through; default ON)
+    "EVIDENCE_GRAPH_DUAL_GROUNDING": True,             # dual_grounding.resolve_span_candidates (Lane 3: context-aware class-overlap resolver in _to_spine_spans; default ON)
+    "EVIDENCE_GRAPH_TAXON_RANK_TAG": True,             # grounding_specificity: KEEP high-rank taxa + emit a rank tag (roll-up sub-layer) instead of dropping; default ON, =0 restores the legacy order+ drop
+    "EVIDENCE_GRAPH_MIRROR_HYGIENE": True,             # mirror_hygiene.hygiene_block: block dirty vocab at BUILD time (adjective/HP-modifier/generic-head/enzyme-morph); measured 1,007 rows @ ZERO gold-recall cost; default ON
+    "EVIDENCE_GRAPH_ENUM_GUARD": True,                 # sentence_segmenter: suppress an `_ENUM` clause cut that is inside brackets or closes a coordinated list. Default ON — it only ever REMOVES cuts, so it can add text back to a truncated provenance sentence but never take any away
+    "EVIDENCE_GRAPH_SBD_REPAIR_TILES": False,          # sentence_segmenter.repair_mid_clause_tiles: merge an over-split mid-clause tile (lowercase start / unbalanced closer) back into its predecessor. Default OFF pending the two-arm measurement — it changes what Stage-B READS, since a repaired unit may exceed SEGMENTER_MAX_WORDS
     # --- string/enum flags (real default is a mode string, NOT a bool; keep their enum resolvers) ---
-    "SANOMAP_SBD_MODE": "legacy",               # text_ner_minerva split_sentences (legacy|abbrev; prod setdefaults 'abbrev')
-    "SANOMAP_PROVENANCE_SCOPE": "sentence",     # spine_relation._resolve_provenance_scope (sentence|clause; prod setdefaults 'clause')
+    "EVIDENCE_GRAPH_SBD_MODE": "legacy",               # text_ner_minerva split_sentences (legacy|abbrev; prod setdefaults 'abbrev')
+    "EVIDENCE_GRAPH_PROVENANCE_SCOPE": "sentence",     # spine_relation._resolve_provenance_scope (sentence|clause; prod setdefaults 'clause')
     # Provider for the ask layer. Default `gemini` — UNCHANGED behaviour, and deliberately so:
     # the Bedrock path is BUILT but NOT ADOPTED until narration quality is measured against the
     # citation rule. Flipping this to "bedrock" swaps `/api/ask/nl`'s route+narrate onto the
     # OpenAI-compatible Bedrock gateway (BEDROCK_BASE_URL + BEDROCK_API_KEY) so the spend lands on
     # Bedrock credit instead of the Gemini key.
     #
-    # The model ID moves with the provider. `SANOMAP_ASK_MODEL` defaults to a Gemini id; setting
+    # The model ID moves with the provider. `EVIDENCE_GRAPH_ASK_MODEL` defaults to a Gemini id; setting
     # the provider to bedrock without also setting a gateway model id is a configuration error and
     # `_client()` raises rather than sending a Gemini id to Bedrock and getting an opaque 404.
-    "SANOMAP_ASK_PROVIDER": "gemini",
-    "SANOMAP_ASK_MODEL": "gemini-3.1-flash-lite",   # app/backend/ask_nl._model(): the model that ROUTES a
+    "EVIDENCE_GRAPH_ASK_PROVIDER": "gemini",
+    "EVIDENCE_GRAPH_ASK_MODEL": "gemini-3.1-flash-lite",   # app/backend/ask_nl._model(): the model that ROUTES a
                                               # plain-language question to a graph query and NARRATES
                                               # the returned rows. Never generates biology — it sees
                                               # only retrieved rows — so this is a cost/latency knob,
                                               # not a quality gate on the graph. Flash tier by default.
-    "SANOMAP_HARVEST_SORT": "pmid",             # harvest_pubmed._esearch_sort_key (e.g. pub_date)
+    "EVIDENCE_GRAPH_HARVEST_SORT": "pmid",             # harvest_pubmed._esearch_sort_key (e.g. pub_date)
     # --- BUILD-PROVENANCE IDENTITY — declarative, not behavioral -------------------
     # These change no gate and no threshold; they change what an emitted edge SAYS about its own
     # origin (spine_pipeline.default_gate_stack_version / default_run_manifest_id, stamped on every
     # edge). They are registered here anyway because the registry is a POSITIVE system: every
-    # SANOMAP_ flag read in code is enumerated, and carving out an exemption class is how the next
-    # unrecorded shell export (the automaton v23-vs-v25 pin, the SANOMAP_JATS_PROSE_FAITHFUL corpus
+    # EVIDENCE_GRAPH_ flag read in code is enumerated, and carving out an exemption class is how the next
+    # unrecorded shell export (the automaton v23-vs-v25 pin, the EVIDENCE_GRAPH_JATS_PROSE_FAITHFUL corpus
     # parse) goes unnoticed again. The defaults below are the SENTINELS, not None: "nobody declared
     # this" must be a readable value on the edge, distinguishable from an absent stamp.
     # GroundingUnit.curie_label is POPULATED in the bake path. Edges built before it were validated
@@ -689,13 +690,13 @@ FLAG_DEFAULTS: dict[str, object] = {
     #      every unit validated from here on.
     # Recorded, not silent: an undocumented split is what this project has already watched decay
     # through three contradictory doc states.
-    "SANOMAP_GATE_STACK_VERSION": "v23-stack:labelfix",   # spine_pipeline.default_gate_stack_version
-    "SANOMAP_RUN_MANIFEST_ID": "unmanifested",  # spine_pipeline.default_run_manifest_id
+    "EVIDENCE_GRAPH_GATE_STACK_VERSION": "v23-stack:labelfix",   # spine_pipeline.default_gate_stack_version
+    "EVIDENCE_GRAPH_RUN_MANIFEST_ID": "unmanifested",  # spine_pipeline.default_run_manifest_id
     # --- dual-default flag: base/function-level default is OFF (via study_quality._env_flag, which
     #     resolve_flag mirrors); the served-graph build + Neo4j load use the SEPARATE resolver
     #     study_quality.modal_tripwire_enabled_by_default() which defaults ON. That dual resolver STAYS
     #     in study_quality.py — a single registry default cannot represent both, so this records the base.
-    "SANOMAP_STRENGTH_MODAL_TRIPWIRE": False,
+    "EVIDENCE_GRAPH_STRENGTH_MODAL_TRIPWIRE": False,
     # --- A* lane-set selection -----------------------------------------------------
     # Which lanes `run_astar_bake.py scope` walks. The default is the shipped seven and is asserted
     # byte-identical to `astar_probe.LANES` — an extension must be asked for, never inherited.
@@ -703,12 +704,69 @@ FLAG_DEFAULTS: dict[str, object] = {
     #   "1"     -> LANES + EXTRA_LANES
     #   "only"  -> EXTRA_LANES alone     (a new bake dir must not re-scope, and re-pay for, lanes
     #                                     already validated in astar_bake / astar_bake_rec)
-    "SANOMAP_LANES_EXT": "",
+    "EVIDENCE_GRAPH_LANES_EXT": "",
     # Comma-separated lane TAGS withheld from a run, logged BY NAME so an absent lane is never
     # mistaken for one that scoped to zero. Currently used to hold `MetTrans`: set-semantics
     # (node identity = accession, class = set) moves its admitted population +44% — 17,087 ->
     # 24,680 pool rows — because the 122 Receptor+Transporter accessions (ligand-gated ion
     # channels) newly satisfy the Transporter side. The other six extension lanes move <=0.7%.
     # Running it before the schema lands would pay for a validate the schema change invalidates.
-    "SANOMAP_LANES_HOLD": "",
+    "EVIDENCE_GRAPH_LANES_HOLD": "",
 }
+
+
+# Legacy env namespace tripwire — migration guard with an expiry; the retired prefix lives in data/.
+# The flag namespace was renamed to `EVIDENCE_GRAPH_*` on 2026-08-31; the prefix it replaced is
+# recorded in `data/legacy_flag_prefixes.json`, not here. `resolve_flag` reads `os.getenv(name)`, so
+# a shell or `.env` still exporting an OLD name does not error — the lookup simply misses and the
+# flag falls back to its registered default. That failure is SILENT, and the project documentation already
+# records two on-conditions where exactly this class of miss cost a run (a skip-grounding flag
+# leaking into an A* bake; a validator id that made zero API calls and failed open). A rename that
+# can silently revert 75 flags to their defaults is the same shape at 75x the blast radius, so it
+# is made loud instead.
+#
+# This raises rather than warns because the condition is one-time and self-clearing: rename the key
+# and it never fires again. A warning is swallowed by pytest capture and by systemd's journal.
+#
+# Remove this block once no environment carries the old prefix — it is a migration guard with an
+# expiry, not a permanent feature. It is the sole entry in the project documentation that is not
+# frozen history.
+_LEGACY_PREFIX_FILE = Path(__file__).resolve().parents[1] / "data" / "legacy_flag_prefixes.json"
+
+
+def _retired_prefixes() -> tuple[str, ...]:
+    """Read the retired prefixes from data/, never from a literal here.
+
+    A literal would be rewritten to the CURRENT prefix by the public exporter's name substitution,
+    turning this guard into a check that fires on every legitimate variable. The file is absent from
+    the public tree by design, where the guard has nothing to catch.
+"""
+    try:
+        import json as _json
+        doc = _json.loads(_LEGACY_PREFIX_FILE.read_text(encoding="utf-8"))
+        return tuple(doc.get("retired_prefixes", ())), str(doc.get("renamed_to", ""))
+    except (OSError, ValueError):
+        return (), ""
+
+
+def assert_no_legacy_flag_env(environ: "dict[str, str] | None" = None) -> None:
+    """Raise if any retired-prefix variable is still exported.
+
+    Called at import so it cannot become declared-not-wired. Pass `environ` to test it.
+"""
+    prefixes, new_prefix = _retired_prefixes()
+    if not prefixes:
+        return
+    env = os.environ if environ is None else environ
+    stale = sorted(k for k in env if k.startswith(prefixes))
+    if not stale:
+        return
+    renamed = ", ".join(
+        f"{k} -> {new_prefix}{k[len(next(p for p in prefixes if k.startswith(p))):]}" for k in stale)
+    raise RuntimeError(
+        f"{len(stale)} retired environment variable(s) are still set and are being IGNORED by "
+        f"resolve_flag, which would silently revert them to registry defaults. Rename them in your "
+        f"shell and in the gitignored .env: {renamed}")
+
+
+assert_no_legacy_flag_env()

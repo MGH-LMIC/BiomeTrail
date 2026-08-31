@@ -548,7 +548,7 @@ def _thread_safe_meter():
 
 
 # --- ACTIVE validator instrument (Gemini RETIRED 2026-07-19) ---------------------------------
-# SanoMap does NOT use Gemini. The validator/verifier runs on the AWS Bedrock gateway
+# The evidence graph does NOT use Gemini. The validator/verifier runs on the AWS Bedrock gateway
 # (`gpt-oss-120b`), reached with BEDROCK_BASE_URL / BEDROCK_API_KEY from .env — the same
 # convention as scripts/run_validator_bedrock_eval.py and scripts/run_stage_a_pairs.py.
 # MUST be the GATEWAY id (provider-prefixed), not the short name. Measured 2026-07-19: the short

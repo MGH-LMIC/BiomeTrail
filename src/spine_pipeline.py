@@ -103,7 +103,7 @@ class ProvenanceForgeryError(OntologyError):
 
 def default_vocab_version() -> str:
     """The vocabulary generation an edge is being built against, read from the CANONICAL constants at
-    call time (not import time) so an env override of SANOMAP_MIRROR/SANOMAP_AUTOMATON is reflected."""
+    call time (not import time) so an env override of EVIDENCE_GRAPH_MIRROR/EVIDENCE_GRAPH_AUTOMATON is reflected."""
     from pathlib import Path
     from src.config import CANONICAL_MIRROR, CANONICAL_AUTOMATON
     return f"{Path(CANONICAL_MIRROR).stem}+{Path(CANONICAL_AUTOMATON).stem}"
@@ -112,26 +112,26 @@ def default_vocab_version() -> str:
 def default_gate_stack_version() -> str:
     """The gate-stack generation an edge is being built against.
 
-    Read from ``SANOMAP_GATE_STACK_VERSION`` at CALL time. When unset it resolves to the literal
+    Read from ``EVIDENCE_GRAPH_GATE_STACK_VERSION`` at CALL time. When unset it resolves to the literal
     ``"unpinned"`` rather than None: an edge whose gate stack was never declared is a DIFFERENT
     fact from an edge with no stamp at all, and the served graph must be able to tell them apart.
     Silence here is what let the v23-vs-v25 automaton drift and the unrecorded
-    ``SANOMAP_JATS_PROSE_FAITHFUL`` corpus parse both go unnoticed until a measurement contradicted
+    ``EVIDENCE_GRAPH_JATS_PROSE_FAITHFUL`` corpus parse both go unnoticed until a measurement contradicted
     itself."""
     import os
     from src.hyperparams_config import FLAG_DEFAULTS
-    return os.environ.get("SANOMAP_GATE_STACK_VERSION") or str(FLAG_DEFAULTS["SANOMAP_GATE_STACK_VERSION"])
+    return os.environ.get("EVIDENCE_GRAPH_GATE_STACK_VERSION") or str(FLAG_DEFAULTS["EVIDENCE_GRAPH_GATE_STACK_VERSION"])
 
 
 def default_run_manifest_id() -> str:
-    """The run this edge belongs to, from ``SANOMAP_RUN_MANIFEST_ID`` at call time.
+    """The run this edge belongs to, from ``EVIDENCE_GRAPH_RUN_MANIFEST_ID`` at call time.
 
     Resolves to ``"unmanifested"`` when unset — same reasoning as
     ``default_gate_stack_version``. The runner sets it; a library caller that does not is
     recorded honestly instead of silently."""
     import os
     from src.hyperparams_config import FLAG_DEFAULTS
-    return os.environ.get("SANOMAP_RUN_MANIFEST_ID") or str(FLAG_DEFAULTS["SANOMAP_RUN_MANIFEST_ID"])
+    return os.environ.get("EVIDENCE_GRAPH_RUN_MANIFEST_ID") or str(FLAG_DEFAULTS["EVIDENCE_GRAPH_RUN_MANIFEST_ID"])
 
 
 def emit_edge(

@@ -66,16 +66,16 @@ describe("askHistory", () => {
     append({ ts: 1, q: "a", ok: true });
     clear();
     expect(load()).toEqual([]);
-    expect(localStorage.getItem("sanomap.ask.history.v1")).toBeNull();
+    expect(localStorage.getItem("evidence_graph.ask.history.v1")).toBeNull();
   });
 
   it("survives corrupt stored JSON rather than taking down the Ask tab", () => {
-    localStorage.setItem("sanomap.ask.history.v1", "{not json");
+    localStorage.setItem("evidence_graph.ask.history.v1", "{not json");
     expect(load()).toEqual([]);
   });
 
   it("shape-filters stale entries from an older schema", () => {
-    localStorage.setItem("sanomap.ask.history.v1",
+    localStorage.setItem("evidence_graph.ask.history.v1",
       JSON.stringify([{ nope: 1 }, { ts: 5, q: "good", ok: true }, null]));
     expect(load().map((e) => e.q)).toEqual(["good"]);
   });

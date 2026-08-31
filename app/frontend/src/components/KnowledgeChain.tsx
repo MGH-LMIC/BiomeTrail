@@ -371,7 +371,7 @@ export default function KnowledgeChain(
         <div style={{ marginTop: 8, padding: "8px 10px", background: "var(--panel-2)",
                       borderRadius: 5, fontSize: 12, lineHeight: 1.5 }}>
           <div style={{ fontSize: 10, color: "var(--ink-2)", marginBottom: 4 }}>
-            verbatim source{detail.pmids.length > 1 ? `s (${detail.pmids.length})` : ""}
+            source sentence{detail.pmids.length > 1 ? `s (${detail.pmids.length})` : ""}
           </div>
           {detail.sentences.slice(0, 3).map((s, i) => (
             <div key={i} style={{ marginBottom: 6 }}>

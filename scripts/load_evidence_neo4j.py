@@ -24,7 +24,7 @@ def neo4j_password() -> str:
     if pw:
         return pw
     try:  # fall back to the running container's config (value used, never printed)
-        out = subprocess.run(["docker", "inspect", "sanomap-neo4j"],
+        out = subprocess.run(["docker", "inspect", "neo4j"],
                              capture_output=True, text=True).stdout
         env = json.loads(out)[0]["Config"]["Env"]
         auth = next((e.split("=", 1)[1] for e in env if e.startswith("NEO4J_AUTH=")), "")

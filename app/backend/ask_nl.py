@@ -14,7 +14,8 @@ It is never asked to produce biology. It cannot, because the narration prompt is
 retrieved rows — it never sees the corpus, never sees an un-retrieved edge, and has no channel by
 which to introduce one. An edge that is not in the graph cannot appear in the answer.
 
-This matters more here than in an ordinary RAG app. SanoMap's entire novelty claim is that every
+This matters more here than in an ordinary RAG app. The evidence graph's entire novelty claim is
+that every
 edge carries `PMID + verbatim sentence + SHA`; a serving layer that free-generates a plausible
 mechanism destroys that claim no matter how good the extraction underneath is. So the LLM is a
 ROUTER and a WRITER, never a source.
@@ -463,13 +464,13 @@ def _env_value(name: str) -> str:
 
 
 def _provider() -> str:
-    """`gemini` (default) or `bedrock`. See SANOMAP_ASK_PROVIDER in src/hyperparams_config."""
+    """`gemini` (default) or `bedrock`. See EVIDENCE_GRAPH_ASK_PROVIDER in src/hyperparams_config."""
     import sys
     from pathlib import Path
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     from src.hyperparams_config import FLAG_DEFAULTS
-    return (os.environ.get("SANOMAP_ASK_PROVIDER")
-            or str(FLAG_DEFAULTS["SANOMAP_ASK_PROVIDER"])).strip().lower()
+    return (os.environ.get("EVIDENCE_GRAPH_ASK_PROVIDER")
+            or str(FLAG_DEFAULTS["EVIDENCE_GRAPH_ASK_PROVIDER"])).strip().lower()
 
 
 def server_key_present() -> bool:
@@ -492,7 +493,7 @@ def _client(user_key: str = ""):
     never stored, never logged, and never echoed back in an error string — see the header note on
     `/api/ask/nl` for why it must arrive as a HEADER rather than a query parameter.
 
-     A user key forces the gemini path, regardless of `SANOMAP_ASK_PROVIDER`. An AI Studio key is
+     A user key forces the gemini path, regardless of `EVIDENCE_GRAPH_ASK_PROVIDER`. An AI Studio key is
     a Gemini credential; handing it to the Bedrock gateway would authenticate against the wrong
     service and fail at the far end with an opaque error — the same provider/model mismatch the
     bedrock branch below already guards against.
@@ -523,11 +524,11 @@ def _client(user_key: str = ""):
         key = _env_value("BEDROCK_API_KEY")
         if not base or not key:
             raise RuntimeError(
-                "SANOMAP_ASK_PROVIDER=bedrock but BEDROCK_BASE_URL / BEDROCK_API_KEY are not set.")
+                "EVIDENCE_GRAPH_ASK_PROVIDER=bedrock but BEDROCK_BASE_URL / BEDROCK_API_KEY are not set.")
         if _model().startswith("gemini"):
             raise RuntimeError(
-                f"SANOMAP_ASK_PROVIDER=bedrock with SANOMAP_ASK_MODEL={_model()!r}, which is a "
-                "Gemini id. Set SANOMAP_ASK_MODEL to a gateway id "
+                f"EVIDENCE_GRAPH_ASK_PROVIDER=bedrock with EVIDENCE_GRAPH_ASK_MODEL={_model()!r}, which is a "
+                "Gemini id. Set EVIDENCE_GRAPH_ASK_MODEL to a gateway id "
                 "(e.g. qwen.qwen3-next-80b-a3b-instruct); see "
                 "an internal audit report for what this account can reach.")
         return OpenAI(api_key=key, base_url=base.rstrip("/"))
@@ -549,7 +550,7 @@ def _client(user_key: str = ""):
 def _byok_model() -> str:
     """The model a CALLER-SUPPLIED key is routed to.
 
-     READ FROM `FLAG_DEFAULTS`, deliberately not from the environment. `SANOMAP_ASK_MODEL` may be
+     READ FROM `FLAG_DEFAULTS`, deliberately not from the environment. `EVIDENCE_GRAPH_ASK_MODEL` may be
     overridden to a Bedrock gateway id on a deployment that switched providers; an AI Studio key
     sent to that id would fail at the far end with an opaque error. The registry default is the
     Gemini id, and it is the one thing here that is guaranteed to match a Gemini credential.
@@ -563,10 +564,10 @@ def _byok_model() -> str:
     from pathlib import Path
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     from src.hyperparams_config import FLAG_DEFAULTS
-    model = str(FLAG_DEFAULTS["SANOMAP_ASK_MODEL"])
+    model = str(FLAG_DEFAULTS["EVIDENCE_GRAPH_ASK_MODEL"])
     if not model.startswith("gemini"):
         raise RuntimeError(
-            f"the registry default SANOMAP_ASK_MODEL={model!r} is not a Gemini id, so a "
+            f"the registry default EVIDENCE_GRAPH_ASK_MODEL={model!r} is not a Gemini id, so a "
             "caller-supplied AI Studio key has no model to run against.")
     return model
 
@@ -582,7 +583,7 @@ def _model() -> str:
     from pathlib import Path
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     from src.hyperparams_config import FLAG_DEFAULTS
-    return os.environ.get("SANOMAP_ASK_MODEL") or str(FLAG_DEFAULTS["SANOMAP_ASK_MODEL"])
+    return os.environ.get("EVIDENCE_GRAPH_ASK_MODEL") or str(FLAG_DEFAULTS["EVIDENCE_GRAPH_ASK_MODEL"])
 
 
 def route(question: str, *, client=None, model: str | None = None) -> dict:

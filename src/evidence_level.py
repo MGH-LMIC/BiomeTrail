@@ -4,7 +4,7 @@ This is NOT a credibility, quality, or evidence-STRENGTH measure. It answers onl
 system / study type produced this claim?" (human / mouse / rat / in-vitro / clinical-trial) so a
 clinician can filter a cited traversal to the kind of evidence they care about. How *reliable* an
 edge is — corroboration, study design, sample size — is the separate, methodological **Evidence
-Strength Score** in `study_quality.py` (explicitly NOT journal impact factor; SanoMap's answer to
+Strength Score** in `study_quality.py` (explicitly NOT journal impact factor; the evidence graph's answer to
 Chirumbolo critique #3). Keeping these two axes apart is deliberate: conflating "what model system"
 with "how trustworthy" was the conceptual error this module was demoted to fix.
 

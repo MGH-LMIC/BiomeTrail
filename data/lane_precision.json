@@ -32,9 +32,13 @@
     "Microbe-CONVERTS->Metabolite"
    ],
    "precision_pct": 96.1,
-   "ci95": null,
-   "n": 80,
-   "instrument": "held-out expert, dual-gate, relation_precision_strict; grounding 80/80 (100%)",
+   "ci95": [
+    89.2,
+    98.7
+   ],
+   "n": 77,
+   "packet_n": 80,
+   "instrument": "held-out expert, dual-gate, relation_precision_strict = 74/77 judged relations; grounding 80/80 (100%)",
    "measured": "2026-08-09",
    "source": "an internal audit artifact"
   },
@@ -44,9 +48,13 @@
     "Microbe-ENCODES->Enzyme"
    ],
    "precision_pct": 91.8,
-   "ci95": null,
-   "n": 80,
-   "instrument": "held-out expert, dual-gate, relation_precision_strict; grounding 80/80 (100%)",
+   "ci95": [
+    83.2,
+    96.2
+   ],
+   "n": 73,
+   "packet_n": 80,
+   "instrument": "held-out expert, dual-gate, relation_precision_strict = 67/73 judged relations; grounding 80/80 (100%)",
    "measured": "2026-08-09",
    "source": "an internal audit artifact"
   },
@@ -58,9 +66,13 @@
     "Metabolite-MODULATES->Enzyme"
    ],
    "precision_pct": 89.7,
-   "ci95": null,
-   "n": 80,
-   "instrument": "held-out expert, dual-gate, relation_precision_strict",
+   "ci95": [
+    79.2,
+    95.2
+   ],
+   "n": 58,
+   "packet_n": 80,
+   "instrument": "held-out expert, dual-gate, relation_precision_strict = 52/58 judged relations after endpoint review",
    "measured": "2026-08-09",
    "source": "an internal audit artifact",
    "note": "ENDPOINT GROUNDING IS THE WEAK HALF HERE: 64/80 = 80%, corroborated by the blind n=60 enzyme audit at 18.33% [10.56, 29.92] mis-binding. Relation precision 89.7% is conditional on the endpoints being right, and 1 in 5 are not."
@@ -96,7 +108,8 @@
     64.1,
     88.3
    ],
-   "n": 50,
+   "n": 42,
+   "packet_n": 50,
    "instrument": "held-out expert (an annotator, MetOut), dual-gate, accept on the coherence-screened subset",
    "measured": "2026-08-06",
    "source": "an internal audit artifact",

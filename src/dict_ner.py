@@ -113,7 +113,7 @@ def is_usable_surface(surface: str, min_len: int = HP.NER.MIN_SURFACE_LEN, *,
     # ('oral'->ethanol), an HP frequency modifier typed Outcome ('frequent'), a microbe-head noun typed
     # Metabolite ('gut bacteria'), an enzyme typed Metabolite ('lysozyme'). Measured: 1,007 rows blocked
     # at ZERO gold-recall cost (an internal label set). Needs ``node_class`` — legacy
-    # callers that omit it still get the class-agnostic adjective rule. SANOMAP_MIRROR_HYGIENE=0 disables.
+    # callers that omit it still get the class-agnostic adjective rule. EVIDENCE_GRAPH_MIRROR_HYGIENE=0 disables.
     from src.mirror_hygiene import is_hygiene_blocked
     if is_hygiene_blocked(s, node_class, grounding):
         return False
@@ -202,19 +202,19 @@ def load_automaton(path):
 # T5 (domino C-5) — match-time hardening, all behind ONE default-OFF flag (reversibility).
 #
 # Three MECHANISM-level fixes to DictionaryMatcher.match, none of which fire unless ``hardened`` is
-# on (explicit arg, else env ``SANOMAP_NER_HARDENED``; default legacy = byte-for-byte prior behavior):
+# on (explicit arg, else env ``EVIDENCE_GRAPH_NER_HARDENED``; default legacy = byte-for-byte prior behavior):
 #   (a) homograph context gate  — a short common-English-word surface is suppressed unless a
 #       class-consistent domain trigger co-occurs (generalizes; never a per-entity deny-list).
 #   (b) OFFSET-SAFE FOLD        — length-preserving lowercasing so text[start:end] is always the true
 #       source slice (``text.lower()`` expands 'İ' U+0130 -> 'i̇' and corrupts every later offset).
 #   (c) unicode word boundary   — unify with spine_ner's ``\w`` (str.isalnum()/underscore).
 
-_HARDENED_ENV = "SANOMAP_NER_HARDENED"
+_HARDENED_ENV = "EVIDENCE_GRAPH_NER_HARDENED"
 _HARDENED_ON = frozenset({"1", "on", "true", "yes", "hardened", "hard"})
 
 
 def ner_hardened_enabled(explicit: bool | None = None) -> bool:
-    """Resolve the T5 hardening flag: an explicit bool wins; otherwise the env ``SANOMAP_NER_HARDENED``
+    """Resolve the T5 hardening flag: an explicit bool wins; otherwise the env ``EVIDENCE_GRAPH_NER_HARDENED``
     governs (default OFF = legacy). Re-read each call so a rollback takes effect without a restart —
     mirrors ``grounding_specificity.production_semantic_config`` / T3's ``attribution_prefilter_enabled``."""
     if explicit is not None:
@@ -417,7 +417,7 @@ class DictionaryMatcher:
     def match(self, text: str, *, hardened: bool | None = None) -> list:
         """Exact-match the compiled vocabulary over ``text``.
 
-        ``hardened`` (T5, default None -> env ``SANOMAP_NER_HARDENED``, default OFF) enables TWO
+        ``hardened`` (T5, default None -> env ``EVIDENCE_GRAPH_NER_HARDENED``, default OFF) enables TWO
         mechanism-level fixes together: an offset-safe length-preserving fold and a Unicode word
         boundary unified with ``spine_ner``. Default-off reproduces the legacy ``text.lower()`` +
         ASCII-boundary behavior byte-for-byte.
@@ -425,7 +425,7 @@ class DictionaryMatcher:
          The homograph context gate was the third fix and is **RETIRED**. It is NOT
         called here any more. See ``_homograph_gate_keep``'s docstring for the measurement. The flag
         still gates the fold + boundary, which are unaffected and stay ON in production — do not
-        turn ``SANOMAP_NER_HARDENED`` off to disable the homograph gate, that would silently revert
+        turn ``EVIDENCE_GRAPH_NER_HARDENED`` off to disable the homograph gate, that would silently revert
         two unrelated and still-wanted fixes."""
         hard = ner_hardened_enabled(hardened)
         low = _fold_case(text) if hard else text.lower()
@@ -446,7 +446,7 @@ def dual_filter(text: str, matcher: DictionaryMatcher, model_spans: list,
     resolve overlaps longest-first + dict-priority. A model span overlapping a dict span is dropped
     (the dict already grounded that region); model spans only survive in the gaps ("new concepts").
 
-    ``hardened`` (T5, default None -> env ``SANOMAP_NER_HARDENED``, default OFF) is threaded to the
+    ``hardened`` (T5, default None -> env ``EVIDENCE_GRAPH_NER_HARDENED``, default OFF) is threaded to the
     dict matcher so the offset-safe fold / Unicode boundary / homograph gate apply consistently."""
     dict_spans = matcher.match(text, hardened=hardened)
     return resolve_spans(list(dict_spans) + list(model_spans))

@@ -94,7 +94,7 @@ DISEASE_TUIS = {
 # scissors byte-for-byte (reversibility); "abbrev" routes to the
 # abbreviation-aware, offset-preserving segmenter (domino C-2a fix). The env var
 # lets production scripts opt in globally without touching every call site.
-_SBD_MODE_ENV = "SANOMAP_SBD_MODE"
+_SBD_MODE_ENV = "EVIDENCE_GRAPH_SBD_MODE"
 _SBD_ABBREV_VALUES = {"abbrev", "on", "1", "true", "yes"}
 
 
@@ -102,7 +102,7 @@ def split_sentences(text: str, *, abbrev_aware: bool | None = None) -> list[str]
     """Segment ``text`` into sentence-scale units.
 
     ``abbrev_aware`` selects the mechanism:
-      * ``None``  → read ``SANOMAP_SBD_MODE`` (default ``"legacy"``);
+      * ``None``  → read ``EVIDENCE_GRAPH_SBD_MODE`` (default ``"legacy"``);
       * ``False`` → legacy naive-scissors (default; reproduces prior behaviour);
       * ``True``  → abbreviation-aware, offset-preserving segmenter
         (:func:`src.sentence_segmenter.segment_sentences`), which never splits

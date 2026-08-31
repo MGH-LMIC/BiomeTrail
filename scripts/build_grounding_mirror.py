@@ -93,9 +93,9 @@ def build_from_sources(
     counts: dict = {}
 
     # OBO synonym-scope broadening (Lane 1 class 4, default-OFF, precision-guarded in the parser).
-    # Explicit arg wins; else env SANOMAP_OBO_BROAD_SYNONYMS ({1,true,yes,on} -> True).
+    # Explicit arg wins; else env EVIDENCE_GRAPH_OBO_BROAD_SYNONYMS ({1,true,yes,on} -> True).
     if obo_broad_synonyms is None:
-        obo_broad_synonyms = os.getenv("SANOMAP_OBO_BROAD_SYNONYMS", "").strip().lower() in {
+        obo_broad_synonyms = os.getenv("EVIDENCE_GRAPH_OBO_BROAD_SYNONYMS", "").strip().lower() in {
             "1", "true", "yes", "on"
         }
     obo_broad_synonyms = bool(obo_broad_synonyms)
@@ -218,7 +218,7 @@ def main(argv=None) -> int:
     ap.add_argument("--obo-broad-synonyms", action="store_true",
                     help="Lane 1 class 4: also ingest RELATED/BROAD/NARROW OBO synonyms (default "
                          "EXACT-only). Precision-guarded against the signed-inverse band. Reversible "
-                         "(rebuild). Also settable via SANOMAP_OBO_BROAD_SYNONYMS=1.")
+                         "(rebuild). Also settable via EVIDENCE_GRAPH_OBO_BROAD_SYNONYMS=1.")
     args = ap.parse_args(argv)
 
     Path(args.db).parent.mkdir(parents=True, exist_ok=True)

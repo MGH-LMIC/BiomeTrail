@@ -1,5 +1,5 @@
 {
- "policy_id": "sanomap-spine-v1",
+ "policy_id": "evidence_graph-spine-v1",
  "core_contract_version": "1.0",
  "tiers": {
   "block": [

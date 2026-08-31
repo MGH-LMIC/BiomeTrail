@@ -48,7 +48,7 @@ the mirror had stored a truncated surface. `build_curie_labeler` resolves MONDO:
 that IS the concept's own label. The mirror row is CORRECT; 'injury' is simply a BROAD surface, already
 handled by `grounding_specificity.GENERIC_SURFACES`. No rule needed.
 
-Reversible: ``SANOMAP_MIRROR_HYGIENE=0`` disables (default ON).
+Reversible: ``EVIDENCE_GRAPH_MIRROR_HYGIENE=0`` disables (default ON).
 """
 from __future__ import annotations
 
@@ -163,8 +163,8 @@ def hygiene_block(surface: str, node_class: Optional[str] = None,
     ('H1_hp_modifier' | 'H2_adjective' | 'H3_generic_head' | 'H4_enzyme_morph') or None to KEEP.
 
     ``node_class=None`` (legacy callers) => the class-conditional rules cannot fire; only the
-    class-agnostic H2 applies. No-op entirely when SANOMAP_MIRROR_HYGIENE is off (default ON)."""
-    if not resolve_flag("SANOMAP_MIRROR_HYGIENE", default=True):
+    class-agnostic H2 applies. No-op entirely when EVIDENCE_GRAPH_MIRROR_HYGIENE is off (default ON)."""
+    if not resolve_flag("EVIDENCE_GRAPH_MIRROR_HYGIENE", default=True):
         return None
     s = _norm(surface)
     if not s:

@@ -1,4 +1,4 @@
-// Typed client for the SanoMap Spine Explorer backend (FastAPI, unchanged this turn).
+// Typed client for the evidence-graph Spine Explorer backend (FastAPI, unchanged this turn).
 // All calls hit /api and are proxied to the backend by Vite in dev (see vite.config.ts).
 
 /** `empty_reason` is set ONLY on traversals that return nothing by construction (an excluded lane,

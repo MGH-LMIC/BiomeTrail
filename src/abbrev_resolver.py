@@ -1,6 +1,6 @@
 """Abbreviation-definition pre-pass — the deterministic stage BEFORE the LLM grounding validator.
 
-This is the field-standard cascade stage that SanoMap was missing: PubTator/GNormPlus run it via
+This is the field-standard cascade stage that the evidence graph was missing: PubTator/GNormPlus run it via
 Ab3P, scispaCy via AbbreviationDetector. It is our own "recall-safe deterministic gate -> LLM tier"
 posture applied to acronyms. Given a paper's text and a grounded ``(surface, node_class, curie)``
 endpoint, it resolves the surface's IN-TEXT definition (Schwartz & Hearst 2003, via the MIT
@@ -315,7 +315,7 @@ def paper_definitions(text: str) -> tuple:
 # "disease". Wiring the call WITHOUT the labeler ships an inert gate — the failure mode this
 # module was itself an instance of.
 def abbrev_prefilter_enabled(flag: Optional[bool] = None) -> bool:
-    """``None`` -> the registered ``SANOMAP_ABBREV_PREFILTER`` default, resolved at CALL time.
+    """``None`` -> the registered ``EVIDENCE_GRAPH_ABBREV_PREFILTER`` default, resolved at CALL time.
 
     Goes through ``resolve_flag`` rather than ``os.environ`` because
     ``tests/test_flag_resolver_wiring.py`` hard-fails on a registered flag read directly from the
@@ -323,7 +323,7 @@ def abbrev_prefilter_enabled(flag: Optional[bool] = None) -> bool:
     if flag is not None:
         return bool(flag)
     from src.hyperparams_config import FLAG_DEFAULTS, resolve_flag  # noqa: PLC0415 (call-time)
-    return resolve_flag("SANOMAP_ABBREV_PREFILTER", FLAG_DEFAULTS["SANOMAP_ABBREV_PREFILTER"])
+    return resolve_flag("EVIDENCE_GRAPH_ABBREV_PREFILTER", FLAG_DEFAULTS["EVIDENCE_GRAPH_ABBREV_PREFILTER"])
 
 
 def _mirror_labeler():

@@ -266,14 +266,14 @@ def resolve_entailment_lanes(lanes=None) -> frozenset:
     """Which dst-classes get the faithfulness gate.
 
     Explicit ``lanes`` always win (callers stay in control). Otherwise:
-      SANOMAP_ENTAILMENT_ALL_LANES on  -> ALL_ENTAILMENT_LANES  (Outcome + mechanistic)
+      EVIDENCE_GRAPH_ENTAILMENT_ALL_LANES on  -> ALL_ENTAILMENT_LANES  (Outcome + mechanistic)
       unset/off                        -> ENTAILMENT_LANES      (Outcome only, shipped default)
     Read at CALL time, never cached at import, so tests and runs can flip it per-invocation.
 """
     if lanes is not None:
         return frozenset(lanes)
-    if resolve_flag("SANOMAP_ENTAILMENT_ALL_LANES",
-                    bool(FLAG_DEFAULTS["SANOMAP_ENTAILMENT_ALL_LANES"])):
+    if resolve_flag("EVIDENCE_GRAPH_ENTAILMENT_ALL_LANES",
+                    bool(FLAG_DEFAULTS["EVIDENCE_GRAPH_ENTAILMENT_ALL_LANES"])):
         return ALL_ENTAILMENT_LANES
     return ENTAILMENT_LANES
 
@@ -665,7 +665,7 @@ class ExtractResult:
     audit_only: list = field(default_factory=list)
 
 
-_SENTENCE_DOMAIN_GATE_FLAG = "SANOMAP_SENTENCE_DOMAIN_GATE"
+_SENTENCE_DOMAIN_GATE_FLAG = "EVIDENCE_GRAPH_SENTENCE_DOMAIN_GATE"
 
 
 def sentence_domain_gate_enabled() -> bool:
@@ -686,7 +686,7 @@ def _pair_off_domain_reason(sentences) -> Optional[str]:
     in-domain, the pair is kept and that sentence can carry the provenance). Pre-LLM.
 
      SETTLED — do not re-open. This SENTENCE-level gate is PINNED OFF, independently of the
-    paper-level one. `SANOMAP_SENTENCE_DOMAIN_GATE` is in ``hyperparams_config.RETIRED_FLAGS``
+    paper-level one. `EVIDENCE_GRAPH_SENTENCE_DOMAIN_GATE` is in ``hyperparams_config.RETIRED_FLAGS``
     (pinned False) on its OWN measurement: **false-drop 43.2% [38.5%, 48.1%], n=400 blind, against a
     10% bar.** ``sentence_domain_gate_enabled()`` is consulted FIRST above, so the ``domain_gate=``
     keyword of the run_* functions is INERT at every call site — including
@@ -770,10 +770,10 @@ _PROVENANCE_SCOPES = ("sentence", "clause")
 
 
 def _resolve_provenance_scope(scope: Optional[str]) -> str:
-    """None -> env ``SANOMAP_PROVENANCE_SCOPE`` (default ``"sentence"`` = legacy).
+    """None -> env ``EVIDENCE_GRAPH_PROVENANCE_SCOPE`` (default ``"sentence"`` = legacy).
     An unrecognized value falls back to the legacy scope (fail-open on recall)."""
     if scope is None:
-        scope = os.environ.get("SANOMAP_PROVENANCE_SCOPE", "sentence")
+        scope = os.environ.get("EVIDENCE_GRAPH_PROVENANCE_SCOPE", "sentence")
     scope = (scope or "").strip().lower()
     return scope if scope in _PROVENANCE_SCOPES else "sentence"
 
@@ -906,9 +906,9 @@ def metabolic_direction(
 
 
 def _direction_detect_enabled(flag: Optional[bool]) -> bool:
-    """None -> env ``SANOMAP_METABOLIC_DIRECTION`` (default off/legacy). Any of on/1/true enables."""
+    """None -> env ``EVIDENCE_GRAPH_METABOLIC_DIRECTION`` (default off/legacy). Any of on/1/true enables."""
     if flag is None:
-        raw = os.environ.get("SANOMAP_METABOLIC_DIRECTION", "")
+        raw = os.environ.get("EVIDENCE_GRAPH_METABOLIC_DIRECTION", "")
         return raw.strip().lower() in {"1", "on", "true", "yes", "direction"}
     return bool(flag)
 
@@ -922,14 +922,14 @@ def build_candidate_pairs(
     fixed by the pair-type — deduped by canonical name. Only pair-types present in
     ``PAIR_CONFIG`` are active (Met->Rec this pass).
 
-    ``provenance_scope`` (None -> env ``SANOMAP_PROVENANCE_SCOPE``, default ``"sentence"``)
+    ``provenance_scope`` (None -> env ``EVIDENCE_GRAPH_PROVENANCE_SCOPE``, default ``"sentence"``)
     is the T2 knob: ``"clause"`` binds each pair's provenance to the MINIMAL clause the
     two entities share (using ``SpineEntitySpan`` offsets) and DROPS cross-clause
     co-mentions; the legacy ``"sentence"`` value stamps the whole sentence and never
     drops. ``max_pair_tokens`` (clause scope only) additionally drops a same-clause pair
     whose entities are farther than N word-tokens apart.
 
-    ``direction_detect`` (None -> env ``SANOMAP_METABOLIC_DIRECTION``, default off) is the T9 knob:
+    ``direction_detect`` (None -> env ``EVIDENCE_GRAPH_METABOLIC_DIRECTION``, default off) is the T9 knob:
     when on, each Microbe->Metabolite candidate is stamped with a deterministic ``edge_type_hint``
     (CONSUMES / PRODUCES / CONVERTS) from the governing verb class of its provenance, so a
     "microbe consumes X" candidate is direction-correct instead of defaulting to a backwards PRODUCES.
@@ -1147,7 +1147,7 @@ _PASS1_CHECK_VARIANTS = {"blunt": _PASS1_CHECKS_BLUNT, "long": _PASS1_CHECKS_LON
 #       "better" on recall and is exactly how a provenance-gated graph fills with non-mechanism;
 #       pairing the additions with the exclusions is what makes the change testable in both
 #       directions rather than a one-way ratchet.
-# Default OFF (`SANOMAP_PASS1_LENIENT_V2`) until the gold census shows recall up AND precision flat.
+# Default OFF (`EVIDENCE_GRAPH_PASS1_LENIENT_V2`) until the gold census shows recall up AND precision flat.
 _LENIENT_V1 = (
     " A relationship counts as stated if the sentence expresses it directly OR through "
     "standard biomedical phrasing — e.g. 'Y, the receptor of X' / 'receptor for X' (X binds "
@@ -1183,11 +1183,11 @@ def build_prompt(
     error rather than a silently-resolved precedence.
 
     ``lenient_v2`` selects the v2 lenient clause (measured-error-census revision; see the module
-    constants). ``None`` = resolve ``SANOMAP_PASS1_LENIENT_V2`` at call time."""
+    constants). ``None`` = resolve ``EVIDENCE_GRAPH_PASS1_LENIENT_V2`` at call time."""
     if lenient_v2 is None:   # resolved at CALL time via resolve_flag, never read off os.environ
         from src.hyperparams_config import FLAG_DEFAULTS, resolve_flag
-        lenient_v2 = resolve_flag("SANOMAP_PASS1_LENIENT_V2",
-                                  bool(FLAG_DEFAULTS["SANOMAP_PASS1_LENIENT_V2"]))
+        lenient_v2 = resolve_flag("EVIDENCE_GRAPH_PASS1_LENIENT_V2",
+                                  bool(FLAG_DEFAULTS["EVIDENCE_GRAPH_PASS1_LENIENT_V2"]))
     config = PAIR_CONFIG[(pair.src_class, pair.dst_class)]
     s, o = pair.src_name, pair.dst_name
     menu = "\n".join(
@@ -1632,7 +1632,7 @@ def group_pairs_by_distinct(
     first-seen order. ``provenance_scope``/``max_pair_tokens`` thread the T2 clause-scope
     knob down so the deployed path inherits the same offset-aware provenance binding.
 
-    ``attribution_prefilter`` (T3, default None -> env ``SANOMAP_ATTRIBUTION_PREFILTER``,
+    ``attribution_prefilter`` (T3, default None -> env ``EVIDENCE_GRAPH_ATTRIBUTION_PREFILTER``,
     default OFF) diverts SECONDARY (attributed-restatement) sentences to audit-only BEFORE
     pairing, so both extraction builders inherit the citation-attribution gate from this one
     source. Recall-safe: only SECONDARY is dropped; PRIMARY/CITED_PROXY pass through.

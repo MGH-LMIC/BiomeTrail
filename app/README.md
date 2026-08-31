@@ -1,4 +1,4 @@
-# SanoMap application
+# the evidence graph application
 
 Two processes: a FastAPI backend that talks to Neo4j, and a Vite/React frontend that renders the
 spine in 3D.
@@ -26,7 +26,7 @@ live until `npm run build` regenerates `dist/`; restarting the API picks up Pyth
 | Variable | Purpose |
 |---|---|
 | `NEO4J_URI`, `NEO4J_USER`, `NEO4J_PASSWORD` | graph connection |
-| `SANOMAP_MIRROR` | path to a grounding mirror SQLite file |
+| `EVIDENCE_GRAPH_MIRROR` | path to a grounding mirror SQLite file |
 | `GOOGLE_CLIENT_ID` | OAuth client for sign-in; empty disables the gate |
 | `GEMINI_API_KEY` | server-side key for the ask layer; users may supply their own instead |
 | `ALLOWED_ORIGINS` | comma-separated CORS origins |
@@ -41,12 +41,12 @@ routing and the plane geometry.
 
 ```bash
 npm install
-npm run dev      # dev server on :5273, proxying /api to SANOMAP_DEV_API
+npm run dev      # dev server on :5273, proxying /api to EVIDENCE_GRAPH_DEV_API
 npm run build    # type-check then bundle into dist/
 npm test         # vitest
 ```
 
-`SANOMAP_DEV_API` sets the dev proxy target; it defaults to `http://127.0.0.1:8077`.
+`EVIDENCE_GRAPH_DEV_API` sets the dev proxy target; it defaults to `http://127.0.0.1:8077`.
 
 ## Deploying
 

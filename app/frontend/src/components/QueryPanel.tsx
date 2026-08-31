@@ -475,7 +475,7 @@ export function QueryPanel(
                   Ask anything about a microbe, metabolite, receptor or condition. The question is
                   routed to one of this graph's own queries, and the answer is written{" "}
                   <strong>only from the rows that query returned</strong> — so every claim carries
-                  the PMID and the verbatim sentence it came from, and a question this graph does
+                  the paper and the exact sentence it came from, and a question this graph does
                   not cover is declined rather than guessed.
                 </p>
 
@@ -637,7 +637,7 @@ export function QueryPanel(
         {!nlBusy && !nl && !nlErr && (
           <Empty>
             Ask about a disease, a receptor, or a microbe. Every claim comes back with the PMID and
-            the verbatim sentence it was extracted from — and a question this graph does not cover
+            the exact sentence it was read out of — and a question this graph does not cover
             is declined rather than guessed.
           </Empty>
         )}
@@ -971,7 +971,7 @@ export function QueryPanel(
               <div className="card" style={{ padding: "var(--s3)" }}>
                 <span className="muted">
                   Of these, <strong>{conf.classification_counts.CONDITIONAL ?? 0}</strong> carry
-                  disjoint verbatim conditions on the two sides (context-dependent),{" "}
+                  different stated conditions on the two sides (context-dependent),{" "}
                   <strong>{conf.classification_counts.UNRESOLVED ?? 0}</strong> overlap, and{" "}
                   <strong>{conf.classification_counts.UNCLASSIFIABLE ?? 0}</strong> have no condition
                   stated on at least one side — missing evidence, not a finding of disagreement.
@@ -983,7 +983,7 @@ export function QueryPanel(
               <div className="card" style={{ padding: "var(--s3)", borderColor: "var(--warn)" }}>
                 <strong style={{ color: "var(--warn)" }}>Condition spans are not on this graph build.</strong>{" "}
                 <span className="muted">
-                  The verbatim <code>condition</code> field is populated on 59.9% of extracted rows but
+                  The stated-<code>condition</code> field is filled on 59.9% of extracted rows but
                   reaches 0 of 25,751 served relationships — it is dropped in aggregation. So these are
                   shown as opposing evidence only; classifying them as context-dependent versus genuinely
                   unresolved requires the condition span and is not claimed here.

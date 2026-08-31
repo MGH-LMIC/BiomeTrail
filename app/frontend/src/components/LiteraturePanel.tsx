@@ -66,7 +66,7 @@ export function LiteraturePanel({ data: d, err }: {
   // so the panel degrades to what it can honestly show rather than rendering broken charts.
   if (!d.available || !d.harvest) {
     return (
-      <Panel kicker="provenance of the corpus" title="Where this comes from"
+      <Panel kicker="where the papers come from" title="Where this comes from"
              lede="The harvest measurement is not present on this host, so only the graph-side count
                    is available.">
         <StatTile label="papers cited in the graph" value={papers}

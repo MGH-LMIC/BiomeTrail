@@ -1,3 +1,3 @@
-"""SanoMap Radiomics Layer baseline package."""
+"""the evidence graph Radiomics Layer baseline package."""
 
 __all__ = []

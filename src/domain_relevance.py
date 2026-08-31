@@ -174,7 +174,7 @@ def _scan(text: str) -> Optional[str]:
 #
 # The veto below is dead code on the production path. It repairs the DROP arm of the paper-level
 # ``src/domain_context_gate.py::domain_gate_enabled`` (pinned via
-# ``src.hyperparams_config.RETIRED_FLAGS["SANOMAP_DOMAIN_GATE"]``) and data/gate_registry.json order 2.
+# ``src.hyperparams_config.RETIRED_FLAGS["EVIDENCE_GRAPH_DOMAIN_GATE"]``) and data/gate_registry.json order 2.
 # With the gate off, nothing in production reaches a drop verdict, so nothing is ever vetoed.
 #
 # Why it is annotated and not deleted. The veto is a HALF-REPAIR of a gate that was measured broken on

@@ -7,7 +7,7 @@ detectable by reading defaults:
      they pass `--automaton` explicitly, so the python default never applied. A production Stage-A run
      would have loaded the PRE-curation vocabulary.
   2. `scripts/run_stage_a_sharded.sh:56` passes `--attribution-prefilter` unconditionally, so
-     `SANOMAP_ATTRIBUTION_PREFILTER=False` never reached the production path. The gate was measured at
+     `EVIDENCE_GRAPH_ATTRIBUTION_PREFILTER=False` never reached the production path. The gate was measured at
      53.6% false-secondary while the docs recorded it as "default off, not yet flipped".
 
 Both are the same class: **the runtime path diverged from the declared configuration, and only the
@@ -56,7 +56,7 @@ def _flag_provenance(name: str) -> str:
 
 
 def resolved_flags(cli_overrides: Optional[dict] = None) -> dict:
-    """Every registered SANOMAP_* flag, its EFFECTIVE value, and where that value came from."""
+    """Every registered EVIDENCE_GRAPH_* flag, its EFFECTIVE value, and where that value came from."""
     cli = cli_overrides or {}
     out = {}
     for name, default in sorted(FLAG_DEFAULTS.items()):
@@ -163,7 +163,7 @@ class RunManifest:
          Why this exists separately from `config_drift`. `config_drift` compares artifact PATHS
         and nothing else, so a flag drift was invisible to it **by construction** — the manifest
         was built to catch "the runtime diverged from the declared configuration" and then only
-        looked at half the configuration. A production run whose `SANOMAP_PROVENANCE_SCOPE` differs
+        looked at half the configuration. A production run whose `EVIDENCE_GRAPH_PROVENANCE_SCOPE` differs
         from the production default would have passed the drift check silently, which is the
         mechanism failing at the exact thing it exists for.
 

@@ -113,7 +113,7 @@ TAXON_ROOTS = {  # ranks at/above domain — too generic to be an entity
 # butyrate, Enterobacteriaceae->IBD) that this gate false-dropped. The boundary is now "ORDER-rank and
 # ABOVE = reject" (order/class/phylum/kingdom stay dropped, still context-free over-broad); family and
 # below pass through to the LLM tier, matching the project documentation's "a deterministic gate drops ONLY context-
-# FREE-certain". Reversible via SANOMAP_SEMANTIC_GATE=off (the whole rank gate's kill switch).
+# FREE-certain". Reversible via EVIDENCE_GRAPH_SEMANTIC_GATE=off (the whole rank gate's kill switch).
 TAXON_RANKS_ABOVE_GENUS = frozenset({
     "parvorder", "infraorder", "suborder", "order", "superorder",
     "subcohort", "cohort",
@@ -613,8 +613,8 @@ def _metabolite_class_gate_enabled() -> bool:
     """Resolved at CALL time via `resolve_flag` — a pin read at import is inert (the failure class
 , not an experiment."""
     from src.hyperparams_config import FLAG_DEFAULTS, resolve_flag
-    return resolve_flag("SANOMAP_METABOLITE_CLASS_GATE",
-                        bool(FLAG_DEFAULTS["SANOMAP_METABOLITE_CLASS_GATE"]))
+    return resolve_flag("EVIDENCE_GRAPH_METABOLITE_CLASS_GATE",
+                        bool(FLAG_DEFAULTS["EVIDENCE_GRAPH_METABOLITE_CLASS_GATE"]))
 
 
 def metabolite_slot_reason(grounding: str | None, node_class) -> str | None:
@@ -836,7 +836,7 @@ def is_text_noise_surface(surface: str | None, grounding: str | None = None) -> 
 # grounding — recall-safe by construction (a real metabolite grounds via a chemical name, not a
 # brand-name-only synonym). Cache built by scripts/build_brandname_deny.py from CHEBI's type metadata.
 #
-# GUARDED BEHIND ``SANOMAP_BRANDNAME_GATE`` (default OFF): it is a new graph-wide recall-affecting
+# GUARDED BEHIND ``EVIDENCE_GRAPH_BRANDNAME_GATE`` (default OFF): it is a new graph-wide recall-affecting
 # mechanism (high blast radius per the risk policy) and the auto-generated list carries a residual
 # drug-brand caveat (`benzedrine`->amphetamine is a real reference) — so production default stays OFF
 # pending an operator review; measured ON for the audit report.
@@ -859,9 +859,9 @@ def _brandname_deny() -> frozenset:
 
 def is_brandname_collision_surface(surface: str | None, grounding: str | None = None) -> bool:
     """True if (surface, grounding) is a CHEBI brand-name↔common-word collision (see cache). Recall-safe
-    by (curie, surface) keying. NO-OP unless ``SANOMAP_BRANDNAME_GATE`` is set (default OFF)."""
+    by (curie, surface) keying. NO-OP unless ``EVIDENCE_GRAPH_BRANDNAME_GATE`` is set (default OFF)."""
     import os
-    if not os.environ.get("SANOMAP_BRANDNAME_GATE"):
+    if not os.environ.get("EVIDENCE_GRAPH_BRANDNAME_GATE"):
         return False
     if not surface or not grounding:
         return False
@@ -1186,10 +1186,10 @@ def _load_prod_semantic_config_file() -> "SemanticConfig | None":
 def production_semantic_config() -> "SemanticConfig | None":
     """The frozen production SemanticConfig (``data/semantic_gate_config.json``) the LIVE specificity
     gate applies — enabled by default (iteration 2, 2026-06-29). Returns None (gate falls back to the
-    threshold/garbage rules only) when the env kill-switch ``SANOMAP_SEMANTIC_GATE`` is set to
+    threshold/garbage rules only) when the env kill-switch ``EVIDENCE_GRAPH_SEMANTIC_GATE`` is set to
     off/0/false (reversibility) or the frozen config is absent. The env var is re-read each call so a
     rollback takes effect without a process restart."""
-    if os.environ.get("SANOMAP_SEMANTIC_GATE", "on").strip().lower() in _SEMANTIC_OFF:
+    if os.environ.get("EVIDENCE_GRAPH_SEMANTIC_GATE", "on").strip().lower() in _SEMANTIC_OFF:
         return None
     return _load_prod_semantic_config_file()
 
@@ -1225,10 +1225,10 @@ def semantic_specificity_reasons(surface: str | None, grounding: str | None,
     # (only organisms ground there), independent of node_class. Recall-safe: genus/species/strain/
     # serogroup/no-rank/clade/unknown are kept.
     # Rank TAG mode (default): high-rank taxa are KEPT (the rank is emitted as a tag at pair_to_dict, a
-    # roll-up sub-layer) instead of dropped — 70.9% are sole-carriers. SANOMAP_TAXON_RANK_TAG=0 restores
+    # roll-up sub-layer) instead of dropped — 70.9% are sole-carriers. EVIDENCE_GRAPH_TAXON_RANK_TAG=0 restores
     # the legacy order-and-above drop (reversibility; the pre-committed 'no serve consumer -> keep dropping').
     if (config.reject_high_rank_taxa and taxon_rank_above_genus(grounding)
-            and not resolve_flag("SANOMAP_TAXON_RANK_TAG", default=True)):
+            and not resolve_flag("EVIDENCE_GRAPH_TAXON_RANK_TAG", default=True)):
         reasons.append(f"taxon_rank_above_genus:{grounding}")
     return reasons
 
@@ -1242,7 +1242,7 @@ def semantic_specificity_reasons(surface: str | None, grounding: str | None,
 # recover a recall loss — the project documentation filtering posture). Recall-ONLY: the rescue never adds a drop, and
 # fires only for a BOUNDED positive allow-list of cognate-ligand classes, so it cannot rescue
 # 'proteins->receptor' or 'amino acids->receptor'. Rule shape: POSITIVE enumeration (bounded,
-# case-by-case biological judgment). Reversible: SANOMAP_PARTNER_RESCUE=0 (default ON = the fix active).
+# case-by-case biological judgment). Reversible: EVIDENCE_GRAPH_PARTNER_RESCUE=0 (default ON = the fix active).
 COGNATE_LIGAND_CLASS_SURFACES = frozenset({
     "short-chain fatty acid", "short-chain fatty acids", "scfa", "scfas",
     "medium-chain fatty acid", "medium-chain fatty acids", "mcfa", "mcfas",
@@ -1301,8 +1301,8 @@ def partner_context_rescues(reasons: list[str], *, src_grounding: str | None, sr
       (i)   a cognate LIGAND-class metabolite (SCFA/bile acid/LPS...) whose PARTNER is a specific
             Receptor -> keep (SCFA->FFAR2, bile acid->FXR, LPS->TLR4).
       (iii) a generic GO Pathway whose PARTNER is a specific Receptor -> keep (AHR->immune signaling).
-    No-op unless SANOMAP_PARTNER_RESCUE (default ON). A TYPE_ERROR reason is never rescued."""
-    if not reasons or not resolve_flag("SANOMAP_PARTNER_RESCUE", default=True):
+    No-op unless EVIDENCE_GRAPH_PARTNER_RESCUE (default ON). A TYPE_ERROR reason is never rescued."""
+    if not reasons or not resolve_flag("EVIDENCE_GRAPH_PARTNER_RESCUE", default=True):
         return reasons
     # (i) a cognate ligand-class metabolite is licensed by a Receptor (BINDS) OR a Microbe/Enzyme
     #     producer (PRODUCES/CONVERTS); (iii) a generic Pathway is licensed ONLY by a specific Receptor.
@@ -1369,7 +1369,7 @@ def endpoint_specificity_reasons(*, src_grounding: str | None, src_surface: str 
             reasons.append(f"{side}:dirty_synonym_surface:{surface}")
         if is_text_noise_surface(surface, grounding):
             reasons.append(f"{side}:text_noise_surface:{surface}")
-        if is_brandname_collision_surface(surface, grounding):   # SANOMAP_BRANDNAME_GATE (default OFF)
+        if is_brandname_collision_surface(surface, grounding):   # EVIDENCE_GRAPH_BRANDNAME_GATE (default OFF)
             reasons.append(f"{side}:brandname_collision:{surface}")
         if sentence:  # context-aware homograph gate (URL-fragment / modifier-group) — needs provenance
             for r in context_homograph_reasons(surface, grounding, node_class, sentence):

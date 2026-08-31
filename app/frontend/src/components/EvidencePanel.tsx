@@ -258,7 +258,7 @@ export function EvidencePanel({ links }: { links: FullLink[] }) {
         kicker="corroboration"
         title="How many papers stand behind an edge"
         lede={"Distinct-PMID support per edge, over the current filter. Most edges rest on a single "
-              + "paper — that is a support COUNT, not a verdict on the evidence, and it is the "
+              + "paper — that is a support COUNT, not a judgement on the evidence, and it is the "
               + "single most important caveat on this graph."}
       >
         <Histogram rows={support} total={links.length} />

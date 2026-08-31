@@ -161,10 +161,10 @@ def _strip_replacement_char(text: str) -> str:
 
 
 def _resolve_prose_faithful(flag: bool | None) -> bool:
-    """None -> read env SANOMAP_JATS_PROSE_FAITHFUL (default OFF = legacy flatten, reproducible)."""
+    """None -> read env EVIDENCE_GRAPH_JATS_PROSE_FAITHFUL (default OFF = legacy flatten, reproducible)."""
     if flag is not None:
         return bool(flag)
-    return os.getenv("SANOMAP_JATS_PROSE_FAITHFUL", "").strip().lower() in {
+    return os.getenv("EVIDENCE_GRAPH_JATS_PROSE_FAITHFUL", "").strip().lower() in {
         "1", "true", "on", "yes", "prose", "prose_faithful",
     }
 
@@ -177,7 +177,7 @@ def extract_jats_body_text(xml_text: str, prose_faithful: bool | None = None) ->
 
     ``prose_faithful`` (T4, default OFF): the legacy path flattens with ``" ".join(itertext())``,
     which injects a space at every inline-markup boundary and never terminates a section title. When
-    enabled (arg True, or env ``SANOMAP_JATS_PROSE_FAITHFUL``), a boundary-aware serializer joins
+    enabled (arg True, or env ``EVIDENCE_GRAPH_JATS_PROSE_FAITHFUL``), a boundary-aware serializer joins
     inline siblings with no space, terminates ``<title>`` with ``. ``, keeps abutting citation
     numbers from fusing, and strips U+FFFD. Default reproduces the legacy output byte-for-byte."""
     faithful = _resolve_prose_faithful(prose_faithful)
@@ -349,7 +349,7 @@ def extract_article_text_from_html(html: str) -> str:
     return compact_text[start:end].strip()
 
 
-_USER_AGENT = "sanomap-spine/1.0 (academic microbiome knowledge-graph; E-utilities-compliant)"
+_USER_AGENT = "evidence_graph-spine/1.0 (academic microbiome knowledge-graph; E-utilities-compliant)"
 
 
 @contextlib.contextmanager

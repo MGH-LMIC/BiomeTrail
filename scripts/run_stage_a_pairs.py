@@ -65,9 +65,9 @@ def _spec_pass_predicate(apply_spec_gate: bool = True):
     """The $0 null-CURIE + specificity gate as a standalone predicate, SHARED by the paid
     ``finalize_with_validation`` path and the $0 ``finalize_spec_only`` path so the two can never
     drift. Reproduces the production/canary config (deny-sets always on; brand-name gate default-OFF
-    unless SANOMAP_BRANDNAME_GATE)."""
-    os.environ.setdefault("SANOMAP_SBD_MODE", "abbrev")
-    os.environ.setdefault("SANOMAP_NER_HARDENED", "1")
+    unless EVIDENCE_GRAPH_BRANDNAME_GATE)."""
+    os.environ.setdefault("EVIDENCE_GRAPH_SBD_MODE", "abbrev")
+    os.environ.setdefault("EVIDENCE_GRAPH_NER_HARDENED", "1")
     from src.grounding_specificity import endpoint_specificity_reasons, production_semantic_config  # noqa: PLC0415
     cfg = production_semantic_config()
 
@@ -347,7 +347,7 @@ def _to_spine_spans(nerspans: list, sentence: str = "") -> list:
     for ns in nerspans:
         # Dual-grounding resolver (Lane 3): keep role polysemy in full (simvastatin = Drug + Metabolite),
         # drop an adjudicated disease homograph's spurious Metabolite (Outcome retained), else KEEP_ALL.
-        # No-op raw fan-out when SANOMAP_DUAL_GROUNDING is off. Dict path has no in-situ class -> None.
+        # No-op raw fan-out when EVIDENCE_GRAPH_DUAL_GROUNDING is off. Dict path has no in-situ class -> None.
         for cls_value, curie in resolve_span_candidates(ns.surface, ns.candidates, sentence):
             node_class = NodeClass(cls_value)
             if not object_hygiene_ok(ns.surface, node_class):
@@ -371,7 +371,7 @@ def stage_a_paper_pairs(paper: dict, matcher: DictionaryMatcher, *, gliner=None,
                         attribution_prefilter=None):
     """Run dict-first NER over one paper and return its PairEvidence list.
 
-    ``attribution_prefilter`` (T3, default None -> env ``SANOMAP_ATTRIBUTION_PREFILTER``, default
+    ``attribution_prefilter`` (T3, default None -> env ``EVIDENCE_GRAPH_ATTRIBUTION_PREFILTER``, default
     OFF) diverts SECONDARY (attributed-restatement) sentences to audit-only BEFORE the paid Stage-B
     RE/RAG stage; the divert happens inside ``group_pairs_by_distinct`` so both extraction paths
     share one gate."""
@@ -385,10 +385,10 @@ def stage_a_paper_pairs(paper: dict, matcher: DictionaryMatcher, *, gliner=None,
         nerspans = dual_filter(s, matcher, gliner(s)) if gliner is not None else matcher.match(s)
         spans_per_sentence.append(_to_spine_spans(nerspans, s))
     # cross-clause cartesian false pairs (the rhizobium-etli multi-citation tear) are dropped and
-    # provenance is bound to the minimal clause. Env-reversible: SANOMAP_PROVENANCE_SCOPE=sentence
+    # provenance is bound to the minimal clause. Env-reversible: EVIDENCE_GRAPH_PROVENANCE_SCOPE=sentence
     # restores the legacy full-sentence cartesian.
     return group_pairs_by_distinct(spans_per_sentence, sentences, pmid=pmid,
-                                   provenance_scope=os.environ.get("SANOMAP_PROVENANCE_SCOPE", "clause"),
+                                   provenance_scope=os.environ.get("EVIDENCE_GRAPH_PROVENANCE_SCOPE", "clause"),
                                    attribution_prefilter=attribution_prefilter)
 
 
@@ -570,16 +570,16 @@ def main(argv=None) -> int:
     ap.add_argument("--mirror-db", default=CANONICAL_MIRROR)
     # T3 (domino C-2a): default OFF (legacy = every candidate sentence extracted). When set, an
     # ATTRIBUTED restatement ("previously found only in ... [31]") is diverted to audit-only BEFORE
-    # the paid Stage-B RE/RAG spend. Also readable via env SANOMAP_ATTRIBUTION_PREFILTER=1.
+    # the paid Stage-B RE/RAG spend. Also readable via env EVIDENCE_GRAPH_ATTRIBUTION_PREFILTER=1.
     ap.add_argument("--attribution-prefilter", action="store_true",
                     help="divert SECONDARY (attributed-restatement) sentences to audit-only at "
-                         "extraction time (default off = legacy; env SANOMAP_ATTRIBUTION_PREFILTER).")
+                         "extraction time (default off = legacy; env EVIDENCE_GRAPH_ATTRIBUTION_PREFILTER).")
     # $0 deterministic domain gate: drop off-domain papers (recombinant/environmental/plant/food/
-    # engineered) before extraction. Default OFF (reversible); env SANOMAP_DOMAIN_GATE=1 also enables.
+    # engineered) before extraction. Default OFF (reversible); env EVIDENCE_GRAPH_DOMAIN_GATE=1 also enables.
     # Audited 2026-07-04h: catches ~8-14% at 0 false-positive; residual off-domain (~2/3) needs richer
     ap.add_argument("--domain-gate", action="store_true",
                     help="drop off-domain papers via paper_domain_verdict before extraction "
-                         "(default off; env SANOMAP_DOMAIN_GATE).")
+                         "(default off; env EVIDENCE_GRAPH_DOMAIN_GATE).")
     ap.add_argument("--domain-classifier", default=None,
                     help='"module:attr" -> a DomainClassifier (the local TITAN X encoder) for the domain '
                          "local tier; judges only the residual the $0 cues keep. Requires --domain-gate.")
@@ -593,14 +593,14 @@ def main(argv=None) -> int:
     ap.add_argument("--filtered-out", default=None,
                     help="cleaned output after grounding validation (default: <out-dir>/pairs_v3_fully_filtered.jsonl).")
     ap.add_argument("--skip-validation", action="store_true",
-                    help="bypass the PAID grounding-validator LLM pre-filter (also: env SANOMAP_SKIP_GROUNDING_VALIDATION). "
+                    help="bypass the PAID grounding-validator LLM pre-filter (also: env EVIDENCE_GRAPH_SKIP_GROUNDING_VALIDATION). "
                          "The $0 spec gate (null-CURIE + specificity) STILL runs unless --no-spec-gate.")
     ap.add_argument("--no-spec-gate", action="store_true",
                     help="in --skip-validation mode, ALSO skip the $0 spec gate, emitting the fully raw --out. "
                          "Default: the free spec gate runs even when the paid validator is skipped.")
     ap.add_argument("--class-gate", action="store_true",
                     help="in --skip-validation mode, ALSO run the $0 class gate (rules C/M/O/Q, P excluded) — the "
-                         "free precision rules unbundled from the paid validator (also: env SANOMAP_CLASS_GATE).")
+                         "free precision rules unbundled from the paid validator (also: env EVIDENCE_GRAPH_CLASS_GATE).")
     ap.add_argument("--max-validate", type=int, default=HP.Grounding.MAX_VALIDATE,
                     help="loss-averse cap: abort if more than N groundings would be paid-validated (raise for scale).")
     ap.add_argument("--validate-workers", type=int, default=HP.Grounding.VALIDATE_WORKERS, help="concurrent validator requests.")
@@ -622,8 +622,8 @@ def main(argv=None) -> int:
         base = args.finalize_only or args.out
         return str(Path(base).parent / "pairs_v3_fully_filtered.jsonl")
 
-    skip = bool(args.skip_validation) or bool(os.environ.get("SANOMAP_SKIP_GROUNDING_VALIDATION"))
-    class_gate = bool(args.class_gate) or bool(os.environ.get("SANOMAP_CLASS_GATE"))
+    skip = bool(args.skip_validation) or bool(os.environ.get("EVIDENCE_GRAPH_SKIP_GROUNDING_VALIDATION"))
+    class_gate = bool(args.class_gate) or bool(os.environ.get("EVIDENCE_GRAPH_CLASS_GATE"))
 
     # finalize-only: run the validator pre-filter on an existing raw pairs file (no extraction).
     if args.finalize_only:
@@ -652,9 +652,9 @@ def main(argv=None) -> int:
                          "(dict already out-recalls GLiNER — see the project documentation).")
 
     t0 = time.time()
-    # None (flag absent) lets env SANOMAP_ATTRIBUTION_PREFILTER decide; True forces it on.
+    # None (flag absent) lets env EVIDENCE_GRAPH_ATTRIBUTION_PREFILTER decide; True forces it on.
     prefilter = True if args.attribution_prefilter else None
-    domain_gate = bool(args.domain_gate) or bool(os.environ.get("SANOMAP_DOMAIN_GATE"))
+    domain_gate = bool(args.domain_gate) or bool(os.environ.get("EVIDENCE_GRAPH_DOMAIN_GATE"))
 
     # ── RUN MANIFEST — see the same block in run_stage_a_forkpool.py for the why.
     # Written here, AFTER the flags are resolved and BEFORE extraction starts, so it records the
@@ -665,15 +665,15 @@ def main(argv=None) -> int:
         "stage_a",
         artifacts={"corpus": args.corpus, "automaton": args.automaton,
                    "mirror": args.mirror_db, "out": args.out},
-        cli_overrides={"SANOMAP_DOMAIN_GATE": domain_gate,
-                       "SANOMAP_SKIP_GROUNDING_VALIDATION": skip,
-                       "SANOMAP_CLASS_GATE": class_gate},
+        cli_overrides={"EVIDENCE_GRAPH_DOMAIN_GATE": domain_gate,
+                       "EVIDENCE_GRAPH_SKIP_GROUNDING_VALIDATION": skip,
+                       "EVIDENCE_GRAPH_CLASS_GATE": class_gate},
         notes={"entry_point": "run_stage_a_pairs",
                "attribution_prefilter": prefilter, "shard_count": args.shard_count,
                "shard_index": args.shard_index, "limit_papers": args.limit_papers,
                "spec_gate": not args.no_spec_gate},
     )
-    os.environ["SANOMAP_RUN_MANIFEST_ID"] = manifest.run_id
+    os.environ["EVIDENCE_GRAPH_RUN_MANIFEST_ID"] = manifest.run_id
     print(f"[manifest] {manifest.path()}  run_id={manifest.run_id}", flush=True)
     drift = manifest.config_drift({"automaton": CANONICAL_AUTOMATON, "mirror": CANONICAL_MIRROR})
     # FLAG drift too — config_drift only ever compared artifact PATHS, so a run whose scope or

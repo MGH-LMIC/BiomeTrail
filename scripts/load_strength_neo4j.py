@@ -30,7 +30,7 @@ def neo4j_password() -> str:
     if pw:
         return pw
     try:
-        out = subprocess.run(["docker", "inspect", "sanomap-neo4j"], capture_output=True, text=True).stdout
+        out = subprocess.run(["docker", "inspect", "neo4j"], capture_output=True, text=True).stdout
         auth = next((e.split("=", 1)[1] for e in json.loads(out)[0]["Config"]["Env"] if e.startswith("NEO4J_AUTH=")), "")
         return auth.split("/", 1)[1] if "/" in auth else ""
     except Exception:  # noqa: BLE001

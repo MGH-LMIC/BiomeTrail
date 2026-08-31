@@ -34,7 +34,7 @@ _GPT_OSS_120B_INPUT_PER_1M = 0.15
 _GPT_OSS_120B_OUTPUT_PER_1M = 0.60
 
 # --- Historical only: gemini (RETIRED 2026-07-19) ----------------------------------------------
-# SanoMap does NOT use Gemini; no run path resolves to it. These rates (operator-confirmed
+# The evidence graph does NOT use Gemini; no run path resolves to it. These rates (operator-confirmed
 # 2026-06-16) exist SOLELY so an already-recorded Gemini run can be repriced by explicitly
 # passing HISTORICAL_GEMINI_PRICE_TABLE as ``price_table``. They are NOT in the default table,
 # so a fresh estimate cannot pick them up.

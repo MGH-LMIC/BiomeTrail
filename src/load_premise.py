@@ -78,7 +78,7 @@ SET_DEPENDENT_GATES: list[dict] = [
         "acts_on": None,
         "requires": None,
         "why": ("contradiction detection needs BOTH signs of a pair present; a lane-partial file "
-                "under-reports. Inert by default (SANOMAP_CONFLICT_SURFACING off), so it is "
+                "under-reports. Inert by default (EVIDENCE_GRAPH_CONFLICT_SURFACING off), so it is "
                 "enumerated rather than enforced."),
     },
 ]

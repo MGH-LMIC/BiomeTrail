@@ -90,7 +90,7 @@ export function CompositionPanel(props: {
         <StatTile label="nodes in view" value={nodes.length} sub={`of ${fmt(totalNodes)} loaded`} />
         <StatTile label="edges in view" value={links.length} sub={`of ${fmt(totalLinks)} loaded`} />
         <StatTile label="lanes present" value={lanes.length} sub="microbe→host interface" />
-        <StatTile label="node classes" value={classes.length} sub="spine layers occupied" />
+        <StatTile label="kinds of entity" value={classes.length} sub="layers in use" />
         {/* The corpus tiles are whole-graph and say so. Everything above follows the sidebar
             filters; these two do not, and mixing a filtered chart with a global statistic without
             labelling it is the frame error this project keeps a protocol about. */}
@@ -134,7 +134,7 @@ export function CompositionPanel(props: {
 
       <Panel
         kicker="spine layers"
-        title="Node classes"
+        title="What's on the map"
         lede={"Height in the 3D view is causal layer, and this is how many nodes sit on each plane. "
               + "There is no class filter on the graph, so this profiles rather than narrows the "
               + "canvas. Colours are the same ones the 3D view uses."}

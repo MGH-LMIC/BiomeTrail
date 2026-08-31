@@ -37,7 +37,7 @@ export type AskHistoryEntry = {
   miscited_claims?: { claim: string; cited_pmids: string[]; entity_absent_from_cited_sentence: string }[];
 };
 
-const KEY = "sanomap.ask.history.v1";
+const KEY = "evidence_graph.ask.history.v1";
 /** Bounded so a long session cannot fill the 5 MB origin quota with provenance sentences. */
 export const MAX_ENTRIES = 50;
 

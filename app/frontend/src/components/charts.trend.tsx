@@ -197,7 +197,7 @@ export function Sparkline(props: {
  * bar lengths.
  *  Every stage carries its own denominator and its own frame note. The two stages this renders
  * are measured on DIFFERENT instruments — a harvest count and a graph count — and quoting either
- * alone is how "SanoMap covers N papers" becomes a claim the data does not support. The drop
+ * alone is how "the evidence graph covers N papers" becomes a claim the data does not support. The drop
  * between them is not waste and must not read as waste: most harvested papers simply contain no
  * extractable typed relation, which is the expected outcome of a precision-gated pipeline.
  * Ordered stages are the one case where a lightness ramp on a single hue is correct — the

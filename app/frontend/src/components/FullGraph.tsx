@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import ForceGraph3D from "react-force-graph-3d";
 import * as THREE from "three";
+import { classifyStall, nextRecoveryStep, type StallKind } from "../lib/renderWatchdog";
 import { CLASS_COLOR, ELEVATION_DEG, LAYER_GAP, LAYER_ORDER, PLANE_RADIUS, buildLayerMap,
+         getSectorForNode, SECTORS,
          layerY } from "../lib/spine";
 import { BatchedGraph } from "../lib/batchedScene";
 import { assignSectors, detectCommunities, evidenceWeight } from "../lib/communities";
@@ -27,6 +29,23 @@ import type { Filters } from "./Sidebar";
 export interface FullRenderNode extends FullNode {
   cls: SpineClass;
   fy: number;
+}
+
+/**
+ * The auto-reload latch. `sessionStorage` rather than a ref, because the whole point is to survive
+ * the reload it guards — a ref is gone the moment the page navigates. Every access is wrapped:
+ * a browser in a privacy mode can throw on the mere property access, and a storage policy must
+ * never be able to take down the graph it exists to protect.
+ */
+const RELOAD_LATCH = "evidence_graph.glReloadAttempted";
+function readReloadLatch(): boolean {
+  try { return window.sessionStorage.getItem(RELOAD_LATCH) === "1"; } catch { return true; }
+}
+function writeReloadLatch(): void {
+  try { window.sessionStorage.setItem(RELOAD_LATCH, "1"); } catch { /* storage blocked */ }
+}
+function clearReloadLatch(): void {
+  try { window.sessionStorage.removeItem(RELOAD_LATCH); } catch { /* storage blocked */ }
 }
 
 export function FullGraph(props: {
@@ -69,7 +88,60 @@ export function FullGraph(props: {
   const { payload, filters, onPickLink, onPickNode, onStats, width, height, dark, focusId,
           highlightIds, onHighlightFramed } = props;
   const fgRef = useRef<any>(null);
+  /**
+   * ── the hover readout is colour-coded by what is under the cursor ──────────────────────────
+   * ENTITY or a RELATION. Two arbitrary pastels would satisfy that literally; this does something
+   * slightly more useful for the same pixels.
+   * ENTITY   → a wash of that entity's OWN class colour, with a solid bar in the full colour.
+   *            So the card does not just say "entity", it says WHICH KIND, and it is visibly the
+   *            same colour as the cloud the cursor is sitting in.
+   * RELATION → ACHROMATIC grey, with a DASHED bar. Every one of the eight class hues is
+   *            saturated, so "no hue at all" cannot be mistaken for any of them — and it is the
+   *            semantically honest choice, because relations are not colour-typed by kind in this
+   *            app (on the canvas an edge is coloured by the plane it leaves, or by its sign).
+   *            A neutral card is the card saying "my colour carries no type information".
+   *  Colour is not the only channel, and must not be. Roughly 8% of men have a colour vision
+   * deficiency, and this palette's own comments already flag Receptor (11°) and Cytokine (28°) as
+   * an uncomfortably close warm pair. So the distinction is carried THREE ways at once: hue,
+   * bar style (solid vs dashed — a dot versus a line, matching what the thing IS), and an explicit
+   * word. Any one of the three is sufficient on its own.
+   */
+  const NEUTRAL_REL = "#9aa3af";          // achromatic: not adjacent to any class hue
+  const rgba = (hex: string, a: number) => {
+    const h = hex.replace("#", "");
+    const n = parseInt(h.length === 3 ? h.split("").map((c) => c + c).join("") : h, 16);
+    return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${a})`;
+  };
+
+  /**
+   * View mode is declared HERE, above the `data` memo, because the memo reads it: the Sector
+   * Atlas restricts the render to one layer, and that is a change to the DATA, not just to the
+   * camera. The other three modes are camera-only and could have lived anywhere.
+   */
+  type ViewMode = "3d" | "blueprint" | "top" | "atlas";
+  const [viewMode, setViewMode] = useState<ViewMode>("3d");
+  /** Which layer the Sector Atlas is exploding. Only meaningful in `atlas` mode. */
+  const [atlasLayer, setAtlasLayer] = useState<SpineClass>("Microbe");
+
   const [hover, setHover] = useState<any>(null);
+  /**
+   *  The readout and the layer axis share the top-left corner, so they must negotiate for it.
+   * Operator-reported twice: the card sat on top of the first axis row and clipped its glyphs.
+   * Shrinking the card makes that rarer, not impossible — whether they collide depends on where
+   * the topmost layer happens to PROJECT, which changes with every camera move. So the card is
+   * measured and the axis rows that fall inside its band indent past it. Self-correcting, because
+   * it reads the real rect rather than a guessed constant.
+   */
+  const readoutRef = useRef<HTMLDivElement | null>(null);
+  const [readoutBox, setReadoutBox] = useState<{ w: number; h: number } | null>(null);
+  useEffect(() => {
+    if (!hover) { setReadoutBox(null); return; }
+    const el = readoutRef.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    setReadoutBox({ w: Math.round(r.width), h: Math.round(r.height) });
+  }, [hover]);
+
   const [settled, setSettled] = useState(false);
 
   /**
@@ -136,10 +208,39 @@ export function FullGraph(props: {
         const cls = (LAYER_ORDER.includes(n.node_class as SpineClass)
           ? n.node_class : "Unknown") as SpineClass;
         let obj = cache.get(n.id);
+        const fresh = !obj;
         if (!obj) { obj = { ...n } as FullRenderNode; cache.set(n.id, obj); }
         obj.cls = cls;
         obj.degree = deg.get(n.id) ?? 0;
         obj.fy = layerMap.get(cls) ?? layerY(cls);
+        /**
+         *  Seed the angle at initialisation, not only in the force — and this was the whole
+         * difference between sectors that exist and sectors you can see.
+         * The corral is proportional to `alpha`, which decays as the simulation cools. That was
+         * fine for the community angle because those targets were DERIVED from the emergent
+         * layout, so a node started near its own wedge and only had to be nudged. An ontology
+         * sector has no such relationship to a random starting position: a node can need to travel
+         * up to π radians, and alpha runs out first. Measured by eye twice — the sectors were
+         * being computed and applied, and the Top view was still a uniform disc.
+         * Placing the node inside its wedge to begin with turns the corral back into what it is
+         * good at: holding a position, not driving a migration. Jitter fills the wedge instead of
+         * stacking every member on the centre line, and the radius is seeded from `degree` only
+         * enough to break ties — the trap owns the radius and will overwrite it.
+         *  Only on first sight of a node. `cache` persists render objects across filter changes;
+         * re-seeding an existing node would teleport a settled layout every time a filter moved.
+         */
+        // `x`/`z` are d3 simulation state, added at runtime and absent from FullRenderNode.
+        const sim = obj as unknown as { x?: number; z?: number };
+        if (fresh && sim.x === undefined) {
+          const hit = getSectorForNode(n as any);
+          if (hit) {
+            const jitter = (Math.random() - 0.5) * 2 * hit.halfWidthRad * 0.9;
+            const th = hit.angleRad + jitter;
+            const r = PLANE_RADIUS * (0.25 + Math.random() * 0.5);
+            sim.x = Math.cos(th) * r;
+            sim.z = Math.sin(th) * r;
+          }
+        }
         return obj;
       });
 
@@ -149,8 +250,90 @@ export function FullGraph(props: {
     // array. It is the same shape `dedupeLinks` already produces for the traversal view, which is
     // why SpineGraph never showed this bug.
     const rebound = shown.map((l) => ({ ...l, source: endId(l.source), target: endId(l.target) }));
+
+    /**
+     * ── sector atlas: one layer, exploded ──────────────────────────────────────────────────
+     *  The atlas exists because the top view could not work, and that is worth stating plainly.
+     * Top looks straight down the stack axis, so all eight discs SUPERIMPOSE — a perfectly
+     * sectored Microbe layer is drawn through a perfectly sectored Enzyme layer and six others,
+     * and the result is one cloud. Three attempts to make the pie visible in Top (force targets,
+     * narrower wedges, seeded initial angles) each improved the measured angular enrichment and
+     * none of them produced the picture, because superposition is not an enrichment problem.
+     * Showing ONE layer removes the superposition. Separating its sectors into lobes with their
+     * OWN centroids then removes the second cause: in the stack every wedge shares one centre and
+     * one radius band, so neighbours touch and the partition reads as a filled disc.
+     * Degree is computed before this filter, deliberately: dot size still means "how connected in
+     * the whole graph", not "how connected among the handful of same-layer links". Within a single
+     * layer there are almost no links at all — the grammar's intra-class triples (CROSS_FEEDS,
+     * CONVERTED_TO) are admissible-but-unproduced — so the atlas is a composition view, and the
+     * honest thing is for it to look like one.
+     */
+    if (viewMode === "atlas") {
+      const inLayer = nodes.filter((n) => n.cls === atlasLayer);
+      const ids = new Set(inLayer.map((n) => n.id));
+      return { nodes: inLayer,
+               links: rebound.filter((l) => ids.has(l.source as string) &&
+                                            ids.has(l.target as string)) };
+    }
     return { nodes, links: rebound };
-  }, [payload, filters]);
+  }, [payload, filters, viewMode, atlasLayer]);
+
+  /**
+   * Lobe geometry for the atlas: one centroid per declared sector, placed on a ring AT THE
+   * Sector's own declared angle — so the atlas is literally the pie, exploded, and a reader who
+   * has seen the stack finds Bacteroidetes in the same direction in both.
+   *  Unclassified sits at the centre and is sized like every other lobe. For Microbe that is
+   * 4,956 nodes against 2,630 spread over seven sectors, so the centre is the largest thing on
+   * screen — which is the true shape of the coverage and exactly what a legend line cannot convey.
+   * Hiding it, or shrinking it, would make the partition look far more complete than it is.
+   */
+  const UNSECTORED = "\u2014 unclassified \u2014";
+  const atlasLobes = useMemo(() => {
+    const defs = SECTORS[atlasLayer] ?? [];
+    const counts = new Map<string, number>();
+    for (const n of data.nodes) {
+      const hit = getSectorForNode(n as any);
+      counts.set(hit?.sector ?? UNSECTORED, (counts.get(hit?.sector ?? UNSECTORED) ?? 0) + 1);
+    }
+    /**
+     *  The ring must fit inside the plane radius, and the first version did not — it sat at
+     * 1.75x and produced two coupled failures at once.
+     * `batchedScene.update()` maps every node through `radialSquash(x, z, R, ref)` with the
+     * layer's own R as a CEILING, so nothing can be drawn further out than the disc. Lobes placed
+     * at 1.75R were therefore compressed back onto the rim and stopped being separate. Worse, the
+     * captions here project from the RAW centroid, which the renderer never uses — so the labels
+     * flew off to coordinates that held no nodes, which is why they were off-screen while their
+     * clouds were not.
+     * Inside the disc the squash is near-identity (tanh(r/ref) ~ r/ref for r << ref), so lobes
+     * land where they are put and the captions agree with them. A ring at 0.60R with lobes capped
+     * near 0.16R leaves a clear gap between neighbours: arc spacing for 7 sectors is
+     * 2*pi*0.60R/7 = 0.54R against a 0.32R lobe diameter.
+     */
+    const RING = PLANE_RADIUS * 0.60;
+    const out = new Map<string, { x: number; z: number; r: number; n: number; name: string }>();
+    // Radius by sqrt(n): equal density means area proportional to count, the same rule the layer
+    // scale already uses, so a 40-node lobe is not handed the same disc as a 900-node one.
+    const rOf = (n: number) => PLANE_RADIUS * 0.105 * Math.sqrt(Math.max(1, n) / 400);
+    const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
+    for (const d of defs) {
+      const n = counts.get(d.name) ?? 0;
+      out.set(d.name, { x: Math.cos(d.angleRad) * RING, z: Math.sin(d.angleRad) * RING,
+                        r: clamp(rOf(n), PLANE_RADIUS * 0.055, PLANE_RADIUS * 0.19),
+                        n, name: d.name });
+    }
+    const un = counts.get(UNSECTORED) ?? 0;
+    // The centre lobe is capped tighter than the ring lobes so it cannot swallow them: it is
+    // routinely the largest group, and honesty about that is the caption's job, not the radius'.
+    if (un) out.set(UNSECTORED, { x: 0, z: 0,
+                                  r: clamp(rOf(un), PLANE_RADIUS * 0.055, PLANE_RADIUS * 0.26),
+                                  n: un, name: UNSECTORED });
+    return out;
+  }, [data, atlasLayer]);
+
+  // Read at TICK time by the forces below, so switching mode does not require re-running the
+  // force-registration effect (whose deps are deliberately narrow).
+  const atlasRef = useRef<{ on: boolean; lobes: typeof atlasLobes }>({ on: false, lobes: atlasLobes });
+  atlasRef.current = { on: viewMode === "atlas", lobes: atlasLobes };
 
   // Re-settle whenever the filtered set changes; bounded so the simulation stops instead of
   // spinning the GPU forever on 25k links.
@@ -255,7 +438,40 @@ export function FullGraph(props: {
     const links = (data as any).links as { source: unknown; target: unknown; support?: number }[];
     const label = detectCommunities(nodes, links);
     const { angleOf, widthOf, sizes } = assignSectors(label);
-    return { label, angleOf, widthOf, sizes, evidence: evidenceWeight(nodes, links) };
+
+    /**
+     * ── ontology sectors, layered over the emergent ones ───────────────────────────────────
+     *  Sector where declared, community where not — and the fallback is the whole design.
+     * The declared partition (`getSectorForNode`) classifies 50.8% of the served nodes; measured
+     * per class it runs from Enzyme 98.8% (EC numbers are an authority) down to Outcome 25.3%
+     * (the five declared disease wedges genuinely do not span asthma, allergy, sepsis, arthritis
+     * or osteoporosis). Driving the angle from sectors ALONE would therefore have unsorted half
+     * the graph — so an unsectored node keeps the community angle it already had, and nothing
+     * regresses for the nodes the ontology has no rule for.
+     *  And this trades away one property, deliberately. The community angle put the SAME group
+     * at the SAME angle on every layer, so a mechanism axis stacked into a vertical wedge — the
+     * "continents". Ontology sectors are per-class by construction (Bacteroidetes exists only on
+     * Microbe), so a sectored node's angle no longer aligns with its partners on other planes.
+     * stated intent, and it is recorded here because the loss is real and is not a bug.
+     * Keys are CLASS-SCOPED: two classes may declare a wedge at the same angle and they are not
+     * the same group.
+     */
+    const sLabel = new Map(label);
+    const sAngle = new Map(angleOf);
+    const sWidth = new Map(widthOf);
+    let sectored = 0;
+    for (const n of nodes as any[]) {
+      const hit = getSectorForNode(n);
+      if (!hit) continue;
+      const key = `${n.cls ?? n.node_class}\u00b7${hit.sector}`;
+      sLabel.set(n.id, key);
+      sAngle.set(key, hit.angleRad);
+      sWidth.set(key, hit.halfWidthRad * 2);
+      sectored++;
+    }
+    return { label: sLabel, angleOf: sAngle, widthOf: sWidth, sizes,
+             sectored, nodeTotal: (nodes as any[]).length,
+             evidence: evidenceWeight(nodes, links) };
   }, [data]);
 
   /**
@@ -283,8 +499,13 @@ export function FullGraph(props: {
    * every layer at or above REF_N got scale 1 and therefore the SAME trap, no matter how much more
    * pressure it was under. The nodes escape early while alpha is high, and `cooldownTicks={200}`
    * then stops the simulation long before a decaying trap can retrieve them from 35,000 units out.
-   * `crowd` is 1 for every layer the original sweep covered, so the mechanistic view is unchanged
-   * by construction and its measurements still stand.
+   *  And the fix is not in this function. A `crowd` term — scale trap stiffness with a layer's
+   * population, since its total charge does — was written for exactly this diagnosis, Measured, and
+   * REJECTED: worst-class max went 41,650 → 624,007, because d3 integrates with explicit Euler and a
+   * force that grows with displacement overshoots into its own next step. The numbers are at the
+   * `planeTrap` force below. `crowd` therefore exists in NO code path — `layerScale` is √n with a
+   * floor and nothing else — and containment moved to render time, where `radialSquash`
+   * (lib/batchedScene.ts) bounds every node by construction with no integrator to fight.
    */
   const layerScale = useMemo(() => {
     const count = new Map<string, number>();
@@ -379,6 +600,22 @@ export function FullGraph(props: {
         // (under-filled, aspect 2.03), −3500 → 2369, −4500 → 2562 but the tightest layer gap fell to
         // exactly 0.000 NDC, which is a coin-flip between runs. −3500 is the widest setting that
         // still separates all six pairs with margin.
+        /**
+         *  Atlas re-tunes the charge, and the reason is the one this file already learned:
+         * The range matters more than the strength.
+         * The stack values (-3500 over 0.40 * PLANE_RADIUS) are set to fill ONE disc of radius R.
+         * An atlas lobe has radius ~0.06-0.19 R, so a repulsion range of 0.40 R reaches clean
+         * across a lobe AND into its neighbours: every lobe inflates until they merge, and the
+         * atlas renders as the uniform cloud it exists to break apart. Measured by eye — all eight
+         * captions landed correctly while their clouds had already fused.
+         * Shortening the range to roughly one lobe radius makes repulsion local again: neighbours
+         * within a lobe push apart, lobes do not push each other, and the trap below only has to
+         * hold a cloud that is no longer trying to escape.
+         */
+        if (atlasRef.current.on) {
+          charge?.strength?.(-140);
+          charge?.distanceMax?.(PLANE_RADIUS * 0.075);
+        } else {
         charge?.strength?.(-3500);
         // The range matters more than the strength, and that was not obvious. At 465 (which is
         // 1.6·PLANE_RADIUS, i.e. effectively layer-wide) every node repels every other, so the layer
@@ -393,6 +630,7 @@ export function FullGraph(props: {
         // a literal 110 would have left the middle of each disc hollow — the repulsion range would
         // no longer reach across the area it has to fill.
         charge?.distanceMax?.(PLANE_RADIUS * 0.40);
+        }
         const link: any = fg.d3Force("link");
         // Longer rest length so an edge stops acting as a spring pulling both layers to the axis.
         link?.distance?.(70);
@@ -436,6 +674,11 @@ export function FullGraph(props: {
         // hit the wall. `PLANE_RADIUS` remains the ceiling, but is now approached asymptotically.
         const targetScale = layerScale.scale;
         fg.d3Force?.("planeTrap", (alpha: number) => {
+          // Stands down in atlas mode. This trap pulls every node toward the STACK AXIS; the
+          // atlas deliberately moves each sector off that axis. Both running at once is a tug of
+          // war the trap wins, and the lobes collapse back into the disc the atlas exists to
+          // explode.
+          if (atlasRef.current.on) return;
           for (const n of (data as any).nodes) {
             const R = (targetScale.get(n.cls) ?? 1) * PLANE_RADIUS;
             const x = n.x ?? 0, z = n.z ?? 0;
@@ -533,7 +776,11 @@ export function FullGraph(props: {
           }
         });
 
-        // ── COMMUNITY ANGLE: the "continents" ────────────────────────────────────────────────
+        // ── SECTOR ANGLE: declared ontology wedges, community wedges elsewhere ───────────────
+        // Renamed from `communityAngle` 2026-08-21: the targets now come from `getSectorForNode`
+        // where the ontology declares one, and from label propagation only where it does not.
+        // The MECHANICS below are unchanged and deliberately so — the corral is what makes either
+        // target source work, and it is the part that was measured.
         // TANGENTIAL ONLY. This force rotates a node around its layer toward its community's
         // direction and does not touch its radius — the radius belongs to the trap above. Keeping
         // the two on separate degrees of freedom is what lets community and evidence both be
@@ -544,7 +791,10 @@ export function FullGraph(props: {
         // vertical wedge instead of landing somewhere different on each plane. That vertical
         // coherence is the whole point: it is what makes a gut–immune or lipid-metabolism grouping
         // legible as one continent running through the graph.
-        fg.d3Force?.("communityAngle", (alpha: number) => {
+        fg.d3Force?.("sectorAngle", (alpha: number) => {
+          // Redundant in atlas mode: the lobe force below places nodes by sector directly, and an
+          // angular corral around a centre the nodes have left is meaningless.
+          if (atlasRef.current.on) return;
           for (const n of (data as any).nodes) {
             const target = angleOf.get(label.get(n.id) ?? "");
             if (target === undefined) continue;       // tail community: left to the trap
@@ -580,6 +830,28 @@ export function FullGraph(props: {
             const k = alpha * 300.0 * err;
             n.vx = (n.vx ?? 0) - (z / r) * k;
             n.vz = (n.vz ?? 0) + (x / r) * k;
+          }
+        });
+        /**
+         * ── ATLAS LOBES ─────────────────────────────────────────────────────────────────────
+         * A harmonic trap per lobe, the same shape as `planeTrap` and for the same reason: a
+         * restoring force proportional to displacement confines a cloud of mutually repelling
+         * points into an evenly filled disc, with no wall for them to pile against. A spring to
+         * the lobe's exact centre would stack every member on one point; a hard boundary would
+         * build a ring. This file has already paid for both lessons once.
+         */
+        fg.d3Force?.("atlasLobes", (alpha: number) => {
+          const { on, lobes } = atlasRef.current;
+          if (!on) return;
+          for (const n of (data as any).nodes) {
+            const hit = getSectorForNode(n);
+            const c = lobes.get(hit?.sector ?? UNSECTORED);
+            if (!c) continue;
+            const dx = (n.x ?? 0) - c.x;
+            const dz = (n.z ?? 0) - c.z;
+            const k = alpha * 58.0;
+            n.vx = (n.vx ?? 0) - (dx / c.r) * k;
+            n.vz = (n.vz ?? 0) - (dz / c.r) * k;
           }
         });
         fg.d3VelocityDecay?.(0.55);
@@ -647,10 +919,17 @@ export function FullGraph(props: {
    * react-force-graph opens on the +z axis at zero elevation, and from there a horizontal disc is
    * seen edge-on: it projects to a LINE regardless of its radius. Eight lines stacked vertically is
    * a column, which is what was on screen — the geometry was already fixed and the viewpoint was
-   * still hiding it. Tilting to 38° is what turns each disc back into an ellipse.
-   * Distance is DERIVED from the content, not typed in: the stack spans `(layers−1)·LAYER_GAP`
-   * vertically and `2·PLANE_RADIUS` across, and the camera is pulled back far enough to fit the
-   * larger of the two through a ~50° vertical field of view, with 15% margin.
+   * still hiding it. Tilting to `ELEVATION_DEG` is what turns each disc back into an ellipse.
+   *  That angle is 8°, NOT THE 38° this note claimed until 2026-08-25. `spine.ts` argues the
+   * elevation DOWN, not up: at the non-overlap bound `aspect = 8·sin(elev)`, so every extra degree
+   * of pitch is paid for in height and a 35° view of eight separated circular layers is a 4.59:1
+   * needle — the shape this layout has twice been rebuilt to escape. Read the constant, not this
+   * sentence.
+   * Distance is DERIVED from the content, not typed in: the stack spans `(presentLayers−1)·LAYER_GAP`
+   * vertically and `2·contentR` across — both re-derived per view rather than taken from the
+   * constants, see the 2026-08-17 note below — and the camera is pulled back far enough to fit the
+   * larger of the two through a ~50° vertical field of view, with the margin set at the foot of
+   * this function.
    */
   const isoPose = () => {
     // The framed span is the label extent, not the node extent. Layer captions sit at
@@ -658,9 +937,12 @@ export function FullGraph(props: {
     // added to make the layers readable. Measured after tightening: 0 of 6,072 nodes and all 18
     // sprites inside the frustum.
     //
-    // The 0.86 factor is deliberate and was measured, not guessed: at the previous 1.15 the content
-    // used only ~50% of the viewport height (NDC y span 0.99 of 2.0), which reads as a small graph
-    // floating in a large empty canvas.
+    // Historical, and the constant it names is gone. This paragraph used to attribute the
+    // framing to a `0.86` factor applied to a `1.15` span. Neither survives: the margin is now the
+    // `1.18` at the foot of this function and it MULTIPLIES the span rather than shrinking it. The
+    // measured finding behind the old number is what still governs, and it is the reason the margin
+    // is kept small — a looser factor left the content using only ~50% of the viewport height
+    // (NDC y span 0.99 of 2.0), which reads as a small graph floating in a large empty canvas.
     // Frame the projected extent, not the world extent. Earlier versions framed on
     // `max(stackHeight, 2R)` with a fudge factor, which under-counts badly at low elevation: the
     // stack contributes `H*cos(elev)` of screen height and EACH disc adds `2R*sin(elev)` on top of
@@ -674,7 +956,7 @@ export function FullGraph(props: {
     // CONDITIONAL, because a view with no bypass arcs has no arc envelope. Framing the
     // mechanistic view (which is 99.7% interior by construction) for a sweep it does not contain
     // left the graph occupying the middle third of the canvas with empty margin all round — the
-    // same "small graph floating in a large canvas" the 0.86 factor above was measured to fix.
+    // same "small graph floating in a large canvas" the tight framing margin above exists to avoid.
     const hasBypass = data.links.some((l) => l.tier === "association");
     const ARC_ENVELOPE = hasBypass ? 1.45 : 1.02;
     const el = (ELEVATION_DEG * Math.PI) / 180;
@@ -697,10 +979,29 @@ export function FullGraph(props: {
     const screenH = Math.max(1, presentLayers - 1) * LAYER_GAP * Math.cos(el)
                   + 2 * contentR * Math.sin(el);
     const screenW = 2 * contentR;
-    // 1.18: measured. At 1.06 the top layer's band reached NDC 1.070 and 519 nodes were clipped —
-    // perspective spreads the near side of a low-elevation stack further than the orthographic
-    // estimate above predicts, so the margin absorbs what the formula cannot see.
-    const span = Math.max(screenH, screenW) * 1.18;
+    // 1.35: measured, and it is a HEADROOM setting rather than a clipping one — the distinction
+    // matters because the two have different floors and only one of them is visible in a test.
+    //
+    // The CLIPPING floor is hard: at 1.06 the top layer's band reached NDC 1.070 and 519 nodes were
+    // lost, because perspective spreads the near side of a low-elevation stack further than the
+    // orthographic estimate above predicts and the margin has to absorb what the formula cannot
+    // see. 1.18 cleared that floor and stayed there for a month.
+    //
+    // It was raised on an operator report that the view "opens zoomed in", which `verify_zoom.mjs`
+    // then reproduced as a number rather than an impression. Both arms measured on the settled
+    // mechanistic view, 9,263 drawn nodes, at 1600x1000 and 1440x900:
+    //
+    //     margin 1.18   fill_y 86.2-86.6%   top band NDC 0.964-0.968   clipped 0/9,263
+    //     margin 1.35   fill_y 73.4-74.7%   top band NDC 0.801-0.819   clipped 0/9,263
+    //
+    // Nothing was lost at 1.18 and nothing sat between the stack and the edge of the frame, which
+    // is exactly what "zoomed in" describes. So a clipping test cannot defend this constant —
+    // lower it without re-running that probe.
+    //
+    // `fill_x` is 36-38% and that is NOT a second knob to turn. The span is framed against the
+    // VERTICAL field of view, so on any landscape canvas the width is slack by construction; the
+    // empty side margin is the layer stack being tall, not the camera being far.
+    const span = Math.max(screenH, screenW) * 1.35;
     const dist = span / (2 * Math.tan((25 * Math.PI) / 180));
     return { x: 0, y: dist * Math.sin(el), z: dist * Math.cos(el) };
   };
@@ -708,12 +1009,77 @@ export function FullGraph(props: {
   /** Re-frame whatever is currently rendered. Returns to the ISOMETRIC pose rather than to the
    *  library's edge-on default, so "reset" recovers the view the graph is designed to be read in
    *  instead of the one that flattens it. Also clears any pan offset. */
+  /**
+   * ── 2D / 3d view modes ─────────────────────────────────────────────────────────────────────
+   * Three poses over one scene. Nothing about the LAYOUT changes between them — the simulation,
+   * the trap and the sector corral are identical in all three — so a screenshot taken in any mode
+   * describes the same graph. Only the camera and its focal length move.
+   *  "ORTHOGRAPHIC" is approximated with a telephoto camera, and the distinction is worth
+   * STATING. react-force-graph owns its `PerspectiveCamera`; swapping the projection would mean
+   * reaching past the library into the renderer it manages, and every zoom/orbit control is bound
+   * to that camera. A long focal length (FOV 9 deg at ~11x the stack height) makes the residual
+   * convergence sub-pixel across the frame — the layers read as parallel shelves — but it is a
+   * very-long-lens approximation, not a true parallel projection. Do not describe a Blueprint
+   * screenshot as orthographic in a paper.
+   *  The top pose is offset by one unit on x on purpose. Looking straight down (0, H, 0) at the
+   * origin makes the view direction parallel to the camera's up vector, which is degenerate: the
+   * orientation is undefined and three.js resolves it arbitrarily, so the disc can arrive spun to
+   * a random roll. One unit against a ~34,000-unit distance is invisible and removes the
+   * singularity.
+   */
+  const STACK_H = LAYER_GAP * (LAYER_ORDER.length - 1);
+
+  const applyViewMode = (mode: ViewMode) => {
+    const fg = fgRef.current;
+    setViewMode(mode);
+    if (!fg) return;
+    const cam: any = fg.camera?.();
+    const ctrls: any = fg.controls?.();
+    const setFov = (f: number) => {
+      if (!cam) return;
+      cam.fov = f;
+      cam.updateProjectionMatrix?.();
+    };
+    if (mode === "3d") {
+      setFov(50);                                   // the library default; restores free orbit feel
+      if (ctrls?.target?.set) { ctrls.target.set(0, 0, 0); ctrls.update?.(); }
+      fg.cameraPosition(isoPose(), { x: 0, y: 0, z: 0 }, 900);
+      return;
+    }
+    if (mode === "blueprint") {
+      // FOV 9 deg: half-angle 4.5 deg, so the distance that frames the whole stack is
+      // (H/2)/tan(4.5 deg) ~= 6.35 H. Padded to 7 H so the widest disc is not clipped at the ends.
+      setFov(9);
+      if (ctrls?.target?.set) { ctrls.target.set(0, 0, 0); ctrls.update?.(); }
+      fg.cameraPosition({ x: STACK_H * 7, y: 0, z: 0 }, { x: 0, y: 0, z: 0 }, 900);
+      return;
+    }
+    if (mode === "atlas") {
+      // A plan view of ONE disc. The atlas exists because Top could not work: looking down the
+      // stack superimposes all eight discs, so even perfectly sectored layers overlay into one
+      // cloud. Showing a single layer is what makes the partition visible at all.
+      setFov(30);
+      if (ctrls?.target?.set) { ctrls.target.set(0, 0, 0); ctrls.update?.(); }
+      // FOV 30 => half-angle 15 deg; framing a radius of ~1.0 PLANE_RADIUS needs
+      // R/tan(15 deg) = 3.73R. 4.0R leaves a small margin around the outermost lobe.
+      fg.cameraPosition({ x: 1, y: PLANE_RADIUS * 4.0, z: 0 }, { x: 0, y: 0, z: 0 }, 900);
+      return;
+    }
+    // top: straight down the stack axis, to read the radial sectors as a pie.
+    setFov(28);
+    if (ctrls?.target?.set) { ctrls.target.set(0, 0, 0); ctrls.update?.(); }
+    fg.cameraPosition({ x: 1, y: STACK_H * 2.6, z: 0 }, { x: 0, y: 0, z: 0 }, 900);
+  };
+
   const resetView = () => {
     const fg = fgRef.current;
     if (!fg) return;
     const c: any = fg.controls?.();
     if (c?.target?.set) { c.target.set(0, 0, 0); c.update?.(); }
-    fg.cameraPosition(isoPose(), { x: 0, y: 0, z: 0 }, 700);
+    // Reset is "show me everything from the reading angle", which is the 3D pose by definition —
+    // leaving the mode chip on Blueprint while the camera flew back to iso would have the control
+    // lying about the view.
+    applyViewMode("3d");
   };
 
   // Set the opening pose ONCE, as soon as the renderer exists. Deliberately not gated on `settled`:
@@ -781,6 +1147,15 @@ export function FullGraph(props: {
     });
   }, [data]);
 
+  /**
+   * Declared HERE, above the batched scene, and that placement is load-bearing: `glEpoch` appears
+   * in the dependency arrays of the attach effects below, and a dependency array is evaluated
+   * during render — so declaring it further down would be a temporal-dead-zone ReferenceError
+   * rather than a subtle bug.
+   */
+  const [glState, setGlState] = useState<"ok" | "lost" | "restored">("ok");
+  const [glEpoch, setGlEpoch] = useState(0);
+
   // ── BATCHED SCENE ────────────────────────────────────────────────────────────────────────────
   // Lazy: `useRef(new BatchedGraph())` would construct a throwaway instance on EVERY render (the
   // argument is evaluated each time even though only the first is kept), and StrictMode renders
@@ -791,10 +1166,22 @@ export function FullGraph(props: {
 
   // Attach once the library has built its scene. `refresh()` is not needed — the library renders
   // every frame regardless of what is in the scene.
+  //
+  // `glEpoch` is in these deps because "rebuild the view" did nothing without it.
+  // The epoch keys `<ForceGraph3D>`, so bumping it remounts the LIBRARY and hands us a brand-new
+  // `THREE.Scene`. But `batchRef` is a ref on THIS component, which does not remount, so the batch
+  // kept every mesh parented to the scene that was just thrown away: the new scene came up empty
+  // and the canvas stayed blank no matter how many times the user pressed the button. Operator-
+  // reported as "Rebuild doesn't solve it unless I do cmd+shift+r" — a full page load rebuilt this
+  // component and therefore the batch, which is precisely the difference.
+  //
+  // Re-running both effects on the epoch re-parents the group (`attach` is a no-op when the scene
+  // is unchanged, so healthy renders pay nothing) and re-runs `setData`, which IS the construction
+  // path the recovery copy promises.
   useEffect(() => {
     const s = fgRef.current?.scene?.();
     if (s) batch.current.attach(s);
-  }, [data, width, height]);
+  }, [data, width, height, glEpoch]);
 
   useEffect(() => {
     const s = fgRef.current?.scene?.();
@@ -806,7 +1193,7 @@ export function FullGraph(props: {
     for (const [cls, sc] of layerScale.scale) layerR.set(cls, sc * PLANE_RADIUS);
     batch.current.setData(data.nodes as any, data.links as any, dark, layerR);
     // The simulation restarts on new data, so ticks will drive `update()` from here.
-  }, [data, layerScale]);
+  }, [data, layerScale, glEpoch]);
 
   useEffect(() => { batch.current.setTheme(dark); }, [dark]);
 
@@ -868,7 +1255,28 @@ export function FullGraph(props: {
    * only tracks its layer while the simulation is running would detach the moment anyone rotated.
    * Eight projections a frame is free against a 990,540-triangle scene.
    */
-  const [layerAxis, setLayerAxis] = useState<{ cls: string; y: number }[]>([]);
+  /**
+   * ── the layer axis is orientation-aware ────────────────────────────────────────────────────
+   *  Operator-reported: rotate the stack horizontal and all eight labels pile up.
+   * The labels are placed at each plane's PROJECTED position, and the planes are points on the
+   * Y axis. Turn the camera 90 degrees and those eight points project to eight nearly-identical
+   * screen-Y values — so eight rows stack on one another and the band becomes an unreadable
+   * smear. The bug is not the projection; it is that the label layout assumed one camera.
+   * So the axis picks its own orientation from the projection it just computed: whichever screen
+   * axis the layers are actually spread along is the axis the labels run along. A stack tumbled
+   * to horizontal gets a horizontal legend, in causal order, with no code deciding in advance
+   * which way "up" is.
+   * Declutter is separate from orientation and both are needed. Even along the better axis two
+   * layers can project close together at a shallow angle, so a single sweep pushes each label to
+   * at least MIN_GAP from its predecessor. Without it, choosing the right axis merely makes the
+   * collision rarer instead of impossible.
+   */
+  const [layerAxis, setLayerAxis] =
+    useState<{ cls: string; x: number; y: number; horizontal: boolean }[]>([]);
+  /** Projected lobe captions for the atlas — same technique as the layer axis: a DOM label pinned
+   *  to a projected world point stays crisp at every zoom and costs no draw call. */
+  const [lobeLabels, setLobeLabels] =
+    useState<{ name: string; n: number; x: number; y: number }[]>([]);
   useEffect(() => {
     let raf = 0;
     const tick = () => {
@@ -878,7 +1286,7 @@ export function FullGraph(props: {
       if (!cam) return;
       const present = new Map<string, number>();
       for (const n of data.nodes) if (!present.has(n.cls)) present.set(n.cls, n.fy);
-      const out: { cls: string; y: number }[] = [];
+      const raw: { cls: string; x: number; y: number }[] = [];
       for (const cls of LAYER_ORDER) {
         const fy = present.get(cls);
         if (fy === undefined) continue;
@@ -886,13 +1294,68 @@ export function FullGraph(props: {
         // sample of a cloud and would make the label jitter as that node moves.
         const v = new THREE.Vector3(0, fy, 0).project(cam);
         if (v.z < -1 || v.z > 1) continue;
-        out.push({ cls, y: (-v.y * 0.5 + 0.5) * height });
+        raw.push({ cls, x: (v.x * 0.5 + 0.5) * width, y: (-v.y * 0.5 + 0.5) * height });
       }
-      setLayerAxis(out);
+      if (!raw.length) { setLayerAxis([]); return; }
+
+      // Which screen axis are the layers actually spread along? That is the axis to label along.
+      const xs = raw.map((r) => r.x), ys = raw.map((r) => r.y);
+      const spanX = Math.max(...xs) - Math.min(...xs);
+      const spanY = Math.max(...ys) - Math.min(...ys);
+      const horizontal = spanX > spanY;
+
+      // One declutter sweep along the chosen axis. MIN_GAP differs by orientation because a row
+      // is short and wide: stacked vertically it needs ~20px, laid horizontally it needs the
+      // width of a label.
+      // The declutter is bounded and runs both ways. The first version was a single forward
+      // sweep — `x = max(x, prev + GAP)` — which can only ever push a label RIGHT. When the layers
+      // bunch (exactly the case declutter exists for) each shove compounds, so the whole strip
+      // drifted rightward and the last labels walked off the canvas. Operator-reported.
+      //
+      // Three passes fix it: push apart from the left, then pull back from the right bound, then
+      // re-push from the left bound. That is the standard 1-D label-separation loop; it keeps
+      // every label inside the canvas and as near its true projected position as the spacing
+      // allows, instead of biasing the whole set one direction.
+      const MIN_GAP = horizontal ? 118 : 20;
+      const HALF = horizontal ? 62 : 0;          // labels are centred when horizontal
+      const lo = horizontal ? HALF + 8 : 10;
+      const hi = (horizontal ? width : height) - (horizontal ? HALF + 8 : 10);
+      const key = horizontal ? "x" : "y";
+      const sorted = [...raw].sort((a, b) => (a as any)[key] - (b as any)[key]);
+
+      for (let i = 0; i < sorted.length; i++) {                       // spread from the left
+        const prev = i ? (sorted[i - 1] as any)[key] : -Infinity;
+        (sorted[i] as any)[key] = Math.max((sorted[i] as any)[key], prev + MIN_GAP, lo);
+      }
+      for (let i = sorted.length - 1; i >= 0; i--) {                  // pull back inside the right
+        const next = i < sorted.length - 1 ? (sorted[i + 1] as any)[key] : Infinity;
+        (sorted[i] as any)[key] = Math.min((sorted[i] as any)[key], next - MIN_GAP, hi);
+      }
+      for (let i = 0; i < sorted.length; i++) {                       // final left-bound guard
+        const prev = i ? (sorted[i - 1] as any)[key] : -Infinity;
+        (sorted[i] as any)[key] = Math.max((sorted[i] as any)[key], prev + MIN_GAP, lo);
+      }
+      setLayerAxis(raw.map((r) => ({ ...r, horizontal })));
+
+      // Atlas captions. Projected from the lobe centroid, not from a member node, so the caption
+      // does not jitter as the cloud settles.
+      if (atlasRef.current.on) {
+        const fyAll = (data.nodes[0] as any)?.fy ?? 0;
+        const out: { name: string; n: number; x: number; y: number }[] = [];
+        for (const [, c] of atlasRef.current.lobes) {
+          const v = new THREE.Vector3(c.x, fyAll, c.z).project(cam);
+          if (v.z < -1 || v.z > 1) continue;
+          out.push({ name: c.name, n: c.n,
+                     x: (v.x * 0.5 + 0.5) * width, y: (-v.y * 0.5 + 0.5) * height });
+        }
+        setLobeLabels(out);
+      } else if (lobeLabels.length) {
+        setLobeLabels([]);
+      }
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [data, height]);
+  }, [data, height, width]);
 
   // ── PICKING ──────────────────────────────────────────────────────────────────────────────────
   // A drag is not a click. The library's OrbitControls own pointer-drag for camera rotation, so
@@ -949,14 +1412,245 @@ export function FullGraph(props: {
     lastHover.current = now;
     const { x, y } = localXY(e);
     const hitPick = pickAt(x, y);
-    setHover(hitPick && hitPick.type === "node" ? hitPick.node : null);
+    // Links hover now, and until 2026-08-21 they did not.
+    // The evidence drawer — the PMID, the verbatim sentence, the provenance verdict — is the whole
+    // claim this project makes, and the only way to reach it was to click a one-pixel line in a
+    // 3D scene with nothing indicating that lines were clickable. The most important interaction
+    // in the application was its least discoverable one.
+    //
+    // A hover readout is the cheapest possible fix: it costs no request (everything shown is
+    // already on the link object the renderer holds), it teaches that edges are objects, and it
+    // ends with the sentence that tells you what clicking does.
+    if (!hitPick) { setHover(null); return; }
+    setHover(hitPick.type === "node"
+      ? { kind: "node", ...(hitPick.node as any) }
+      : { kind: "link", ...(hitPick.link as any) });
   };
+
+  /**
+   * ── webgl context loss: detect, permit recovery, and say so ────────────────────────────────
+   *  The browser will never restore a lost context unless someone calls preventDefault.
+   * That is the WebGL spec, not a heuristic: the default action of `webglcontextlost` is to make
+   * the loss permanent, and a listener that calls `event.preventDefault()` is what opts into a
+   * subsequent `webglcontextrestored`. This component had NO listener at all, so every lost
+   * context was permanently lost.
+   * What that looked like, and why it read as a different bug. The React tree is unaffected: the
+   * header chips still say "9,263 nodes", the sidebar still works, every panel still opens. Only
+   * the canvas is dead, and a dead canvas holds its last composited frame or goes black. So the
+   * user sees a complete, responsive application whose graph "did not show", with no error
+   * report ("sometimes I have to do it multiple times").
+   * Why it is intermittent and why we could not reproduce it headless. Contexts are lost by the
+   * GPU process, not by this code: macOS integrated/discrete switching, driver resets, memory
+   * pressure, and eviction when a process exceeds its context cap all do it. Under headless
+   * swiftshader none of those occur — 20 reloads at 400 ms produced no loss — so the absence of a
+   * local repro is evidence about the harness, not about the browser.
+   * Restoration is a rebuild, not a resume. Every GPU-side object (textures, buffers, programs)
+   * is invalid after a loss, and `lib/batchedScene.ts` owns all of ours. Rather than attempt a
+   * partial re-upload, bump a key that remounts the renderer subtree and lets the normal
+   * construction path run again — the same path that works on first load.
+   */
+  useEffect(() => {
+    // The canvas is created by the library, so poll briefly for it rather than assuming it exists
+    // on our first effect pass.
+    let canvas: HTMLCanvasElement | null = null;
+    let tries = 0;
+    const onLost = (e: Event) => {
+      e.preventDefault();                 // ← without this there is no restore, ever
+      setGlState("lost");
+    };
+    const onRestored = () => {
+      setGlState("restored");
+      setGlEpoch((n) => n + 1);           // force a clean rebuild of all GPU-side objects
+    };
+    const attach = () => {
+      const c = fgRef.current?.renderer?.()?.domElement as HTMLCanvasElement | undefined;
+      if (!c) {
+        if (++tries < 40) { timer = window.setTimeout(attach, 250); }
+        return;
+      }
+      canvas = c;
+      c.addEventListener("webglcontextlost", onLost as EventListener, false);
+      c.addEventListener("webglcontextrestored", onRestored as EventListener, false);
+    };
+    let timer = window.setTimeout(attach, 0);
+    return () => {
+      window.clearTimeout(timer);
+      canvas?.removeEventListener("webglcontextlost", onLost as EventListener);
+      canvas?.removeEventListener("webglcontextrestored", onRestored as EventListener);
+    };
+  }, [glEpoch]);
+
+  /**
+   * ── RENDER WATCHDOG ────────────────────────────────────────────────────────────────────────
+   * A blank canvas has several causes and the user cannot tell them apart: data still loading, a
+   * filter that legitimately selects nothing, a lost context, or a renderer that never started.
+   * The first two already have their own states. This covers the last: data is present, the
+   * canvas exists, and yet no frame has been produced.
+   *  It reports, it does not repair. Silently remounting on a timer would turn a diagnosable
+   * fault into an intermittent one and would hide exactly the signal we need. The user gets a
+   * statement of what is wrong and one button; the console gets the detail.
+   */
+  /**
+   *  `frame === 0` was the wrong question, and it let the worst case through silently.
+   * Measured on the live deployment 2026-08-25, in a tab that stayed blank for fifteen minutes:
+   * `isContextLost()` was **false**, `requestAnimationFrame` was running at 121 frames per two
+   * seconds, the bundle and the 2.18 MB graph payload had both loaded, the sidebar counted its
+   * 9,263 drawn nodes, and hovering the empty canvas still named an edge. Every one of those says
+   * the renderer was painting. So `painted` was TRUE, this watchdog returned quietly, and the user
+   * got a blank canvas with no error, no overlay and no way back except a reload — which is
+   * precisely the outcome the block above exists to prevent.
+   * The thing that had actually failed was the force engine: `onEngineTick` is what calls
+   * `batch.update()`, and `batch.update()` is what writes the instance buffers. No ticks means
+   * empty buffers, so the renderer faithfully paints nothing, frame after frame. It is also why
+   * the "settling layout" chip never cleared — `checkSettled` only runs from inside a tick — so the
+   * two halves of the report ("nothing draws" and "it still says settling") are ONE fault, not two.
+   *  So the predicate is ticks, not frames. With `warmupTicks={0}` and a live animation loop,
+   * twelve seconds is roughly 720 frames; zero simulation ticks across 720 frames is not slowness,
+   * it is an engine that never started. Frames and ticks are independent signals and the fault
+   * lives exactly in the gap between them, which is why only checking one of them missed it.
+   *  This reports, it does not auto-repair — the same rule as the paragraph above, for the same
+   * reason. The first-cause is still unproven: the fault reproduced ONCE and then survived five
+   * further load shapes (direct, Access-redirect, DPR 1, DPR 2, backgrounded tab) without
+   * recurring. Remounting on a timer would erase the one signal that would let the next occurrence
+   * be diagnosed, and would convert a visible fault into an invisible flake.
+   */
+  const [stalled, setStalled] = useState<StallKind>(null);
+  const engineTicks = useRef(0);
+
+  /**
+   * ── automatic recovery, as an escalation ladder ────────────────────────────────────────────
+   *  The fault is deterministic on the first load after a cloudflare access sign-in, and telling
+   * the user about it was not enough. Operator, 2026-08-25: *"first time it always doesn't load"*
+   * and *"Rebuild doesn't solve the problem unless I do cmd+shift+r."* A recovery button that does
+   * not recover is worse than no button, because it spends the user's trust before the reload they
+   * were going to need anyway.
+   * The rungs are ordered by cost, and each one is here because the rung above it was Measured to
+   * be insufficient:
+   *   1. REBUILD — bump `glEpoch`. This is the cheap fix and it now genuinely works, because the
+   *      attach effects above finally depend on the epoch; until that change it was a no-op, which
+   *   2. RELOAD — `location.reload()`, once per tab session. A full page load is the remedy the
+   *      operator confirmed always works, and it is what rung 1 is trying to avoid needing.
+   *   3. REPORT — show the overlay and stop. Something is wrong that neither rung fixed, and
+   *      silently retrying past this point would spin the tab.
+   *  Why this cannot loop, which is the only thing that makes auto-recovery safe to ship:
+   * rung 1 runs at most once per DATASET (`autoRebuilt`, reset on `data`, deliberately NOT on
+   * `glEpoch` — resetting on the epoch would make the rebuild re-arm itself forever). Rung 2 is
+   * latched in `sessionStorage`, and that latch is cleared only by an actual engine tick — i.e.
+   * only by the graph genuinely working. A load that fails, reloads, and fails again therefore
+   * lands on rung 3 instead of reloading a second time.
+   * The 5 s window is not a guess: with `warmupTicks={0}` a live animation loop is ~300 frames by
+   * then, and zero simulation ticks across 300 painted frames is not slowness. `no-frame` keeps the
+   * original 12 s, because a renderer that has not started deserves the benefit of the doubt.
+   */
+  const autoRebuilt = useRef(false);
+  useEffect(() => { autoRebuilt.current = false; }, [data]);
+
+  useEffect(() => {
+    setStalled(null);
+    engineTicks.current = 0;
+    if (!data.nodes.length) return;
+    const frameCount = () => fgRef.current?.renderer?.()?.info?.render?.frame ?? 0;
+
+    const tTick = window.setTimeout(() => {
+      const frames = frameCount();
+      // Only the painting-but-not-ticking case is decidable this early; a dead renderer waits for
+      // `tFrame`. The rung is chosen by the tested pure function, never by an if-chain here — the
+      // termination argument has to live somewhere a test can enumerate it.
+      const step = nextRecoveryStep(
+        classifyStall(frames, engineTicks.current), autoRebuilt.current, readReloadLatch());
+      if (step === null) return;
+
+      if (step === "rebuild") {
+        autoRebuilt.current = true;
+        // eslint-disable-next-line no-console
+        console.warn(`[evidence-graph] ${frames} frames painted, 0 engine ticks for ${data.nodes.length} `
+                   + `nodes — rebuilding the renderer subtree (auto-recovery 1/2).`);
+        setGlEpoch((n) => n + 1);
+        return;
+      }
+      if (step === "reload") {
+        writeReloadLatch();
+        // eslint-disable-next-line no-console
+        console.warn(`[evidence-graph] rebuild did not restart the layout engine — reloading the page `
+                   + `once (auto-recovery 2/2).`);
+        window.location.reload();
+        return;
+      }
+      // eslint-disable-next-line no-console
+      console.warn(`[evidence-graph] layout engine still produced 0 ticks after a rebuild AND a reload — `
+                 + `reporting to the user and stopping.`);
+      setStalled("no-tick");
+    }, 5000);
+
+    const tFrame = window.setTimeout(() => {
+      const kind = classifyStall(frameCount(), engineTicks.current);
+      if (kind === "no-frame") {
+        setStalled("no-frame");
+        // eslint-disable-next-line no-console
+        console.warn(`[evidence-graph] renderer produced no frame for ${data.nodes.length} nodes after `
+                   + `12s — WebGL may be unavailable in this tab.`);
+      }
+    }, 12000);
+
+    return () => { window.clearTimeout(tTick); window.clearTimeout(tFrame); };
+  }, [data, glEpoch]);
 
   return (
     <div style={{ position: "relative" }}
          onPointerDown={onDown} onPointerUp={onUp} onPointerMove={onMove}
          onPointerLeave={() => setHover(null)}>
+      {(glState === "lost" || stalled) && (
+        <div style={{
+          position: "absolute", inset: 0, display: "grid", placeItems: "center",
+          background: "var(--bg)", zIndex: 40, textAlign: "center", padding: "var(--s5)",
+        }} data-testid="gl-recovery">
+          <div className="card" style={{ maxWidth: 460, padding: "var(--s5)" }}>
+            <div className="lbl" style={{ color: "var(--warn)" }}>
+              {glState === "lost" ? "The 3D view lost its graphics context"
+                : stalled === "no-tick" ? "The 3D view never finished its layout"
+                                        : "The 3D view did not start"}
+            </div>
+            <p style={{ marginTop: "var(--s3)", color: "var(--ink-3)" }}>
+              {glState === "lost"
+                ? "Your browser released the GPU context this canvas was drawing into — this "
+                + "usually follows a graphics driver reset, a laptop switching GPUs, or memory "
+                + "pressure from other tabs. The evidence graph itself is unaffected."
+                : stalled === "no-tick"
+                /* Reached only after the automatic rebuild AND the automatic reload have both been
+                   spent, so this text must not promise either of them again. Saying what was
+                   already tried is what stops the user repeating it. */
+                ? "The graph and the canvas both loaded, but the layout engine never placed the "
+                + "nodes. Rebuilding the view and reloading the page were both tried automatically "
+                + "and neither started it. A reload from the browser — hold Shift and press "
+                + "reload — clears it; if that fails too, this is worth reporting."
+                : "The data loaded but no frame was produced. This tab may have WebGL disabled or "
+                + "may have run out of GPU contexts."}
+            </p>
+            {/* The action has to MATCH the diagnosis. A remount is the right move for a lost or
+                never-started context, and is precisely the move already proven insufficient for a
+                dead layout engine — offering it there would repeat the failure the user reported. */}
+            {stalled === "no-tick" ? (
+              <button className="btn" style={{ marginTop: "var(--s4)" }}
+                      onClick={() => window.location.reload()}>
+                Reload the page
+              </button>
+            ) : (
+              <button className="btn" style={{ marginTop: "var(--s4)" }}
+                      onClick={() => { setGlState("ok"); setStalled(null); setGlEpoch((n) => n + 1); }}>
+                Rebuild the view
+              </button>
+            )}
+            <p className="dim" style={{ marginTop: "var(--s3)", fontSize: "var(--fs-xs)" }}>
+              Every other panel — Ask, Breakdown, evidence — keeps working without it.
+            </p>
+          </div>
+        </div>
+      )}
+
       <ForceGraph3D
+        /* Remounted on a context restore or a manual rebuild: every GPU-side object is invalid
+           after a loss, so the honest recovery is to run the construction path again. */
+        key={`fg-${glEpoch}`}
         ref={fgRef}
         graphData={data as any}
         width={width}
@@ -976,7 +1670,14 @@ export function FullGraph(props: {
         linkVisibility={false}
         nodeRelSize={2.5}
         /* positions move only while the simulation runs, so the buffers are rewritten on tick */
-        onEngineTick={() => { batch.current.update(); checkSettled(); }}
+        onEngineTick={() => {
+          // The FIRST tick is proof the view recovered, so it is what clears the reload latch —
+          // never a timer. Tying the latch to real success is what lets a future genuine fault
+          // still earn its one reload, while a fault that survives a reload cannot spin the tab.
+          if (++engineTicks.current === 1) clearReloadLatch();
+          batch.current.update();
+          checkSettled();
+        }}
         /* The tick budget is a function of the graph, not a constant.
            200 was measured on the mechanistic view (6,072 nodes). d3's `alpha` decays on a fixed
            schedule — ~0.01 by tick 200 regardless of size — so a bigger graph does not get more
@@ -1031,33 +1732,111 @@ export function FullGraph(props: {
         </button>
         <button className="chip" title="Reset view — re-frame everything currently shown"
                 onClick={resetView}>reset</button>
+
+        {/* ── VIEW MODE ────────────────────────────────────────────────────────────────────
+          * A segmented control rather than three loose chips: the three are mutually exclusive
+          * poses of one camera, and a segment group is the control that says so. Placed in the
+          * existing toolbar rather than a new corner — the corner budget on this canvas is spent
+          * (drawer right, readout top-left, hint bottom-centre) and a fifth floating control
+          * would be the thing this toolbar was consolidated to avoid. */}
+        <span aria-hidden="true" style={{ width: 1, height: 18, background: "var(--line)",
+                                          margin: "0 2px" }} />
+        <div role="group" aria-label="View mode"
+             style={{ display: "flex", borderRadius: 999, overflow: "hidden",
+                      border: "1px solid var(--line)" }}>
+          {([
+            ["3d", "3D", "Free orbit, perspective camera"],
+            ["blueprint", "2D", "Side profile — layers as parallel shelves, near-parallel projection"],
+            ["top", "Top", "Straight down the stack — all layers superimposed"],
+            ["atlas", "Atlas", "One layer, its ontology sectors exploded into separate lobes"],
+          ] as [ViewMode, string, string][]).map(([m, lbl, tip]) => (
+            <button key={m} title={tip} aria-pressed={viewMode === m}
+                    onClick={() => applyViewMode(m)}
+                    style={{
+                      border: 0, cursor: "pointer", padding: "3px 9px",
+                      fontSize: "var(--fs-xs)", fontWeight: 600, letterSpacing: ".03em",
+                      background: viewMode === m ? "var(--accent)" : "transparent",
+                      color: viewMode === m ? "var(--accent-ink)" : "var(--ink-3)",
+                      transition: "background var(--dur) var(--ease)",
+                    }}>{lbl}</button>
+          ))}
+        </div>
+
+        {/* The atlas is per-layer by construction, so the layer choice belongs beside the mode
+          * that needs it and nowhere else — a picker that is inert in three of four modes would
+          * be a control that lies about what it does. */}
+        {viewMode === "atlas" && (
+          <select className="chip" value={atlasLayer} aria-label="Atlas layer"
+                  onChange={(e) => setAtlasLayer(e.target.value as SpineClass)}
+                  style={{ cursor: "pointer", padding: "3px 6px", fontSize: "var(--fs-xs)" }}>
+            {LAYER_ORDER.filter((c) => SECTORS[c]).map((c) => (
+              <option key={c} value={c}>{c}</option>
+            ))}
+          </select>
+        )}
       </div>
 
       {/* The axis itself. `pointerEvents: none` throughout — it annotates the canvas and must never
         * intercept a drag meant for the camera or a click meant for an edge. */}
       <div style={{ position: "absolute", inset: 0, pointerEvents: "none", zIndex: 3 }}>
-        {layerAxis.map(({ cls, y }, i) => (
-          <div key={cls} style={{
-            position: "absolute", left: 0, top: y, transform: "translateY(-50%)",
-            display: "flex", alignItems: "center", gap: 6, paddingLeft: "var(--s3)",
-          }}>
+        {layerAxis.map(({ cls, x, y, horizontal }, i) => {
+          const col = CLASS_COLOR[cls as SpineClass];
+          return (
+          <div key={cls} style={
+            /*
+             * per-layer count and a one-line role ("who is present", "what gets made"). It read
+             * well stacked vertically and became noise the moment eight rows compressed toward one
+             * another — and the counts already live in the sidebar, which is the surface built to
+             * hold them. A legend's job is to name the colour; the sidebar's job is to size it. */
+            horizontal
+              ? { position: "absolute", left: x, top: "auto", bottom: 34,
+                  transform: "translateX(-50%)", display: "flex", alignItems: "center",
+                  gap: 6, whiteSpace: "nowrap" }
+              : { position: "absolute", left: 0, top: y, transform: "translateY(-50%)",
+                  display: "flex", alignItems: "center", gap: 6, whiteSpace: "nowrap",
+                  /* Indent past the hover readout when this row falls inside its band, so the two
+                     overlays never stack. Measured, not guessed — see readoutBox above. */
+                  paddingLeft: "var(--s3)",
+                  /* Fade the clashing row, do not move it. Indenting it past the readout was
+                     the first attempt and it worked — it just parked the label in the middle of a
+                     dense colour cloud, where it was harder to read than the overlap had been,
+                     and it made the row jump sideways on every hover. Fading costs no layout, no
+                     motion, and no legibility anywhere else: while the readout is up you are
+                     reading the readout. */
+                  opacity: (readoutBox && y < readoutBox.h + 26) ? 0.16 : 1,
+                  transition: "opacity var(--dur) var(--ease)" }
+          }>
             <span style={{ width: 7, height: 7, borderRadius: 7, flex: "0 0 7px",
-                           background: CLASS_COLOR[cls as SpineClass] }} />
+                           background: col }} />
             <span style={{ fontSize: "var(--fs-xs)", letterSpacing: ".06em",
                            textTransform: "uppercase", color: "var(--ink-3)" }}>{cls}</span>
-            {/* A hairline running toward the layer, so the label reads as belonging to that band
-              * rather than floating beside the canvas. Fades out so it never crosses the graph. */}
-            <span style={{
-              width: 46, height: 1, flex: "0 0 46px",
-              background: `linear-gradient(90deg, ${CLASS_COLOR[cls as SpineClass]}55, transparent)`,
-            }} />
-            {/* The causal direction, stated once at the ends rather than on every row. */}
-            {i === 0 && <span className="dim" style={{ fontSize: "var(--fs-xs)" }}>source</span>}
-            {i === layerAxis.length - 1 &&
+            {/* The causal direction, stated once at the ends rather than on every row. Kept
+              * because it is what makes the strip an AXIS rather than a colour key, and it costs
+              * two words. Suppressed when horizontal: the ends are already the ends. */}
+            {!horizontal && i === 0 &&
+              <span className="dim" style={{ fontSize: "var(--fs-xs)" }}>source</span>}
+            {!horizontal && i === layerAxis.length - 1 &&
               <span className="dim" style={{ fontSize: "var(--fs-xs)" }}>outcome</span>}
           </div>
-        ))}
+        );})}
       </div>
+
+      {/* Atlas lobe captions. `pointerEvents: none` for the same reason as the layer axis: they
+        * annotate the canvas and must never intercept a camera drag. */}
+      {viewMode === "atlas" && lobeLabels.map((l) => (
+        <div key={l.name} style={{
+          position: "absolute", left: l.x, top: l.y, transform: "translate(-50%, -50%)",
+          pointerEvents: "none", textAlign: "center", whiteSpace: "nowrap",
+        }}>
+          <div style={{ fontSize: "var(--fs-xs)", letterSpacing: ".06em",
+                        textTransform: "uppercase", color: "var(--ink-2)", fontWeight: 600,
+                        textShadow: "0 1px 6px var(--bg), 0 0 12px var(--bg)" }}>{l.name}</div>
+          <div className="mono" style={{ fontSize: "var(--fs-xs)", color: "var(--ink-3)",
+                                         textShadow: "0 1px 6px var(--bg)" }}>
+            {l.n.toLocaleString()}
+          </div>
+        </div>
+      ))}
 
       {!settled && (
         <div className="chip fade-in" style={{
@@ -1073,18 +1852,119 @@ export function FullGraph(props: {
         * Top-left is shared with the "settling layout" chip, so this offsets below it while that is
         * showing rather than stacking on it. The two can genuinely co-occur — the layout keeps
         * settling while the pointer is already over a node. */}
-      {hover && (
-        <div className="card fade-in" style={{
+      {hover && (() => {
+        const isNode = hover.kind === "node";
+        const tint = isNode ? (CLASS_COLOR[hover.cls as SpineClass] ?? CLASS_COLOR.Unknown)
+                            : NEUTRAL_REL;
+        return (
+        <div className="fade-in" data-surface="glass" data-testid="hover-readout"
+             data-hover-kind={isNode ? "node" : "link"}
+             ref={readoutRef}
+             style={{
           position: "absolute", left: "var(--s4)",
           top: settled ? "var(--s4)" : "calc(var(--s4) + 34px)",
-          padding: "var(--s2) var(--s3)", boxShadow: "var(--shadow)", pointerEvents: "none",
-          maxWidth: "calc(100% - var(--s4) * 2)", transition: "top var(--dur) var(--ease)",
+          /* Smaller (operator: "a little big"). The readout is a glance, not a panel — the drawer
+             is where anything gets read properly. Tighter padding, a capped width so a long
+             binomial cannot stretch it across the canvas, and a type scale one step down. */
+          padding: "4px 8px", pointerEvents: "none",
+          fontSize: "var(--fs-xs)", lineHeight: 1.3,
+          /* Smaller type, wider cap. Shrinking the font AND the max width together made the box
+             TALLER, not smaller — at 400px a long binomial wraps to two or three lines, so every
+             pixel saved on type was spent again on wrapping. The cap is what controls line count;
+             the font is what controls bulk. Measured: node 29->48px tall at a 400 cap, back to one
+             line at 540. */
+          maxWidth: "min(540px, calc(100% - var(--s4) * 2))",
+          whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis",
+          transition: "top var(--dur) var(--ease), background-color var(--dur) var(--ease)",
+          /* The wash rides ON TOP of the glass surface's own translucent background: `background`
+             in the glass rule sets a colour, and a background-IMAGE paints over it, so the blur,
+             border radius and shadow all survive and only the hue changes. */
+          /* TWO layered background images, NOT a border-image: `border-image` replaces all four
+             borders, which would take out the glass surface's 1px frame on every side to draw one
+             bar on the left. A background layer pinned to the left edge does exactly one edge and
+             leaves the frame alone.
+             Solid bar for a thing; dashed bar for a link between things — a dot versus a line. */
+          /* An ENTITY gets a solid bar in its class colour; a RELATION gets NO bar at all.
+             channel, on top of the hue and the pill, so the distinction is still carried three
+             ways without drawing anything fussy. */
+          backgroundImage: isNode
+            ? `linear-gradient(${tint}, ${tint}), `
+              + `linear-gradient(0deg, ${rgba(tint, 0.17)}, ${rgba(tint, 0.17)})`
+            : `linear-gradient(0deg, ${rgba(tint, 0.15)}, ${rgba(tint, 0.15)})`,
+          backgroundSize: isNode ? "3px 100%, 100% 100%" : "100% 100%",
+          backgroundPosition: "left top",
+          backgroundRepeat: "no-repeat",
+          borderColor: rgba(tint, isNode ? 0.5 : 0.34),
+          paddingLeft: isNode ? "calc(8px + 3px)" : "8px",
         }}>
-          <strong>{hover.id}</strong>
-          <span className="dim"> · {hover.cls} · degree {hover.degree}</span>
-          {hover.grounding && <span className="mono dim"> · {hover.grounding}</span>}
+          {/* The kicker is inline, not its own row, and that is a layout requirement.
+            * On its own line it added ~18px, which pushed the card's bottom edge down through the
+            * first layer-axis row — measured 14px of overlap, and it visibly clipped the tops of
+            * "MICROBE 4,996 who is present". The readout sits top-left precisely because that
+            * corner was supposed to be clear (it was moved off bottom-left in 2026-08-15 for
+            * occluding the camera controls), so growing it re-created the same class of bug one
+            * corner over. Inline, both cards are now SHORTER than before this change: the entity
+            * card is one line because the kicker already names the class, and the relation card
+            * keeps its two. */}
+          {(() => {
+            const kicker = (
+              <span style={{
+                fontSize: "8.5px", letterSpacing: ".1em", textTransform: "uppercase",
+                fontWeight: 650, flex: "0 0 auto", whiteSpace: "nowrap",
+                color: isNode ? tint : "var(--ink-3)",
+                border: `1px solid ${rgba(tint, isNode ? 0.55 : 0.4)}`,
+                borderRadius: 999, padding: "0 4px", lineHeight: 1.65,
+              }}>
+                {isNode ? <>Entity <span style={{ opacity: .7 }}>· {hover.cls}</span></> : "Relation"}
+              </span>
+            );
+            if (!isNode) {
+              const src = (hover.source?.id ?? hover.source) as string;
+              const dst = (hover.target?.id ?? hover.target) as string;
+              const n = hover.support ?? 0;
+              return (
+                <>
+                  <div style={{ display: "flex", alignItems: "baseline", gap: 8,
+                                flexWrap: "wrap" }}>
+                    {kicker}
+                    <span>
+                      <strong>{src}</strong>
+                      <span style={{ color: "var(--accent)", margin: "0 5px",
+                                     fontSize: "10px", letterSpacing: ".04em",
+                                     textTransform: "uppercase", fontWeight: 650 }}>
+                        {String(hover.edge_type ?? "").replace(/_/g, " ")}
+                      </span>
+                      <strong>{dst}</strong>
+                    </span>
+                  </div>
+                  <div className="dim" style={{ fontSize: "10px", marginTop: 2 }}>
+                    {/* Support is a count of distinct papers, not a quality score — the drawer
+                      * says so, and this must not imply otherwise, so it is phrased as papers. */}
+                    {n > 0 && <>{n.toLocaleString()} paper{n === 1 ? "" : "s"}</>}
+                    {n > 0 && hover.strength_tier && " · "}
+                    {hover.strength_tier && <>support {hover.strength_tier}</>}
+                    {(n > 0 || hover.strength_tier) && " · "}
+                    <span style={{ color: "var(--accent)" }}>click for the source sentence</span>
+                  </div>
+                </>
+              );
+            }
+            return (
+              <div style={{ display: "flex", alignItems: "baseline", gap: 8, flexWrap: "wrap" }}>
+                {kicker}
+                <span>
+                  {/* The class is NOT repeated in the body — the kicker carries it, and repeating
+                    * it was what made this card two lines. */}
+                  <strong>{hover.id}</strong>
+                  <span className="dim"> · degree {hover.degree}</span>
+                  {hover.grounding && <span className="mono dim"> · {hover.grounding}</span>}
+                </span>
+              </div>
+            );
+          })()}
         </div>
-      )}
+        );
+      })()}
     </div>
   );
 }

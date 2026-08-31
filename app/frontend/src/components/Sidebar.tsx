@@ -89,6 +89,9 @@ export function Sidebar(props: {
   laneCounts: Map<string, number>;
   msTags: string[];
   counts: { all: number; mechanistic: number; association: number } | null;
+  /** per-class counts of the LOADED payload, so the legend can disclose what the
+   *  current filters are hiding rather than presenting a slice as the whole. */
+  loadedClasses?: Map<string, number>;
   presentClasses: Map<string, number>;
   presentEdgeTypes: Map<string, number>;
   exportHref: string;
@@ -102,7 +105,8 @@ export function Sidebar(props: {
 }) {
   const {
     open, mode, setMode, traversals, traversal, setTraversal,
-    filters, setFilters, lanes, laneCounts, msTags, counts, presentClasses, presentEdgeTypes,
+    filters, setFilters, lanes, laneCounts, msTags, counts, presentClasses, loadedClasses,
+    presentEdgeTypes,
     pathStart, pathEnd, setPathStart, setPathEnd, pathHops, setPathHops, pathResult, entityNames,
     pathSkipDirect, setPathSkipDirect,
     exportHref, egoSeeds, setEgoSeeds, egoDepth, setEgoDepth, egoMeta, onOpenAbout} = props;
@@ -254,20 +258,20 @@ export function Sidebar(props: {
                   * only ever trims a list the user has already narrowed. */}
                 <label>
                   <span className="lbl">from</span>
-                  <input className="field" list="sanomap-entities-from" value={pathStart}
+                  <input className="field" list="evidence-graph-entities-from" value={pathStart}
                          placeholder="e.g. akkermansia"
                          onChange={(e) => setPathStart(e.target.value)} />
                 </label>
-                <datalist id="sanomap-entities-from">
+                <datalist id="evidence-graph-entities-from">
                   {suggest(pathStart).map((n) => <option key={n} value={n} />)}
                 </datalist>
                 <label>
                   <span className="lbl">to</span>
-                  <input className="field" list="sanomap-entities-to" value={pathEnd}
+                  <input className="field" list="evidence-graph-entities-to" value={pathEnd}
                          placeholder="e.g. colorectal cancer"
                          onChange={(e) => setPathEnd(e.target.value)} />
                 </label>
-                <datalist id="sanomap-entities-to">
+                <datalist id="evidence-graph-entities-to">
                   {suggest(pathEnd).map((n) => <option key={n} value={n} />)}
                 </datalist>
                 <label>
@@ -427,18 +431,36 @@ export function Sidebar(props: {
           </Section>
         )}
 
-        {/* A legend is a legend, not a headline: small, collapsible, at the bottom. */}
-        <Section title="Node class">
-          {LAYER_ORDER.filter((c) => presentClasses.get(c)).map((c) => (
+        {/* A legend is a legend, not a headline: small, collapsible, at the bottom.
+          *  The title says "DRAWN NOW" because that is what these numbers are. Under the default
+          * mechanistic tier this section read `Outcome 6` against 3,475 served — the filter drops
+          * every Outcome association edge, so the class all but vanishes from the canvas. Titled
+          * "What's on the map" that is a false statement about the graph; titled "Drawn now", with
+          * the hidden remainder shown beside it, the same numbers become an accurate statement
+          * about the view. */}
+        <Section title="Drawn now">
+          {LAYER_ORDER.filter((c) => presentClasses.get(c) || loadedClasses?.get(c)).map((c) => {
+            const drawn = presentClasses.get(c) ?? 0;
+            const loaded = loadedClasses?.get(c) ?? 0;
+            const hidden = Math.max(0, loaded - drawn);
+            return (
             <div key={c} style={{ display: "flex", alignItems: "center", gap: "var(--s2)", margin: "3px 0" }}>
               <span style={{ width: 9, height: 9, borderRadius: 9, flex: "0 0 9px",
-                             background: CLASS_COLOR[c as SpineClass] }} />
-              <span style={{ flex: 1, fontSize: "var(--fs-sm)" }}>{c}</span>
-              <span className="dim mono" style={{ fontSize: "var(--fs-xs)" }}>
-                {presentClasses.get(c)?.toLocaleString()}
+                             background: CLASS_COLOR[c as SpineClass],
+                             opacity: drawn ? 1 : 0.28 }} />
+              <span style={{ flex: 1, fontSize: "var(--fs-sm)", opacity: drawn ? 1 : 0.55 }}>{c}</span>
+              <span className="dim mono" style={{ fontSize: "var(--fs-xs)" }}
+                    title={hidden
+                      ? `${drawn.toLocaleString()} drawn · ${hidden.toLocaleString()} hidden by the `
+                        + `current filters · ${loaded.toLocaleString()} in the loaded view`
+                      : `${drawn.toLocaleString()} drawn — nothing of this class is filtered out`}>
+                {drawn.toLocaleString()}
+                {hidden > 0 && (
+                  <span style={{ opacity: 0.55 }}>{" / "}{loaded.toLocaleString()}</span>
+                )}
               </span>
             </div>
-          ))}
+          );})}
           <p className="dim" style={{ margin: "var(--s3) 0 0", fontSize: "var(--fs-xs)" }}>
             {/* Field names are for the schema, not the legend. A reader looking at a coloured edge
                 needs to know what the colour MEANS; `strength_tier` tells them only where the value
@@ -451,13 +473,39 @@ export function Sidebar(props: {
                 encoding is worse than no legend: it is believed. */}
             Dot size is how connected an entity is; height is its causal layer.
           </p>
+          {/* Naming the cause is what makes the number actionable. Without this the reader sees a
+              small count and concludes the evidence is thin, when the evidence is merely filtered. */}
+          {(() => {
+            const hiddenTotal = LAYER_ORDER.reduce(
+              (a, c) => a + Math.max(0, (loadedClasses?.get(c) ?? 0) - (presentClasses.get(c) ?? 0)), 0);
+            if (!hiddenTotal) return null;
+            return (
+              <p className="dim" style={{ margin: "var(--s2) 0 0", fontSize: "var(--fs-xs)" }}>
+                <b>{hiddenTotal.toLocaleString()}</b> entities in this view are hidden by the current
+                filters{filters.tier === "mechanistic"
+                  ? " — the mechanistic tier draws no association edges, and outcomes are reached"
+                    + " almost entirely by association."
+                  : "."}
+                {/* The action lives in the masthead, not here (operator, 2026-08-21).
+                  * A "Show all links" control sat here as well as on the `mechanistic slice` chip
+                  * beside the edge count. Two buttons doing one thing is two places for the
+                  * asked for one.
+                  * The masthead won on two grounds, not preference: it is adjacent to the RATIO it
+                  * explains (`40,382 / 162,155 edges`), so the fact and the remedy are read
+                  * together; and it survives the sidebar being collapsed, which this line does
+                  * not. What stays here is the EXPLANATION — without it `Outcome 6 / 3,474` reads
+                  * as missing evidence rather than an active filter, and that sentence is the only
+                  * thing on either surface that says why. */}
+              </p>
+            );
+          })()}
         </Section>
 
         {/* ── the edge-route legend ────────────────────────────────────────────────────────────
           * This is the one encoding a reader cannot guess, so it is open by default while the node
           * palette below it is a reference. The picture makes a claim — "this evidence went round
           * the mechanism rather than through it" — and a claim with no key is decoration. */}
-        <Section title="Edge route">
+        <Section title="How links are drawn">
           <div style={{ display: "flex", gap: "var(--s2)", alignItems: "flex-start",
                         margin: "0 0 var(--s3)" }}>
             <span style={{ width: 14, height: 3, marginTop: 6, flex: "0 0 14px", borderRadius: 2,
@@ -492,7 +540,7 @@ export function Sidebar(props: {
           </p>
         </Section>
 
-        <Section title="Edge type">
+        <Section title="Kinds of link">
           {[...presentEdgeTypes.entries()].sort((a, b) => b[1] - a[1]).map(([et, n]) => (
             <div key={et} style={{ display: "flex", alignItems: "baseline", gap: "var(--s2)",
                                    margin: "3px 0" }}>
@@ -513,32 +561,32 @@ export function Sidebar(props: {
           * strengths is marketing; this graph has a real, measured gap where a credibility axis
           * would go, and burying it while claiming trustworthiness is the one thing this product
           * cannot afford to do. */}
-        <Section title="About this graph" defaultOpen={false}>
+        <Section title="Reading the map" defaultOpen={false}>
           {/* SHORTENED 2026-08-17 — the explanation moved to the About tab in the header.
             * This block had grown to ~3,000 characters of product explanation inside a control
             * panel, which is the wrong surface for it twice over: someone opening the sidebar is
-            * looking for a filter, and someone who wants to know what SanoMap IS should not have to
+            * looking for a filter, and someone who wants to know what the evidence graph IS should not have to
             * find a collapsed accordion to be told. What stays here are the two caveats that are
             * about the CONTROLS above them and would be lost out of context. */}
           <p className="muted" style={{ margin: 0, fontSize: "var(--fs-sm)", lineHeight: 1.6 }}>
             Height is meaning — every entity sits on its own causal layer, so the map reads top to
             bottom the way the biology runs. Every edge was read out of a published sentence and
-            carries that sentence, its PMID and its measured lane accuracy.
+            carries that sentence, the paper it came from, and how accurate that lane was measured to be.
           </p>
           <button className="btn" style={{ marginTop: "var(--s3)" }} onClick={onOpenAbout}>
-            What is SanoMap? →
+            What is BiomeTrail? →
           </button>
           <p className="dim" style={{ margin: "var(--s3) 0 0", fontSize: "var(--fs-xs)",
                                       lineHeight: 1.5 }}>
-            <strong>Corroboration is a count, not a verdict.</strong> A higher paper count means
-            more papers, not better ones — there is no quality score here, because the study-design
+            <strong>More papers is not better papers.</strong> The count tells you how many
+            reported it, not how well — there is no quality score here, because the study-design
             field this build would need is empty and a filter over an empty field would imply a
             distinction we cannot make.
           </p>
           <p className="dim" style={{ margin: "var(--s2) 0 0", fontSize: "var(--fs-xs)",
                                       lineHeight: 1.5 }}>
-            <strong>A multi-hop route is a hypothesis, not a finding.</strong> No single paper
-            asserts a whole chain — each hop is cited on its own, so check it hop by hop.
+            <strong>A chain of links is a lead, not a result.</strong> No single paper claims a
+            whole chain — each step is cited on its own, so read them one at a time.
           </p>
         </Section>
       </div>

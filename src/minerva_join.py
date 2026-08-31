@@ -1,9 +1,9 @@
-"""MINERVA -> SanoMap disease-node pre-join gate — the single deterministic ($0) authority on
-whether a MINERVA disease node is admissible as a DIRECT SanoMap Outcome edge endpoint.
+"""MINERVA -> the evidence graph disease-node pre-join gate — the single deterministic ($0) authority on
+whether a MINERVA disease node is admissible as a DIRECT the evidence graph Outcome edge endpoint.
 
 Why this module exists (causal chain, not pattern-match)
 MINERVA is a UMLS-CUI-grounded microbe<->disease association graph (66,444 signed edges, 35,884
-measured the SanoMap<->MINERVA join and found it is:
+measured the evidence graph<->MINERVA join and found it is:
   * ROBUST at the MICROBE node   -> 92.9% of edge-participating MINERVA microbes ground into our
     NCBITaxon mirror. Join here.
   * MARGINAL at the DISEASE node -> 81% top-100, 56% long-tail. The long tail is dragged by
@@ -15,9 +15,9 @@ T037 (Injury/Poisoning), T046 (Pathologic Function), T184 (Sign or Symptom) alon
 diseases. So MINERVA types too-broad UMLS terms as "diseases": `Inflammation` (T046), `Dysbiosis`
 (T033), `Weight Gain` (T033), plus top-of-hierarchy umbrellas `Neoplasms`, `Cardiovascular
 Diseases`, `Gastrointestinal Diseases`. MINERVA has NO faithfulness gate (its self-check is
-commented out — teardown). If we joined these straight through, a SanoMap
+commented out — teardown). If we joined these straight through, an evidence graph
 `(Metabolite)->...->(Outcome=Cardiovascular Diseases)` direct edge would assert a molecular
-mechanism against an entire disease *category* — a precision failure the whole SanoMap thesis
+mechanism against an entire disease *category* — a precision failure the whole the evidence graph thesis
 exists to prevent.
 
 THE GATE (positive-system by design; project rule shape)
@@ -26,7 +26,7 @@ Two deterministic, ontology-free checks, combined by ``admit_minerva_disease``:
 1. SEMANTIC-TYPE ADMIT-LIST (``admit_semantic_type``) — a POSITIVE system: enumerate the UMLS
    TUIs that ARE a disease/outcome, default-deny everything else. This is the deliberate tightening
    of MINERVA's broad `DISEASE_TUIS`. Findings/states (T033 Dysbiosis, T184), pathologic functions
-   (T046 Inflammation/Fibrosis — SanoMap keeps these as Pathway endpoints, not Outcomes), and bare
+   (T046 Inflammation/Fibrosis — the evidence graph keeps these as Pathway endpoints, not Outcomes), and bare
    qualitative adjectives (T080 `diabetic`) are rejected here because they are the wrong KIND of
    thing, not merely too broad.
 
@@ -46,9 +46,9 @@ outcome whose subtree was simply not loaded).
 
 Redirect, not discard
 A term denied by the GRANULARITY gate is a real-but-broad disease umbrella that CAN be resolved to
-a specific SanoMap Outcome axis (Cardiovascular Diseases -> a concrete cardiometabolic outcome).
+a specific the evidence graph Outcome axis (Cardiovascular Diseases -> a concrete cardiometabolic outcome).
 Such a verdict carries ``redirect_hint`` = ``REDIRECT_TO_OUTCOME_ALLOWLIST`` — a documented HOOK
-into SanoMap's 8-axis Outcome allowlist. The allowlist itself is intentionally NOT hardcoded here
+into the evidence graph's 8-axis Outcome allowlist. The allowlist itself is intentionally NOT hardcoded here
 (separation of concerns; the outcome-lane curation owns it). A term denied by the SEMANTIC-TYPE
 gate is the wrong KIND (a finding / adjective / microbiome state) and is NOT resolvable to a
 disease axis, so it carries no redirect.
@@ -63,12 +63,12 @@ Tunable knobs (recorded per the project's config-as-data discipline; see RUN_CON
   SHALLOW_DEPTH_MAX          = 2     (<= this many hops from the ontology root => top-level category)
 
 Calibration (see `the project documentation` for the 11 umbrellas and
-``tests/test_minerva_join.py`` for the recall-safety evidence): SanoMap's own specific outcomes
+``tests/test_minerva_join.py`` for the recall-safety evidence): The evidence graph's own specific outcomes
 (ulcerative colitis, type 2 diabetes, colorectal cancer, NAFLD, ...) subsume at most a few dozen
 histological/anatomical subtypes and sit 4-6 hops deep, while the MINERVA umbrellas subsume
 hundreds-to-thousands and sit 2-3 hops deep. 100 falls in the empty gap between those two
 populations (largest specific outcome ~45 << 100 << smallest umbrella ~150), biased so that NO
-measured SanoMap outcome trips it — the granularity gate denies ZERO real specific outcomes.
+measured the evidence graph outcome trips it — the granularity gate denies ZERO real specific outcomes.
 """
 from __future__ import annotations
 
@@ -90,7 +90,7 @@ ADMIT_SEMANTIC_TYPES: frozenset[str] = HP.MinervaJoin.ADMIT_SEMANTIC_TYPES
 REJECTED_SEMANTIC_TYPES: dict[str, str] = {
     "T033": "Finding — a state/observation, not a disease (Dysbiosis, Weight Gain)",
     "T184": "Sign or Symptom — a manifestation, not a disease",
-    "T046": "Pathologic Function — SanoMap keeps these as Pathway endpoints (Inflammation, Fibrosis)",
+    "T046": "Pathologic Function — the evidence graph keeps these as Pathway endpoints (Inflammation, Fibrosis)",
     "T037": "Injury or Poisoning — out of the microbe->outcome scope",
     "T020": "Acquired Abnormality — not an admitted outcome KIND",
     "T049": "Cell or Molecular Dysfunction — subcellular, not a clinical outcome",
@@ -101,8 +101,8 @@ REJECTED_SEMANTIC_TYPES: dict[str, str] = {
 BROAD_DESCENDANT_THRESHOLD = HP.MinervaJoin.BROAD_DESCENDANT_THRESHOLD  # was 100 (umbrella subtree size)
 SHALLOW_DEPTH_MAX = HP.MinervaJoin.SHALLOW_DEPTH_MAX  # was 2 (<= this many hops from root => top-level)
 
-# --- Redirect hook (the SanoMap 8-axis Outcome allowlist is intentionally NOT defined here) -------
-REDIRECT_TO_OUTCOME_ALLOWLIST = "resolve against SanoMap 8-axis outcome allowlist"
+# --- Redirect hook (the evidence graph 8-axis Outcome allowlist is intentionally NOT defined here) -------
+REDIRECT_TO_OUTCOME_ALLOWLIST = "resolve against the evidence graph 8-axis outcome allowlist"
 
 _NCBITAXON_PREFIX = "NCBITaxon"
 
@@ -124,7 +124,7 @@ class MinervaDiseaseRow:
 
 @dataclass(frozen=True)
 class JoinVerdict:
-    """Result of ``admit_minerva_disease``. ``admit`` False => do NOT create a direct SanoMap Outcome
+    """Result of ``admit_minerva_disease``. ``admit`` False => do NOT create a direct the evidence graph Outcome
     edge to this MINERVA node. ``reason`` names the deciding gate. ``redirect_hint`` is set ONLY for a
     real-but-broad umbrella (granularity denial), pointing at the 8-axis Outcome allowlist hook."""
     admit: bool
@@ -175,7 +175,7 @@ def admit_minerva_disease(
          axis; it is not a disease at all).
       2. Granularity gate second — a correctly-typed but umbrella term is rejected with reason
          ``too_broad`` and ``redirect_hint`` = ``REDIRECT_TO_OUTCOME_ALLOWLIST`` (a real-but-broad
-         disease that SHOULD be resolved to a specific SanoMap Outcome axis, not discarded).
+         disease that SHOULD be resolved to a specific the evidence graph Outcome axis, not discarded).
 
     A term that passes BOTH gates is admitted (reason ``admitted``). Accepts the dataclass or a dict
     with keys {cui, name, tui, descendant_count, min_depth_from_root}."""
@@ -195,7 +195,7 @@ def admit_minerva_disease(
 def microbe_join_key(ncbitaxon_curie: Optional[str]) -> str:
     """Normalise an NCBITaxon CURIE to the canonical MICROBE join key.
 
-    The microbe node is the ROBUST SanoMap<->MINERVA join surface: the crosswalk PoC
+    The microbe node is the ROBUST the evidence graph<->MINERVA join surface: the crosswalk PoC
     (`the project documentation`) measured 92.9% of edge-participating MINERVA microbes
     grounding into our NCBITaxon mirror, versus a marginal 56-81% at the disease node. So the
     integration aligns on NCBITaxon at the microbe and takes the disease from MINERVA (gated by

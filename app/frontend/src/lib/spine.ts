@@ -1,6 +1,6 @@
 // The spine layer model — the differentiator of this view.
 //
-// SanoMap assembles a mechanistic spine  Microbe → Metabolite → Receptor → Pathway; the Outcome is
+// The evidence graph assembles a mechanistic spine  Microbe → Metabolite → Receptor → Pathway; the Outcome is
 // reached by DIRECT association from the Metabolite, the Receptor AND the Pathway — all three are
 // production lanes, never a chain routed through the Pathway.
 //
@@ -105,6 +105,34 @@ export function classOf(grounding?: string, nodeClass?: string): SpineClass {
   if (g.startsWith("GO") || g.startsWith("Reactome") || g.startsWith("WikiPathways")) return "Pathway";
   if (g.startsWith("MONDO") || g.startsWith("DOID") || g.startsWith("HP")) return "Outcome";
   return "Unknown";
+}
+
+/** A node that legitimately holds TWO classes, as the judges recorded it. */
+export type DualRole = { primary_class?: string | null; also_valid_classes?: string[] | null };
+
+/**
+ * How a node's class READS to a person.
+ *  The problem this solves is not a rendering bug. A user asked, of `zip-9`: *"is this a receptor
+ * or a transporter or both?"* — and "both" was the correct answer. The 2026-08-13 TIER-3
+ * adjudication (4 independent blind Opus judges over all 188 UniProt class conflicts) found
+ * **71.3% carry a genuine second class**: SLC39A9/ZIP9 is a ZIP-family zinc importer AND a
+ * Gs-coupled membrane androgen receptor; RYR2/RYR3 are Ca2+-release channels that are genuinely
+ * ligand-gated. Collapsing those to one label would be the force-resolution the project documentation forbids —
+ * the same move that destroys conditional truth elsewhere in this project.
+ * So the UI states the primary and DISCLOSES the second, rather than picking one and looking
+ * decisive. The 6 nodes that were REAL errors (rankl and il12b are ligands, not receptors; the
+ * SLC transporters' "receptor" names are viral-hijack aliases) had their surplus label removed at
+ * the graph, so they arrive here single-class and read as a plain label.
+ */
+export function classLabel(nodeClass?: string | null, node?: DualRole | null): string {
+  const primary = node?.primary_class || nodeClass || "Unknown";
+  const also = (node?.also_valid_classes ?? []).filter((c) => c && c !== primary);
+  return also.length ? `${primary} (also ${also.join(", ")})` : primary;
+}
+
+/** True when the judges confirmed a second role — for a badge, a tooltip, or a legend note. */
+export function isDualRole(node?: DualRole | null): boolean {
+  return !!(node?.also_valid_classes && node.also_valid_classes.length > 0);
 }
 
 /**
@@ -301,4 +329,353 @@ export function polarityOf(edgeType?: string | null): keyof typeof POLARITY_COLO
   if (edgeType.startsWith("POSITIVELY")) return "positive";
   if (edgeType.startsWith("NEGATIVELY")) return "negative";
   return "neutral";
+}
+
+// Ontology-driven radial sectors
+//
+// This replaces the target of an angular force that already existed, it does not add clustering
+// to an unstructured cloud. `FullGraph.tsx` has run a `communityAngle` corral since the continents
+// work; its wedge directions came from `detectCommunities()` + `assignSectors()`, i.e. from LABEL
+// PROPAGATION over the observed graph. Those wedges are real but they are EMERGENT: they move when
+// the data moves, they carry no name a biologist would recognise, and two builds can disagree.
+//
+// These wedges are DECLARED instead. A sector is a property of the ontology, so `Bacteroidetes` is
+// at 0° in every build, on every layer, forever — which is what makes the picture citable in a
+// paper and comparable across versions. The cost is honest and stated below: a declared partition
+// can only classify what it has a rule for.
+//
+// An unmatched node gets no sector — it is never defaulted into sector 0.
+// This is the same contract as grounding: exact-match-or-null. Sweeping every unrecognised node
+// into the first wedge would draw a large, confident, false cluster — the visual equivalent of
+// minting a CURIE. Unmatched nodes are left to the radial trap alone, which is what they did
+// before this existed, and `sectorCoverage()` reports how many that is so the gap is measurable
+// rather than invisible.
+//
+// Wedges tile the disc and are enforced as a corral, not as a spoke.
+// Half-width is π/n, so the n sectors of a class exactly partition 2π. `FullGraph` pushes a node
+// only when it has left its own wedge, and only by the amount it is out by. The alternative — a
+// restoring force toward the wedge's centre line, F = −k(θ−θ_target) — is what the force block
+// already rejected in writing: it compresses every group onto a spoke and rebuilds, in angle, the
+// packing artifact the radial trap was rewritten to remove.
+
+export interface SectorDef {
+  /** Display name — appears as the on-canvas caption for the wedge. */
+  name: string;
+  /** Wedge centre, radians clockwise from +x. Declared, never derived from data. */
+  angleRad: number;
+  /**
+   * Lowercased substrings matched against the node's display name. ORDER MATTERS across sectors:
+   * the first sector whose rule matches wins, so a more specific rule must be declared in a
+   * sector that is tested earlier. Within a class the sectors are tested in array order.
+   */
+  match: string[];
+  /** Optional CURIE prefixes (lowercased, matched against the start of `grounding`). */
+  curiePrefix?: string[];
+  /**
+   * Names this sector must REFUSE even when a `match` rule fires.
+   *  Substring rules cannot express "EXCEPT WHEN", and that is how `indole-3-propionic acid`
+   * Landed in the SCFA wedge. It contains the literal `propionic acid`, so the first-tested
+   * sector claimed it — but IPA is a tryptophan metabolite, and putting it with the SCFAs is a
+   * false biological statement drawn at full confidence. Reordering the sectors would have fixed
+   * this one case and broken the next; an explicit exclusion says which exception is intended.
+   */
+  exclude?: string[];
+}
+
+const D = (deg: number) => (deg * Math.PI) / 180;
+
+/**
+ *  `match` lists are substring rules over a display name, so they are inherently approximate and
+ * they are the part of this file most likely to be wrong. They are deliberately conservative: a
+ * rule that would catch a genus by a 3-letter fragment is not worth the false positives, and an
+ * unmatched node costs nothing (it keeps its old behaviour) while a MIS-matched one draws a
+ * confident lie. When adding rules, prefer a longer, rarer string.
+ */
+export const SECTORS: Partial<Record<SpineClass, SectorDef[]>> = {
+  // 1 · NCBI taxonomy lineage + mycobiome. 7 sectors.
+  Microbe: [
+    { name: "Bacteroidetes", angleRad: D(0), match: [
+      "bacteroid", "prevotella", "porphyromonas", "alistipes", "parabacteroides", "tannerella",
+      "phocaeicola", "barnesiella", "odoribacter", "butyricimonas", "muribaculum", "rikenella", "b. fragilis", "b. theta", "b. vulgatus"] },
+    { name: "Firmicutes", angleRad: D(51), match: [
+      "faecalibacterium", "clostridi", "ruminococc", "roseburia", "eubacterium", "lactobacill",
+      "enterococc", "blautia", "streptococc", "staphylococc", "veillonella", "lachnospira",
+      "dorea", "coprococcus", "anaerostipes", "bacillus", "firmicut", "erysipelato",
+      "bacilli", "selenomonas", "leuconostoc", "lactococc", "peptoniphilus", "anaerococcus", "megasphaera", "subdoligranulum", "holdemanella", "turicibacter", "catenibacterium", "weissella", "pediococcus", "listeria", "c. difficile", "c. perfringens", "f. prausnitzii", "l. rhamnosus", "l. plantarum", "l. reuteri", "s. aureus", "e. faecalis", "negativicutes", "clostridia", "mollicutes", "oscillibacter", "oscillospira", "butyrivibrio", "intestinimonas", "flavonifractor", "agathobacter", "mediterraneibacter"] },
+    { name: "Actinobacteria", angleRad: D(103), match: [
+      "bifidobacter", "eggerthella", "collinsella", "actinomyc", "actinobacter", "corynebacter",
+      "rothia", "atopobium", "propionibacter",
+      "nocardia", "streptomyces", "mycobacter", "gardnerella", "olsenella", "slackia", "adlercreutzia", "cutibacterium", "b. longum", "b. breve", "b. infantis", "micrococc", "brevibacterium", "arthrobacter"] },
+    { name: "Proteobacteria", angleRad: D(154), match: [
+      "escherichia", "klebsiella", "pseudomonas", "helicobacter", "vibrio", "salmonella",
+      "desulfovibrio", "proteobacter", "enterobacter", "shigella", "campylobacter", "neisseria",
+      "haemophilus", "acinetobacter", "citrobacter", "proteus", "serratia", "sutterella",
+      "brucella", "agrobacterium", "providencia", "bordetella", "yersinia", "pasteurella", "moraxella", "pantoea", "alcaligenes", "stenotrophomonas", "rhodobacter", "rhizobium", "sinorhizobium", "wolinella", "burkholderia", "legionella", "bartonella", "rickettsia", "xanthomonas", "erwinia", "morganella", "hafnia", "edwardsiella", "aeromonas", "plesiomonas", "bilophila", "e. coli", "k. pneumoniae", "p. aeruginosa", "h. pylori", "sulfurimonas", "parasutterella", "oxalobacter", "ralstonia", "azospirillum", "caulobacter", "sphingomonas", "novosphingobium"] },
+    { name: "Verrucomicrobia", angleRad: D(205), match: ["akkermansia", "verrucomicrob",
+      "a. muciniphila", "verrucomicrobiota"] },
+    { name: "Mycobiome & Fungi", angleRad: D(257), match: [
+      "candida", "aspergill", "saccharomyc", "malassezia", "fungi", "fungal", "cryptococc",
+      "penicilli", "fusarium", "trichosporon", "rhodotorula",
+      "phycomyces", "yeast", "mucor", "rhizopus", "pichia", "debaryomyces", "cladosporium", "alternaria", "trichoderma", "neurospora", "schizosaccharomyc", "c. albicans", "s. cerevisiae"] },
+    { name: "Archaea & Others", angleRad: D(308), match: [
+      "methanobrevibacter", "methanosphaera", "methano", "archae", "haloferax", "sulfolobus",
+      "fusobacter", "f. nucleatum", "spirochaet", "treponema", "borrelia", "leptospira", "chlamydia", "mycoplasma", "ureaplasma", "deinococc", "thermus", "synergistetes", "elusimicrob", "lentisphaer", "planctomyc", "cyanobacter", "chloroflexi", "acidobacter", "halobacter", "thermoplasma", "virus", "phage", "bacteriophage"] },
+  ],
+
+  // 2 · EC hierarchy. 6 sectors. CURIE prefixes do the real work here; names are the fallback.
+  Enzyme: [
+    { name: "EC 1 · Oxidoreductases", angleRad: D(0),
+      curiePrefix: ["ec:1."],
+      match: ["dehydrogenase", "oxidase", "reductase", "oxygenase", "peroxidase", "catalase",
+              "hydroxylase", "azoreductase", "nitroreductase"] },
+    { name: "EC 2 · Transferases", angleRad: D(60),
+      curiePrefix: ["ec:2."],
+      match: ["transferase", "kinase", "methyltransferase", "acetyltransferase", "synthase",
+              "sulfotransferase", "glucuronosyltransferase", "transaminase"] },
+    { name: "EC 3 · Hydrolases", angleRad: D(120),
+      curiePrefix: ["ec:3."],
+      match: ["hydrolase", "bile salt hydrolase", "bsh", "glucuronidase", "lactase", "protease",
+              "peptidase", "lipase", "amylase", "esterase", "nuclease", "glucosidase",
+              "galactosidase", "urease", "lactamase"] },
+    { name: "EC 4 · Lyases", angleRad: D(180),
+      curiePrefix: ["ec:4."],
+      match: ["lyase", "decarboxylase", "cutc", "cutd", "aldolase", "dehydratase", "synthase-lyase",
+              "carbonic anhydrase", "tryptophanase"] },
+    { name: "EC 5 · Isomerases", angleRad: D(240),
+      curiePrefix: ["ec:5."],
+      match: ["isomerase", "racemase", "epimerase", "mutase", "topoisomerase"] },
+    { name: "EC 6 · Ligases", angleRad: D(300),
+      curiePrefix: ["ec:6."],
+      match: ["ligase", "synthetase", "carboxylase"] },
+  ],
+
+  // 3 · ChEBI/HMDB chemical super-classes. 7 sectors.
+  Metabolite: [
+    { name: "SCFAs & Organic Acids", angleRad: D(0),
+      // Aromatic and amino acids that merely CONTAIN an SCFA name belong to their own wedges.
+      exclude: ["indole", "indol", "phenyl", "benzo", "kynuren"],
+      match: [
+      "acetate", "acetic acid", "propionate", "propionic acid", "butyrate", "butyric acid",
+      "lactate", "lactic acid", "succinate", "succinic acid", "pyruvate", "pyruvic acid",
+      "valerate", "valeric", "formate", "short-chain fatty acid", "scfa", "citrate", "malate",
+      "fumarate", "isobutyrate", "isovalerate"] },
+    { name: "Bile Acids", angleRad: D(51), match: [
+      "cholate", "cholic acid", "chenodeoxycholic", "chenodeoxycholate", "deoxycholic",
+      "deoxycholate", "lithocholic", "lithocholate", "ursodeoxycholic", "ursodeoxycholate",
+      "bile acid", "bile salt", "taurocholic", "glycocholic", "muricholic", "dca", "lca", "udca"] },
+    { name: "Tryptophan & Indoles", angleRad: D(103), match: [
+      "indole", "indoxyl", "tryptophan", "serotonin", "5-hydroxytryptamine", "kynuren",
+      "melatonin", "indole-3-", "ipa", "tryptamine", "quinolinic", "picolinic", "xanthurenic"] },
+    { name: "Choline & Methyl Donors", angleRad: D(154), match: [
+      "choline", "betaine", "trimethylamine", "tmao", "tma", "carnitine", "homocysteine",
+      "folate", "folic acid", "5-mthf", "methionine", "s-adenosyl", "same", "cobalamin",
+      "phosphatidylcholine", "phenylacetylglutamine"] },
+    { name: "Lipids & Fatty Acids", angleRad: D(205), match: [
+      "lipopolysaccharide", "lps", "ceramide", "sphingo", "phospholipid", "prostaglandin",
+      "cholesterol", "triglyceride", "arachidonic", "docosahexaenoic", "eicosapentaenoic",
+      "linoleic", "oleic", "palmitic", "stearic", "leukotriene", "lipoprotein", "coprostanol",
+      "fatty acid"] },
+    { name: "Polyphenols & Vitamins", angleRad: D(257), match: [
+      "urolithin", "resveratrol", "quercetin", "curcumin", "vitamin", "polyphenol", "flavonoid",
+      "catechin", "anthocyan", "isoflavone", "equol", "riboflavin", "biotin", "thiamine",
+      "niacin", "ascorb", "tocopherol", "genistein", "daidzein", "ellagic"] },
+    { name: "Ions & Minerals", angleRad: D(308), match: [
+      "zinc", "calcium", "iron", "magnesium", "selenium", "potassium", "sodium", "copper",
+      "manganese", "molybdenum", "iodine", "phosphate", "sulfate", "nitrate", "chloride",
+      "cadmium", "arsenic", "lead", "mercury", "nickel", "cobalt", "lithium"] },
+  ],
+
+  // 4 · TCDB / SLC families. 5 sectors.
+  Transporter: [
+    { name: "SLC16 · Monocarboxylate", angleRad: D(0), match: [
+      "slc16", "mct1", "mct4", "monocarboxylate", "smct", "slc5a8",
+      "slc16a", "slc5a12"] },
+    { name: "SLC10 · Bile Acid", angleRad: D(72), match: [
+      "slc10", "asbt", "ntcp", "bile acid transport", "ostalpha", "ost-alpha",
+      "bile salt export pump", "bsep", "abcb11", "oatp", "slco"] },
+    { name: "Zinc · ZIP / ZnT", angleRad: D(144), match: [
+      "slc39", "slc30", "zip9", "zip4", "zip", "znt", "zinc transport", "metallothionein",
+      "slc39a", "slc30a", "zrt"] },
+    { name: "Metal & Sugar Uptake", angleRad: D(216), match: [
+      "slc11", "dmt1", "sglt", "glut", "slc2a", "slc5a1", "ferroportin", "transferrin receptor",
+      "divalent metal",
+      "slc2a", "slc5a", "slc7a", "slc6a", "slc38", "slc36", "slc1a", "amino acid transporter", "folate transporter", "slc19", "slc46", "ferroportin", "slc40"] },
+    { name: "ABC & Efflux Pumps", angleRad: D(288), match: [
+      "abcb", "abcg", "abcc", "p-glycoprotein", "mdr1", "bcrp", "efflux", "atp-binding cassette",
+      "multidrug",
+      "slc22", "slc47", "oct1", "oct2", "octn", "organic cation", "organic anion", "abcb", "abca", "slc29"] },
+  ],
+
+  // 5 · GtoPdb / UniProt receptor families. 5 sectors.
+  Receptor: [
+    { name: "GPCRs", angleRad: D(0), match: [
+      "ffar", "gpr43", "gpr41", "gpr109", "hcar", "tgr5", "gpbar", "free fatty acid receptor",
+      "g protein-coupled", "g-protein coupled", "gpcr", "hrh1", "hrh2", "hrh3", "hrh4",
+      "histamine receptor", "adrenergic receptor", "muscarinic", "cannabinoid receptor",
+      "sucnr1", "gpr91", "olfactory receptor", "chemerin", "s1pr",
+      "gpr", "ccr", "cxcr", "htr", "casr", "glp-1r", "glp1r", "d2r", "d1r", "ltb4r", "leukotriene b4", "or51", "ptger", "ptgdr", "adora", "agtr", "avpr", "bdkrb", "cckar", "cckbr", "edn", "ffar4", "gpbar1", "lpar", "mrgpr", "npy1r", "oprm", "oxtr", "p2ry", "tas1r", "tas2r", "tshr", "gper", "smo", "frizzled", "fzd"] },
+    { name: "Nuclear Receptors", angleRad: D(72), match: [
+      "ppar", "fxr", "nr1h4", "aryl hydrocarbon receptor", "ahr", "pxr", "nr1i2", "vdr",
+      "vitamin d receptor", "car ", "nuclear receptor", "estrogen receptor", "glucocorticoid receptor",
+      "retinoic acid receptor", "rxr", "lxr", "thyroid hormone receptor",
+      "ror", "nr4a", "nr1", "nr3c", "nr5a", "constitutive androstane", "arnt", "shp ", "nr0b", "hnf4", "esrrg", "ppargc"] },
+    { name: "Ligand-Gated Channels", angleRad: D(144), match: [
+      "5-ht3", "htr3", "gaba-a", "gabaa", "gamma-aminobutyric acid type a", "nicotinic",
+      "nmda", "grin", "ampa", "glycine receptor", "ionotropic", "p2x", "trpv", "ryanodine",
+      "ion channel", "kainate",
+      "trpa1", "trpm", "trpc", "piezo", "cftr", "kcnj", "scn", "cacna", "asic", "chrn", "gabr", "glra", "gria", "grik"] },
+    { name: "PRRs & Immune Sensors", angleRad: D(216), match: [
+      "tlr", "toll-like", "nod1", "nod2", "nlrp", "inflammasome", "pattern recognition",
+      "aim2", "rig-i", "sting", "mincle", "dectin", "mannose receptor", "cgas", "caspase-1",
+      "cd14", "md2", "md-2", "lbp", "mbl", "cd18", "cd11", "ddx58", "mr1", "cd4", "cd8", "cd69", "cd80", "cd86", "cd40", "cd28", "cd196", "ctla", "pd-1", "pd-l1", "pdcd1", "lag3", "tim-3", "trem", "clec", "siglec", "fcgr", "myd88", "nlrc", "nlrb", "absent in melanoma"] },
+    { name: "Catalytic & Cytokine Receptors", angleRad: D(288), match: [
+      "egfr", "tgfbr", "tgf-beta receptor", "il-10r", "il10r", "il-6r", "il6r", "interleukin receptor",
+      "tyrosine kinase receptor", "receptor tyrosine kinase", "insulin receptor", "igf1r",
+      "tnfr", "tnf receptor", "gp130", "jak", "cytokine receptor", "erbb", "vegfr", "fgfr",
+      "kdr", "ifnar", "ifngr", "il-4r", "il-13r", "il-17r", "il-23r", "il-1r", "il1r", "csf1r", "met ", "alk", "ntrk", "pdgfr", "kit ", "ret ", "epor", "ghr", "lepr", "insr", "stat", "sphk", "hpgd", "ace2", "lamp1", "rho "] },
+  ],
+
+  // 6 · HGNC immune-mediator families. 4 sectors.
+  Cytokine: [
+    { name: "Interleukins", angleRad: D(0), match: [
+      "interleukin", "il-1", "il1", "il-2", "il-4", "il-5", "il-6", "il6", "il-10", "il10",
+      "il-12", "il-13", "il-17", "il17", "il-18", "il-21", "il-22", "il22", "il-23", "il-33"] },
+    { name: "Chemokines", angleRad: D(90), match: [
+      "cxcl", "ccl", "chemokine", "il-8", "il8", "mcp-1", "mip-1", "rantes", "eotaxin",
+      "fractalkine", "cx3cl"] },
+    { name: "Interferons", angleRad: D(180), match: [
+      "interferon", "ifn-", "ifng", "ifna", "ifnb", "ifn gamma", "ifn alpha", "ifn beta"] },
+    { name: "TNF & Growth Factors", angleRad: D(270), match: [
+      "tnf", "tumor necrosis factor", "tumour necrosis factor", "tgf", "transforming growth factor",
+      "csf", "colony stimulating", "rankl", "tnfsf", "lymphotoxin", "bmp", "gdf", "vegf", "egf",
+      "growth factor"] },
+  ],
+
+  // 7 · Reactome / GO categories. 4 sectors.
+  Pathway: [
+    { name: "Metabolism & Biosynthesis", angleRad: D(0), match: [
+      "metabolic process", "metabolism", "biosynthe", "glycolysis", "lipid metab", "energy",
+      "oxidative phosphorylation", "catabolic", "fatty acid metab", "amino acid metab",
+      "bile acid metab", "tca cycle", "citric acid cycle", "gluconeogenesis", "digestion",
+      "protein synthesis", "translation", "lipid synthesis", "glucose homeostasis", "ribosome", "rrna", "prenylation", "nucleotide", "urea cycle", "beta-oxidation", "fermentation", "glycosylation", "detoxification", "biotransformation", "creatinine degradation", "amino acid biosynth"] },
+    { name: "Immunity & Inflammation", angleRad: D(90), match: [
+      "nf-kappab", "nf-kb", "nfkb", "immune", "inflammat", "cytokine", "jak-stat", "jak/stat",
+      "interleukin", "toll-like receptor", "t cell", "b cell", "innate", "adaptive", "chemotaxis",
+      "antigen", "complement", "defense response", "phagocyt", "il-17", "th17", "treg",
+      "nf-κb", "antibody production", "antimicrobial peptide", "il-6 production", "il-1", "il-10 production", "interferon", "macrophage", "neutrophil", "dendritic cell", "mast cell", "histamine release", "allerg", "tolerance", "th1", "th2", "immunoglobulin", "nlrp3", "inflammasome"] },
+    { name: "Apoptosis & Cell Cycle", angleRad: D(180), match: [
+      "apopto", "autophag", "cell cycle", "programmed cell death", "wnt", "p53", "proliferation",
+      "senescence", "necropto", "pyropto", "dna repair", "cell death", "mitosis",
+      "differentiation",
+      "cell growth", "cell maturation", "cell activation", "regeneration", "dna methylation", "dna damage", "oxidative stress", "ferroptosis", "stem cell", "epithelial-mesenchymal"] },
+    { name: "Barrier & Transport", angleRad: D(270), match: [
+      "tight junction", "barrier", "permeability", "transport", "epithelial", "mucin", "mucus",
+      "adherens", "cell adhesion", "absorption", "secretion", "efflux", "membrane",
+      "vasoconstriction", "vasodilat", "acidification", "signal transduction", "gene expression", "phosphorylation", "paracrine", "insulin signaling", "estrogen signaling", "prolactin signaling", "circadian", "homeostasis", "coagulation", "fibrinolysis", "motility", "peristalsis", "secretion of", "uptake"] },
+  ],
+
+  // 8 · MONDO / DOID / MeSH disease axis. 5 sectors.
+  Outcome: [
+    { name: "GI & IBD", angleRad: D(0), match: [
+      "inflammatory bowel", "crohn", "ulcerative colitis", "colitis", "ibs", "irritable bowel",
+      "celiac", "coeliac", "enteritis", "gastritis", "diarrhea", "diarrhoea", "constipation",
+      "pouchitis", "diverticul", "gastroenteritis", "dysbiosis", "intestinal", "bowel",
+      "ibd", "cdi", "c. difficile infection", "necrotizing enterocolitis", "nec ", "esophag", "oesophag", "reflux", "gerd", "sibo", "malabsorption", "short bowel", "proctitis", "ileitis", "colorectal adenoma", "mucositis", "primary sclerosing cholangitis", "psc "] },
+    { name: "Oncology", angleRad: D(72), match: [
+      "cancer", "carcinoma", "neoplasm", "tumor", "tumour", "adenoma", "sarcoma", "lymphoma",
+      "leukemia", "leukaemia", "melanoma", "malignan", "metasta", "polyp", "crc", "glioma",
+      "gbm", "myeloma", "blastoma", "oncolog", "tumorigenesis", "carcinogenesis"] },
+    { name: "Metabolic & Hepatic", angleRad: D(144), match: [
+      "diabetes", "obesity", "obese", "nafld", "nash", "masld", "fatty liver", "metabolic syndrome",
+      "insulin resistance", "cirrhosis", "hepatic", "liver disease", "hepatitis", "steatosis",
+      "dyslipidemia", "hyperlipid", "atherosclerosis",
+      "t2dm", "t1dm", "mash", "sld ", "overweight", "hyperglyc", "hypoglyc", "gestational diabetes", "pcos", "polycystic ovary", "metabolic dysfunction", "cholestasis", "gallstone", "hyperuricemia", "gout", "malnutrition", "kwashiorkor", "steatohepatitis"] },
+    { name: "Cardiovascular & Renal", angleRad: D(216), match: [
+      "hypertension", "chronic kidney", "kidney disease", "heart failure", "cardiovascular",
+      "myocardial", "stroke", "thrombosis", "renal", "nephropathy", "uremia", "uraemia",
+      "coronary", "arrhythmia", "cardiac", "atrial",
+      "esrd", "albuminuria", "proteinuria", "atrial fibrillation", "ischemia", "ischaemia", "aneurysm", "vasculitis", "preeclampsia", "pre-eclampsia", "glomerulo", "pyelonephritis", "kidney injury", "dialysis"] },
+    { name: "Neuro & Gut-Brain", angleRad: D(288), match: [
+      "parkinson", "alzheimer", "depression", "autism", "anxiety", "dementia", "multiple sclerosis",
+      "epilepsy", "cognitive", "neurodegener", "schizophren", "bipolar", "migraine", "neuro",
+      "encephal", "stress",
+      "adhd", "insomnia", "rett syndrome", "cerebral palsy", "tremor", "seizure", "neuropath", "myelin", "amyotrophic", "huntington", "gliosis", "brain injury", "concussion", "delirium"] },
+  ],
+};
+
+export interface SectorHit {
+  /** Display name of the wedge. */
+  sector: string;
+  /** Wedge centre in radians. */
+  angleRad: number;
+  /** Index within the class's sector list. */
+  index: number;
+  /** Half the wedge's angular width; the n wedges of a class tile 2π exactly. */
+  halfWidthRad: number;
+}
+
+/**
+ * Classify one node into its declared ontology sector, or `null` when no rule matches.
+ *  RETURNING `null` is a result, not a failure. See the header: an unmatched node keeps the
+ * behaviour it had before sectors existed. Do not add a catch-all.
+ */
+export function getSectorForNode(
+  node: { name?: string | null; id?: string | null; node_class?: string | null;
+          cls?: string | null; grounding?: string | null },
+): SectorHit | null {
+  const cls = (node.node_class ?? node.cls ?? "") as SpineClass;
+  const defs = SECTORS[cls];
+  if (!defs || !defs.length) return null;
+
+  const name = String(node.name ?? node.id ?? "").toLowerCase();
+  const curie = String(node.grounding ?? "").toLowerCase();
+  // Wedges are narrower than their tile, and that is what makes them visible.
+  // The n wedges of a class tile 2π exactly, so a corral set to the full tile width leaves NO gap
+  // between neighbours: every angle belongs to some wedge, the corral almost never fires, and the
+  // disc reads as the uniform cloud it was before. Measured by eye in the Top view — the sectors
+  // were being applied and were invisible.
+  //
+  // Occupying 72% of the tile leaves a ~28% unoccupied margin between adjacent wedges, which is
+  // what renders as a pie. It is still a CORRAL — a node anywhere inside its wedge is left alone —
+  // so it does not become the spoke attractor `FullGraph` rejected in writing: that one names a
+  // single target angle and compresses every group onto a line.
+  const SECTOR_FILL = 0.72;
+  const halfWidthRad = (Math.PI / defs.length) * SECTOR_FILL;
+
+  // CURIE rules first: an EC number is an authority, a name substring is a guess.
+  for (let i = 0; i < defs.length; i++) {
+    const d = defs[i];
+    if (d.curiePrefix?.some((p) => curie.startsWith(p))) {
+      return { sector: d.name, angleRad: d.angleRad, index: i, halfWidthRad };
+    }
+  }
+  for (let i = 0; i < defs.length; i++) {
+    const d = defs[i];
+    if (d.exclude?.some((x) => name.includes(x))) continue;
+    if (d.match.some((m) => name.includes(m))) {
+      return { sector: d.name, angleRad: d.angleRad, index: i, halfWidthRad };
+    }
+  }
+  return null;
+}
+
+/**
+ * How much of a node set the declared partition actually classifies, per class.
+ * Exists because "we cluster by ontology" is a claim with a denominator, and without this the
+ * unmatched remainder is invisible: those nodes simply sit where the trap leaves them and the
+ * picture looks fully sectored. Reported in the sidebar and asserted in the tests.
+ */
+export function sectorCoverage(
+  nodes: Iterable<{ name?: string | null; id?: string | null; node_class?: string | null;
+                    cls?: string | null; grounding?: string | null }>,
+): Map<string, { matched: number; total: number }> {
+  const out = new Map<string, { matched: number; total: number }>();
+  for (const n of nodes) {
+    const cls = String(n.node_class ?? n.cls ?? "Unknown");
+    const rec = out.get(cls) ?? { matched: 0, total: 0 };
+    rec.total += 1;
+    if (getSectorForNode(n)) rec.matched += 1;
+    out.set(cls, rec);
+  }
+  return out;
 }

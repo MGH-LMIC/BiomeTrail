@@ -1,4 +1,4 @@
-"""SanoMap Spine Explorer — FastAPI backend over live Neo4j.
+"""Evidence-graph Spine Explorer — FastAPI backend over live Neo4j.
 
 Deliverable #1's API layer: the 6 canonical spine traversals + node search + evidence drill-down
 (PMID -> verbatim sentence) + TWO orthogonal, deliberately-separated filters on /api/graph:
@@ -14,12 +14,13 @@ ev_pmids[]/ev_sentences[] so the drill-down returns the cited source span, never
 Run:  NEO4J_PASSWORD=… uvicorn app.backend.main:app --reload --port 8000
 Env:  NEO4J_URI (default neo4j://localhost:7688), NEO4J_USER (neo4j), NEO4J_PASSWORD
        7688, NOT 7687 — this line said 7687 until 2026-08-13 while the code below has defaulted to
-      7688 since 2026-08-06. Two containers existed: `sanomap-neo4j` on 7687 held a 2,314-paper DEMO
-      graph, `sanomap-neo4j-v2` on 7688 holds the real one. A stale default in the module header is
+      7688 since 2026-08-06. Two containers existed: `neo4j` on 7687 held a 2,314-paper DEMO
+      graph, `neo4j` on 7688 holds the real one. A stale default in the module header is
       exactly how someone points the app at the demo graph and reads it as the product (§2a-bis).
 """
 from __future__ import annotations
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -46,7 +47,7 @@ from app.backend import entity_resolution  # noqa: E402  (instrumented, disclosi
 # contradictions on the signed Outcome lanes — both signs of a contradicted (src,dst) pair are
 # co-returned (LIMIT aggregates per pair, never splits one) and each link carries `contradicted` +
 # `net_support`. Off by default -> the /api/graph output is the pre-T8 legacy shape.
-_CONFLICT_SURFACING_ENV = "SANOMAP_CONFLICT_SURFACING"
+_CONFLICT_SURFACING_ENV = "EVIDENCE_GRAPH_CONFLICT_SURFACING"
 _TRUTHY = {"1", "true", "on", "yes"}
 
 
@@ -90,7 +91,7 @@ def _surface_contradictions(links: list[dict]) -> list[dict]:
     return links
 
 
-app = FastAPI(title="SanoMap Spine Explorer API", version="0.1.0")
+app = FastAPI(title="BiomeTrail Spine Explorer API", version="0.1.0")
 # GZIP FIRST. `/api/graph/full` is 24.3 MB after the enzyme merge — 81,570 links —
 # and profiling shows the payload is ENTIRELY short repeated strings (lane 15.4%, source+target
 # 23%, edge_type 13.5%, model_systems/tier/provenance_tier/strength_tier the rest; no sentences).
@@ -108,7 +109,7 @@ app.add_middleware(GZipMiddleware, minimum_size=1024)
 # An explicit list, default-deny. In both dev and production the frontend is SAME-ORIGIN (Vite
 # proxies /api in dev; a reverse proxy serves both in production), so this list exists for
 # development conveniences and should stay short. `ALLOWED_ORIGINS` is deliberately NOT a
-# `SANOMAP_*` name — that namespace is the pipeline hyperparameter registry
+# `EVIDENCE_GRAPH_*` name — that namespace is the pipeline hyperparameter registry
 # , and this is app-layer deployment config, like
 # NEO4J_URI and GOOGLE_CLIENT_ID.
 _DEFAULT_ORIGINS = "http://localhost:5273,http://127.0.0.1:5273"
@@ -251,7 +252,63 @@ async def _security_headers(request: Request, call_next):
     if auth._is_https(request) or _require_https():
         response.headers.setdefault(
             "Strict-Transport-Security", "max-age=63072000; includeSubDomains")
+    _set_cache_control(request, response)
     return response
+
+
+# ── SPA cache policy ───────────────────────────────────────────────────────────────────────────
+# OPERATOR-REPORTED 2026-08-18: the deployment origin rendered the graph only after cmd+shift+r; a plain
+# cmd+r showed nothing. That reads as "the app is broken", which is worse than being slow.
+#
+# ROOT CAUSE — a MISSING header, not a bug in any code path. Starlette's StaticFiles emits `etag`
+# and `last-modified` and NO `Cache-Control`. A response with validators but no explicit freshness
+# is subject to HEURISTIC caching (RFC 9111 §4.2.2): the browser may reuse it WITHOUT revalidating,
+# commonly for ~10% of its age since Last-Modified. So a soft reload served `index.html` from cache,
+# and that stale document names the PREVIOUS content-hashed bundle. `scripts/deploy_dist.sh` syncs
+# with `--delete` (added deliberately, to stop orphaned bundles accumulating), so the bundle the
+# cached HTML asks for is gone -> 404 -> the SPA never boots. A hard reload sends
+# `Cache-Control: no-cache` on the REQUEST, revalidates, gets the current HTML, and works. That
+# asymmetry is the whole symptom, and it is exactly what the two rules below remove.
+#
+# RULE SHAPE — POSITIVE SYSTEM, named before choosing it. Long-lived caching is ALLOWED ONLY for
+# filenames carrying a content hash; everything else must revalidate. Default-deny is right here
+# because the errors are asymmetric in the same way this project's gate rulings are: a wrongly
+# long-cached document is invisible, persistent, and looks like a broken site, while a wrongly
+# revalidated one costs a 304 round-trip. `/api/` is left untouched — it is not part of the
+# reported defect and its caching has not been measured.
+_HASHED_ASSET = re.compile(
+    r"/assets/[^/]+-[A-Za-z0-9_-]{8,}\.(?:js|mjs|css|woff2?|ttf|png|svg|jpe?g|gif|webp|map)$")
+
+
+def _set_cache_control(request, response) -> None:
+    """`no-cache` means "you may store it, but revalidate before use" — with the ETag StaticFiles
+    already sends, a normal reload costs one 304 and never a stale boot. It is NOT `no-store`,
+    which would forbid storing and re-download the document every time."""
+    if request.url.path.startswith("/api/"):
+        # Identity is never cacheable, and it was leaving here with no directives at all.
+        # `/api/auth/me` and `/api/auth/config` returned 200 with no `Cache-Control`, no `ETag` and
+        # no `Last-Modified`. A browser will usually decline to cache that, but an intermediary is
+        # under no such obligation — and this app is served through Cloudflare Access, where a
+        # cached `signed_in:false` would raise the sign-in gate over a live session, and a cached
+        # `signed_in:true` would render a full UI whose every data call then 401s. Both clear on a
+        # reload, which is what makes the class so hard to report: it looks random.
+        #
+        # `no-store` rather than `no-cache`: there is no validator to revalidate against, so
+        # "revalidate before use" would have nothing to ask about.
+        #
+        # DATA endpoints are deliberately NOT given a directive here. `/api/graph/full` is ~6.7 MB
+        # and a browser reusing it across a soft reload is the behaviour we want; forbidding it
+        # would make every reload re-download the payload and would make the app FEEL like the
+        # thing this comment is about.
+        if request.url.path.startswith("/api/auth/"):
+            response.headers.setdefault("Cache-Control", "no-store")
+        return
+    if _HASHED_ASSET.search(request.url.path):
+        # Safe precisely BECAUSE the name changes when the bytes change: a new build is a new URL,
+        # so an immutable entry can never shadow it.
+        response.headers.setdefault("Cache-Control", "public, max-age=31536000, immutable")
+    else:
+        response.headers.setdefault("Cache-Control", "no-cache")
 
 # ── whole-app sign-in gate ─────────────────────────────────────────────────────────────────────
 #
@@ -370,13 +427,13 @@ _driver = None
 
 
 def _container_password() -> str:
-    """LOCAL-DEV fallback: recover the password from a RUNNING sanomap-neo4j container's NEO4J_AUTH
+    """LOCAL-DEV fallback: recover the password from a RUNNING neo4j container's NEO4J_AUTH
     (value used, never logged). Production sets NEO4J_PASSWORD in the environment.
 
-     IT INSPECTS `sanomap-neo4j-v2` and requires it to be **RUNNING**, and both halves are fixes
+     IT INSPECTS `neo4j` and requires it to be **RUNNING**, and both halves are fixes
     for the same measured failure.
 
-    This asked for `sanomap-neo4j` — the container retired on 2026-08-06 when 7687 was stopped. That
+    This asked for `neo4j` — the container retired on 2026-08-06 when 7687 was stopped. That
     container was STOPPED, not removed, and `docker inspect` reads stopped containers perfectly well,
     so this returned the DEMO graph's password and handed it to a driver pointed at v2. The result
     was `AuthError` on every query, from a fallback whose entire job is to avoid that.
@@ -396,7 +453,7 @@ def _container_password() -> str:
     import json
     import subprocess
     try:
-        out = subprocess.run(["docker", "inspect", "sanomap-neo4j-v2"],
+        out = subprocess.run(["docker", "inspect", "neo4j"],
                              capture_output=True, text=True, timeout=5).stdout
         info = json.loads(out)[0]
         if not info.get("State", {}).get("Running"):
@@ -416,7 +473,7 @@ def driver():
         except ImportError as e:  # pragma: no cover
             raise HTTPException(503, "neo4j driver not installed (pip install neo4j)") from e
         # DEFAULT IS 7688, NOT 7687. Two containers existed:
-        # `sanomap-neo4j` on 7687 held a 2,314-paper DEMO graph, `sanomap-neo4j-v2` on 7688 holds the
+        # `neo4j` on 7687 held a 2,314-paper DEMO graph, `neo4j` on 7688 holds the
         # real one (80,376 papers). The default pointed at the DEMO, and the live service only served
         # the real graph because its launch shell happened to export NEO4J_URI. Restarting the app
         # without that export would have silently served a 35x smaller graph with no error — the
@@ -435,7 +492,7 @@ def driver():
         # `resolve` keeps shell-first precedence, so an explicit override still wins.
         pw = envfile.resolve("NEO4J_PASSWORD") or _container_password()
         if not pw:
-            raise HTTPException(503, "NEO4J_PASSWORD not set (and no local sanomap-neo4j container)")
+            raise HTTPException(503, "NEO4J_PASSWORD not set (and no local neo4j container)")
         _driver = GraphDatabase.driver(uri, auth=(user, pw))
     return _driver
 
@@ -463,7 +520,10 @@ def _collapse_classes(row: dict) -> dict:
                 row["class_ambiguous"] = True
     for k in _CLASS_SINGLES:
         if k in row:
-            row[k] = cls_res.resolve_single(row[k])
+            # `primary_class` is the ADJUDICATED answer for the context-free case (2026-08-13
+            # TIER-3, 4 blind judges). Absent on nodes the adjudication never covered, where
+            # resolve_single falls back to sorted-first exactly as before.
+            row[k] = cls_res.resolve_single(row[k], row.get("primary_class"))
     return row
 
 
@@ -921,7 +981,9 @@ def graph_full(refresh: bool = False) -> dict:
         "MATCH (a)-[r]->(b) "
         "WHERE NOT a:Paper AND NOT b:Paper "
         "RETURN a.name AS src, a.grounding AS src_g, [l IN labels(a) WHERE l<>'Entity'] AS src_c, "
+        "       a.primary_class AS src_primary, a.also_valid_classes AS src_also, "
         "       b.name AS dst, b.grounding AS dst_g, [l IN labels(b) WHERE l<>'Entity'] AS dst_c, "
+        "       b.primary_class AS dst_primary, b.also_valid_classes AS dst_also, "
         "       type(r) AS et, r.model_systems AS model_systems, r.strength_tier AS strength_tier, "
         "       r.support AS support, r.primary_support AS primary_support, "
         "       r.provenance AS provenance, r.pmid_support AS pmid_support, "
@@ -938,9 +1000,22 @@ def graph_full(refresh: bool = False) -> dict:
         s, d = row.get("src"), row.get("dst")
         if not s or not d:
             continue
-        for nm, g, c in ((s, row.get("src_g"), row.get("src_c")),
-                         (d, row.get("dst_g"), row.get("dst_c"))):
-            nodes.setdefault(nm, {"id": nm, "grounding": g, "node_class": c, "degree": 0})
+        for nm, g, c, pri, also in (
+                (s, row.get("src_g"), row.get("src_c"), row.get("src_primary"), row.get("src_also")),
+                (d, row.get("dst_g"), row.get("dst_c"), row.get("dst_primary"), row.get("dst_also"))):
+            # `also_valid_classes` is the judge-confirmed SECOND role, carried so the client can
+            # render "Transporter (also Receptor)" rather than an unordered two-class contradiction.
+            # 71.3% of the 188 adjudicated conflicts were DUAL_ROLE, so dropping it here would be
+            # the force-resolution the project documentation forbids — ZIP9 really is a zinc importer AND a
+            # membrane androgen receptor.
+            # NODE class is the ADJUDICATED primary; EDGE lane stays the grammar's answer.
+            # `c` comes from resolve_pair, which is exact PER EDGE — but a node is reached by many
+            # edges and `setdefault` keeps whichever arrived FIRST, so using it for the node would
+            # make the node's plane depend on row order. That is the same non-determinism
+            # src/class_resolution.py was written to kill, one level up. `pri` is per-node and
+            # order-free, so it wins here and the grammar keeps winning on `lane`.
+            nodes.setdefault(nm, {"id": nm, "grounding": g, "node_class": pri or c, "degree": 0,
+                                  "primary_class": pri, "also_valid_classes": also or []})
             deg[nm] = deg.get(nm, 0) + 1
         et = row.get("et")
         links.append({
@@ -999,7 +1074,9 @@ def graph_full(refresh: bool = False) -> dict:
 _EGO_RETURN = (
     "WITH startNode(r) AS s, endNode(r) AS t, r "
     "RETURN s.name AS src, s.grounding AS src_g, [l IN labels(s) WHERE l<>'Entity'] AS src_c, "
+    "       s.primary_class AS src_primary, s.also_valid_classes AS src_also, "
     "       t.name AS dst, t.grounding AS dst_g, [l IN labels(t) WHERE l<>'Entity'] AS dst_c, "
+    "       t.primary_class AS dst_primary, t.also_valid_classes AS dst_also, "
     "       type(r) AS et, r.model_systems AS model_systems, r.strength_tier AS strength_tier, "
     "       r.support AS support, r.primary_support AS primary_support, "
     "       r.provenance AS provenance, r.pmid_support AS pmid_support, "
@@ -1087,9 +1164,22 @@ def graph_ego(ids: str = Query("", description="comma-separated entity NAMES to 
             truncated = True
             break
         dedupe.add(key)
-        for nm, g, c in ((s, row.get("src_g"), row.get("src_c")),
-                         (d, row.get("dst_g"), row.get("dst_c"))):
-            nodes.setdefault(nm, {"id": nm, "grounding": g, "node_class": c, "degree": 0})
+        for nm, g, c, pri, also in (
+                (s, row.get("src_g"), row.get("src_c"), row.get("src_primary"), row.get("src_also")),
+                (d, row.get("dst_g"), row.get("dst_c"), row.get("dst_primary"), row.get("dst_also"))):
+            # `also_valid_classes` is the judge-confirmed SECOND role, carried so the client can
+            # render "Transporter (also Receptor)" rather than an unordered two-class contradiction.
+            # 71.3% of the 188 adjudicated conflicts were DUAL_ROLE, so dropping it here would be
+            # the force-resolution the project documentation forbids — ZIP9 really is a zinc importer AND a
+            # membrane androgen receptor.
+            # NODE class is the ADJUDICATED primary; EDGE lane stays the grammar's answer.
+            # `c` comes from resolve_pair, which is exact PER EDGE — but a node is reached by many
+            # edges and `setdefault` keeps whichever arrived FIRST, so using it for the node would
+            # make the node's plane depend on row order. That is the same non-determinism
+            # src/class_resolution.py was written to kill, one level up. `pri` is per-node and
+            # order-free, so it wins here and the grammar keeps winning on `lane`.
+            nodes.setdefault(nm, {"id": nm, "grounding": g, "node_class": pri or c, "degree": 0,
+                                  "primary_class": pri, "also_valid_classes": also or []})
             deg[nm] = deg.get(nm, 0) + 1
         links.append({
             "source": s, "target": d, "edge_type": et,
@@ -1473,7 +1563,7 @@ def ask_pathway(pathway: str, limit: int = 25) -> dict:
     upstream = run(
         "MATCH (r)-[b]->(p:Pathway) WHERE p.name = $pathway AND (r:Receptor OR r:Cytokine) "
         "RETURN r.name AS source, r.grounding AS source_id, "
-        "[l IN labels(r) WHERE l <> 'Entity'][0] AS source_class, type(b) AS edge_type, "
+        "coalesce(r.primary_class, [l IN labels(r) WHERE l <> 'Entity'][0]) AS source_class, type(b) AS edge_type, "
         "b.support AS support, b.ev_pmids AS ev_pmids, b.ev_sentences AS ev_sentences "
         "ORDER BY b.support DESC LIMIT 15", {"pathway": pathway}) or []
     return {"question": "pathway", "pathway": pathway,
@@ -1735,7 +1825,7 @@ def ask_explore(entity: str, limit: int = 60, expand: bool = False) -> dict:
         cypher = (
             "MATCH (a)-[r]-(b) WHERE a.id IN $ids AND NOT a:Paper AND NOT b:Paper "
             "RETURN a.name AS via, b.name AS other, b.grounding AS other_grounding, "
-            "[l IN labels(b) WHERE l <> 'Entity'][0] AS other_class, "
+            "coalesce(b.primary_class, [l IN labels(b) WHERE l <> 'Entity'][0]) AS other_class, "
             "type(r) AS edge_type, "
             "CASE WHEN startNode(r) = a THEN 'out' ELSE 'in' END AS direction, "
             "r.support AS support, r.strength_tier AS strength_tier, r.lane_quality AS lane_quality, "
@@ -1746,11 +1836,11 @@ def ask_explore(entity: str, limit: int = 60, expand: bool = False) -> dict:
         cypher = (
             "MATCH (a)-[r]-(b) WHERE a.name = $entity AND NOT a:Paper AND NOT b:Paper "
             "RETURN b.name AS other, b.grounding AS other_grounding, "
-            "[l IN labels(b) WHERE l <> 'Entity'][0] AS other_class, "
+            "coalesce(b.primary_class, [l IN labels(b) WHERE l <> 'Entity'][0]) AS other_class, "
             # Which node this row came from — see `source_nodes` below. Without it a caller
             # cannot tell two same-named entities apart in a merged result.
             "a.grounding AS via_grounding, "
-            "[l IN labels(a) WHERE l <> 'Entity'][0] AS via_class, "
+            "coalesce(a.primary_class, [l IN labels(a) WHERE l <> 'Entity'][0]) AS via_class, "
             "type(r) AS edge_type, "
             "CASE WHEN startNode(r) = a THEN 'out' ELSE 'in' END AS direction, "
             "r.support AS support, r.strength_tier AS strength_tier, r.lane_quality AS lane_quality, "
@@ -1816,7 +1906,7 @@ def ask_explore(entity: str, limit: int = 60, expand: bool = False) -> dict:
     # `via_class` / `via_grounding` so a caller can separate them itself.
     src_cypher = ("MATCH (a) WHERE a.name = $entity AND NOT a:Paper "
                   "RETURN a.id AS id, a.grounding AS grounding, "
-                  "[l IN labels(a) WHERE l <> 'Entity'][0] AS node_class")
+                  "coalesce(a.primary_class, [l IN labels(a) WHERE l <> 'Entity'][0]) AS node_class")
     q.assert_read_only(src_cypher)
     source_nodes = run(src_cypher, {"entity": entity}) or []
     # ── SUBTYPE FACETS, the axis the graph itself has no field for ─────────────────────────────
@@ -1932,8 +2022,8 @@ def dashboard_graph_profile() -> dict:
     # ── composition: lanes as the graph actually holds them ────────────────────────────────────
     lane_cypher = (
         "MATCH (a)-[r]->(b) WHERE NOT a:Paper AND NOT b:Paper "
-        "RETURN [l IN labels(a) WHERE l <> 'Entity'][0] AS src_class, type(r) AS edge_type, "
-        "[l IN labels(b) WHERE l <> 'Entity'][0] AS dst_class, count(*) AS n ORDER BY n DESC")
+        "RETURN coalesce(a.primary_class, [l IN labels(a) WHERE l <> 'Entity'][0]) AS src_class, type(r) AS edge_type, "
+        "coalesce(b.primary_class, [l IN labels(b) WHERE l <> 'Entity'][0]) AS dst_class, count(*) AS n ORDER BY n DESC")
     q.assert_read_only(lane_cypher)
     lanes = run(lane_cypher, {}) or []
 
@@ -1989,7 +2079,9 @@ def dashboard_graph_profile() -> dict:
     integ_cypher = (
         "MATCH (a)-[r]->(b) WHERE a.id = b.id RETURN count(r) AS self_pairs")
     multi_cypher = ("MATCH (n:Entity) WHERE size([l IN labels(n) WHERE l <> 'Entity']) > 1 "
-                    "RETURN count(n) AS multi_class")
+                    "RETURN count(n) AS multi_class, "
+                    "count(CASE WHEN n.primary_class IS NULL THEN 1 END) AS "
+                    "multi_class_unadjudicated")
     rank_cypher = ("MATCH (n) WHERE n.taxon_rank IS NOT NULL RETURN count(n) AS above_genus")
     for c in (integ_cypher, multi_cypher, rank_cypher):
         q.assert_read_only(c)
@@ -1998,8 +2090,14 @@ def dashboard_graph_profile() -> dict:
         **((run(multi_cypher, {}) or [{}])[0]),
         **((run(rank_cypher, {}) or [{}])[0]),
         "_note": "self_pairs are FABRICATED edges (src == dst) and should be 0. multi_class is "
-                 "EXPECTED — identity is the accession and class is a set (rankl is Cytokine AND "
-                 "Receptor). above_genus counts nodes carrying taxon_rank, the roll-up tier.",
+                 "EXPECTED but BOUNDED, and the bound is the point: after the 2026-08-13 TIER-3 "
+                 "adjudication (4 blind Opus judges, 188/188) the only nodes that may carry two "
+                 "classes are the ones a judge called DUAL_ROLE — 6 in the served graph, each "
+                 "stamped with primary_class + also_valid_classes. rankl is NO LONGER one of them: "
+                 "it was adjudicated Cytokine-only (a TNF-superfamily ligand, not a receptor) and "
+                 "the surplus label was removed 2026-08-18. A multi_class node WITHOUT "
+                 "primary_class is therefore an unadjudicated conflict, not a dual role. "
+                 "above_genus counts nodes carrying taxon_rank, the roll-up tier.",
     }
     return prof
 
@@ -2124,14 +2222,14 @@ def entity_card(name: str = "", curie: str = "") -> dict:
             "MATCH (a)-[r]-(b) WHERE a.id = $id AND NOT b:Paper "
             "RETURN type(r) AS edge_type, "
             "CASE WHEN startNode(r) = a THEN 'out' ELSE 'in' END AS direction, "
-            "[l IN labels(b) WHERE l <> 'Entity'][0] AS other_class, count(*) AS n "
+            "coalesce(b.primary_class, [l IN labels(b) WHERE l <> 'Entity'][0]) AS other_class, count(*) AS n "
             "ORDER BY n DESC LIMIT 12")
         q.assert_read_only(lanes_cypher)
         lanes = run(lanes_cypher, {"id": nd["id"]}) or []
         nb_cypher = (
             "MATCH (a)-[r]-(b) WHERE a.id = $id AND NOT b:Paper "
             "RETURN b.name AS name, b.grounding AS grounding, "
-            "[l IN labels(b) WHERE l <> 'Entity'][0] AS node_class, count(*) AS n "
+            "coalesce(b.primary_class, [l IN labels(b) WHERE l <> 'Entity'][0]) AS node_class, count(*) AS n "
             "ORDER BY n DESC LIMIT 8")
         q.assert_read_only(nb_cypher)
         neighbours = run(nb_cypher, {"id": nd["id"]}) or []
@@ -2343,7 +2441,7 @@ def export_csv(request: Request, tier: str = "all", lane: str = "all", model_sys
                         f"Raise ?limit= to get the rest."])
             yield buf.getvalue()
 
-    name = f"sanomap_{tier}_{(lane or 'all').replace('->','-')}_{min(len(kept), limit)}edges.csv"
+    name = f"biometrail_{tier}_{(lane or 'all').replace('->','-')}_{min(len(kept), limit)}edges.csv"
     return StreamingResponse(gen(), media_type="text/csv",
                              headers={"Content-Disposition": f'attachment; filename="{name}"'})
 
@@ -2454,7 +2552,7 @@ def ask_outcome(outcome: str, limit: int = 40) -> dict:
     cypher = (
         "MATCH (a)-[r:" + _SIGNED + "]->(o:Outcome) WHERE o.name = $outcome "
         "RETURN a.name AS entity, a.grounding AS grounding, "
-        "[l IN labels(a) WHERE l <> 'Entity'][0] AS node_class, "
+        "coalesce(a.primary_class, [l IN labels(a) WHERE l <> 'Entity'][0]) AS node_class, "
         "type(r) AS edge_type, r.support AS support, r.strength_tier AS strength_tier, "
         "r.ev_pmids AS pmids, r.ev_sentences AS sentences "
         "ORDER BY r.support DESC, a.name LIMIT $limit")
@@ -2561,7 +2659,7 @@ def ask_nl(request: Request, q_: str = Query(..., alias="q"), limit: int = 25) -
 
      A caller's key arrives as the `X-Gemini-Key` header and must never become a query parameter.
     This is a GET, and uvicorn's access log writes the full request line — verified in this repo's
-    own `~/sanomap/uvicorn.log`, which contains entries like
+    own `~/app/uvicorn.log`, which contains entries like
     `"GET /api/ask/nl?q=what%20is%20related%20to%20dementia%3F&limit=10 HTTP/1.1" 503`.
     A key in the URL would therefore be written to that log, to Cloudflare's request logs, and to
     the visitor's own browser history — leaking THEIR credential, not ours. Headers appear in none
@@ -2659,6 +2757,6 @@ if _SPA_DIR.is_dir() and (_SPA_DIR / "index.html").is_file():
     # html=True gives SPA semantics: unknown paths fall back to index.html so client-side routing
     # works on a hard refresh, instead of 404-ing a route the server has never heard of.
     app.mount("/", StaticFiles(directory=str(_SPA_DIR), html=True), name="spa")
-    print(f"[sanomap] serving SPA from {_SPA_DIR}")
+    print(f"[evidence-graph] serving SPA from {_SPA_DIR}")
 else:
-    print(f"[sanomap] no SPA build at {_SPA_DIR} — API only (run `npm run build` in app/frontend)")
+    print(f"[evidence-graph] no SPA build at {_SPA_DIR} — API only (run `npm run build` in app/frontend)")

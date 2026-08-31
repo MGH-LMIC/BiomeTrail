@@ -1,3 +1,4 @@
+import { classLabel } from "../lib/spine";
 /**
  * The entity summary card — what an entity IS, shown IN the app.
  *  The behaviour this replaces. Every entity click called `openCurie`, which is
@@ -23,7 +24,8 @@ import { identifiersUrl } from "../lib/curie";
 
 type RoleFacets = { direct: string[]; inherited: string[]; source: string };
 type Lane = { edge_type: string; direction: string; other_class: string; n: number };
-type Neighbour = { name: string; grounding: string | null; node_class: string; n: number };
+type Neighbour = { name: string; grounding: string | null; node_class: string; n: number;
+                   primary_class?: string | null; also_valid_classes?: string[] | null };
 export type Card = {
   id: string;
   name: string;
@@ -126,7 +128,7 @@ function OneCard({ c, onPick }: { c: Card; onPick?: (name: string, curie: string
             {c.top_neighbours.map((nb) => (
               <button key={nb.name} className="chip" style={{ cursor: onPick ? "pointer" : "default" }}
                       onClick={() => onPick?.(nb.name, nb.grounding)}
-                      title={`${nb.node_class} · ${nb.n} edges`}>
+                      title={`${classLabel(nb.node_class, nb)} · ${nb.n} edges`}>
                 {nb.name} <span style={{ opacity: 0.6 }}>{nb.n}</span>
               </button>
             ))}

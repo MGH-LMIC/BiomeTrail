@@ -33,6 +33,20 @@ against `ALLOWED_EDGES`:
 For a node with no edge context (an entity lookup), there is nothing to resolve against, so the
 answer is the sorted label list's first element — arbitrary but STABLE, which is the property that
 was missing.
+
+`primary_class` CLOSES THE "ARBITRARY" HALF. The paragraph above was honest about
+what it could not do: with no edge to resolve against, stability was the best available property and
+the choice itself was still arbitrary. It no longer has to be. The 2026-08-13 TIER-3 adjudication
+(4 independent blind Opus judges, 188/188 UniProt class conflicts) produced a PRIMARY class per
+node, and 2026-08-18 stamped it onto the served graph as `primary_class`, with the judge-confirmed
+second role in `also_valid_classes`. Where that property is present it is the ADJUDICATED answer and
+outranks both rules here; `resolve_single(labels, primary=...)` takes it. Sorted-first remains the
+fallback for a node the adjudication never covered.
+
+It does NOT outrank `resolve_pair`. With an edge in hand the grammar is EXACT — `Cytokine
+-INDUCES-> Cytokine` is inadmissible while `Receptor -INDUCES-> Cytokine` is — and an exact
+derivation beats a per-node default. `primary_class` is the tie-break for the context-free case and
+for a pair the grammar reports ambiguous, never a replacement for the grammar.
 """
 from __future__ import annotations
 
@@ -83,7 +97,17 @@ def resolve_pair(
     return sl[0], dl[0], True
 
 
-def resolve_single(labels: Sequence[str] | str | None) -> str | None:
-    """Class for a node with no edge context. Stable, not meaningful — see the docstring."""
+def resolve_single(labels: Sequence[str] | str | None,
+                   primary: str | None = None) -> str | None:
+    """Class for a node with no edge context.
+
+    `primary` is the node's adjudicated `primary_class` when it has one. It wins over sorted-first
+    — that is the whole point: sorted-first is stable but arbitrary, and an adjudicated verdict is
+    neither. It is still checked against `labels`, because a primary the node does not actually
+    carry would be a class this graph never asserted (the same refusal
+    `scripts/repair_served_node_classes.py` makes: never INVENT a class).
+"""
     ls = strip(labels)
+    if primary and primary in ls:
+        return primary
     return ls[0] if ls else None

@@ -35,7 +35,7 @@ from src.hyperparams_config import HP, FLAG_DEFAULTS, resolve_flag
 # off-domain?", and scripts/score_domain_gold.py + the audit harnesses depend on it). What is retired
 # is its use as a PRODUCTION DROP. ``domain_gate_enabled()`` below is the single authority every
 # production caller must consult; it is pinned False in
-# ``src.hyperparams_config.RETIRED_FLAGS["SANOMAP_DOMAIN_GATE"]``, so an ``export SANOMAP_DOMAIN_GATE=1``
+# ``src.hyperparams_config.RETIRED_FLAGS["EVIDENCE_GRAPH_DOMAIN_GATE"]``, so an ``export EVIDENCE_GRAPH_DOMAIN_GATE=1``
 # in a shell is loud-inert instead of silently authoritative.
 #
 # THE MEASUREMENTS (all blind-audited 2026-07-26, proposer != verifier):
@@ -54,14 +54,14 @@ from src.hyperparams_config import HP, FLAG_DEFAULTS, resolve_flag
 # THE EXISTING v23 pool was built with the gate on. Turning it off does not retro-add the 32,633
 # papers — realizing them requires a re-extraction. Do not read this ruling as "the pool now contains
 # them".
-_DOMAIN_GATE_FLAG = "SANOMAP_DOMAIN_GATE"
+_DOMAIN_GATE_FLAG = "EVIDENCE_GRAPH_DOMAIN_GATE"
 
 
 def domain_gate_enabled() -> bool:
     """THE production authority for whether the paper-level domain gate may drop a paper.
 
     Every production caller (scripts/run_stage_a_pairs.py, run_stage_a_forkpool.py, and the shells that
-    feed them) must route through this instead of reading ``os.environ["SANOMAP_DOMAIN_GATE"]`` directly
+    feed them) must route through this instead of reading ``os.environ["EVIDENCE_GRAPH_DOMAIN_GATE"]`` directly
     — a bare env read is precisely the seam the ruling closes. Returns False under the 2026-07-26
     retirement pin; a shell export raises a RuntimeWarning and is ignored.
 

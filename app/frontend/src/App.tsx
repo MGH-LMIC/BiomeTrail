@@ -28,7 +28,7 @@ import type { EgoPayload, FullLink, FullNode, GraphPayload, RawLink, Traversal }
  */
 
 const HERO = "four_hop";
-const THEME_KEY = "sanomap.theme";
+const THEME_KEY = "evidence_graph.theme";
 
 /**
  * DEEP LINK. Mode + filters + focused entity live in the URL so a finding is SHAREABLE — the
@@ -198,15 +198,45 @@ export default function App() {
   // re-attached when the real layout appeared. `box.w` stayed 0, and `{box.w > 0 && <FullGraph/>}`
   // meant the graph silently never mounted. The app looked like an empty canvas with a working
   // header. Re-running when the gate resolves is what makes the observer find its element.
+  //
+  // AND `if (!el) return` still had no recovery path, which is the same failure one level down.
+  // Adding `me` to the deps fixes the case where the gate resolves and the layout appears in one
+  // step. It does NOT fix the case where this effect runs while `canvasRef.current` is momentarily
+  // null for any OTHER reason — a re-render ordering, a slow paint, a panel transition — because
+  // the effect simply returns and nothing ever re-runs it. `box.w` stays 0, `{box.w > 0 && ...}`
+  // renders nothing, and the result is indistinguishable from the bug above: a working header
+  // over an empty canvas.
+  //
+  // A short retry closes it. This is a WATCHDOG, not a poll: it stops the moment the element is
+  // found, and it is bounded so a genuinely absent element cannot spin forever. The direct
+  // `getBoundingClientRect()` read matters too — a ResizeObserver does not fire for an element
+  // that was already at its final size when observation began, so attaching late can otherwise
+  // mean never receiving a callback at all.
   useEffect(() => {
-    const el = canvasRef.current;
-    if (!el) return;
-    const ro = new ResizeObserver(([e]) => {
-      const r = e.contentRect;
-      setBox({ w: Math.round(r.width), h: Math.round(r.height) });
-    });
-    ro.observe(el);
-    return () => ro.disconnect();
+    let ro: ResizeObserver | null = null;
+    let tries = 0;
+    let timer = 0;
+    const measure = (el: HTMLElement) => {
+      const r = el.getBoundingClientRect();
+      if (r.width > 0 && r.height > 0) {
+        setBox({ w: Math.round(r.width), h: Math.round(r.height) });
+      }
+    };
+    const attach = () => {
+      const el = canvasRef.current;
+      if (!el) {
+        if (++tries < 40) timer = window.setTimeout(attach, 125);   // ≤5 s, then give up quietly
+        return;
+      }
+      measure(el);                                   // seed immediately; do not wait for a callback
+      ro = new ResizeObserver(([e]) => {
+        const r = e.contentRect;
+        setBox({ w: Math.round(r.width), h: Math.round(r.height) });
+      });
+      ro.observe(el);
+    };
+    attach();
+    return () => { window.clearTimeout(timer); ro?.disconnect(); };
   }, [me]);
 
   /**
@@ -396,9 +426,45 @@ export default function App() {
   // id → node, so the evidence drawer can colour its entity badges by class and offer the CURIE
   // lookup. `RawLink.source`/`target` are bare display NAMES; the class and the CURIE live on the
   // node, and the drawer has no other way to reach them.
+  //
+  // Every loaded payload, not just the overview. This read `full?.nodes`
+  // alone, so an edge clicked in ENTITY-FOCUS or CAUSAL-PATH mode resolved to nothing and the
+  // drawer rendered `UNKNOWN` over `no identifier` for BOTH endpoints — on the one panel whose
+  // entire job is to show what an entity is and which registry id it carries. The overview is not
+  // fetched in those modes, so the map it was built from was empty.
+  //
+  // Found by shooting the paper's evidence-receipt panel from the ego view: the screenshot said
+  // `butyrate · no identifier`, which is the opposite of what this application claims about
+  // itself. Overview LAST so its node wins a collision — it is the canonical, unbounded payload;
+  // the ego and path payloads are server-bounded projections of the same nodes.
   const nodeById = useMemo(() => {
     const m = new Map<string, FullNode>();
+    for (const n of (ego?.nodes ?? []) as FullNode[]) m.set(n.id, n);
+    for (const n of (pathPayload?.nodes ?? []) as FullNode[]) m.set(n.id, n);
     for (const n of full?.nodes ?? []) m.set(n.id, n);
+    return m;
+  }, [full, ego, pathPayload]);
+
+  /**
+   * Per-class counts of the LOADED overview payload, so the legend can say what it is hiding.
+   *  The legend was reporting a filtered slice under the heading "What's on the map".
+   * The default tier is `mechanistic`, and Measured on this graph the Outcome-bearing lanes are
+   * entirely associational — Pathway→Outcome 18,434 links / 0 mechanistic, Metabolite→Outcome
+   * 12,986 / 0, Receptor→Outcome 10,457 / 0. So an Outcome node survives the default filter only
+   * if it happens to carry a mechanistic edge, and almost none do: the sidebar read
+   * **`Outcome 6`** while the served graph holds **3,475**.
+   * A 579x understatement is bad on any class. On THIS one it is the worst possible: the outcome
+   * is the thing a clinician came to look up, and "6" under a heading that reads as a description
+   * of the graph is not a small imprecision, it is a false answer to the first question they ask.
+   * Same failure the paper's figure caption already handles for its header chips — the app never
+   * did.
+   */
+  const loadedClasses = useMemo(() => {
+    const m = new Map<string, number>();
+    for (const n of full?.nodes ?? []) {
+      const c = n.node_class;
+      if (c) m.set(c, (m.get(c) ?? 0) + 1);
+    }
     return m;
   }, [full]);
 
@@ -589,8 +655,18 @@ export default function App() {
     <div style={{ position: "fixed", inset: 0, display: "flex", flexDirection: "column",
                   background: "var(--bg)", color: "var(--ink)" }}>
       {/* ── header: identity, counts, theme. Nothing else. ─────────────────────────────── */}
+      {/* The row wraps rather than overlaps, and that is the deliberate failure mode.
+        * With a focus chip present the header's content genuinely exceeds a 1280px viewport —
+        * identity + three stat chips + search + chip + five nav controls — so SOMETHING has to
+        * give. The options are: let a button's text wrap (the reported bug), let items overlap
+        * (measured after the first fix: the search field drew on top of "Ask the map"), drop
+        * controls at breakpoints (hides function silently), or wrap the row.
+        * Wrapping is the only one that loses nothing. `rowGap` keeps the second line legible, and
+        * `alignItems: center` still governs within each line. On a wide viewport this changes
+        * nothing at all — the row simply never needed to wrap. */}
       <header style={{
-        display: "flex", alignItems: "center", gap: "var(--s4)",
+        display: "flex", alignItems: "center", flexWrap: "wrap",
+        gap: "var(--s4)", rowGap: "var(--s2)",
         padding: "var(--s2) var(--s4)", borderBottom: "1px solid var(--line)",
         background: "var(--panel)", flex: "0 0 auto",
       }}>
@@ -606,15 +682,48 @@ export default function App() {
             transform: sidebar ? "rotate(45deg)" : "rotate(-135deg)",
           }} />
         </button>
-        <div style={{ fontSize: "var(--fs-lg)", fontWeight: 650, letterSpacing: "-.01em" }}>SanoMap</div>
+        <div style={{ fontSize: "var(--fs-lg)", fontWeight: 650, letterSpacing: "-.01em" }}>BiomeTrail</div>
 
         <div style={{ display: "flex", gap: "var(--s2)", alignItems: "center" }}>
-          <span className="chip">
-            {statNodes != null ? statNodes.toLocaleString() : "—"} nodes
+          {/* These count what is drawn, and for two years they did not say so.
+            * `/api/graph/full` returns the WHOLE spine — its own meta records
+            * "there is no traversal and no limit" — so the loaded payload is 16,509 nodes and
+            * 162,155 links. The default `tier=mechanistic` then draws 9,263 and 40,382 of them.
+            * A bare "9,263 nodes" in the masthead is therefore read as the size of the graph,
+            * and it is 44% of it. The manuscript's figure caption already has to spend two
+            * sentences undoing this exact confusion; the application should not create it.
+            * Rendered as `drawn / loaded` ONLY when they differ, so an unfiltered view stays
+            * clean and the slash itself carries the signal that something is being withheld. */}
+          <span className="chip" title={
+            statNodes != null && full && statNodes < full.meta.nodes
+              ? `${statNodes.toLocaleString()} drawn of ${full.meta.nodes.toLocaleString()} in the `
+                + `loaded graph — the rest are filtered out by the current view`
+              : "entities currently drawn"}>
+            {statNodes != null ? statNodes.toLocaleString() : "—"}
+            {statNodes != null && full && statNodes < full.meta.nodes && (
+              <span style={{ opacity: 0.5 }}>{" / "}{full.meta.nodes.toLocaleString()}</span>
+            )}{" "}nodes
           </span>
-          <span className="chip">
-            {statLinks != null ? statLinks.toLocaleString() : "—"} edges
+          <span className="chip" title={
+            statLinks != null && full && statLinks < full.meta.links
+              ? `${statLinks.toLocaleString()} drawn of ${full.meta.links.toLocaleString()} in the `
+                + `loaded graph (${full.meta.mechanistic.toLocaleString()} mechanistic, `
+                + `${full.meta.association.toLocaleString()} association)`
+              : "relationships currently drawn"}>
+            {statLinks != null ? statLinks.toLocaleString() : "—"}
+            {statLinks != null && full && statLinks < full.meta.links && (
+              <span style={{ opacity: 0.5 }}>{" / "}{full.meta.links.toLocaleString()}</span>
+            )}{" "}edges
           </span>
+          {/* Names the reason in one word, right where the ratio is, and reverses it in one click.
+            * Without it the ratio states a fact and offers no way to act on it. */}
+          {mode === "full" && filters.tier !== "all" && full && (
+            <button className="chip fade-in" title="Draw every link, mechanism and association"
+                    onClick={() => setFilters({ ...filters, tier: "all" })}
+                    style={{ cursor: "pointer", borderColor: "var(--warn)", color: "var(--warn)" }}>
+              show all
+            </button>
+          )}
           {busy && <span className="spin" />}
           {/* The support default must announce itself. It hides 66.8% of edges, so without this
               chip the view is indistinguishable from a graph that simply lacks that data. One
@@ -632,7 +741,11 @@ export default function App() {
         </div>
 
         {(mode === "full" || mode === "ego") && (
-          <div style={{ marginLeft: "var(--s3)" }}>
+          <div style={{ marginLeft: "var(--s3)", minWidth: 0, flexShrink: 2 }}>
+            {/* The search field shrinks TWICE as readily as the focus chip (flexShrink 2 vs 1).
+                It has a placeholder that degrades gracefully; the chip carries an entity name that
+                is meaningless once truncated to nothing. Without this the chip collapsed to
+                "focused: x" — technically not wrapping, and useless. */}
             {/* In ego mode the search box is the SEED PICKER, not a focus control — picking an
                 entity starts a new neighbourhood rather than panning to a node that may not be
                 rendered. Same component, different job, because "find me an entity" is the same
@@ -647,9 +760,28 @@ export default function App() {
           </div>
         )}
         {focusId && (
-          <span className="chip fade-in" style={{ gap: "var(--s2)" }}>
-            focused: <strong>{focusId}</strong>
-            <button className="btn" style={{ padding: "0 6px", lineHeight: 1.2 }}
+          /* The focus chip must yield, not push (operator-reported).
+           * It is the only header item whose width is DATA — an entity name can be
+           * "peptostreptococcaceae bacterium oral taxon 113". With no shrink allowance it claimed
+           * whatever width it wanted and the right-hand nav absorbed the deficit, so "Ask the map"
+           * wrapped to three lines and the masthead grew to fit it.
+           * `minWidth: 0` is the load-bearing part: a flex item's default `min-width: auto` refuses
+           * to shrink below its content, which is why `overflow: hidden` alone does nothing here.
+           * With it the chip truncates and everything else keeps its natural size. */
+          <span className="chip fade-in" style={{
+            gap: "var(--s2)", flexShrink: 1,
+            /* A floor, because a chip that truncates to "focused: x" has yielded everything and
+               communicated nothing. 168px shows roughly 18 characters of a name plus the control. */
+            /* A FLOOR, and it must be `minWidth` — `flexBasis` does not create one, which the
+               first attempt proved: the chip shrank to 28px at 1180px wide while still reporting
+               its full text in the DOM. ~18 characters of a name plus the clear control. */
+            minWidth: 152, maxWidth: "min(22vw, 250px)", overflow: "hidden", whiteSpace: "nowrap",
+          }}>
+            focused:{" "}
+            <strong title={focusId} style={{ overflow: "hidden", textOverflow: "ellipsis",
+                                             whiteSpace: "nowrap", minWidth: 0 }}>{focusId}</strong>
+            <button className="btn" style={{ padding: "0 6px", lineHeight: 1.2,
+                                             flex: "0 0 auto" }}
                     onClick={() => setFocusId(null)} aria-label="Clear focus">×</button>
           </span>
         )}
@@ -657,16 +789,19 @@ export default function App() {
         {/* Right-hand group. "Copy link" was removed 2026-08-07 — the view is still fully encoded
             in the URL by the effect above, so it is copied from the address bar, and this slot now
             belongs to sign-in. */}
+        {/* Fixed chrome: these labels are constants, so they should never be the thing that gives
+          * when something else grows. `flexShrink: 0` + `nowrap` makes the focus chip above the
+          * only elastic item in the row, which is the correct place for the elasticity to live. */}
         <div style={{ marginLeft: "auto", display: "flex", alignItems: "center",
-                      gap: "var(--s2)" }}>
+                      gap: "var(--s2)", flexShrink: 0, whiteSpace: "nowrap" }}>
           {/*
               Both open a full-bleed overlay that REPLACES the canvas; nothing in the sidebar does
               that, every other control there narrows what is drawn. Living here also makes them
               reachable with the sidebar collapsed, which they were not before. */}
           <button className="btn" onClick={() => { setPanel("ask"); setPicked(null); setSelected(null); }}
                   aria-pressed={panel === "ask"}
-                  title="Ask a question — returns the cited sentence at every hop">
-            Ask a question
+                  title="Ask in plain language — every step comes back with the paper it came from">
+            Ask the map
           </button>
           <button className="btn" onClick={() => { setPanel("about"); setPicked(null); setSelected(null); }}
                   aria-pressed={panel === "about"}
@@ -675,8 +810,8 @@ export default function App() {
           </button>
           <button className="btn" onClick={() => setPanel("dashboard")}
                   aria-pressed={panel === "dashboard"}
-                  title="Profile the graph currently loaded — follows the sidebar filters">
-            Dashboard
+                  title="Profile whatever slice is loaded — follows the filters at left">
+            Breakdown
           </button>
           <span aria-hidden="true" style={{ width: 1, height: 18, background: "var(--line)" }} />
           <AuthButton />
@@ -697,6 +832,7 @@ export default function App() {
           counts={full ? { all: full.meta.links, mechanistic: full.meta.mechanistic,
                            association: full.meta.association } : null}
           presentClasses={shown?.byClass ?? new Map()}
+          loadedClasses={loadedClasses}
           presentEdgeTypes={shown?.byEdgeType ?? new Map()}
           exportHref={api.exportUrl(filters.tier, filters.lane, filters.ms)}
           /* The ask button still clears the other two surfaces — it moved to the header, the
@@ -916,25 +1052,50 @@ export default function App() {
             * A user who lands on a shared link, or who clicks "Focus in 3D" and then scrolls the
             * sidebar away, sees 78% of the graph faded with no on-screen explanation and no
             * control — indistinguishable from a rendering fault. This is the one piece of chrome
-            * that earns permanent space while a highlight is live, and it disappears with it. */}
+            * that earns permanent space while a highlight is live, and it disappears with it.
+            *  Centred on the visible canvas, not on the window (operator, 2026-08-23). The banner
+            * was `left: 50%` + `translateX(-50%)`, which centres it on the FULL container — and the
+            * container extends underneath the docked Ask and Dashboard panels. The banner therefore
+            * slid under whichever panel was open and lost its right end, taking the "show all"
+            * button with it: the escape hatch this element exists to provide was the first thing
+            * clipped, and it got worse the wider the user dragged `--ask-w`. Spanning the strip the
+            * user can actually see (`left: var(--s4)` → `right: rightInset`) and centring inside it
+            * makes the position track the panel by construction rather than by a second constant.
+            * `rightInset` is the SAME derivation the entity card and the evidence drawer read, so
+            * the three cannot drift apart. */}
           {highlight && highlight.size > 0 && (
-            <div className="card fade-in" style={{
-              position: "absolute", zIndex: 12, left: "50%", top: "var(--s4)",
-              transform: "translateX(-50%)", display: "flex", alignItems: "center",
-              gap: "var(--s3)", padding: "var(--s2) var(--s3)", boxShadow: "var(--shadow)",
+            <div style={{
+              position: "absolute", zIndex: 12, top: "var(--s4)",
+              left: "var(--s4)", right: rightInset,
+              display: "flex", justifyContent: "center",
+              /* The strip is a positioning frame spanning the whole canvas width; without this a
+                 transparent band across the top would swallow camera drags meant for the graph.
+                 The card re-enables pointer events for itself. */
+              pointerEvents: "none",
+              transition: "right var(--dur) var(--ease)",
             }}>
-              <span style={{ width: 7, height: 7, borderRadius: 7, flex: "0 0 7px",
-                             background: "var(--pos)" }} />
-              <span style={{ fontSize: "var(--fs-sm)" }}>
-                {highlightNote ?? "Focused"}
-                <span className="dim"> · {highlight.size.toLocaleString()} entities lit</span>
-              </span>
-              <button className="btn" style={{ padding: "1px 8px" }}
-                      onClick={() => {
-                        setHighlight(null);
-                        setHighlightNote(null);
-                        setPathStart(""); setPathEnd("");
-                      }}>show all</button>
+              <div className="card fade-in" style={{
+                display: "flex", alignItems: "center", gap: "var(--s3)",
+                padding: "var(--s2) var(--s3)", boxShadow: "var(--shadow)",
+                pointerEvents: "auto", maxWidth: "100%", minWidth: 0,
+              }}>
+                <span style={{ width: 7, height: 7, borderRadius: 7, flex: "0 0 7px",
+                               background: "var(--pos)" }} />
+                {/* Truncate the PROSE, never the button. At a narrow inset something has to give,
+                    and the sentence is recoverable by widening the canvas whereas a clipped
+                    "show all" leaves the user stuck in a dimmed graph. */}
+                <span style={{ fontSize: "var(--fs-sm)", minWidth: 0, overflow: "hidden",
+                               textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                  {highlightNote ?? "Focused"}
+                  <span className="dim"> · {highlight.size.toLocaleString()} entities lit</span>
+                </span>
+                <button className="btn" style={{ padding: "1px 8px", flex: "0 0 auto" }}
+                        onClick={() => {
+                          setHighlight(null);
+                          setHighlightNote(null);
+                          setPathStart(""); setPathEnd("");
+                        }}>show all</button>
+              </div>
             </div>
           )}
 

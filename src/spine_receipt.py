@@ -1,8 +1,8 @@
-"""SanoMap-native provenance receipt layer (serve-time, 2026-07-16).
+"""evidence-graph-native provenance receipt layer (serve-time, 2026-07-16).
 
 Reimplements the CONCEPT shared by the external ``prooflayer`` package — an edge-borne, re-checkable
 provenance RECEIPT (a claim bound to its PMID + verbatim sentence + a content hash, verifiable back to
-the source) — NATIVELY over SanoMap's own provenance structure: ``provenance_atom``'s sha1 anchor and
+the source) — NATIVELY over the evidence graph's own provenance structure: ``provenance_atom``'s sha1 anchor and
 the served-edge schema. "Native" is the point: nothing here imports the external proprietary package,
 so a fresh environment can never fail on a missing ``prooflayer`` install (the exact hole the external
 
@@ -36,7 +36,7 @@ from src.provenance_atom import (
     verify_sentence_provenance,
 )
 
-RECEIPT_VERSION = "sanomap-receipt-1"
+RECEIPT_VERSION = "evidence_graph-receipt-1"
 
 # Verdicts (fail-first order matches the check ladder in ``verify_edge_receipt``).
 RECEIPT_VALID = "VALID"

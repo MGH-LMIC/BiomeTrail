@@ -294,9 +294,9 @@ export class BatchedGraph {
   private _cx = 0; private _cy = 0; private _cz = 0;
 
   constructor() {
-    this.group.name = "sanomap-batched";
+    this.group.name = "evidence-graph-batched";
     this.group.renderOrder = 1;
-    this.nodeGroup.name = "sanomap-nodes";
+    this.nodeGroup.name = "evidence-graph-nodes";
     this.group.add(this.nodeGroup);
   }
 

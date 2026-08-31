@@ -80,8 +80,8 @@ _LOG_LOCK = threading.Lock()
 #
 # Nothing new is ingested. The mirror is the SAME surface->CURIE vocabulary the NER automaton is
 # compiled from, so any name the pipeline could ever have matched in a sentence is a name the ask
-# layer can now resolve. This closes the gap between "a term SanoMap extracted" and "a term a
-# SanoMap user may type", which had no reason to be two different sets.
+# layer can now resolve. This closes the gap between "a term the pipeline extracted" and "a term
+# a user may type", which had no reason to be two different sets.
 #
 # Placed before substring, deliberately. Ordering here is precision-descending: an ontology
 # synonym is an exact assertion about identity, whereas CONTAINS is the stage this module was
@@ -96,7 +96,7 @@ _LABEL_INDEX: dict | None = None
 
 def _mirror_path() -> str:
     """The canonical mirror, resolved from the ONE registry rather than a second literal here."""
-    env = os.environ.get("SANOMAP_MIRROR")
+    env = os.environ.get("EVIDENCE_GRAPH_MIRROR")
     if env:
         return env
     try:

@@ -99,7 +99,7 @@ export function ConflictsPanel() {
         lede={"Ranked by how many entities carry opposing evidence — never by which side is right. "
               + "Each row splits that outcome's support into the two directions, so an evenly torn "
               + "literature looks different from a lopsided one. A longer wing means more papers "
-              + "were recorded on that side; it is not a verdict. Click a row for the entities and "
+              + "were recorded on that side; it is not a ruling. Click a row for the entities and "
               + "the sentences behind both sides."}
       >
         {hasSplit ? (

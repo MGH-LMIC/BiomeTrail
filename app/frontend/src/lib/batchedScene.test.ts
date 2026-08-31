@@ -55,7 +55,7 @@ describe("BatchedGraph link geometry", () => {
     const g = new BatchedGraph();
     g.attach(scene);
     g.setData(nodes as any, links as any, true);
-    const found = scene.getObjectByName("sanomap-batched")!;
+    const found = scene.getObjectByName("evidence-graph-batched")!;
     return found.children.filter((c) => c.name.startsWith("links:batched")) as THREE.LineSegments[];
   };
 
@@ -137,7 +137,7 @@ describe("BatchedGraph bypass routing", () => {
     g.attach(scene);
     g.setData(mk(srcCls, dstCls) as any,
               [{ source: "s", target: "t", support: 1, tier, edge_type }] as any, true);
-    const obj = scene.getObjectByName("sanomap-batched")!.children
+    const obj = scene.getObjectByName("evidence-graph-batched")!.children
       .find((c) => c.name.startsWith("links:batched")) as THREE.LineSegments;
     const pos = obj.geometry.getAttribute("position") as THREE.BufferAttribute;
     let max = 0;

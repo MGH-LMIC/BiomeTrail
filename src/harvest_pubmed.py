@@ -468,7 +468,7 @@ def load_prior_pmids(
 # The legacy esearch pull has no `sort`, so a capped/paged harvest is not reproducible across
 # days; and the date-bisection fills the target earliest-first and returns before it queries the
 # recent half (dropping it entirely on any capped large harvest). Both fixes ship behind
-# SANOMAP_HARVEST_REPRODUCIBLE so the deployed harvest is reproduced byte-for-byte until flipped.
+# EVIDENCE_GRAPH_HARVEST_REPRODUCIBLE so the deployed harvest is reproduced byte-for-byte until flipped.
 _TRUE_FLAGS = {"1", "true", "yes", "on"}
 
 
@@ -477,14 +477,14 @@ def _harvest_reproducible_enabled(flag: bool | None = None) -> bool:
     (default OFF = legacy earliest-first, sort-less pull)."""
     if flag is not None:
         return flag
-    return os.environ.get("SANOMAP_HARVEST_REPRODUCIBLE", "").strip().lower() in _TRUE_FLAGS
+    return os.environ.get("EVIDENCE_GRAPH_HARVEST_REPRODUCIBLE", "").strip().lower() in _TRUE_FLAGS
 
 
 def _esearch_sort_key() -> str:
     """The deterministic esearch sort key (tunable knob). Default `pmid` per the T10 spec; the
-    operator can override to a documented value (e.g. `pub_date`) via SANOMAP_HARVEST_SORT
+    operator can override to a documented value (e.g. `pub_date`) via EVIDENCE_GRAPH_HARVEST_SORT
     without a code change if NCBI rejects `pmid` at scale (verify on the network before flipping)."""
-    return os.environ.get("SANOMAP_HARVEST_SORT", "pmid").strip() or "pmid"
+    return os.environ.get("EVIDENCE_GRAPH_HARVEST_SORT", "pmid").strip() or "pmid"
 
 
 def _esearch_base_params(
@@ -758,7 +758,7 @@ def _collect_pmids_for_range(
 #   (A) the legacy earliest-first recursion returns as soon as the EARLY half fills the target and
 #       never queries the recent half — so a capped harvest drops the most recent papers, which is
 #       exactly the 2024-2025 shape. Documented in this module's own T10 comment since 2026-07-01,
-#       fixed behind `SANOMAP_HARVEST_REPRODUCIBLE`, and that flag defaults to off — so the fix has
+#       fixed behind `EVIDENCE_GRAPH_HARVEST_REPRODUCIBLE`, and that flag defaults to off — so the fix has
 #       never run. the project documentation: correct code that nothing calls.
 #   (B) the `start_date >= end_date` branch truncates at `PUBMED_ESEARCH_MAX_IDS` and returns, so a
 #       single calendar day holding more than 9,998 records loses the remainder with no signal at
@@ -1006,7 +1006,7 @@ def esearch_pubmed(
     everything", so returning less is a bug under any reading and needs no flag to justify fixing.
     A CAPPED pull is a legitimate request for a subset and keeps its existing behaviour byte for
     byte. Shipping this behind another default-OFF flag would have reproduced the very failure that
-    caused the loss — `SANOMAP_HARVEST_REPRODUCIBLE` has carried the fix for mechanism (A) since
+    caused the loss — `EVIDENCE_GRAPH_HARVEST_REPRODUCIBLE` has carried the fix for mechanism (A) since
     2026-07-01 and has never once been on.
 
     `report_sink`, when passed, is updated in place with the completeness report. It is an optional
