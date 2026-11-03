@@ -1,0 +1,2 @@
+# Fixture tests only; model/network calls are mocked.
+pytest==9.0.2

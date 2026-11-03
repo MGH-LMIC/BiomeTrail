@@ -1,20 +1,28 @@
 import { useEffect, useRef, useState } from "react";
 import { api } from "../lib/api";
 
-/**
+/*
  * SEARCH — 4,969 nodes and, until now, no way to find one. Table stakes.
  * Debounced, keyboard-navigable, and it reports honestly when a hit exists in the STORE but not in
  * the CURRENT VIEW: the graph is filtered (mechanistic by default, min-degree, lane), so a node can
  * be real and still absent from what is rendered. Saying "not in this view" is the difference
  * between a working filter and an apparently broken search.
- */
+
+*/
 export function SearchBox(props: {
   onPick: (id: string) => void;
-  /** ids present in the CURRENT rendered view, so a hit outside it can be labelled rather than
-   *  silently focused on nothing. */
+  /*
+* Public snapshots keep stable local IDs separate from human labels.
+*/
+  pickById?: boolean;
+  placeholder?: string;
+  /*
+* ids present in the CURRENT rendered view, so a hit outside it can be labelled rather than
+   *  silently focused on nothing.
+*/
   visible: Set<string>;
 }) {
-  const { onPick, visible } = props;
+  const { onPick, visible, pickById = false, placeholder } = props;
   const [q, setQ] = useState("");
   const [res, setRes] = useState<{ name: string; label: string; id: string }[]>([]);
   const [open, setOpen] = useState(false);
@@ -43,17 +51,20 @@ export function SearchBox(props: {
     return () => document.removeEventListener("mousedown", away);
   }, []);
 
-  const choose = (r: { name: string }) => { onPick(r.name); setOpen(false); };
+  const choose = (r: { name: string; id: string }) => { onPick(pickById ? r.id : r.name); setOpen(false); };
 
   return (
-    /* A HARD `width: 260` here was the root cause of the header overflow, not the focus chip.
+    /*
+  A HARD `width: 260` here was the root cause of the header overflow, not the focus chip.
      * A fixed width cannot participate in flex shrinking, so when the focus chip appeared the
      * header had exactly one elastic item left and every pixel of the deficit landed on it: the
      * chip collapsed to "focused: x" while this field kept its full 260px, and before that the
-     * nav buttons wrapped. Making the field responsive gives the row somewhere to give. */
+     * nav buttons wrapped. Making the field responsive gives the row somewhere to give.
+*/
     <div ref={box} style={{ position: "relative", width: "clamp(150px, 17vw, 260px)" }}>
       <input
-        className="field" value={q} placeholder="Search — butyrate, TLR4, CHEBI:17968"
+        className="field" value={q} placeholder={placeholder ?? "Search — butyrate, TLR4, CHEBI:17968"}
+        aria-label={placeholder ?? "Search entities"} maxLength={pickById ? 120 : undefined}
         onChange={(e) => setQ(e.target.value)}
         onFocus={() => res.length && setOpen(true)}
         onKeyDown={(e) => {
@@ -70,7 +81,7 @@ export function SearchBox(props: {
           maxHeight: 320, overflowY: "auto", boxShadow: "var(--shadow)", padding: "var(--s1)",
         }}>
           {res.map((r, i) => {
-            const inView = visible.has(r.name);
+            const inView = visible.has(pickById ? r.id : r.name) || visible.has(api.viewId(r.name));
             return (
               <button key={`${r.id}|${r.name}`} className="row-hover"
                       onMouseEnter={() => setCursor(i)} onClick={() => choose(r)}

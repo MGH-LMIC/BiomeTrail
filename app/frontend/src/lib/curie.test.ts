@@ -1,11 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { identifiersUrl, normaliseCurie, openCurie } from "./curie";
 
-/**
+/*
  * The prefix map is Measured, not guessed — see `curie.ts` for the resolver transcript.
  * These tests pin the measurement so a future "tidy-up" cannot silently reintroduce the 45.9%
  * 404 rate by normalising prefixes that were already correct.
- */
+
+*/
 
 describe("normaliseCurie — the two prefixes measured to 400 on identifiers.org", () => {
   it("rewrites NCBITaxon to taxonomy (3,092 nodes, 36.0% of the graph)", () => {
@@ -16,9 +17,9 @@ describe("normaliseCurie — the two prefixes measured to 400 on identifiers.org
     expect(normaliseCurie("UniProtKB:O14843")).toBe("uniprot:O14843");
   });
 
-  // Enzyme groundings entered the graph only when the lane was restored on 2026-08-07. `EC:` was
-  // NOT in the population when the first ten prefixes were measured, so it went untested — and it
-  // 400s. Without this, every one of ~1,876 enzyme node clicks would have failed.
+  //  Enzyme groundings entered the graph only when the lane was restored on 2026-08-07. `EC:` was
+  //  NOT in the population when the first ten prefixes were measured, so it went untested — and it
+  //  400s. Without this, every one of ~1,876 enzyme node clicks would have failed.
   it("rewrites EC to ec-code (the restored Enzyme lane)", () => {
     expect(normaliseCurie("EC:3.5.1.98")).toBe("ec-code:3.5.1.98");
     expect(normaliseCurie("EC:3.5.1.24")).toBe("ec-code:3.5.1.24");
@@ -50,8 +51,8 @@ describe("identifiersUrl", () => {
     expect(identifiersUrl("CHEBI:30089")).toBe("https://identifiers.org/CHEBI:30089");
   });
 
-  // Grounding contract is exact-match-or-null: a surface with no mirror entry mints no node, and
-  // by the same rule it mints no link. Never guess an id.
+  //  Grounding contract is exact-match-or-null: a surface with no mirror entry mints no node, and
+  //  by the same rule it mints no link. Never guess an id.
   it.each([null, undefined, "", "   "])("returns null for %p rather than guessing", (v) => {
     expect(identifiersUrl(v as string | null)).toBeNull();
   });

@@ -1,0 +1,970 @@
+{
+  "format": 1,
+  "profile": "deployed-public",
+  "source_revision": "10d03313588b1d5345a308abe7300294d506e5bf",
+  "target_public_base": "5b515d5a51108037b7d914675541f9eabd1c9224",
+  "release_compatibility": {
+    "source_files_checked": {
+      "app/backend/ask_nl.py": "a166a77f54e6c5044dc92710389a445dbd91d3a3340947d92887a8a15f3a9f5f",
+      "app/public/__init__.py": "2b248c9d123d8be188c9543e2a8e23e43b5d09d9bd97779463a4823b8e18da1d",
+      "app/public/budget.py": "4241060db3268e32b10bec549f693481db05b39cbe1d562fd69911489f681d70",
+      "app/public/main.py": "6c62af2ed5a2527f9e6e681ff766c8b8df8cab3e144f9e0e6cd3484a5f33077b",
+      "app/public/store.py": "a7c763e9315b1418c0805eba4c4f9d80e296caac0d73dbd6d3afd93287c7fe28",
+      "app/public_ask/__init__.py": "02ad8a732c8f82c6ebff017ca91a0ddd52fd9c6d4106884d797211dc39448895",
+      "app/public_ask/egress_proxy.py": "772939a3fa26a9c951286251788eee386229c64eeca28b6185d691efd49ca134",
+      "app/public_ask/gateway.py": "3d91fa520886d130462ad657ae9c6dc8e27edaf9d580f6f55e566af91ddaa7ef",
+      "app/public_ask/llm.py": "9723b8bbc3a9fb3400ff1867cb321f5da5c09fc66c3a7037d0858dd93f6dca2d",
+      "app/public_ask/service.py": "9e05a58e5305daa0bdc2a2825d20b3b3c63f0239860d17bd6f97c2c4322341e1",
+      "app/public_ask/tools.py": "ad3004f1ec0a49e303c3c8e0e9279cd58d1fc1553ebaad390af33b4425da139e",
+      "app/public_ask/translational.py": "ec59d5a1d8720e8a20ab163ae51b8812df2c5076c349563ba8bc17860b9f4d9f",
+      "app/public/deploy/controller.py": "fe1c4859ae5f82a5427ada5a37ba42b33208386c90665d402b547e4eb227fb10",
+      "app/public/deploy/nginx.conf.template": "7d75cc19c615708920aae34e94f9480e5e1169e646d90de2556f1a95469f3f7f",
+      "app/public/deploy/offline.html": "dee8119cb0bd736d4bae3285ca22be232a092dd441e4534b558c1ff39ec55e3c",
+      "app/public/deploy/contract.py": "b82d25ca4c264aeb19b683c313e163e6403a5e052f1fd673f5c8cd8d95bb4fac",
+      "app/public/deploy/renew_tls.py": "50cf85e9ede37e34b363e0e228ec629a5d8546be8335c09423ce200b2dd6a4ed",
+      "app/public/deploy/Dockerfile": "dcf8bd9f086256d7434968c520b1cfa3b2fa55bf79457e6ade07f25ec07619e0"
+    },
+    "image": "sha256:33cfd0b14d4b16392bac913b016af11ac6afe79c21d4239318aa2204ab6dc7ad",
+    "release_manifest_sha256": "debf250726642dab1f3916f9b2287b4170753a9f4e79c66a6f9d70e4fd8205e1",
+    "snapshot_manifest_sha256": "081a8af85f930c5a2f81e522bf11d8f6c19ea49e9f486574f31b74f250a756bc"
+  },
+  "application_behavior": "Pinned deployed runtime behavior and prompts preserved; comments/docstrings sanitized; cosmetic test-title glyph edits are recorded per file. Not a byte-identical runtime image.",
+  "overlay_only": true,
+  "inventory": [
+    {
+      "path": ".gitignore",
+      "bytes": 265,
+      "source_sha256": null,
+      "export_sha256": "2ca513eb97dbc287edb6bdb2e9c8e315457d7b852a3985655c424600ec5d05ab",
+      "transformation": "reviewed handoff template"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4310,
+      "source_sha256": null,
+      "export_sha256": "3046a223b2ddae8dcb9753f58bcb4f31dc67a3a32e50f754c61e3ad4ada73ca4",
+      "transformation": "reviewed handoff template"
+    },
+    {
+      "path": "app/backend/ask_nl.py",
+      "bytes": 76124,
+      "source_sha256": "a166a77f54e6c5044dc92710389a445dbd91d3a3340947d92887a8a15f3a9f5f",
+      "export_sha256": "44a86aba3a6bb337466a324c1245e027d714ff0fbb704d14e996dc4a581449b8",
+      "transformation": "comments/docstrings only; complete non-docstring AST equivalence"
+    },
+    {
+      "path": "app/frontend/index.html",
+      "bytes": 15139,
+      "source_sha256": "20c72d241c9e91baddc49af20f67e7134dec28b12632ddff32e6ac9200132ab3",
+      "export_sha256": "9b2fc94eef2f6050b3f73870d07139c00ff49edda376f6dabe42343526754312",
+      "transformation": "HTML/CSS comments only"
+    },
+    {
+      "path": "app/frontend/package-lock.json",
+      "bytes": 99281,
+      "source_sha256": "9bf941b02433cdb9b1736f355de1d001cfcf4054fdcf446a826f38abe2379e6b",
+      "export_sha256": "9bf941b02433cdb9b1736f355de1d001cfcf4054fdcf446a826f38abe2379e6b",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "app/frontend/package.json",
+      "bytes": 814,
+      "source_sha256": "99887e967ea955fb7aebda4042b006abcab710a097d8e70ab049d1c0ef4cc664",
+      "export_sha256": "99887e967ea955fb7aebda4042b006abcab710a097d8e70ab049d1c0ef4cc664",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "app/frontend/src/App.tsx",
+      "bytes": 85308,
+      "source_sha256": "cc53850cb7d24d49994aff7777cd9f5ad2f6d16afe48de70e5e49d9206a3c352",
+      "export_sha256": "ba28de378771423c4ff24fafa407db7dd9b2d6789b4cec73a6f628e963e7bb70",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/frontend/src/PublicBoundary.test.tsx",
+      "bytes": 3207,
+      "source_sha256": "a2e21ccaa0c57fd4ee64f78e6bd95c94711e344bf5ebae5a8e1c4a08f076bf5e",
+      "export_sha256": "a2e21ccaa0c57fd4ee64f78e6bd95c94711e344bf5ebae5a8e1c4a08f076bf5e",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/frontend/src/PublicBoundary.tsx",
+      "bytes": 3370,
+      "source_sha256": "dead29b0c98d961ef93cca0fef5de588a70c7a0a48a19d171048743d4479463d",
+      "export_sha256": "8167a5bc6eba0723aec870e3bf5879d0a7f6152eb441d2ef43c773313329d09e",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/frontend/src/assets/mgh-logo.jpeg",
+      "bytes": 37006,
+      "source_sha256": "85589fa6931e673a7006d40b0a2d446a02517cc0e3eb7b5c8ae7383d6ca47ab7",
+      "export_sha256": "85589fa6931e673a7006d40b0a2d446a02517cc0e3eb7b5c8ae7383d6ca47ab7",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "app/frontend/src/components/About.public.test.tsx",
+      "bytes": 877,
+      "source_sha256": "efb592e3d28cbebcd5dd20ded258d787d69fd778c50399971182d22c29129d7b",
+      "export_sha256": "efb592e3d28cbebcd5dd20ded258d787d69fd778c50399971182d22c29129d7b",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/frontend/src/components/About.tsx",
+      "bytes": 30517,
+      "source_sha256": "fa101aa25ce4860707fc79acc96c97ebede748dbb15f951c6f51c0cfbfa27664",
+      "export_sha256": "fcab2b99c7b9217e49b0bb295848cc766b67eddc3fe6d48d248136824d6ce60a",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/frontend/src/components/AuthButton.tsx",
+      "bytes": 10031,
+      "source_sha256": "25e032b67a0c58d6d84dce6470ceeb4410a4754221641f17722cfda06d86339c",
+      "export_sha256": "1935f2f9bcff39a50cf17c63688746bce6675ff547e3c42a5eb2d5b97b7f6e41",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/frontend/src/components/ByokAsk.tsx",
+      "bytes": 11971,
+      "source_sha256": "45e66799fafb881aaa4a2273ade8428b0c585e038cf0f85a62400d77c1fce7d5",
+      "export_sha256": "b71bea9393bfaa4591c1d86bda87be46d5f917b84a7f7cf650af5e5d38e8b1ab",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/frontend/src/components/CompositionPanel.tsx",
+      "bytes": 8718,
+      "source_sha256": "2c77abe5e7f8d505a6a2b3849f8bcd5a7582f63874580804f905f60395b99984",
+      "export_sha256": "701db5f4709acadfed45053e09ff024defed6ade460b936305e808ee60565bf3",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/frontend/src/components/ConflictsPanel.tsx",
+      "bytes": 12135,
+      "source_sha256": "8d513391939f83a1f65ccda51b8bba2a6b445147196ea367d3f7483fadef3df3",
+      "export_sha256": "0b5b6fe9428b000f560c99c2b3b62af1df76dedcd37d11f5e461e687c1b97bd2",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/frontend/src/components/CoveragePanel.tsx",
+      "bytes": 15481,
+      "source_sha256": "5b76691c636134d0136c76661fb058a1db044441a1cd4cf40a7f21d054198281",
+      "export_sha256": "138cecaf3d0306eba490fc60c157fe399ba84ae8fc060ee30836fcb653707be6",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/frontend/src/components/Dashboard.tsx",
+      "bytes": 10514,
+      "source_sha256": "b616c5dbab41a9aa40ab6f772f34c9584176dacc511b8d0a86fb663ac3e6757e",
+      "export_sha256": "d260bd0400a6c4f283710546f8f0127bbba25716ec505f90044807b856241a93",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/frontend/src/components/EntityCard.tsx",
+      "bytes": 7604,
+      "source_sha256": "22eba78155c129674511dabdecd30b66b16eb6484261696ee5c31e1f296bea28",
+      "export_sha256": "6391a895b818c721e056cbc7ba5b55d719dda7e429a4810a59f72928d04eb8a6",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/frontend/src/components/EvidenceDrawer.test.ts",
+      "bytes": 2811,
+      "source_sha256": "d5cb3acc79d179ea61676884752b0c22d3306e57463707cb530a383789b3b0a7",
+      "export_sha256": "2d4dbbc8ca946cedc47a4cdbef1c4adb9bf8d35257525d4bc21ed644a61d8664",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/frontend/src/components/EvidenceDrawer.tsx",
+      "bytes": 32446,
+      "source_sha256": "4d90d2c240656c1852b393259006a3be7434639f2a791cee57040b0c184773ee",
+      "export_sha256": "108798172634eb2f036306a8a6fac36bc1b2177d0921e005872893749fee1f41",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/frontend/src/components/EvidencePanel.tsx",
+      "bytes": 19247,
+      "source_sha256": "e3a23b356ea69333cdfc996b9126d45372e5cb45fefea4bdc0aca224ae1d2399",
+      "export_sha256": "6bf1ad4c82fcfd62e002a0eb22960f80fbce56217c6aa9f5ef98cb5441f1d020",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/frontend/src/components/FullGraph.tsx",
+      "bytes": 134600,
+      "source_sha256": "4365b567fb4e0c8ba497e7f070477245287e790f56eef43a5a06bc03769829b1",
+      "export_sha256": "6b0c66ddee22a888c0d2cb075b4d903ed094a10f9e70fc694f59004748767002",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/frontend/src/components/KnowledgeChain.test.ts",
+      "bytes": 8403,
+      "source_sha256": "7fca3fa82633ac79e33f94bea1a6d78ce35d1d8e142b1b661b96be22e0461814",
+      "export_sha256": "18ccf3213164e7f37926e4d4e72e60bb79d0f8228d630e1a1cb3c73a143f9285",
+      "transformation": "comments-only; TypeScript printer equivalence; U+1F534 removed only from test()/it()/describe() title arguments at source UTF-16 ranges [[5862, 5918], [6743, 6794]]"
+    },
+    {
+      "path": "app/frontend/src/components/KnowledgeChain.tsx",
+      "bytes": 21517,
+      "source_sha256": "8a0b06de6d43cec08493699d5bdf6ccf97977dff4942cf4d88cd5ffecf5bcbdf",
+      "export_sha256": "7efe9e328d4b4765b497444f537ba7c5add170dc50acf61344ca714e814e9819",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/frontend/src/components/LiteraturePanel.tsx",
+      "bytes": 10863,
+      "source_sha256": "cc2cd8c52b26d0020c1e6eaf4e4167371e2c31165a83d04d8606615a074ad132",
+      "export_sha256": "150a1f3f4d7d2cab322181cdc5a3a9d5b5413751b5d2e386350f731eb000b59d",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/frontend/src/components/Markdown.test.ts",
+      "bytes": 4011,
+      "source_sha256": "7138302fe1c01ab0077edb00d183fbacd6529db1861f09082219ff3a3ba013db",
+      "export_sha256": "8f008764079d082f27638510bbcc51ad3077dabffa9f54714d2cb8a4542ae73d",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/frontend/src/components/Markdown.tsx",
+      "bytes": 7428,
+      "source_sha256": "d36c02720a40d17c6a17ec9df3d76d9732dfdb113eb08f28b3ef65644eccc183",
+      "export_sha256": "b576dc889ea6505173e096da7e1fc436dd9dc7c85331b26b4fa2c272fe987e1e",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/frontend/src/components/Onboarding.test.tsx",
+      "bytes": 1327,
+      "source_sha256": "9025d877ec73a6de651a275d9220b3c7fe334c7a983f1fa57cd62e9d954deed5",
+      "export_sha256": "9025d877ec73a6de651a275d9220b3c7fe334c7a983f1fa57cd62e9d954deed5",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/frontend/src/components/Onboarding.tsx",
+      "bytes": 5618,
+      "source_sha256": "ca7aca4453705d4a24f9fa260a7b13fbe09e87075506391f362e155ef181ab2e",
+      "export_sha256": "85f972af263526ca55a0bdf6b129f5385996ddc74cdbbca2e403bef57a21c65f",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/frontend/src/components/QueryPanel.tsx",
+      "bytes": 62672,
+      "source_sha256": "8eeae1ed3dfe735f8060f42094f5c2eaab704c13dbe571448c5bb53b27e9fb27",
+      "export_sha256": "068b20496db5170fbd8788c90aaf54117ea6a73f69bc1e3251895387664707bb",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/frontend/src/components/SearchBox.tsx",
+      "bytes": 5183,
+      "source_sha256": "a34d1e350e9668218d86edc9cf8330baf42fb311a6a46c2010aed826c6271697",
+      "export_sha256": "24ac81ca55652b353a3da6c31fc1914b98a84b2adcbff5c75e2149303dde1462",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/frontend/src/components/Sidebar.tsx",
+      "bytes": 37108,
+      "source_sha256": "962c1c168d095c2fd38e77f45c0bfd922234f7d6df313de9bdf9c73adbfec38c",
+      "export_sha256": "6a9425c291176d2cf9a2593b258bcc94f51459ac542d1bc4f46abc67d81e5b46",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/frontend/src/components/SignInGate.tsx",
+      "bytes": 7567,
+      "source_sha256": "ac2754fc27d3cff044fe451af469cbca862834380045dfd1774a4517b1b8f252",
+      "export_sha256": "fd87265d616eaaa604bdd34090e9406d4c279e7e48ec485434923d460e317b1c",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/frontend/src/components/charts.trend.tsx",
+      "bytes": 13686,
+      "source_sha256": "ecbf6d665be81fc36b58c7d2d277e88d602403ec97af98222857ed8fb350b1f1",
+      "export_sha256": "05a28e9992d363cdb99ff83718f6e5adfa8d0dcc72ceb92ec744172b34c68b99",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/frontend/src/components/charts.tsx",
+      "bytes": 40404,
+      "source_sha256": "e79d0a01fdef106cc434856ac774a49e794349b153e3ad12651cd3587c5c61ef",
+      "export_sha256": "1fdde5cd6cff7fb142d76ee61c644cf49a6a5f03d327b02ecc4edb280d5de564",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/frontend/src/components/receiptItems.test.ts",
+      "bytes": 1459,
+      "source_sha256": "7e5d19fa59531dbcc7b8e27390e1a1cf087b4cb142543a8ce774a7f577bc7365",
+      "export_sha256": "43bac7515929b0637be85113dfe1b043fc136406dbb8b36eb5a82dd8124198cf",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/frontend/src/components/withheldNotice.test.ts",
+      "bytes": 1042,
+      "source_sha256": "eae3cfa23db3428009d27c666d4b15f73a7e0b9e1303d279f9d664b286672dba",
+      "export_sha256": "eae3cfa23db3428009d27c666d4b15f73a7e0b9e1303d279f9d664b286672dba",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/frontend/src/lib/api.public.test.ts",
+      "bytes": 16353,
+      "source_sha256": "c6b131a146612004ffb780a9bf767cc17ddd0109d390c35e228661c2084ac499",
+      "export_sha256": "1b37df6766af1468a70cc41907471f50f2eab45d9bce66f6d89843ef22c15db7",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/frontend/src/lib/api.public.ts",
+      "bytes": 45676,
+      "source_sha256": "97274a07c56d67131816182cf707c562a62ce8bdd01e9801d8417c1da7792a0f",
+      "export_sha256": "45764fdf2ac2211b2e2b6f9dfca1db33cbe5127ceeddc526335584634c835822",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/frontend/src/lib/api.shared.ts",
+      "bytes": 722,
+      "source_sha256": "1666745b971802fab7de53d0b5b8fdede67e06ae0324cfca093ef5027f229132",
+      "export_sha256": "392495ac8163d4f19f31d65ff8f41996594f7b6a0fc87461fb97b2d0946e6c04",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/frontend/src/lib/api.ts",
+      "bytes": 28558,
+      "source_sha256": "d80b749ec69741c7b93f255859bb6d9e67fa6604bd08e4cbd6247bd739d825cc",
+      "export_sha256": "72f87743638e4ea4e0ae3522d04233304b6e6672691c74b02ca4fe47c6504936",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/frontend/src/lib/askHistory.test.ts",
+      "bytes": 4648,
+      "source_sha256": "be81228b5110823cc224333186718a46a55ba98d7d354a71055325763b54b6b2",
+      "export_sha256": "256ca60b44c1178938df9ac6ab190d4c0f2075ac054da17b5540f8639fb9841f",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/frontend/src/lib/askHistory.ts",
+      "bytes": 4500,
+      "source_sha256": "5bdf1c1b1668d9b94e05ce0af41e37ab5a162ee81360aaff6317e202ce76b629",
+      "export_sha256": "cbc3a669bbc417d1cde384b1d962d29f20c2072b78d40a48d1cc32f184d9efa5",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/frontend/src/lib/askKey.ts",
+      "bytes": 4054,
+      "source_sha256": "dc3048676a28eedfe5f913694fb718ef7148ace1b8469212169a0e2e1c62dd5d",
+      "export_sha256": "a72dbabaea338f9e1c12f7b5e4661f16b09dcaea2282789f669a4eb7bcf2ce26",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/frontend/src/lib/askSession.test.ts",
+      "bytes": 3710,
+      "source_sha256": "ba317bc5524b94946d3d13ad56b2d005fd4990ab12518d2a2b823483de8c1f31",
+      "export_sha256": "92c8e9d65d485e1ccb0e8976c7512d67d9d38bcb5428b44d71fef25a5b49f8ca",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/frontend/src/lib/askSession.ts",
+      "bytes": 5765,
+      "source_sha256": "152ca2afd42fbee398761d263cd711626f63de62843857df92ebde3853369e48",
+      "export_sha256": "ba7baa4af274ce449599230cdf785665fcab546e0d9b2d27ae537ce77c11ea7b",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/frontend/src/lib/atlasLayout.test.ts",
+      "bytes": 6539,
+      "source_sha256": "f715493b516391266f0fbe6c8286a73a0bc2425ee8c83894f02bbd2f48a3c826",
+      "export_sha256": "f715493b516391266f0fbe6c8286a73a0bc2425ee8c83894f02bbd2f48a3c826",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/frontend/src/lib/atlasLayout.ts",
+      "bytes": 9180,
+      "source_sha256": "4f0fa79506852c14db30ea432ff1d663fcccf5f325e86e6b5f9abef581729481",
+      "export_sha256": "33fcf4a8267ba8e31d176096300e7639da57aea2b299e80e1499b7442f668017",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/frontend/src/lib/audience.ts",
+      "bytes": 195,
+      "source_sha256": "8bdaf8ef394834a3f98f8c20692b98de2a21134289c8fe9f91f55df28e60873e",
+      "export_sha256": "5d3538e64a8523ea0990e7ea4d67bb2d9d9da36c8ac60c7596cdd1fc868210a1",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/frontend/src/lib/batchedScene.test.ts",
+      "bytes": 18742,
+      "source_sha256": "a7312261a15e0af494ef6ea042835e7401647a534318fa207b40b331a0b03aed",
+      "export_sha256": "95b72de433cd6b26930742f7f39afe5f174c7bfc85984f811da587ea2b378589",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/frontend/src/lib/batchedScene.ts",
+      "bytes": 57609,
+      "source_sha256": "9b786a295c31bc03556a00ba410086735cb8939251923addcfc84154b126418d",
+      "export_sha256": "43ca7525d2ca8f3889a757a6e2bcd8a006ceba9c178ca1618817f90cdf83011f",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/frontend/src/lib/byok.test.ts",
+      "bytes": 4544,
+      "source_sha256": "e139d1c0201ddfa73de188dfd52edd7d8251899e66a37d7dc7a975db16c87ff6",
+      "export_sha256": "8ce2ecad2b8485b14c65cf2b2e8ff9e0f4f6906039e24b7be47d25ebe143dc6e",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/frontend/src/lib/byokKey.ts",
+      "bytes": 1943,
+      "source_sha256": "514df8020af5c21e7d266855592f2b11bc1e3b287e91f68a01151bbc5b7ec287",
+      "export_sha256": "ea46b0a60b2beb09e3fde3f6508de4e1fe85d15f972b567befe4b60fc54ab198",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/frontend/src/lib/causalPath.test.ts",
+      "bytes": 7514,
+      "source_sha256": "dbce3394ddb45fcdf2a82ae62338130c41678708f054d710110547637a24c152",
+      "export_sha256": "504ff9c2a8e4bf863624d77f667fc6df81157f363ff0bcbdd81301e0d3cb96ac",
+      "transformation": "comments-only; TypeScript printer equivalence; U+1F534 removed only from test()/it()/describe() title arguments at source UTF-16 ranges [[2425, 2491], [3985, 4053], [6788, 6836]]"
+    },
+    {
+      "path": "app/frontend/src/lib/causalPath.ts",
+      "bytes": 10358,
+      "source_sha256": "b12f612b74fb6ea5e2cff8b628415aa07ffb4db9a9efc586c894299a2e1b059b",
+      "export_sha256": "dceb769129a787d9b5a2aedbc33912f5e9e7ff8f9e6edcd6d8fa627d1d7030c2",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/frontend/src/lib/communities.test.ts",
+      "bytes": 5950,
+      "source_sha256": "d73cc9b37caff0820d3c75e6610457f6544d2eb4087bbb6b5ea3acb43737e8d8",
+      "export_sha256": "fcb3ce83103b77054240ee7c294f3d899ec1c3ccf41d3a68e6873d7435834526",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/frontend/src/lib/communities.ts",
+      "bytes": 14465,
+      "source_sha256": "41f6014b6470028b3eb387b4256379b900da0da7fe33c617d487e422d21ccba9",
+      "export_sha256": "8eea6296c40f6af9c73ad970e4b0dd9ec0383e577f82762c10679c410932b572",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/frontend/src/lib/curie.test.ts",
+      "bytes": 3777,
+      "source_sha256": "538673ac00f3c8119d66b00a23d4dbed47e44231951e20005974e6c08cdfd527",
+      "export_sha256": "7a9c55c387b7d01583c374892f0976c95dab5f7bbddd32ab0b5102ecd8ba4709",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/frontend/src/lib/curie.ts",
+      "bytes": 3985,
+      "source_sha256": "7378cd3ab46b0f7b2e57d5f6eefe41031c911baea25a91f3116534484a725c7a",
+      "export_sha256": "06affbe1bf62b67ad135af7571d47b536502a036c2b0f600f36cd56969e2fc58",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/frontend/src/lib/eda.test.ts",
+      "bytes": 9512,
+      "source_sha256": "841067a89bfa1f1b43db388eb4fc3a6d1e1f864abc935d79a1a68a7e54a325c1",
+      "export_sha256": "a021f6d6fb097631840476d904a77e85fc68a9b21f3d687812c64c28ba68e825",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/frontend/src/lib/eda.ts",
+      "bytes": 11956,
+      "source_sha256": "01f3852fd8f1ebee62c2b3350cbcfc05d047861e7101fdccc85560bc7345c04c",
+      "export_sha256": "0b96e5e1bd38c9f0d41c02a26b2568b67e910ad2e5ffdad4f0d2c84f3a038b71",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/frontend/src/lib/graphLayoutUrl.test.ts",
+      "bytes": 1258,
+      "source_sha256": "b0ff75a200706ae67072295e813f2c6513a3dc969e8eca9f1ced2f6e42d1d4d8",
+      "export_sha256": "b0ff75a200706ae67072295e813f2c6513a3dc969e8eca9f1ced2f6e42d1d4d8",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/frontend/src/lib/graphLayoutUrl.ts",
+      "bytes": 595,
+      "source_sha256": "c7b2bcec60e39cab9790703aab95417a291a51c045dee43d3eb8a62ac7e50ccd",
+      "export_sha256": "9fcb11a568bd475ed5ce2bb538373f51b3b663ae9a8f502241c1a0cce20c6a99",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/frontend/src/lib/onboarding.test.ts",
+      "bytes": 1191,
+      "source_sha256": "f737c50dd8c17abc1a135e1da10d323f51cbb3f232ca47e6d657a11104fca2b4",
+      "export_sha256": "f737c50dd8c17abc1a135e1da10d323f51cbb3f232ca47e6d657a11104fca2b4",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/frontend/src/lib/onboarding.ts",
+      "bytes": 1296,
+      "source_sha256": "c5b63c4a1da0b461ba74db369aea26fa04f0e5862fba41e017bfe2cd1c8b06d7",
+      "export_sha256": "09b51957a8f10b7500896e7e44a7b2d34034c9ba0ab7929cab7f1350a9c99020",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/frontend/src/lib/planeTrap.test.ts",
+      "bytes": 3952,
+      "source_sha256": "06f061f65e4264ca3186fe2d774bc81be78e497932e5797f5d70dfa67b023d67",
+      "export_sha256": "cabb9071f6855fea5366ec07237e7e55d1b8462861efac829a39c45c9fa02c09",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/frontend/src/lib/publicClientState.test.ts",
+      "bytes": 1280,
+      "source_sha256": "82aa0e4d0320571986aa0f4981c3819a1975ca5eb48b4d25bdf5bf8416ca22a0",
+      "export_sha256": "82aa0e4d0320571986aa0f4981c3819a1975ca5eb48b4d25bdf5bf8416ca22a0",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/frontend/src/lib/publicLinks.ts",
+      "bytes": 511,
+      "source_sha256": "64eda5e8c485180a89697fefb36b3e88333a574db403cae22d3185317d033f2e",
+      "export_sha256": "75efe9e79c768de848b46d4d06b31b4f437a9fcb270c2ad1c8e14bbb4b66f1f4",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/frontend/src/lib/renderWatchdog.test.ts",
+      "bytes": 5362,
+      "source_sha256": "353574f7e6692cc5a088d5747920676a17494960679055863af3b61325654d6f",
+      "export_sha256": "5972a47e513f461192c846485fcf14d58fbb1f12ff24dc9ef3d842af02894fcc",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/frontend/src/lib/renderWatchdog.ts",
+      "bytes": 4413,
+      "source_sha256": "b5801060e09a50ad609d930dc1491f4c4c9ffdeb73d063bebda4e56b7cee7b27",
+      "export_sha256": "9f56a15014e35b1d9434ead5c346774274d168f40bf73976b240ac2b49a93684",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/frontend/src/lib/spine.geometry.test.ts",
+      "bytes": 2758,
+      "source_sha256": "494929c3afc6a70a93ed0f047507fc0b33134efc1097111f8ce1c261f61cde58",
+      "export_sha256": "2d592cf77542aac144e3bbd80f235756735f8e8e74b4b2ac263e5f234dbd2bd1",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/frontend/src/lib/spine.sectors.test.ts",
+      "bytes": 7873,
+      "source_sha256": "8aa15e2bc863c67f47b797a32cceb5fbe40d731fba601de0eb0361d0470c866f",
+      "export_sha256": "cde5247e8f609cd9392652536b999b64767ea6a4af031a1bb31a0730c0a9ed60",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/frontend/src/lib/spine.ts",
+      "bytes": 46903,
+      "source_sha256": "13f9c35b9020bdad13cf21ffde8623f6738a8afbbabfa2508f2d5546e7b9bf2e",
+      "export_sha256": "7ba481ad6e35579eab7a099c9368a4ee7073146a5cb31f0d590937a5053e0319",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/frontend/src/main.tsx",
+      "bytes": 203,
+      "source_sha256": "3b0ea6c61b4597aee3ad1ef98f88a98f50d12efa359576031ed0d1091bcc53ea",
+      "export_sha256": "3b0ea6c61b4597aee3ad1ef98f88a98f50d12efa359576031ed0d1091bcc53ea",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/frontend/src/public.css",
+      "bytes": 1591,
+      "source_sha256": "7d14484a5ee505bd0c88bb28cde17027480d571f188acefd9cfe87929ca308d3",
+      "export_sha256": "a9fe1a1ab7718598744941ba628e8d51e7b855f76b3f439849e2293d9be17b39",
+      "transformation": "HTML/CSS comments only"
+    },
+    {
+      "path": "app/frontend/src/public.tsx",
+      "bytes": 303,
+      "source_sha256": "59c323bf103182b56e2c3099de7265b1cbefd84879cb52b39e97e6724aa10b30",
+      "export_sha256": "59c323bf103182b56e2c3099de7265b1cbefd84879cb52b39e97e6724aa10b30",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/frontend/src/vite-env.d.ts",
+      "bytes": 38,
+      "source_sha256": "65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5",
+      "export_sha256": "65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/frontend/tools/sector_codes.ts",
+      "bytes": 1115,
+      "source_sha256": "920e082722615af2aebf3b39b55ea5f0d5679915c2a4cc22e4343adef81be3d5",
+      "export_sha256": "73229fa244dfae3f21e6ae6f03838b08434b5240cbf0333db62bbb347077c636",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/frontend/tsconfig.json",
+      "bytes": 373,
+      "source_sha256": "6387de4087ee48ab88cfc04fcbaf6768d858e4e74f435400954fbd2b52c45110",
+      "export_sha256": "6387de4087ee48ab88cfc04fcbaf6768d858e4e74f435400954fbd2b52c45110",
+      "transformation": "byte-identical"
+    },
+    {
+      "path": "app/frontend/vite.config.ts",
+      "bytes": 904,
+      "source_sha256": "e262f6d6f59267a4744a62f4e82f18e92e7c2eeccf9b96cd5283870d1d0594f5",
+      "export_sha256": "e59a82d2af12bca328e546592aca6aac10edd4b80c536ca4be53cb0d3bdc0223",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/frontend/vite.public.config.ts",
+      "bytes": 2281,
+      "source_sha256": "2b9a268726ba64a212368d94cd0b4d98db3a9bf94c953b1843f18607424af155",
+      "export_sha256": "447f4eaa13f6bc1d7955c47e30ce570f5397152328ca165194d7ae1253488e59",
+      "transformation": "comments-only; TypeScript printer equivalence"
+    },
+    {
+      "path": "app/public/__init__.py",
+      "bytes": 65,
+      "source_sha256": "2b248c9d123d8be188c9543e2a8e23e43b5d09d9bd97779463a4823b8e18da1d",
+      "export_sha256": "2b248c9d123d8be188c9543e2a8e23e43b5d09d9bd97779463a4823b8e18da1d",
+      "transformation": "comments/docstrings only; complete non-docstring AST equivalence"
+    },
+    {
+      "path": "app/public/budget.py",
+      "bytes": 12239,
+      "source_sha256": "4241060db3268e32b10bec549f693481db05b39cbe1d562fd69911489f681d70",
+      "export_sha256": "ea955bfb75b7520f55ffbbae0cdf2b0e2006bc043426b9aa438edba7c33f4b8d",
+      "transformation": "comments/docstrings only; complete non-docstring AST equivalence"
+    },
+    {
+      "path": "app/public/deploy/Dockerfile",
+      "bytes": 1004,
+      "source_sha256": "dcf8bd9f086256d7434968c520b1cfa3b2fa55bf79457e6ade07f25ec07619e0",
+      "export_sha256": "9ac6e84dc124e78dc1021e58f8669b272ee55d0c310dbea8142be62f37d0be82",
+      "transformation": "standalone comments only"
+    },
+    {
+      "path": "app/public/deploy/contract.py",
+      "bytes": 13477,
+      "source_sha256": "b82d25ca4c264aeb19b683c313e163e6403a5e052f1fd673f5c8cd8d95bb4fac",
+      "export_sha256": "b82d25ca4c264aeb19b683c313e163e6403a5e052f1fd673f5c8cd8d95bb4fac",
+      "transformation": "comments/docstrings only; complete non-docstring AST equivalence"
+    },
+    {
+      "path": "app/public/deploy/controller.py",
+      "bytes": 20325,
+      "source_sha256": "fe1c4859ae5f82a5427ada5a37ba42b33208386c90665d402b547e4eb227fb10",
+      "export_sha256": "27427cd2e7fa8c4414e72a8052d4ce85d3225b6fa1bb97985b3d8933539dc06a",
+      "transformation": "comments/docstrings only; complete non-docstring AST equivalence"
+    },
+    {
+      "path": "app/public/deploy/nginx.conf.template",
+      "bytes": 8045,
+      "source_sha256": "7d75cc19c615708920aae34e94f9480e5e1169e646d90de2556f1a95469f3f7f",
+      "export_sha256": "16be3d1bf1e9b6c56336d6e08ea7f4fa9a3041d98cf35cf075ae9b09b5a704e1",
+      "transformation": "standalone comments only"
+    },
+    {
+      "path": "app/public/deploy/offline.html",
+      "bytes": 630,
+      "source_sha256": "dee8119cb0bd736d4bae3285ca22be232a092dd441e4534b558c1ff39ec55e3c",
+      "export_sha256": "dee8119cb0bd736d4bae3285ca22be232a092dd441e4534b558c1ff39ec55e3c",
+      "transformation": "HTML/CSS comments only"
+    },
+    {
+      "path": "app/public/deploy/renew_tls.py",
+      "bytes": 14199,
+      "source_sha256": "50cf85e9ede37e34b363e0e228ec629a5d8546be8335c09423ce200b2dd6a4ed",
+      "export_sha256": "50cf85e9ede37e34b363e0e228ec629a5d8546be8335c09423ce200b2dd6a4ed",
+      "transformation": "comments/docstrings only; complete non-docstring AST equivalence"
+    },
+    {
+      "path": "app/public/main.py",
+      "bytes": 35729,
+      "source_sha256": "6c62af2ed5a2527f9e6e681ff766c8b8df8cab3e144f9e0e6cd3484a5f33077b",
+      "export_sha256": "3616fb7254b047e11ca2654e75a4f479f1d0eb9488778949c48410868cf37ce4",
+      "transformation": "comments/docstrings only; complete non-docstring AST equivalence"
+    },
+    {
+      "path": "app/public/requirements-test.txt",
+      "bytes": 68,
+      "source_sha256": null,
+      "export_sha256": "b0ba7e2524dc2275cda53e749f8ebf0ba797894e1353c76e1a3e7b706ec8d7bc",
+      "transformation": "reviewed handoff template"
+    },
+    {
+      "path": "app/public/requirements.txt",
+      "bytes": 122,
+      "source_sha256": null,
+      "export_sha256": "af33618149c13f42079fd9fb76ddfc2d3d83962061013201090f5b2a8ba26deb",
+      "transformation": "reviewed handoff template"
+    },
+    {
+      "path": "app/public/store.py",
+      "bytes": 17486,
+      "source_sha256": "a7c763e9315b1418c0805eba4c4f9d80e296caac0d73dbd6d3afd93287c7fe28",
+      "export_sha256": "a7c763e9315b1418c0805eba4c4f9d80e296caac0d73dbd6d3afd93287c7fe28",
+      "transformation": "comments/docstrings only; complete non-docstring AST equivalence"
+    },
+    {
+      "path": "app/public_ask/__init__.py",
+      "bytes": 95,
+      "source_sha256": "02ad8a732c8f82c6ebff017ca91a0ddd52fd9c6d4106884d797211dc39448895",
+      "export_sha256": "899fbe02498c4a351d92e4719d082bd84e52768c7b6a6049f4b96d49032138ad",
+      "transformation": "comments/docstrings only; complete non-docstring AST equivalence"
+    },
+    {
+      "path": "app/public_ask/egress_proxy.py",
+      "bytes": 3014,
+      "source_sha256": "772939a3fa26a9c951286251788eee386229c64eeca28b6185d691efd49ca134",
+      "export_sha256": "772939a3fa26a9c951286251788eee386229c64eeca28b6185d691efd49ca134",
+      "transformation": "comments/docstrings only; complete non-docstring AST equivalence"
+    },
+    {
+      "path": "app/public_ask/gateway.py",
+      "bytes": 7168,
+      "source_sha256": "3d91fa520886d130462ad657ae9c6dc8e27edaf9d580f6f55e566af91ddaa7ef",
+      "export_sha256": "3d91fa520886d130462ad657ae9c6dc8e27edaf9d580f6f55e566af91ddaa7ef",
+      "transformation": "comments/docstrings only; complete non-docstring AST equivalence"
+    },
+    {
+      "path": "app/public_ask/llm.py",
+      "bytes": 3209,
+      "source_sha256": "9723b8bbc3a9fb3400ff1867cb321f5da5c09fc66c3a7037d0858dd93f6dca2d",
+      "export_sha256": "9723b8bbc3a9fb3400ff1867cb321f5da5c09fc66c3a7037d0858dd93f6dca2d",
+      "transformation": "comments/docstrings only; complete non-docstring AST equivalence"
+    },
+    {
+      "path": "app/public_ask/service.py",
+      "bytes": 3513,
+      "source_sha256": "9e05a58e5305daa0bdc2a2825d20b3b3c63f0239860d17bd6f97c2c4322341e1",
+      "export_sha256": "9e05a58e5305daa0bdc2a2825d20b3b3c63f0239860d17bd6f97c2c4322341e1",
+      "transformation": "comments/docstrings only; complete non-docstring AST equivalence"
+    },
+    {
+      "path": "app/public_ask/tools.py",
+      "bytes": 25986,
+      "source_sha256": "ad3004f1ec0a49e303c3c8e0e9279cd58d1fc1553ebaad390af33b4425da139e",
+      "export_sha256": "f4ca0307a5a672ff942b2ce899e5f6c7bd4d8a1ea10506af31ee5f2ff5ed67bb",
+      "transformation": "comments/docstrings only; complete non-docstring AST equivalence"
+    },
+    {
+      "path": "app/public_ask/translational.py",
+      "bytes": 8527,
+      "source_sha256": "ec59d5a1d8720e8a20ab163ae51b8812df2c5076c349563ba8bc17860b9f4d9f",
+      "export_sha256": "2293945bef21786135541f20d2aa49c565202a1eceb879ba557fce64c648f0bc",
+      "transformation": "comments/docstrings only; complete non-docstring AST equivalence"
+    },
+    {
+      "path": "config/public.env.example",
+      "bytes": 707,
+      "source_sha256": null,
+      "export_sha256": "861bc13322d6597e2560ea798d9585578c30dff5f8d56459fcf8875e1756ad38",
+      "transformation": "reviewed handoff template"
+    },
+    {
+      "path": "docs/MINERVA_INTEGRATION.md",
+      "bytes": 6532,
+      "source_sha256": null,
+      "export_sha256": "7e23e19c8824336df3fff24e6fd1960aedb05649d1b87c3446e3268bcd5d8fbe",
+      "transformation": "reviewed handoff template"
+    },
+    {
+      "path": "docs/PUBLIC_APPLICATION.md",
+      "bytes": 6931,
+      "source_sha256": null,
+      "export_sha256": "1f36459229bada35e7d308df8dee19503e14f9a8829d809018251698db522d21",
+      "transformation": "reviewed handoff template"
+    },
+    {
+      "path": "pytest-public.ini",
+      "bytes": 310,
+      "source_sha256": null,
+      "export_sha256": "6159c0c5bab958b94222557dafbf55e580ad75301ef4ca96803f5de194a16f53",
+      "transformation": "reviewed handoff template"
+    },
+    {
+      "path": "scripts/build_public_graph.py",
+      "bytes": 26995,
+      "source_sha256": "c3a5e1b01c64820c18c9e597e1e8e13fd9e6d032c5172670f30f70ebc79acbb1",
+      "export_sha256": "7b03765d8c9ceaa4ac76392b40f74710d6bbe43b33576205522f3ce749866c88",
+      "transformation": "comments/docstrings only; complete non-docstring AST equivalence"
+    },
+    {
+      "path": "scripts/package_public_release.py",
+      "bytes": 5153,
+      "source_sha256": "259c05a94f0eb07a4d16a5d0145b32167bb89eb0c67058a84f5c069c3830ae52",
+      "export_sha256": "259c05a94f0eb07a4d16a5d0145b32167bb89eb0c67058a84f5c069c3830ae52",
+      "transformation": "comments/docstrings only; complete non-docstring AST equivalence"
+    },
+    {
+      "path": "scripts/public_display.py",
+      "bytes": 9771,
+      "source_sha256": "361161965f4e6fa34a42cf102c1da56f5d97fe3d6146044cee6da5cb32606c61",
+      "export_sha256": "a5398745b7e4f08716591d4076ad8a0ae6d866843052bcc92d0f83e6975945c4",
+      "transformation": "comments/docstrings only; complete non-docstring AST equivalence"
+    },
+    {
+      "path": "scripts/public_graph_permissions.py",
+      "bytes": 31141,
+      "source_sha256": "7c84eaac56085b994dfd7a07a4986f0823869eebe560c029dcc01ab9131183b4",
+      "export_sha256": "9993e79d9efb97c790bc8070d08dcbcd0252f936db04463965e9c5c905735785",
+      "transformation": "comments/docstrings only; complete non-docstring AST equivalence"
+    },
+    {
+      "path": "scripts/public_release.py",
+      "bytes": 40106,
+      "source_sha256": "8271214fce2d0a2f207d2a55f36c7a8d90faa5e2f244c708c43b66c85cbd7303",
+      "export_sha256": "75ed8406db985357a49a288c57afadd702ebea3013c6aee2b1df6dca30d79ac4",
+      "transformation": "comments/docstrings only; complete non-docstring AST equivalence"
+    },
+    {
+      "path": "scripts/smoke_public_fixture.py",
+      "bytes": 1739,
+      "source_sha256": null,
+      "export_sha256": "ed6ca53777e3d7e2bbf21d59cdeb9802bad58c23172cd693e025fdf50dd737ae",
+      "transformation": "reviewed handoff template"
+    },
+    {
+      "path": "src/class_resolution.py",
+      "bytes": 5808,
+      "source_sha256": "8213be0123f4ef7d2fddb9a7ca0d501342cab2e30f43b1930226b9253d4566f6",
+      "export_sha256": "fa4571abfc2554faa2e4e47a08748a3d3b08456a9be71b32001cf8a077f884d1",
+      "transformation": "comments/docstrings only; complete non-docstring AST equivalence"
+    },
+    {
+      "path": "src/curie_identity.py",
+      "bytes": 3093,
+      "source_sha256": "ef787186f4411cc09c08fabf188e9919c654d726f420399e433c6bcdacca3394",
+      "export_sha256": "28ac224434e56f3b7061123ff57b58bb65eaf3c07121f9ebfb5e58c471065ad3",
+      "transformation": "comments/docstrings only; complete non-docstring AST equivalence"
+    },
+    {
+      "path": "src/provenance_atom.py",
+      "bytes": 8345,
+      "source_sha256": "fad90a3f24e7faa60c6d50ac6244f7778abcc87468a9628d69b9754600fd9d82",
+      "export_sha256": "cb8ece2a958e6ef7d1cb337bd1cef76142c0c2b38b0ceebb0a4d7c8cc776a024",
+      "transformation": "comments/docstrings only; complete non-docstring AST equivalence"
+    },
+    {
+      "path": "src/spine_ontology.py",
+      "bytes": 54941,
+      "source_sha256": "52adc3c799d736d26b6251b0a6c0bbe5999dca29802f640bcaed78b1f5eaadd5",
+      "export_sha256": "2d77c1faf22d6afc35e472bd330ce80e08384056c0494a9ddcae846535bfcf71",
+      "transformation": "comments/docstrings only; complete non-docstring AST equivalence"
+    },
+    {
+      "path": "tests/conftest.py",
+      "bytes": 310,
+      "source_sha256": null,
+      "export_sha256": "a47842d8827a1636c5f36e5be61c2e571f525439a7b4f77798470cfa02a0efe1",
+      "transformation": "reviewed handoff template"
+    },
+    {
+      "path": "tests/test_package_public_release.py",
+      "bytes": 3579,
+      "source_sha256": "28f0b72243fc3d7232646015b4f6f456e30c167d67b61ff777558e388cc18c5b",
+      "export_sha256": "28f0b72243fc3d7232646015b4f6f456e30c167d67b61ff777558e388cc18c5b",
+      "transformation": "comments/docstrings only; complete non-docstring AST equivalence"
+    },
+    {
+      "path": "tests/test_public_app.py",
+      "bytes": 22158,
+      "source_sha256": "ad056d877036d382f61e68b25de55fa9a114fa8ec8eb876195a33e1dec68166f",
+      "export_sha256": "ad056d877036d382f61e68b25de55fa9a114fa8ec8eb876195a33e1dec68166f",
+      "transformation": "comments/docstrings only; complete non-docstring AST equivalence"
+    },
+    {
+      "path": "tests/test_public_ask.py",
+      "bytes": 41105,
+      "source_sha256": "7d291076d3942f16f2e428b8c1a319754517b3bc88dcaf28a80d9412c9b34ed4",
+      "export_sha256": "7d291076d3942f16f2e428b8c1a319754517b3bc88dcaf28a80d9412c9b34ed4",
+      "transformation": "comments/docstrings only; complete non-docstring AST equivalence"
+    },
+    {
+      "path": "tests/test_public_budget.py",
+      "bytes": 5107,
+      "source_sha256": "f07670fbb6526c25e4e6513b620954d8cc62ffc6eac1575d28e2f7744062dbbe",
+      "export_sha256": "f07670fbb6526c25e4e6513b620954d8cc62ffc6eac1575d28e2f7744062dbbe",
+      "transformation": "comments/docstrings only; complete non-docstring AST equivalence"
+    },
+    {
+      "path": "tests/test_public_graph.py",
+      "bytes": 19859,
+      "source_sha256": "bb2efaa77210c26b7543c46cf371e21eb5bbc230dc6c2b07809bf8fee8363d18",
+      "export_sha256": "bb2efaa77210c26b7543c46cf371e21eb5bbc230dc6c2b07809bf8fee8363d18",
+      "transformation": "comments/docstrings only; complete non-docstring AST equivalence"
+    },
+    {
+      "path": "tests/test_public_graph_permissions.py",
+      "bytes": 20059,
+      "source_sha256": "dc46e386226f4f469271b3046ce5562cb2cdbf19c24ea8f98ba354504d3586ac",
+      "export_sha256": "dc46e386226f4f469271b3046ce5562cb2cdbf19c24ea8f98ba354504d3586ac",
+      "transformation": "comments/docstrings only; complete non-docstring AST equivalence"
+    }
+  ],
+  "excluded": [
+    "research datasets and quotations",
+    "production graph.sqlite and Neo4j dumps",
+    "reference anchor datasets",
+    "private configuration and credentials",
+    "manuscripts and evaluation packets",
+    "local unreleased code",
+    "agent state/caches",
+    "protected backend except shared router/narrator",
+    "generated frontend output"
+  ],
+  "legacy_export_policy_changed": false,
+  "raw_legacy_leak_gate_findings": [
+    "app/backend/ask_nl.py:216  [developer severity marker]  '\ud83d\udd34'",
+    "app/backend/ask_nl.py:233  [developer severity marker]  '\ud83d\udd34'",
+    "app/backend/ask_nl.py:240  [developer severity marker]  '\ud83d\udd34'",
+    "app/backend/ask_nl.py:253  [developer severity marker]  '\ud83d\udd34'",
+    "app/frontend/src/components/LiteraturePanel.tsx:147  [developer severity marker]  '\u26a0\ufe0f'",
+    "app/frontend/src/components/QueryPanel.tsx:656  [developer severity marker]  '\u26a0'",
+    "app/frontend/src/components/QueryPanel.tsx:826  [developer severity marker]  '\u26a0'"
+  ],
+  "reviewed_nonsecret_exceptions": [
+    {
+      "finding": "app/backend/ask_nl.py:216  [developer severity marker]  '\ud83d\udd34'",
+      "path": "app/backend/ask_nl.py",
+      "constant": "_WRITER_SYSTEM",
+      "character": "U+1F534",
+      "source_sha256": "a166a77f54e6c5044dc92710389a445dbd91d3a3340947d92887a8a15f3a9f5f",
+      "reason": "Preserve exact deployed model prompt; known non-secret instruction marker."
+    },
+    {
+      "finding": "app/backend/ask_nl.py:233  [developer severity marker]  '\ud83d\udd34'",
+      "path": "app/backend/ask_nl.py",
+      "constant": "_WRITER_SYSTEM",
+      "character": "U+1F534",
+      "source_sha256": "a166a77f54e6c5044dc92710389a445dbd91d3a3340947d92887a8a15f3a9f5f",
+      "reason": "Preserve exact deployed model prompt; known non-secret instruction marker."
+    },
+    {
+      "finding": "app/backend/ask_nl.py:240  [developer severity marker]  '\ud83d\udd34'",
+      "path": "app/backend/ask_nl.py",
+      "constant": "_WRITER_SYSTEM",
+      "character": "U+1F534",
+      "source_sha256": "a166a77f54e6c5044dc92710389a445dbd91d3a3340947d92887a8a15f3a9f5f",
+      "reason": "Preserve exact deployed model prompt; known non-secret instruction marker."
+    },
+    {
+      "finding": "app/backend/ask_nl.py:253  [developer severity marker]  '\ud83d\udd34'",
+      "path": "app/backend/ask_nl.py",
+      "constant": "_WRITER_SYSTEM",
+      "character": "U+1F534",
+      "source_sha256": "a166a77f54e6c5044dc92710389a445dbd91d3a3340947d92887a8a15f3a9f5f",
+      "reason": "Preserve exact deployed model prompt; known non-secret instruction marker."
+    },
+    {
+      "finding": "app/frontend/src/components/LiteraturePanel.tsx:147  [developer severity marker]  '\u26a0\ufe0f'",
+      "path": "app/frontend/src/components/LiteraturePanel.tsx",
+      "source_sha256": "cc2cd8c52b26d0020c1e6eaf4e4167371e2c31165a83d04d8606615a074ad132",
+      "snippet": "\u26a0\ufe0f The final year is <b>incomplete</b>",
+      "reason": "Preserve exact deployed product warning; non-secret user-facing semantics."
+    },
+    {
+      "finding": "app/frontend/src/components/QueryPanel.tsx:656  [developer severity marker]  '\u26a0'",
+      "path": "app/frontend/src/components/QueryPanel.tsx",
+      "source_sha256": "8eeae1ed3dfe735f8060f42094f5c2eaab704c13dbe571448c5bb53b27e9fb27",
+      "snippet": "\"\u26a0 verification flags:\"",
+      "reason": "Preserve exact deployed product warning; non-secret user-facing semantics."
+    },
+    {
+      "finding": "app/frontend/src/components/QueryPanel.tsx:826  [developer severity marker]  '\u26a0'",
+      "path": "app/frontend/src/components/QueryPanel.tsx",
+      "source_sha256": "8eeae1ed3dfe735f8060f42094f5c2eaab704c13dbe571448c5bb53b27e9fb27",
+      "snippet": "<span aria-hidden>\u26a0 </span>",
+      "reason": "Preserve exact deployed product warning; non-secret user-facing semantics."
+    }
+  ],
+  "leak_gate_findings": [],
+  "leak_gate_advisories": [
+    "app/backend/ask_nl.py:749  [path into a gitignored output directory]  'artifacts/audit/'"
+  ],
+  "publishable": true
+}

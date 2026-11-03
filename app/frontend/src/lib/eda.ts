@@ -1,6 +1,6 @@
 import type { FullLink, FullNode } from "./api";
 
-/**
+/*
  * PURE AGGREGATION over the graph the browser currently holds.
  * Every function here takes the ALREADY-FILTERED arrays lifted out of `FullGraph`, never the raw
  * payload. That is deliberate: the canvas and the dashboard must read ONE filtered set, because
@@ -9,22 +9,26 @@ import type { FullLink, FullNode } from "./api";
  * No React, no DOM, no fetch — so it is unit-testable without a browser.
  * Output ordering is deterministic everywhere (count descending, ties broken alphabetically) so the
  * tests can assert on it and the UI does not reshuffle between renders.
- */
 
-/**
+*/
+
+/*
  *  Resolve a link endpoint defensively. This is not defensive programming for its own sake.
  * `react-force-graph` MUTATES the link objects it is handed: after the first render `link.source`
  * is no longer the string id, it is the NODE OBJECT (`FullGraph.tsx:90-95`; d3-force-3d resolves an
  * endpoint only when it is not already an object). Any aggregation keyed on the raw value therefore
  * produces OBJECT keys on every re-filter and counts nothing — while the chart still renders, just
  * empty. That failure is invisible to a screenshot, which is why it is pinned by a test.
- */
+
+*/
 export function endId(v: unknown): string {
   if (v == null) return "";
   return typeof v === "object" ? String((v as { id?: unknown }).id ?? "") : String(v);
 }
 
-/** count → rows, sorted count-descending then key-ascending. */
+/*
+* count → rows, sorted count-descending then key-ascending.
+*/
 export function countBy<T>(rows: T[], key: (r: T) => string | null): { key: string; n: number }[] {
   const m = new Map<string, number>();
   for (const r of rows) {
@@ -37,14 +41,15 @@ export function countBy<T>(rows: T[], key: (r: T) => string | null): { key: stri
     .sort((a, b) => b.n - a.n || a.key.localeCompare(b.key));
 }
 
-/**
+/*
  * Links per lane, with that lane's tier.
  * Measured 2026-08-07: all 9 lanes are SINGLE-tier — `tier` is a pure function of `lane`. So the
  * dashboard colours lane bars by tier rather than stacking them; a stacked bar would render nine
  * single-colour columns and imply a cross-tabulation that does not exist.
  * `"mixed"` is emitted if that ever stops being true, rather than silently reporting whichever tier
  * happened to be seen first. A structural assumption that changes should become visible, not hide.
- */
+
+*/
 export function laneStats(links: FullLink[]): { lane: string; n: number; tier: string }[] {
   const n = new Map<string, number>();
   const tiers = new Map<string, Set<string>>();
@@ -71,13 +76,14 @@ export function edgeTypeStats(links: FullLink[]): { edge_type: string; n: number
   return countBy(links, (l) => l.edge_type ?? null).map(({ key, n }) => ({ edge_type: key, n }));
 }
 
-/**
+/*
  * Corroboration, bucketed.
  * Measured on the served graph: support=1 covers 64.1% of links and the maximum is 7,678, so a
  * linear histogram would be one spike and a flat tail. EVERY bucket is emitted even when empty —
  * a missing bucket and a zero bucket are different findings, and this project has a standing rule
  * about reporting zeros with their denominator rather than as absence.
- */
+
+*/
 const SUPPORT_BUCKETS = ["1", "2", "3", "4", "5-9", "10-19", "20+"] as const;
 
 function supportBucket(s: number): string {
@@ -99,7 +105,9 @@ export function supportHistogram(links: FullLink[]): { bucket: string; n: number
   return SUPPORT_BUCKETS.map((bucket) => ({ bucket, n: m.get(bucket) ?? 0 }));
 }
 
-/** `primary` = the paper asserts it · `cited_proxy` = the paper cites another for it. */
+/*
+* `primary` = the paper asserts it · `cited_proxy` = the paper cites another for it.
+*/
 export function provenanceSplit(
   links: FullLink[],
 ): { primary: number; cited_proxy: number; other: number } {
@@ -113,19 +121,22 @@ export function provenanceSplit(
   return out;
 }
 
-/** `hedged` marks a claim the source sentence itself stated tentatively. */
+/*
+* `hedged` marks a claim the source sentence itself stated tentatively.
+*/
 export function hedgedCount(links: FullLink[]): number {
   let n = 0;
   for (const l of links) if ((l as { hedged?: boolean }).hedged === true) n++;
   return n;
 }
 
-/**
+/*
  * Model-system tags.
  * `taggedLinks` is returned alongside the tag counts because it is the DENOMINATOR: the field is
  * populated on only 66.9% of links, and `"N/A"` is an explicit placeholder rather than a tag.
  * Reporting a tag percentage against all links would overstate every one of them.
- */
+
+*/
 export function modelSystemStats(
   links: FullLink[],
 ): { tags: { tag: string; n: number }[]; taggedLinks: number } {
@@ -144,28 +155,55 @@ export function modelSystemStats(
   };
 }
 
+/*
+ * Study model of the papers behind each edge, as ONE exclusive class per edge so the parts sum to
+ * the total: human (any Human or Clinical Trial tag) > in vivo animal only > in vitro only > not
+ * indexed.  Tags are the union over every paper supporting the edge, so "human" means at least
+ * one supporting paper is a human study, not that the edge was observed in people.
+
+*/
+export type StudyModelClass = "human" | "animal" | "in_vitro" | "not_indexed";
+export function studyModelSplit(links: FullLink[]): Record<StudyModelClass, number> {
+  const out: Record<StudyModelClass, number> = { human: 0, animal: 0, in_vitro: 0, not_indexed: 0 };
+  for (const l of links) {
+    const tags = new Set((l.model_systems ?? []).filter((t) => t && t !== "N/A"));
+    if (tags.has("Human") || tags.has("Clinical Trial")) out.human++;
+    else if (tags.has("Animal") || tags.has("Mouse") || tags.has("Rat")) out.animal++;
+    else if (tags.has("In vitro")) out.in_vitro++;
+    else out.not_indexed++;
+  }
+  return out;
+}
+
 export interface LaneEntity { id: string; cls: string; grounding?: string; n: number }
 
-/**
+/*
  * The busiest entities in each lane.
  *  Degree is counted WITHIN the lane, not globally. A hub of the whole graph is not necessarily a
  * hub of a lane — the same reasoning `FullGraph.tsx:87-89` already applies when it recomputes degree
  * on the filtered set to size nodes. Ranking by global degree would show the same handful of
  * metabolite hubs in all nine lanes and say nothing about any of them.
- */
+
+*/
 export interface EntityCoverage {
   id: string;
   cls: string;
   grounding?: string;
-  /** Endpoint incidences across every lane in the filtered set. */
+  /*
+* Endpoint incidences across every lane in the filtered set.
+*/
   degree: number;
-  /** How many DISTINCT lanes this entity appears in. */
+  /*
+* How many DISTINCT lanes this entity appears in.
+*/
   lanes: number;
-  /** Per-lane breakdown, count-descending then lane-ascending. */
+  /*
+* Per-lane breakdown, count-descending then lane-ascending.
+*/
   perLane: { lane: string; n: number }[];
 }
 
-/**
+/*
  * Cross-lane entity coverage — every entity once, with the lanes it spans.
  *  This is a different question from `topEntitiesByLane`, and both are kept.
  * `topEntitiesByLane` answers *"who leads THIS lane"* and deliberately ranks within the lane,
@@ -185,7 +223,8 @@ export interface EntityCoverage {
  * A self-edge (`source === target`) contributes 2 to that entity, consistent with the incidence
  * reading. Served self-pairs should be zero — `/api/dashboard/graph_profile` reports them as an
  * integrity check — so this is defining the behaviour rather than accommodating expected data.
- */
+
+*/
 export function entityCoverage(links: FullLink[], nodes: FullNode[]): EntityCoverage[] {
   const meta = new Map<string, FullNode>();
   for (const n of nodes) meta.set(n.id, n);

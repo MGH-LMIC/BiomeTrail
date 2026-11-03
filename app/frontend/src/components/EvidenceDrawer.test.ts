@@ -1,13 +1,14 @@
 import { describe, it, expect } from "vitest";
 import { rowsClickedFirst } from "./EvidenceDrawer";
 
-/**
+/*
  * The drill-down's first receipt must belong to the relation the reader clicked.
  * The shapes below are trimmed from a live `/api/evidence?src=acetate&dst=colitis` response
  *, including its actual row order: `ASSOCIATED_WITH` (support 3) came back first,
  * while the link a reader clicks on the graph is `NEGATIVELY_ASSOCIATED_WITH` (support 40).
  * That is the mismatch these tests lock shut.
- */
+
+*/
 const ACETATE_COLITIS = [
   { edge_type: "ASSOCIATED_WITH", support: 3 },
   { edge_type: "POSITIVELY_ASSOCIATED_WITH", support: 7 },
@@ -44,8 +45,8 @@ describe("rowsClickedFirst", () => {
   });
 
   it("leaves the order alone when the clicked type is absent or unknown", () => {
-    // An edge_type the payload does not carry must not silently reorder anything, and must not
-    // drop a row: the reader still needs to see what the pair DOES have.
+    //  An edge_type the payload does not carry must not silently reorder anything, and must not
+    //  drop a row: the reader still needs to see what the pair DOES have.
     expect(rowsClickedFirst(ACETATE_COLITIS, "INHIBITS")).toEqual(ACETATE_COLITIS);
     expect(rowsClickedFirst(ACETATE_COLITIS, undefined)).toEqual(ACETATE_COLITIS);
   });

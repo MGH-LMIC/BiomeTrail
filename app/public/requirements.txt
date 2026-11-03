@@ -1,0 +1,4 @@
+# Recorded public image pins; no FastAPI, Neo4j or research pipeline dependency.
+uvicorn==0.52.3
+h11==0.16.0
+click==8.4.2

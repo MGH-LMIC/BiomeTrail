@@ -1,5 +1,5 @@
 import { classLabel } from "../lib/spine";
-/**
+/*
  * The entity summary card — what an entity IS, shown IN the app.
  *  The behaviour this replaces. Every entity click called `openCurie`, which is
  * `window.open(identifiers.org/…)`. Clicking a node did exactly one thing: leave the application.
@@ -18,13 +18,16 @@ import { classLabel } from "../lib/spine";
  * sentence; it is a projection of ChEBI, not something extracted from our corpus. Rendering it
  * beside provenance-bearing counts without saying so would blur the one distinction this whole
  * graph exists to keep.
- */
+
+*/
 import { useEffect, useState } from "react";
 import { identifiersUrl } from "../lib/curie";
+import { api } from "../lib/api";
+import { IS_PUBLIC } from "../lib/audience";
 
 type RoleFacets = { direct: string[]; inherited: string[]; source: string };
 type Lane = { edge_type: string; direction: string; other_class: string; n: number };
-type Neighbour = { name: string; grounding: string | null; node_class: string; n: number;
+type Neighbour = { id?: string; name: string; grounding: string | null; node_class: string; n: number;
                    primary_class?: string | null; also_valid_classes?: string[] | null };
 export type Card = {
   id: string;
@@ -73,11 +76,15 @@ function OneCard({ c, onPick }: { c: Card; onPick?: (name: string, curie: string
       <div style={{ fontSize: 12, color: "var(--ink-2)", marginTop: 4 }}>
         {c.grounding ? (
           url ? (
-            /* The link that used to be the ONLY behaviour, now rendered in place. */
+            /*
+ The link that used to be the ONLY behaviour, now rendered in place.
+*/
             <a href={url} target="_blank" rel="noopener noreferrer">{c.grounding} ↗</a>
           ) : <code>{c.grounding}</code>
         ) : (
-          /* Grounding contract mirrored in the UI: exact-match-or-null, never a guessed id. */
+          /*
+ Grounding contract mirrored in the UI: exact-match-or-null, never a guessed id.
+*/
           <em>no grounding — this node carries no identifier</em>
         )}
         {" · "}{c.degree.edges} edges over {c.degree.neighbours} neighbours
@@ -127,7 +134,7 @@ function OneCard({ c, onPick }: { c: Card; onPick?: (name: string, curie: string
           <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
             {c.top_neighbours.map((nb) => (
               <button key={nb.name} className="chip" style={{ cursor: onPick ? "pointer" : "default" }}
-                      onClick={() => onPick?.(nb.name, nb.grounding)}
+                      onClick={() => onPick?.(IS_PUBLIC && nb.id ? nb.id : nb.name, nb.grounding)}
                       title={`${classLabel(nb.node_class, nb)} · ${nb.n} edges`}>
                 {nb.name} <span style={{ opacity: 0.6 }}>{nb.n}</span>
               </button>
@@ -150,9 +157,7 @@ export function EntityCard({
     let live = true;
     setData(null);
     setErr(null);
-    const qs = curie ? `curie=${encodeURIComponent(curie)}` : `name=${encodeURIComponent(name || "")}`;
-    fetch(`/api/entity/card?${qs}`)
-      .then((r) => r.json())
+    api.entity(name, curie)
       .then((j) => live && setData(j))
       .catch((e) => live && setErr(String(e)));
     return () => { live = false; };

@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { bandsFrom, mergeByName, subjectsOf } from "./KnowledgeChain";
 
-/**
+/*
  * Regression tests for the chain extractor.
  * The bug these exist for was USER-REPORTED, not caught internally: the `outcome_edges` band of a
  * `metabolite_outcome` answer rendered three chips labelled `35752764`, `40626716`, `28077427`.
@@ -9,9 +9,10 @@ import { bandsFrom, mergeByName, subjectsOf } from "./KnowledgeChain";
  * isn't obviously metadata" fallback reached `pmid` and displayed a citation as if it were an
  * entity — which makes the graph look like it stores numbers as entities.
  * The payload shapes below are copied from live `/api/ask/*` responses, not invented.
- */
 
-// exactly the row shape returned by /api/ask/metabolite_outcome (verified live 2026-08-15)
+*/
+
+//  exactly the row shape returned by /api/ask/metabolite_outcome (verified live 2026-08-15)
 const METABOLITE_OUTCOME = {
   question: "metabolite_outcome",
   metabolite: "butyrate",
@@ -42,16 +43,17 @@ describe("bandsFrom — naming", () => {
     const names = bands.flatMap((b) => b.nodes.map((n) => n.name));
     expect(names.length).toBeGreaterThan(0);
     for (const n of names) {
-      expect(n).not.toMatch(/^\d{6,9}$/);   // a bare PMID
+      expect(n).not.toMatch(/^\d{6,9}$/);   //  a bare PMID
     }
   });
 
   it("names nameless edge rows after the payload subject the band is about", () => {
     const b = band(bandsFrom(METABOLITE_OUTCOME), "outcome edges");
     expect(b).toBeDefined();
-    // One, not two, since 2026-08-17. Both rows are nameless and both are named after the same
-    // subject ("colorectal cancer"), differing only in predicate — which is exactly the duplication
-    // predicates. The assertion moved with the behaviour rather than the behaviour being reverted.
+    //   One, not two, since 2026-08-17. Both rows are nameless and both are named after the same
+    //  subject ("colorectal cancer"), differing only in predicate — which is exactly the duplication
+
+    //  predicates. The assertion moved with the behaviour rather than the behaviour being reverted.
     expect(b!.nodes.length).toBe(1);
     for (const n of b!.nodes) expect(n.name).toBe("colorectal cancer");
   });
@@ -70,8 +72,8 @@ describe("bandsFrom — naming", () => {
 
   it("carries edge_type and support through to the chip", () => {
     const b = band(bandsFrom(METABOLITE_OUTCOME), "outcome edges")!;
-    // `edgeType` is the FIRST predicate seen; `edgeTypes` carries all of them, and `support` is now
-    // the entity's total across predicates (130 + 2) rather than one predicate's count.
+    //  `edgeType` is the FIRST predicate seen; `edgeTypes` carries all of them, and `support` is now
+    //  the entity's total across predicates (130 + 2) rather than one predicate's count.
     expect(b.nodes[0].edgeType).toBe("NEGATIVELY_ASSOCIATED_WITH");
     expect(b.nodes[0].edgeTypes).toEqual([
       { type: "NEGATIVELY_ASSOCIATED_WITH", support: 130 },
@@ -106,10 +108,10 @@ describe("bandsFrom — classes", () => {
   });
 });
 
-// ── merging one entity's predicates ───────────────────────────────────────────────
-// Operator-reported: a melanoma query returned `pd-1` three times — once per predicate — so a band
-// of 11 chips actually named four receptors. These assert the merge folds the chips WITHOUT losing
-// the predicate split, which is a conditional-truth signal the graph deliberately preserves.
+//  ── merging one entity's predicates ───────────────────────────────────────────────
+//  Operator-reported: a melanoma query returned `pd-1` three times — once per predicate — so a band
+//  of 11 chips actually named four receptors. These assert the merge folds the chips WITHOUT losing
+//  the predicate split, which is a conditional-truth signal the graph deliberately preserves.
 describe("mergeByName", () => {
   const n = (name: string, edgeType: string, support: number,
              pmids: string[] = [], sentences: string[] = []) =>
@@ -126,8 +128,8 @@ describe("mergeByName", () => {
   });
 
   it(" KEEPS every predicate rather than collapsing to one", () => {
-    // A positive and a negative association on the same pair is conditional truth.
-    // Collapsing them would silently adjudicate a disagreement the graph refuses to resolve.
+    //  A positive and a negative association on the same pair is conditional truth.
+    //  Collapsing them would silently adjudicate a disagreement the graph refuses to resolve.
     const [pd1] = mergeByName([
       n("pd-1", "ASSOCIATED_WITH", 244),
       n("pd-1", "NEGATIVELY_ASSOCIATED_WITH", 22),
@@ -144,9 +146,9 @@ describe("mergeByName", () => {
   });
 
   it(" keeps pmids index-aligned with their sentences", () => {
-    // The detail panel reads `sentences[i]` for `pmids[i]`. A merge that appended the two arrays
-    // independently would attach the wrong sentence to a PMID — the one error this product cannot
-    // make, and invisible in the UI because both halves would still look plausible.
+    //  The detail panel reads `sentences[i]` for `pmids[i]`. A merge that appended the two arrays
+    //  independently would attach the wrong sentence to a PMID — the one error this product cannot
+    //  make, and invisible in the UI because both halves would still look plausible.
     const [x] = mergeByName([
       n("a", "ASSOCIATED_WITH", 1, ["111"], ["first"]),
       n("a", "POSITIVELY_ASSOCIATED_WITH", 1, ["222"], ["second"]),
@@ -172,8 +174,8 @@ describe("mergeByName", () => {
 
 describe("subjectsOf", () => {
   it("returns the entity a query was ABOUT, which is never a row", () => {
-    // `{outcome: "melanoma"}` is a scalar on the payload; a chain built from rows cannot contain it,
-    // which is why "Focus in 3D" lit everything except the thing the user asked about.
+    //  `{outcome: "melanoma"}` is a scalar on the payload; a chain built from rows cannot contain it,
+    //  which is why "Focus in 3D" lit everything except the thing the user asked about.
     expect(subjectsOf({ outcome: "melanoma", rows: [] })).toEqual(["melanoma"]);
   });
 

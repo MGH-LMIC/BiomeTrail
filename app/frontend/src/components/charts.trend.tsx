@@ -1,4 +1,4 @@
-/**
+/*
  * TREND PRIMITIVES — time series and stage-to-stage yield.
  * Kept OUT of `charts.tsx` deliberately. That file is the dashboard's shared vocabulary, imported by
  * four panels; these three shapes are read by the literature panel alone. Splitting on the actual
@@ -16,15 +16,17 @@
  * baseline, nothing summed. Overlap then costs nothing, because no mark in the chart is the sum of
  * any other marks. The single quantity that IS a genuine non-overlapping total — the realized
  * on-disk corpus per year — gets the one area chart.
- */
+
+*/
 
 const fmt = (n: number) => n.toLocaleString();
 
-/**
+/*
  * Build an SVG path through a series in unit space (0..100 x 0..100), y inverted so larger is up.
  * `peak` is passed in rather than derived so small multiples can share one scale when that is the
  * intent, or keep their own when it is not.
- */
+
+*/
 function points(series: number[], peak: number, w: number, h: number): [number, number][] {
   const n = series.length;
   if (!n) return [];
@@ -36,21 +38,24 @@ function linePath(pts: [number, number][]): string {
   return pts.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(2)} ${y.toFixed(2)}`).join(" ");
 }
 
-/**
+/*
  * ── AREA TREND ────────────────────────────────────────────────────────────────────────────────
  * ONE series over time, with a filled area under the line. Single-series by design: the moment a
  * second series is added the fill starts occluding, and the honest form becomes small multiples.
  * A single series needs no legend box — the panel title names it. Direct labels are SELECTIVE: the
  * endpoint and the peak carry a value, and the axis plus the hover title carry the rest. A number
  * on every one of 37 points is chaos and goes unread.
- */
+
+*/
 export function AreaTrend(props: {
   labels: (string | number)[];
   values: number[];
   height?: number;
   color?: string;
-  /** Marks trailing points as incomplete — drawn hollow, because a dip that is an artefact of
-   *  indexing lag reads as a real decline otherwise. */
+  /*
+* Marks trailing points as incomplete — drawn hollow, because a dip that is an artefact of
+   *  indexing lag reads as a real decline otherwise.
+*/
   incompleteFrom?: number;
   valueLabel?: string;
 }) {
@@ -66,14 +71,15 @@ export function AreaTrend(props: {
 
   const peakIdx = values.indexOf(Math.max(...values));
   const lastIdx = values.length - 1;
-  /**
+  /*
    * Ticks: first, MIDDLE, last — never every year, which would collide at this width.
    *  It used to tick the **PEAK**, which collides with the end. On a corpus that grows to the
    * present, the peak is by construction near the final year — measured here, ticks came out
    * "1935 · 2025 · 2026", two labels almost touching and a 90-year span with no interior reference.
    * The peak is already direct-labelled on the curve itself, so ticking it a second time spent the
    * only interior tick on information the chart had already given.
-   */
+
+*/
   const tickIdx = [...new Set([0, Math.floor(lastIdx / 2), lastIdx])].sort((a, b) => a - b);
   const gid = `at-${String(color).replace(/[^a-z0-9]/gi, "")}`;
 
@@ -89,7 +95,9 @@ export function AreaTrend(props: {
               <stop offset="100%" stopColor={color} stopOpacity={0.02} />
             </linearGradient>
           </defs>
-          {/* Recessive grid — solid hairlines one shade off the surface, never dashed. */}
+          {/*
+ Recessive grid — solid hairlines one shade off the surface, never dashed.
+*/}
           {[0, 25, 50, 75, 100].map((g) => (
             <line key={g} x1={0} x2={W} y1={g} y2={g} stroke="var(--line)" strokeWidth={0.35}
                   vectorEffect="non-scaling-stroke" />
@@ -98,8 +106,10 @@ export function AreaTrend(props: {
           <path d={linePath(pts)} fill="none" stroke={color} strokeWidth={2}
                 strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
           {incompleteFrom != null && incompleteFrom < values.length && (
-            /* The incomplete tail is drawn at reduced opacity rather than removed: dropping it
-               would hide that the data ends, and a solid line would claim the dip is real. */
+            /*
+ The incomplete tail is drawn at reduced opacity rather than removed: dropping it
+               would hide that the data ends, and a solid line would claim the dip is real.
+*/
             <path d={linePath(pts.slice(incompleteFrom))} fill="none" stroke="var(--panel)"
                   strokeWidth={2} strokeDasharray="3 2" opacity={0.55}
                   vectorEffect="non-scaling-stroke" />
@@ -107,8 +117,10 @@ export function AreaTrend(props: {
           <circle cx={pts[peakIdx][0]} cy={pts[peakIdx][1]} r={2.4} fill={color}
                   stroke="var(--panel)" strokeWidth={1.4} vectorEffect="non-scaling-stroke" />
         </svg>
-        {/* Direct labels live in the DOM, not the SVG, so `preserveAspectRatio="none"` cannot
-            stretch the glyphs. */}
+        {/*
+ Direct labels live in the DOM, not the SVG, so `preserveAspectRatio="none"` cannot
+            stretch the glyphs.
+*/}
         <span className="mono" style={{
           position: "absolute", left: `${(peakIdx / Math.max(1, lastIdx)) * 100}%`,
           top: `${(pts[peakIdx][1] / H) * 100}%`, transform: "translate(-50%, -150%)",
@@ -130,7 +142,7 @@ export function AreaTrend(props: {
   );
 }
 
-/**
+/*
  * ── SPARKLINE ─────────────────────────────────────────────────────────────────────────────────
  * One tiny single-series chart, meant to be tiled into small multiples.
  *  `sharedPeak` is the whole design decision, and both settings are legitimate for different
@@ -139,7 +151,8 @@ export function AreaTrend(props: {
  * four times that one). Omitting it normalises each tile to itself and makes them comparable in
  * SHAPE (both grew the same way, at different scales). A tiled grid that silently mixes the two is
  * unreadable, so the caller states which question the grid is asking.
- */
+
+*/
 export function Sparkline(props: {
   label: string;
   values: number[];
@@ -191,7 +204,7 @@ export function Sparkline(props: {
   );
 }
 
-/**
+/*
  * ── FUNNEL ────────────────────────────────────────────────────────────────────────────────────
  * Ordered stages with the yield between them stated as a number, not left to be eyeballed off two
  * bar lengths.
@@ -202,7 +215,8 @@ export function Sparkline(props: {
  * extractable typed relation, which is the expected outcome of a precision-gated pipeline.
  * Ordered stages are the one case where a lightness ramp on a single hue is correct — the
  * categories genuinely have an order, so the ramp encodes it rather than double-encoding size.
- */
+
+*/
 export function Funnel(props: {
   stages: { key: string; n: number; sub?: string }[];
   color?: string;
@@ -235,8 +249,10 @@ export function Funnel(props: {
               <div style={{
                 width: `${Math.max(1, share)}%`, height: "100%", borderRadius: 4,
                 background: color,
-                /* The ramp: later stages sit lighter against the surface, so the ORDER is encoded
-                   as well as the magnitude. */
+                /*
+ The ramp: later stages sit lighter against the surface, so the ORDER is encoded
+                   as well as the magnitude.
+*/
                 opacity: 1 - i * 0.26,
                 transition: "width var(--dur) var(--ease)",
               }} />

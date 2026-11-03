@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { SECTORS, getSectorForNode, sectorCoverage, LAYER_ORDER } from "./spine";
 
-/**
+/*
  * The declared radial partition.
  *  What these tests protect, and what they deliberately do not.
  * They protect the CONTRACT: wedges tile their disc, a class's angles are unique, classification
@@ -11,7 +11,8 @@ import { SECTORS, getSectorForNode, sectorCoverage, LAYER_ORDER } from "./spine"
  * DATA, and pinning it here would turn every future harvest into a red test for a reason that has
  * nothing to do with this file. Coverage is measured at runtime by `sectorCoverage()` and shown in
  * the UI, which is where a number that moves with the corpus belongs.
- */
+
+*/
 describe("sector geometry", () => {
   it("wedges tile the full disc for every class that declares them", () => {
     for (const [cls, defs] of Object.entries(SECTORS)) {
@@ -45,7 +46,7 @@ describe("classification", () => {
   const hit = (name: string, cls: string, grounding?: string) =>
     getSectorForNode({ name, node_class: cls, grounding });
 
-  it("routes representative nodes to the maintainer's declared wedges", () => {
+  it("routes representative nodes to the operator's declared wedges", () => {
     expect(hit("Bacteroides fragilis", "Microbe")!.sector).toBe("Bacteroidetes");
     expect(hit("Faecalibacterium prausnitzii", "Microbe")!.sector).toBe("Firmicutes");
     expect(hit("Bifidobacterium longum", "Microbe")!.sector).toBe("Actinobacteria");
@@ -81,10 +82,26 @@ describe("classification", () => {
   });
 
   it("prefers the EC number over the name, because one is an authority", () => {
-    // The NAME says hydrolase (EC 3); the CURIE says EC 2. The CURIE must win.
+    //  The NAME says hydrolase (EC 3); the CURIE says EC 2. The CURIE must win.
     const r = getSectorForNode(
       { name: "some hydrolase-like protein", node_class: "Enzyme", grounding: "EC:2.4.1.1" });
     expect(r!.sector).toBe("EC 2 · Transferases");
+  });
+
+  it("does not mistake a containing taxon name for an ambiguous genus", () => {
+    expect(hit("Candidatus alcium", "Microbe")).toBeNull();
+    expect(hit("Acidithiobacillus", "Microbe")).toBeNull();
+    expect(hit("Thermoproteus tenax", "Microbe")).toBeNull();
+    expect(hit("Acetivibrio", "Microbe")).toBeNull();
+    expect(hit("Candida albicans", "Microbe")!.sector).toBe("Mycobiome & Fungi");
+    expect(hit("Bacillus subtilis", "Microbe")!.sector).toBe("Firmicutes");
+    expect(hit("Proteus mirabilis", "Microbe")!.sector).toBe("Proteobacteria");
+    expect(hit("Vibrio cholerae", "Microbe")!.sector).toBe("Proteobacteria");
+  });
+
+  it("does not use a named phage or virus host as the organism's sector", () => {
+    expect(hit("Klebsiella phage gadu21", "Microbe")!.sector).toBe("Archaea & Others");
+    expect(hit("Faecalibacterium virus brigit", "Microbe")!.sector).toBe("Archaea & Others");
   });
 
   it("returns null for a node no rule matches — never a default sector", () => {
@@ -116,5 +133,16 @@ describe("coverage reporting", () => {
     ]);
     expect(cov.get("Metabolite")).toEqual({ matched: 1, total: 2 });
     expect(cov.get("Receptor")).toEqual({ matched: 1, total: 1 });
+  });
+});
+
+describe("precomputed public sectors", () => {
+  it("returns the same hit for a shipped sector name as for the name it was computed from", async () => {
+    const { getSectorForNode } = await import("./spine");
+    const named = getSectorForNode({ name: "faecalibacterium prausnitzii", node_class: "Microbe" });
+    expect(named?.sector).toBe("Firmicutes");
+    expect(getSectorForNode({ id: "#12", node_class: "Microbe", sector: "Firmicutes" })).toEqual(named);
+    expect(getSectorForNode({ id: "#12", node_class: "Microbe", sector: null })).toBeNull();
+    expect(getSectorForNode({ id: "#12", node_class: "Microbe", sector: "Retired sector" })).toBeNull();
   });
 });

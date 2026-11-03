@@ -5,7 +5,7 @@ import { clear as clearAskHistory } from "../lib/askHistory";
 import { clear as clearAskSession } from "../lib/askSession";
 import { clear as clearAskKey } from "../lib/askKey";
 
-/**
+/*
  * GOOGLE SIGN-IN — occupying the header slot "Copy link" used to hold.
  *  No npm dependency. Google Identity Services is a script tag, loaded LAZILY and only once the
  * server has confirmed a client id exists. The frontend still has exactly one runtime dependency.
@@ -19,7 +19,8 @@ import { clear as clearAskKey } from "../lib/askKey";
  *   · a generous rate limit on per-edge evidence rather than a tight one
  * The graph topology is open either way. It is rendered client-side, so it cannot be protected by
  * gating it — that is a measured property of the architecture, not an oversight.
- */
+
+*/
 
 declare global {
   interface Window {
@@ -59,16 +60,16 @@ function loadGsi(): Promise<void> {
 
 export function AuthButton() {
   const [me, setMe] = useState<AuthMe | null>(null);
-  // The WHOLE config, not just the client id — `provider` is what every branch below switches on.
-  // See `AuthConfig` for why inferring the provider from a null client id locks the app out.
+  //  The WHOLE config, not just the client id — `provider` is what every branch below switches on.
+  //  See `AuthConfig` for why inferring the provider from a null client id locks the app out.
   const [cfg, setCfg] = useState<AuthConfig | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const btnRef = useRef<HTMLDivElement | null>(null);
   const clientId = cfg?.provider === "google" ? cfg.client_id : null;
 
-  // One round trip on mount. If the backend predates auth entirely (404), treat it exactly like
-  // "not configured" rather than surfacing an error — an older server is not a failure state.
+  //  One round trip on mount. If the backend predates auth entirely (404), treat it exactly like
+  //  "not configured" rather than surfacing an error — an older server is not a failure state.
   useEffect(() => {
     let dead = false;
     (async () => {
@@ -84,10 +85,10 @@ export function AuthButton() {
     return () => { dead = true; };
   }, []);
 
-  // GATED ON `clientId`, which is null under cloudflare — so the Google Identity script is never
-  // even FETCHED there. That is the point: under Access the user is already identified, a second
-  // login would be the double-login this split exists to remove, and not loading the script is what
-  // lets the server drop `accounts.google.com` from the CSP entirely.
+  //   GATED ON `clientId`, which is null under cloudflare — so the Google Identity script is never
+  //  even FETCHED there. That is the point: under Access the user is already identified, a second
+  //  login would be the double-login this split exists to remove, and not loading the script is what
+  //  lets the server drop `accounts.google.com` from the CSP entirely.
   useEffect(() => {
     if (!clientId || !me || me.signed_in || !btnRef.current) return;
     let dead = false;
@@ -123,34 +124,35 @@ export function AuthButton() {
 
   async function signOut() {
     setBusy(true);
-    // Under cloudflare, signing out is an edge navigation, not an API call. The session that
-    // admitted this user is Cloudflare's, held in the `CF_Authorization` cookie on the zone — this
-    // server cannot clear it, and `DELETE /api/auth/session` would clear a Google cookie that was
-    // never set, leaving the user signed in and the button looking broken. Local stores are wiped
-    // FIRST, because the navigation does not come back and anything not cleared now survives on a
-    // shared browser profile with the next person Access lets in.
+    //   Under cloudflare, signing out is an edge navigation, not an API call. The session that
+    //  admitted this user is Cloudflare's, held in the `CF_Authorization` cookie on the zone — this
+    //  server cannot clear it, and `DELETE /api/auth/session` would clear a Google cookie that was
+    //  never set, leaving the user signed in and the button looking broken. Local stores are wiped
+    //  FIRST, because the navigation does not come back and anything not cleared now survives on a
+    //  shared browser profile with the next person Access lets in.
     if (cfg?.provider === "cloudflare") {
       clearAskHistory();
       clearAskSession();
-      clearAskKey();          // the visitor's OWN credential — see lib/askKey.ts
+      clearAskKey();          //  the visitor's OWN credential — see lib/askKey.ts
       window.location.assign(cfg.logout_url || "/cdn-cgi/access/logout");
       return;
     }
     try {
       window.google?.accounts?.id?.disableAutoSelect();
       await api.authSignOut();
-      // Security, not housekeeping. Ask history is persisted to localStorage and answer bodies
-      // carry verbatim provenance sentences from a graph that is gated behind OAuth on an explicit
-      // browser profile — reopening the surface the sign-in gate exists to close. Cleared BEFORE
-      // the state flip so a render cannot briefly show a signed-out user their predecessor's
-      // questions. See lib/askHistory.ts.
+      //   Security, not housekeeping. Ask history is persisted to localStorage and answer bodies
+      //  carry verbatim provenance sentences from a graph that is gated behind OAuth on an explicit
+
+      //  browser profile — reopening the surface the sign-in gate exists to close. Cleared BEFORE
+      //  the state flip so a render cannot briefly show a signed-out user their predecessor's
+      //  questions. See lib/askHistory.ts.
       clearAskHistory();
-      clearAskKey();          // same rule on the Google path
-      // And the live answer, for the same reason. Since 2026-08-17 the Ask panel's current answer
-      // survives its own unmount in an in-memory store (`lib/askSession.ts`) so closing the panel no
-      // longer discards a paid result. That store outlives sign-out too unless it is cleared here —
-      // clearing history alone would leave the last answer's verbatim provenance sentences readable
-      // by whoever signs in next on this tab. Two stores, one security rule, one call site.
+      clearAskKey();          //  same rule on the Google path
+      //   And the live answer, for the same reason. Since 2026-08-17 the Ask panel's current answer
+      //  survives its own unmount in an in-memory store (`lib/askSession.ts`) so closing the panel no
+      //  longer discards a paid result. That store outlives sign-out too unless it is cleared here —
+      //  clearing history alone would leave the last answer's verbatim provenance sentences readable
+      //  by whoever signs in next on this tab. Two stores, one security rule, one call site.
       clearAskSession();
       setMe({ signed_in: false, user: null, configured: true });
     } catch {
@@ -186,7 +188,7 @@ export function AuthButton() {
     );
   }
 
-  /**
+  /*
    *  Configured, not signed in, and cloudflare is the provider — a state that should be
    * UNREACHABLE, and is therefore reported rather than papered over with a login button.
    * If Access is in front, every request that reaches this origin carries a valid assertion by
@@ -195,7 +197,8 @@ export function AuthButton() {
    * at all — someone reached the origin directly. Rendering a Google button here would be actively
    * wrong: it would offer a second, weaker way in around the gate, which is the bypass
    * `POST /api/auth/session` now refuses with a 409.
-   */
+
+*/
   if (cfg?.provider === "cloudflare") {
     return (
       <span className="chip" style={{ borderColor: "var(--warn)", color: "var(--warn)",

@@ -5,10 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>BiomeTrail</title>
     <style>
-      /* ── design tokens ────────────────────────────────────────────────────────────────────
+      /*
+ ── design tokens ────────────────────────────────────────────────────────────────────
          One spacing scale, one type scale, two themes. Dark is the default because the graph
          reads better on it; light is a real target, not an afterthought. Every surface colour
-         is a token — no component hardcodes a hex. */
+         is a token — no component hardcodes a hex.
+*/
       :root {
         --s1: 4px;  --s2: 8px;  --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
         --r1: 6px;  --r2: 9px;  --r3: 13px;
@@ -18,8 +20,10 @@
         --ease: cubic-bezier(.4, 0, .2, 1);
         --dur: 180ms;
         --sidebar-w: 272px;  --ask-w: clamp(380px, 40vw, 580px);
-        /* The dashboard docks like the Ask panel rather than covering the canvas, so the entity
-           card and the evidence drawer can sit beside it instead of behind it. */
+        /*
+ The dashboard docks like the Ask panel rather than covering the canvas, so the entity
+           card and the evidence drawer can sit beside it instead of behind it.
+*/
         --dash-w: clamp(420px, 68vw, 1180px);
       }
       :root, :root[data-theme="dark"] {
@@ -27,6 +31,7 @@
         --line: #1f2839;    --line-2: #2a3546;
         --ink: #e6eaf2;     --ink-2: #a9b4c7;   --ink-3: #6b7789;
         --accent: #4cc2f5;  --accent-ink: #06283d;
+        --link: #38bdf8;    --link-hover: #7dd3fc;
         --pos: #4ade80;     --neg: #f87171;     --warn: #fbbf24;
         --shadow: 0 8px 28px rgba(0,0,0,.5);
       }
@@ -35,17 +40,24 @@
         --line: #dde5ef;    --line-2: #c3d0e0;
         --ink: #121a26;     --ink-2: #4a5768;   --ink-3: #8593a6;
         --accent: #0d7fb5;  --accent-ink: #ffffff;
+        --link: #0369a1;    --link-hover: #075985;
         --pos: #17803d;     --neg: #c0332e;     --warn: #a16207;
         --shadow: 0 6px 22px rgba(16,32,56,.12);
       }
-      /* ── GLASS + EDITORIAL — REVERSIBLE BLOCK ─────────────────────────────────────────────
+      /*
+ ── GLASS + EDITORIAL — REVERSIBLE BLOCK ─────────────────────────────────────────────
+         and be ready to revert if it does not land.
+
           REVERT = delete this block and the `data-surface="glass"` ATTRIBUTES. Nothing else
          references these tokens and NO component hardcodes a glass value — the same discipline the
          tokens above already follow. That is what makes reverting one deletion instead of a
-         rewrite, and it is a structural requirement, not a preference. */
+         rewrite, and it is a structural requirement, not a preference.
+*/
       :root, :root[data-theme="dark"] {
         --glass-bg:     rgba(22, 29, 46, .62);
-        --glass-bg-2:   rgba(17, 23, 38, .90);   /* opaque fallback */
+        --glass-bg-2:   rgba(17, 23, 38, .90);   /*
+ opaque fallback
+*/
         --glass-line:   rgba(255, 255, 255, .10);
         --glass-line-2: rgba(255, 255, 255, .17);
         --glass-shadow: 0 12px 40px rgba(0, 0, 0, .55);
@@ -67,13 +79,17 @@
         border-radius: var(--r3);
         box-shadow: var(--glass-shadow);
       }
-      /* A browser with no backdrop-filter gets an OPAQUE panel — transparent-without-blur is
-         unreadable over a graph, which is worse than no effect at all. */
+      /*
+ A browser with no backdrop-filter gets an OPAQUE panel — transparent-without-blur is
+         unreadable over a graph, which is worse than no effect at all.
+*/
       @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
         [data-surface="glass"] { background: var(--glass-bg-2); }
       }
 
-      /* editorial type — scoped so it cannot leak into the existing technical chrome */
+      /*
+ editorial type — scoped so it cannot leak into the existing technical chrome
+*/
       .ed-title  { font-size: 25px; line-height: 1.16; letter-spacing: -.022em; font-weight: 620;
                    margin: 0; }
       .ed-kicker { font-size: var(--fs-xs); letter-spacing: .15em; text-transform: uppercase;
@@ -91,12 +107,74 @@
         transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
       }
       code, .mono { font-family: var(--mono); font-size: .92em; letter-spacing: -.01em; }
+      /*
+ Unstyled links: the browser default (#0000ee) is unreadable on the dark canvas.
+         `:where` keeps specificity at zero, so every class- or inline-styled link (chips, .btn,
+         .md .cite) keeps its own treatment.
+*/
+      :where(a) {
+        color: var(--link); text-decoration: underline; text-underline-offset: 3px;
+        text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+        transition: color var(--dur) var(--ease), text-decoration-color var(--dur) var(--ease);
+      }
+      :where(a):hover { color: var(--link-hover); text-decoration-color: currentColor; }
 
-      /* ── primitives ──────────────────────────────────────────────────────────────────── */
-      /* `a.btn` is included deliberately: the sidebar's CSV export is an <a> so the browser
+      /*
+ Atlas scope: existing semantic colors and tokens, independent of the 3D chrome.
+*/
+      .atlas-toolbar { position: absolute; top: 18px; left: 22px; right: 22px; z-index: 6;
+        display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+        gap: 8px 20px; padding: 14px 18px; border: 1px solid var(--line-2); border-radius: 12px;
+        background: var(--panel); box-shadow: 0 4px 20px rgba(0,0,0,.08); }
+      .atlas-eyebrow { color: var(--ink-3); font-size: 10px; letter-spacing: .16em; margin-bottom: 2px; }
+      .atlas-toolbar strong { font-size: 17px; letter-spacing: -.025em; font-weight: 550; }
+      .atlas-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+      .atlas-toolbar select, .atlas-toolbar button, .atlas-empty button {
+        color: var(--ink-2); background: var(--panel-2); border: 1px solid var(--line-2);
+        padding: 7px 10px; border-radius: 6px; font: inherit; font-size: 12px; cursor: pointer; }
+      .atlas-toolbar p { flex-basis: 100%; margin: 0; color: var(--ink-2); font-size: 11px; font-variant-numeric: tabular-nums; }
+      .atlas-label { position: absolute; transform: translate(-50%,-50%); z-index: 4; text-align: center; }
+      .atlas-label button { display: flex; align-items: center; gap: 7px; padding: 5px 9px;
+        border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 6px;
+        white-space: nowrap; cursor: pointer; font: inherit; font-size: 12px; font-weight: 550; }
+      .atlas-label button:hover { border-color: var(--ink-3); }
+      .atlas-label button > span { width: 7px; height: 7px; border-radius: 50%; }
+      .atlas-label small { font: 10px var(--mono); color: var(--ink-2); font-weight: 400; }
+      .atlas-sector { padding: 3px 6px; background: var(--canvas); color: var(--ink-2); font-size: 11px; pointer-events: none; }
+      .atlas-sector small { display: block; margin-top: 2px; }
+      .atlas-note { position: absolute; bottom: 66px; right: 22px; color: var(--ink-2); font-size: 10px;
+        line-height: 1.7; text-align: right; pointer-events: none; }
+      .atlas-empty { position: absolute; inset: 42% 15% auto; text-align: center; color: var(--ink-2); }
+      .atlas-empty button { display: block; margin: 12px auto; }
+      .atlas-view :is(button,select):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+      @media (max-width: 900px) {
+        .atlas-toolbar { top: 10px; left: 10px; right: 10px; padding: 10px; gap: 6px; }
+        .atlas-toolbar strong { font-size: 14px; }
+        .atlas-toolbar select { max-width: 190px; font-size: 11px; padding: 5px; }
+        .atlas-toolbar p { font-size: 10px; }
+        .atlas-note { left: 12px; right: 12px; font-size: 9px; }
+      }
+
+      .sidebar-backdrop { position: absolute; inset: 0; z-index: 35; border: 0;
+        background: rgba(0,0,0,.35); cursor: pointer; }
+      @media (max-width: 640px) {
+        .app-header { max-height: 42dvh; overflow-y: auto; }
+        .header-actions > * { max-width: 100%; }
+        .atlas-actions { max-width: 100%; gap: 6px; }
+        .atlas-toolbar select { min-width: 0; max-width: 100%; }
+        .atlas-label button { font-size: 11px; gap: 5px; padding: 4px 6px; }
+        .atlas-view > div:has(> [aria-label="View mode"]) { right: 12px; flex-wrap: wrap; }
+      }
+
+      /*
+ ── primitives ────────────────────────────────────────────────────────────────────
+*/
+      /*
+ `a.btn` is included deliberately: the sidebar's CSV export is an <a> so the browser
          downloads the file instead of buffering it through JS, and without this it fell through to
-         the user-agent link colour and rendered as unreadable blue-on-dark. */
-      button, select, input, a.btn { font: inherit; color: inherit; text-decoration: none; }
+         the user-agent link colour and rendered as unreadable blue-on-dark.
+*/
+      button, select, input, textarea, a.btn { font: inherit; color: inherit; text-decoration: none; }
       .btn {
         display: inline-flex; align-items: center; justify-content: center; gap: var(--s2);
         background: var(--panel-2); border: 1px solid var(--line);
@@ -111,11 +189,12 @@
       .btn:focus-visible, .field:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 
       .field {
-        width: 100%; background: var(--panel-2); border: 1px solid var(--line);
+        width: 100%; background: var(--panel-2); color: var(--ink); border: 1px solid var(--line);
         border-radius: var(--r1); padding: 5px 8px; font-size: var(--fs-sm);
         transition: border-color var(--dur) var(--ease);
       }
       .field:hover { border-color: var(--line-2); }
+      .field::placeholder { color: var(--ink-3); opacity: 1; }
 
       .card {
         background: var(--panel); border: 1px solid var(--line);
@@ -139,17 +218,21 @@
       .row-hover { transition: background var(--dur) var(--ease); border-radius: var(--r1); }
       .row-hover:hover { background: var(--panel-2); }
 
-      /* ── rendered answer ─────────────────────────────────────────────────────────────────
+      /*
+ ── rendered answer ─────────────────────────────────────────────────────────────────
        * The Ask answer arrives as markdown and used to render inside `white-space: pre-wrap`,
        * so `**bold**` and `*   ` bullets showed as literal punctuation. These style the parsed
        * output (components/Markdown.tsx). The CITATION is styled deliberately: a cited answer
-       * whose citations do not look clickable still makes the reader do the lookup by hand. */
+       * whose citations do not look clickable still makes the reader do the lookup by hand.
+*/
       .md { font-size: 14px; line-height: 1.6; }
       .md-p { margin: 0 0 var(--s3) 0; }
       .md-list { margin: 0 0 var(--s3) 0; padding-left: 18px; }
       .md-list li { margin-bottom: 6px; }
       .md strong { color: var(--ink-1); font-weight: 650; }
-      .md em { font-style: italic; }               /* the writer italicises binomials */
+      .md em { font-style: italic; }               /*
+ the writer italicises binomials
+*/
       .md .cite { font-size: var(--fs-xs); color: var(--ink-3); white-space: nowrap; }
       .md .cite a {
         color: var(--ink-2); text-decoration: none;
@@ -157,16 +240,22 @@
       }
       .md .cite a:hover { color: var(--accent, #7cc4a4); border-bottom-style: solid; }
 
-      /* ── motion ──────────────────────────────────────────────────────────────────────── */
+      /*
+ ── motion ────────────────────────────────────────────────────────────────────────
+*/
       .fade-in { animation: fade var(--dur) var(--ease); }
       @keyframes fade { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
 
-      /* The self-dismissing canvas notice draws its own countdown, so a message that disappears on
+      /*
+ The self-dismissing canvas notice draws its own countdown, so a message that disappears on
          its own is announced rather than merely gone. Duration is supplied inline by the notice's
-         own `ttl`, so this keyframe never has to agree with a number in App.tsx. */
+         own `ttl`, so this keyframe never has to agree with a number in App.tsx.
+*/
       @keyframes ttlbar { from { transform: scaleX(1); } to { transform: scaleX(0); } }
 
-      /* loading: never a blank canvas */
+      /*
+ loading: never a blank canvas
+*/
       .skel {
         background: linear-gradient(90deg, var(--panel) 25%, var(--panel-2) 37%, var(--panel) 63%);
         background-size: 400% 100%; animation: sheen 1.3s ease-in-out infinite;

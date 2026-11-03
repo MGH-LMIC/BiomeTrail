@@ -8,7 +8,7 @@ import { ConflictsPanel } from "./ConflictsPanel";
 import { LiteraturePanel } from "./LiteraturePanel";
 import type { Filters } from "./Sidebar";
 
-/**
+/*
  * The dashboard shell — tabs, the dock, and the one shared fetch. Nothing else.
  *  Reduced to a shell on 2026-08-18. This file held all five tab bodies in 405 lines: three chart
  * layouts, two fetch effects, a removed drill-down and the aggregation wiring for all of them. Each
@@ -28,18 +28,20 @@ import type { Filters } from "./Sidebar";
  * dashboard"; it was relaxed on 2026-08-17 for the entity lists, where "show me where this sits" is
  * the obvious next question. Lane and class charts still only write `filters`. That split is
  * deliberate — it stops the panel yanking the view out from under someone who is reading it.
- */
+
+*/
 
 type Tab = "composition" | "entities" | "evidence" | "conflicts" | "literature";
 
-/**
+/*
  *  Tab names are the reader's question, not the build's noun. "Composition",
  * "Evidence quality" and "Trust & coverage" describe what the panel IS to someone who built it. A
  * person opening this dashboard has a question, and the label should be that question.
  *  "How well supported" AND "How far to trust it" are now one tab (2026-08-18, operator). They
  * were two answers to one question — "should I believe this" — and splitting them meant the
  * strongest verified number and the caveat that qualifies it were never on screen together.
- */
+
+*/
 const TABS: { id: Tab; label: string }[] = [
   { id: "composition", label: "What's in here" },
   { id: "entities", label: "Best covered" },
@@ -48,7 +50,7 @@ const TABS: { id: Tab; label: string }[] = [
   { id: "literature", label: "Where this comes from" },
 ];
 
-/**
+/*
  *  `EntityDetail` was removed here on 2026-08-17, and it is recorded rather than silently deleted
  * because the removal is a CONSEQUENCE, not a cleanup.
  * It was the in-panel entity drill-down — class, lanes, edge types, and a CURIE link out to
@@ -59,7 +61,8 @@ const TABS: { id: Tab; label: string }[] = [
  * capability is not lost from the PRODUCT — clicking the node in 3D opens `EntityCard`, which
  * carries the same identifier link, and `verify_a.mjs` still asserts that path. It is lost from
  * this panel.
- */
+
+*/
 
 export function Dashboard(props: {
   nodes: FullNode[];
@@ -68,7 +71,9 @@ export function Dashboard(props: {
   totalLinks: number;
   filters: Filters;
   setFilters: (f: Filters) => void;
-  /** Leave the dashboard and light this entity on the 3D canvas. */
+  /*
+* Leave the dashboard and light this entity on the 3D canvas.
+*/
   onFocusEntity?: (id: string) => void;
   onClose: () => void;
 }) {
@@ -76,14 +81,15 @@ export function Dashboard(props: {
           onClose } = props;
   const [tab, setTab] = useState<Tab>("composition");
 
-  /**
+  /*
    * One fetch, two readers — the corpus tiles on "What's in here" and every chart on "Where this
    * comes from". Owned here so the two cannot show different numbers while one is still in flight,
    * and so the endpoint is hit once per dashboard open rather than once per tab.
    * Fired on MOUNT rather than on first visit to either tab: it is a small JSON plus one `count(p)`
    * Cypher, and the composition tab — which is the tab the dashboard opens on — needs it
    * immediately. A lazy fetch would make the default view pop two tiles in after the fact.
-   */
+
+*/
   const [lit, setLit] = useState<LiteraturePayload | null>(null);
   const [litErr, setLitErr] = useState<string | null>(null);
   useEffect(() => {
@@ -95,7 +101,8 @@ export function Dashboard(props: {
   }, []);
 
   return (
-    /* The overlay is translucent so the glass has something to blur.
+    /*
+  The overlay is translucent so the glass has something to blur.
      * This was `background: var(--bg)` — fully opaque — which meant every `data-surface="glass"`
      * panel inside was blurring a flat colour. The tokens applied, the borders and translucency
      * rendered, but the effect read as plain cards because there was nothing behind them. The 3D
@@ -107,7 +114,8 @@ export function Dashboard(props: {
      * `--dash-w`, exactly as the Ask panel docks on `--ask-w`, and App offsets the card and the
      * drawer by whichever is open. Width lives in a CSS variable rather than React state for the
      * reason the Ask panel already records: three readers (this panel, the card, the drawer) must
-     * move together, and a state copy in one of them drifts from the other two. */
+     * move together, and a state copy in one of them drifts from the other two.
+*/
     <aside className="fade-in" style={{
       position: "absolute", top: 0, right: 0, bottom: 0, width: "var(--dash-w)", zIndex: 20,
       background: "color-mix(in srgb, var(--bg) 92%, transparent)",
@@ -115,8 +123,10 @@ export function Dashboard(props: {
       backdropFilter: "blur(6px)", WebkitBackdropFilter: "blur(6px)",
       display: "flex", flexDirection: "column",
     }} data-testid="dashboard">
-      {/* Drag handle. Mirrors the Ask panel's, including the sign of the drag: the panel is docked
-          right, so its LEFT edge moving left widens it. */}
+      {/*
+ Drag handle. Mirrors the Ask panel's, including the sign of the drag: the panel is docked
+          right, so its LEFT edge moving left widens it.
+*/}
       <div
         role="separator"
         aria-orientation="vertical"
@@ -157,9 +167,11 @@ export function Dashboard(props: {
                     aria-pressed={tab === t.id} onClick={() => setTab(t.id)}>{t.label}</button>
           ))}
         </div>
-        {/* The x/y counts chip was removed 2026-08-07 (operator). The same numbers are already in
+        {/*
+ The x/y counts chip was removed 2026-08-07 (operator). The same numbers are already in
             the header's own node/edge chips and in the Composition stat tiles, so it was a third
-            copy competing with both. */}
+            copy competing with both.
+*/}
         <button className="btn" style={{ marginLeft: "auto" }} onClick={onClose}>Close</button>
       </header>
 

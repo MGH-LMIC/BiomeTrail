@@ -1,4 +1,4 @@
-/**
+/*
  * ABOUT — what BiomeTrail is, for someone who has never heard of it.
  *  Every claim on this page is constrained by `the project documentation` §0, and the constraint is not stylistic.
  * Per-edge verbatim provenance is NOT ours and never was: MINERVA grounds every relationship in a
@@ -39,13 +39,17 @@
  *     reader gets the prose in order and never hears the visual state.
  *   · The Quick-summary view is a real toggle, not a print stylesheet: someone who wants the facts
  *     in twenty seconds should not have to scroll through a story to get them.
- */
 
+*/
+
+import mghLogo from "../assets/mgh-logo.jpeg";
 import { useEffect, useRef, useState } from "react";
 
 import { CLASS_COLOR, LAYER_ORDER } from "../lib/spine";
+import { IS_PUBLIC } from "../lib/audience";
+import { api } from "../lib/api";
 
-/**
+/*
  *  The numbers come from the same source the canvas uses, and that choice has one measured reason.
  * They were hardcoded ("16,509 / 162,159 / 8") and would have gone stale the next time the graph
  * was rebuilt — on a page whose entire argument is that this project does not assert things it
@@ -59,7 +63,8 @@ import { CLASS_COLOR, LAYER_ORDER } from "../lib/spine";
  * So About renders `full.meta` — the payload the canvas and the header already read — and renders
  * NOTHING when it is absent. A missing number is honest; a number from a second source that
  * disagrees with the one beside it is not.
- */
+
+*/
 export type AboutMeta = { nodes: number; links: number };
 
 function lanes(meta: AboutMeta | null): { n: string; label: string }[] {
@@ -71,7 +76,9 @@ function lanes(meta: AboutMeta | null): { n: string; label: string }[] {
   ];
 }
 
-/** One media query, read once and kept live. Everything animated below consults this. */
+/*
+* One media query, read once and kept live. Everything animated below consults this.
+*/
 function useReducedMotion(): boolean {
   const [reduced, setReduced] = useState(false);
   useEffect(() => {
@@ -84,13 +91,14 @@ function useReducedMotion(): boolean {
   return reduced;
 }
 
-/**
+/*
  * Which step is centred in the scroller.
  *  `root` is the panel, not the viewport. About renders inside `position:absolute; inset:0` and
  * scrolls an inner div, so an observer left on its default root would watch a viewport that never
  * scrolls and report step 0 for ever. This is the bug that makes hand-rolled scrollytelling look
  * broken, and it is invisible until the component is mounted inside a scrolling parent.
- */
+
+*/
 function useActiveStep(count: number) {
   const [active, setActive] = useState(0);
   const scrollRef = useRef<HTMLDivElement | null>(null);
@@ -101,8 +109,8 @@ function useActiveStep(count: number) {
     if (!root || typeof IntersectionObserver === "undefined") return;
     const io = new IntersectionObserver(
       (entries) => {
-        // The topmost intersecting step wins. Taking `entries[0]` instead would latch whichever
-        // element happened to fire last, which reads as the panel jumping backwards on fast scroll.
+        //  The topmost intersecting step wins. Taking `entries[0]` instead would latch whichever
+        //  element happened to fire last, which reads as the panel jumping backwards on fast scroll.
         const visible = entries
           .filter((e) => e.isIntersecting)
           .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
@@ -110,8 +118,8 @@ function useActiveStep(count: number) {
         const idx = stepRefs.current.indexOf(visible[0].target as HTMLElement);
         if (idx >= 0) setActive(idx);
       },
-      // A band across the middle of the panel: a step becomes active when it reaches the centre,
-      // not when it first peeks in at the bottom.
+      //  A band across the middle of the panel: a step becomes active when it reaches the centre,
+      //  not when it first peeks in at the bottom.
       { root, rootMargin: "-45% 0px -45% 0px", threshold: 0 },
     );
     stepRefs.current.forEach((el) => el && io.observe(el));
@@ -124,12 +132,14 @@ function useActiveStep(count: number) {
 /*
    STEP VISUALS. Each is a pure function of `on` (is this step active) and `reduced`.
    All four are plain divs and inline SVG — no canvas, no library, no images except the crest.
-   */
+*/
 
 const ease = (reduced: boolean, ms: number, delay = 0) =>
   reduced ? "none" : `all ${ms}ms cubic-bezier(.22,.7,.3,1) ${delay}ms`;
 
-/** Step 1 — the two ends of a chain, and the unreadable gap between them. */
+/*
+* Step 1 — the two ends of a chain, and the unreadable gap between them.
+*/
 function VisualBlackBox({ on, reduced }: { on: boolean; reduced: boolean }) {
   const dash = { flex: 1, height: 2, background:
     "repeating-linear-gradient(90deg,var(--line-2) 0 6px,transparent 6px 12px)" } as const;
@@ -145,8 +155,8 @@ function VisualBlackBox({ on, reduced }: { on: boolean; reduced: boolean }) {
         style={{
           position: "relative", width: "100%", height: 96, borderRadius: 12,
           border: "1px dashed var(--line-2)",
-          // Hatching, not a flat fill: an empty grey box reads as "a box"; hatching reads as
-          // "deliberately not filled in", which is the actual claim.
+          //  Hatching, not a flat fill: an empty grey box reads as "a box"; hatching reads as
+          //  "deliberately not filled in", which is the actual claim.
           background:
             "repeating-linear-gradient(45deg,var(--panel-2) 0 8px,transparent 8px 16px)",
           display: "grid", placeItems: "center", gap: 2,
@@ -164,7 +174,9 @@ function VisualBlackBox({ on, reduced }: { on: boolean; reduced: boolean }) {
   );
 }
 
-/** Step 2 — the eight planes, threaded onto a rail that carries the class colours in order. */
+/*
+* Step 2 — the eight planes, threaded onto a rail that carries the class colours in order.
+*/
 function VisualSpine({ on, reduced }: { on: boolean; reduced: boolean }) {
   const shown = on || reduced;
   const rail = LAYER_ORDER.map((c, i) =>
@@ -172,8 +184,10 @@ function VisualSpine({ on, reduced }: { on: boolean; reduced: boolean }) {
   return (
     <div style={{ position: "relative", display: "grid", gap: 6, width: "100%", maxWidth: 250,
                   margin: "0 auto", paddingLeft: 20 }}>
-      {/* The rail IS the spine: one gradient carrying all eight hues in biological order, so the
-          colour key and the ordering claim are the same object rather than two things to reconcile. */}
+      {/*
+ The rail IS the spine: one gradient carrying all eight hues in biological order, so the
+          colour key and the ordering claim are the same object rather than two things to reconcile.
+*/}
       <div
         style={{
           position: "absolute", left: 6, top: 6, bottom: 6, width: 3, borderRadius: 3,
@@ -208,7 +222,9 @@ function VisualSpine({ on, reduced }: { on: boolean; reduced: boolean }) {
   );
 }
 
-/** Step 3 — the receipt. A torn edge and a stamp, because that is what it is. */
+/*
+* Step 3 — the receipt. A torn edge and a stamp, because that is what it is.
+*/
 function VisualReceipt({ on, reduced }: { on: boolean; reduced: boolean }) {
   return (
     <div
@@ -221,7 +237,9 @@ function VisualReceipt({ on, reduced }: { on: boolean; reduced: boolean }) {
         transition: ease(reduced, 500),
       }}
     >
-      {/* torn top edge */}
+      {/*
+ torn top edge
+*/}
       <div aria-hidden="true" style={{
         height: 7,
         background: "repeating-linear-gradient(-45deg,var(--line-2) 0 5px,transparent 5px 10px)",
@@ -233,9 +251,9 @@ function VisualReceipt({ on, reduced }: { on: boolean; reduced: boolean }) {
         <Chip label="FFAR2" color={CLASS_COLOR.Receptor} small />
       </div>
       <div style={{ padding: "10px 11px", display: "grid", gap: 8 }}>
-        <ReceiptRow k="paper" v="PMID 22506074" mono />
-        <ReceiptRow k="the sentence itself" v="“Acetate preferentially activates FFAR2 in vitro…”" />
-        <ReceiptRow k="fingerprint" v="4f2a…c81b" mono />
+        <ReceiptRow k="illustration · receipt structure" v="A cited paper identifier" />
+        <ReceiptRow k="the sentence itself" v="The original source words, when redistribution is permitted" />
+        <ReceiptRow k="fingerprint" v="Computed from the stored sentence" />
       </div>
       <div
         style={{
@@ -247,13 +265,15 @@ function VisualReceipt({ on, reduced }: { on: boolean; reduced: boolean }) {
           transition: ease(reduced, 420, reduced ? 0 : 320),
         }}
       >
-        ✓ &nbsp;WORDS FOUND IN THE PAPER — EDGE ACCEPTED
+        SOURCE-MATCH STATUS APPEARS WITH THE EVIDENCE
       </div>
     </div>
   );
 }
 
-/** Step 4 — question in, cited rows out, and the refusal that proves the gate. */
+/*
+* Step 4 — question in, cited rows out, and the refusal that proves the gate.
+*/
 function VisualAsk({ on, reduced }: { on: boolean; reduced: boolean }) {
   const rows = [
     { t: "you type", v: "how does butyrate affect colorectal cancer?", tone: "var(--ink)" },
@@ -326,7 +346,9 @@ function ReceiptRow({ k, v, mono }: { k: string; v: string; mono?: boolean }) {
   );
 }
 
-/* */
+/*
+
+*/
 
 const STEPS = [
   {
@@ -391,7 +413,9 @@ const STEPS = [
   },
 ];
 
-/* */
+/*
+
+*/
 
 function Card({ kicker, title, children }:
               { kicker: string; title: string; children: React.ReactNode }) {
@@ -405,7 +429,7 @@ function Card({ kicker, title, children }:
   );
 }
 
-/**
+/*
  * Authorship — the lab named first, the person credited quietly beneath it.
  *  The hierarchy is inverted on purpose. The first version led with the name at
  * 19px over its own institution, which reads as a résumé header bolted to a research tool. Here the
@@ -415,7 +439,8 @@ function Card({ kicker, title, children }:
  *  No personal email is rendered. Publishing an individual's address on a public site is a
  * decision that outlasts the deploy, and the only address available to this component's author was
  * a personal one. Swap in whichever address should actually receive mail.
- */
+
+*/
 function Attribution() {
   return (
     <section
@@ -425,14 +450,16 @@ function Attribution() {
         alignItems: "center", flexWrap: "wrap",
       }}
     >
-      {/* The box must match the crest's aspect, not be square. The asset is 800x454 (1.76:1) —
+      {/*
+  The box must match the crest's aspect, not be square. The asset is 800x454 (1.76:1) —
           two crests side by side with their institution names set beneath them. An earlier version
           constrained it to 72x72 with `objectFit: contain`, which letterboxed it to ~41px tall, and
           at 41px the wordmarks under each crest stop resolving. Fixing the height and letting width
           follow is what makes them legible; the intrinsic width/height carry the true ratio so the
-          row does not reflow while the image loads. */}
+          row does not reflow while the image loads.
+*/}
       <img
-        src="/mgh-logo.jpeg"
+        src={mghLogo}
         alt="Harvard Medical School and Massachusetts General Hospital"
         width={148}
         height={84}
@@ -449,7 +476,7 @@ function Attribution() {
         <div className="muted" style={{ fontSize: "var(--fs-sm)", lineHeight: 1.65, marginTop: 5 }}>
           Department of Radiology, Massachusetts General Hospital<br />
           Harvard Medical School · Boston, MA<br />
-          <span className="dim">Principal Investigator: the study lead Do</span>
+          <span className="dim">Principal Investigator: Dr. Synho Do</span>
         </div>
         <div style={{ height: 1, background: "var(--line)", margin: "var(--s3) 0" }} />
         <div className="muted" style={{ fontSize: "var(--fs-sm)", lineHeight: 1.6 }}>
@@ -464,14 +491,16 @@ function Attribution() {
 
 export function About({ onClose, onOpenAsk, meta }:
                       { onClose: () => void; onOpenAsk: () => void;
-                        /** `full.meta` — null until the whole-graph payload has loaded, which is
+                        /*
+* `full.meta` — null until the whole-graph payload has loaded, which is
                          *  the normal state in traversal/ego mode. The stat row is then omitted
-                         *  rather than filled with placeholders. */
+                         *  rather than filled with placeholders.
+*/
                         meta: AboutMeta | null }) {
   const stats = lanes(meta);
   const reduced = useReducedMotion();
   const { active, scrollRef, stepRefs } = useActiveStep(STEPS.length);
-  const ActiveVisual = STEPS[active].Visual;
+  const ActiveVisual = STEPS[active]?.Visual;
 
   return (
     <aside className="fade-in" style={{
@@ -490,8 +519,10 @@ export function About({ onClose, onOpenAsk, meta }:
       <div ref={scrollRef} style={{ flex: 1, overflow: "auto", padding: "var(--s5)" }}>
         <div style={{ maxWidth: 980, margin: "0 auto", display: "grid", gap: "var(--s5)" }}>
 
-          {/* The one-sentence answer. If a reader leaves after this paragraph, it has to have
-              carried the whole idea. Shown in both modes — it is the thesis, not a story beat. */}
+          {/*
+ The one-sentence answer. If a reader leaves after this paragraph, it has to have
+              carried the whole idea. Shown in both modes — it is the thesis, not a story beat.
+*/}
           <div style={{ maxWidth: 760 }}>
             <h2 style={{ margin: 0, fontSize: 28, fontWeight: 660, letterSpacing: "-.02em",
                          lineHeight: 1.22 }}>
@@ -517,14 +548,17 @@ export function About({ onClose, onOpenAsk, meta }:
             )}
           </div>
 
-            {/* ── SCROLLYTELLING ────────────────────────────────────────────────────────────────
+            {/*
+ ── SCROLLYTELLING ────────────────────────────────────────────────────────────────
                 Two columns: the narrative scrolls, the visual sticks. On a narrow panel the sticky
                 column collapses to `position: static` via the flex-wrap below, so the visual simply
                 appears above each step rather than pinning — no separate mobile code path.
+
                  The braces around this comment are load-bearing. A block comment is only a
                 comment inside a JSX expression container; as a direct child of an element it is
                 rendered as text. This block sat legally inside a ternary until that conditional was
-                removed, at which point it became visible prose on the page. */}
+                removed, at which point it became visible prose on the page.
+*/}
             <div style={{ display: "flex", gap: "var(--s5)", alignItems: "flex-start", flexWrap: "wrap" }}>
               <div style={{ flex: "1 1 380px", minWidth: 300, display: "grid" }}>
                 {STEPS.map((s, i) => (
@@ -557,7 +591,7 @@ export function About({ onClose, onOpenAsk, meta }:
                   display: "flex", flexDirection: "column", justifyContent: "center",
                 }}
               >
-                <ActiveVisual on reduced={reduced} />
+                {ActiveVisual && <ActiveVisual on reduced={reduced} />}
                 <div style={{ display: "flex", gap: 5, justifyContent: "center", marginTop: "var(--s5)" }}>
                   {STEPS.map((s, i) => (
                     <span key={s.kicker} style={{
@@ -570,10 +604,12 @@ export function About({ onClose, onOpenAsk, meta }:
               </div>
             </div>
 
-          {/* Not a footnote. A product that sells verifiability and hides its error rate has
+          {/*
+ Not a footnote. A product that sells verifiability and hides its error rate has
               undermined the only thing it was selling. Cut to three lines 2026-08-20 — it was three
               paragraphs, and a limits panel nobody finishes reading is decoration. Nothing was
-              softened; the numbers and the "read the sentence" instruction both survive. */}
+              softened; the numbers and the "read the sentence" instruction both survive.
+*/}
           <div style={{ maxWidth: 760 }}>
             <Card kicker="what it cannot do" title="Limits, up front">
               <strong>It gets things wrong.</strong> Link accuracy runs about 72–91% depending on the
@@ -592,6 +628,11 @@ export function About({ onClose, onOpenAsk, meta }:
             <button className="btn" onClick={onOpenAsk}>Ask a question →</button>
             <button className="btn" onClick={onClose}>Explore the graph →</button>
           </div>
+          {IS_PUBLIC && <Card kicker="source permissions" title="Citations and source terms">
+            <p>Quotation text appears where its source licence and attribution have been verified. Other receipts retain the citation and original source link.</p>
+            <p>{api.publicMetadata()?.permissions.notice}</p>
+          </Card>}
+
         </div>
       </div>
     </aside>

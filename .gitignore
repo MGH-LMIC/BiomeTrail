@@ -2,6 +2,7 @@ __pycache__/
 *.py[cod]
 *.egg-info/
 .venv/
+.venv-public/
 venv/
 .pytest_cache/
 .ruff_cache/
@@ -9,6 +10,7 @@ venv/
 
 node_modules/
 dist/
+dist-public/
 *.tsbuildinfo
 
 .env
@@ -24,6 +26,4 @@ artifacts/
 
 .DS_Store
 *.log
-
-# Local build record written by the export pipeline; names the source checkout.
 .export_manifest.json

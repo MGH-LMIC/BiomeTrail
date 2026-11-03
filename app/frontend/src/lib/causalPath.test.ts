@@ -1,21 +1,22 @@
 import { describe, expect, it } from "vitest";
 import { buildAdjacency, buildPathSubgraph, findCausalPath } from "./causalPath";
 
-/**
+/*
  * The path search decides what gets LIT on the canvas. Every assertion here is one that can fail:
  * a search that quietly returns the whole visited ball, or the empty set, looks the same from
  * outside as a graph with no route — which is exactly the confusion the highlight exists to remove.
- */
+
+*/
 const chain = [
   { source: "microbe", target: "metabolite" },
   { source: "metabolite", target: "receptor" },
   { source: "receptor", target: "outcome" },
-  // A second, equally short route through a different receptor.
+  //  A second, equally short route through a different receptor.
   { source: "metabolite", target: "receptor2" },
   { source: "receptor2", target: "outcome" },
-  // A dead end hanging off the middle: reachable, but on no shortest route to `outcome`.
+  //  A dead end hanging off the middle: reachable, but on no shortest route to `outcome`.
   { source: "metabolite", target: "deadend" },
-  // A far-away component, unreachable from the chain.
+  //  A far-away component, unreachable from the chain.
   { source: "island_a", target: "island_b" },
 ];
 
@@ -27,8 +28,8 @@ describe("buildAdjacency", () => {
   });
 
   it("reads endpoints that the renderer has mutated into node OBJECTS", () => {
-    // react-force-graph replaces the string id with the node object after the first render. If this
-    // is not handled the adjacency keys become "[object Object]" and every search says unreachable.
+    //  react-force-graph replaces the string id with the node object after the first render. If this
+    //  is not handled the adjacency keys become "[object Object]" and every search says unreachable.
     const adj = buildAdjacency([{ source: { id: "a" } as any, target: { id: "b" } as any }]);
     expect(adj.get("a")?.has("b")).toBe(true);
   });
@@ -44,7 +45,7 @@ describe("findCausalPath", () => {
   });
 
   it("counts every distinct shortest route, not just one", () => {
-    // Two receptors bridge metabolite→outcome, so there are exactly two 3-hop routes.
+    //  Two receptors bridge metabolite→outcome, so there are exactly two 3-hop routes.
     expect(findCausalPath(adj, "microbe", "outcome").routes).toBe(2);
   });
 
@@ -55,10 +56,10 @@ describe("findCausalPath", () => {
   });
 
   it(" EXCLUDES nodes that were visited but lie on no shortest route", () => {
-    // `deadend` is one hop from `metabolite` and therefore inside the BFS ball. A search that
-    // returned the visited set rather than the routes would include it, and the highlight would
-    // light branches that go nowhere near the target — the failure that makes a path highlight
-    // read as noise.
+    //  `deadend` is one hop from `metabolite` and therefore inside the BFS ball. A search that
+    //  returned the visited set rather than the routes would include it, and the highlight would
+    //  light branches that go nowhere near the target — the failure that makes a path highlight
+    //  read as noise.
     expect(findCausalPath(adj, "microbe", "outcome").nodes.has("deadend")).toBe(false);
   });
 
@@ -69,7 +70,7 @@ describe("findCausalPath", () => {
   });
 
   it("respects the hop bound", () => {
-    // The route exists at 3 hops; capped at 2 it must report unreachable, not find it anyway.
+    //  The route exists at 3 hops; capped at 2 it must report unreachable, not find it anyway.
     expect(findCausalPath(adj, "microbe", "outcome", 2).unreachable).toBe(true);
     expect(findCausalPath(adj, "microbe", "outcome", 3).unreachable).toBe(false);
   });
@@ -88,9 +89,9 @@ describe("findCausalPath", () => {
   });
 
   it(" skipDirect ignores the direct claim and finds what lies between", () => {
-    // Measured on the served graph: every real pair tried resolves in 1 hop, because
-    // Microbe->Outcome alone carries 63,402 direct association edges. Without this option the
-    // feature can only ever restate the direct claim the user already had.
+    //  Measured on the served graph: every real pair tried resolves in 1 hop, because
+    //  Microbe->Outcome alone carries 63,402 direct association edges. Without this option the
+    //  feature can only ever restate the direct claim the user already had.
     const g = buildAdjacency([
       { source: "microbe", target: "outcome" },          // the direct claim
       { source: "microbe", target: "metabolite" },       // the route through the mechanism
@@ -107,7 +108,7 @@ describe("findCausalPath", () => {
   });
 
   it("reports skippedDirect false when there was no direct edge to skip", () => {
-    // Otherwise the UI would claim it had set aside a claim that never existed.
+    //  Otherwise the UI would claim it had set aside a claim that never existed.
     const g = buildAdjacency([
       { source: "a", target: "b" }, { source: "b", target: "c" },
     ]);
@@ -115,8 +116,8 @@ describe("findCausalPath", () => {
   });
 
   it("does not walk back through the start to inflate the route count", () => {
-    // A triangle: without the strict depth test, `c` could be reached via `b` AND counted again
-    // through the return edge to `a`, reporting more routes than exist.
+    //  A triangle: without the strict depth test, `c` could be reached via `b` AND counted again
+    //  through the return edge to `a`, reporting more routes than exist.
     const tri = buildAdjacency([
       { source: "a", target: "b" }, { source: "b", target: "c" }, { source: "a", target: "c" },
     ]);
@@ -142,14 +143,14 @@ describe("buildPathSubgraph", () => {
   });
 
   it("excludes edges whose far endpoint is outside the kept set", () => {
-    // `unrelated -> far` has one endpoint in the set; drawing it would imply `unrelated` is here.
+    //  `unrelated -> far` has one endpoint in the set; drawing it would imply `unrelated` is here.
     const g = buildPathSubgraph(nodes, links, new Set(["a", "b", "c"]));
     expect(g.links.some((l) => l.source === "unrelated")).toBe(false);
   });
 
   it(" never truncates the ROUTE, only the context", () => {
-    // Cap below the route size: every route node must still be present, because a capped answer
-    // rendered confidently is worse than a bounded one rendered honestly.
+    //  Cap below the route size: every route node must still be present, because a capped answer
+    //  rendered confidently is worse than a bounded one rendered honestly.
     const g = buildPathSubgraph(nodes, links, new Set(["a", "b", "c"]), 1);
     for (const id of ["a", "b", "c"]) expect(g.nodes.some((n) => n.id === id)).toBe(true);
     expect(g.truncated).toBe(true);

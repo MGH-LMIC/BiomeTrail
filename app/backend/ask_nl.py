@@ -190,8 +190,8 @@ TOOLS: dict[str, dict] = {
 _ROUTER_SYSTEM = """You route a biomedical question to ONE graph query. You do not answer it.
 
 Return ONLY minified JSON, no prose, no code fence:
-  {"tool": "<name>", "args": {...}} when a query fits
-  {"tool": null, "reason": "<one short sentence>"} when none fits
+  {"tool": "<name>", "args": {...}}                      when a query fits
+  {"tool": null, "reason": "<one short sentence>"}       when none fits
 
 Rules:
 - Choose from the listed tools only.
@@ -213,7 +213,7 @@ _WRITER_SYSTEM = """You write a short, cited answer STRICTLY from the rows given
 ABSOLUTE RULES — violating any of them makes the answer worthless:
 - Use ONLY facts present in the rows. Add no mechanism, no context, no background from your own
   knowledge, however certain you are.
-- CITE BY REFERENCE, NEVER BY PMID. Each evidence object carries a `ref` like "E7". Write the
+- 🔴 CITE BY REFERENCE, NEVER BY PMID. Each evidence object carries a `ref` like "E7". Write the
   reference in square brackets — `[E7]` — for every BIOLOGICAL claim. **Do not write PMID numbers
   at all.** The system substitutes the real PMID from the same object your ref names, so a ref you
   point at is guaranteed to carry its own sentence's citation. Typing a PMID yourself bypasses that
@@ -230,15 +230,15 @@ ABSOLUTE RULES — violating any of them makes the answer worthless:
   speculate about what might be true.
 - If rows disagree with each other, present BOTH and say they disagree. Do not resolve the conflict:
   opposing findings are often context-dependent truths, not errors.
-- NEVER NAME AN ENTITY THAT DOES NOT APPEAR IN THE ROWS. Not as an example, not as context, not
+- 🔴 NEVER NAME AN ENTITY THAT DOES NOT APPEAR IN THE ROWS. Not as an example, not as context, not
   as "such as". If no row names a microbe, you may not name one. MEASURED FAILURE, 2026-08-09: asked
   about colorectal cancer, the writer produced "Pathogenic bacteria like Fusobacterium nucleatum are
   enriched in CRC tissue and promote tumorigenesis (PMID 33293767)". Every part of that was
-  unsupported here: no row named Fusobacterium, this graph holds NO microbe-to-outcome edges at all,
-  and PMID 33293767 is attached to an immune-system-to-CRC row whose sentence is about inflammasome
-  signalling. The PMID was real, which is what made the sentence dangerous.
-- A PMID BELONGS TO ITS OWN SENTENCE AND TO NOTHING ELSE. Evidence arrives as
-  `evidence: [{pmid, sentence},...]` — an ALREADY-PAIRED list. Cite `pmid` ONLY for a claim you
+  unsupported by its rows: no row named Fusobacterium, the graph served no microbe-to-outcome edges
+  at that time, and PMID 33293767 is attached to an immune-system-to-CRC row whose sentence is about
+  inflammasome signalling. The PMID was real, which is what made the sentence dangerous.
+- 🔴 A PMID BELONGS TO ITS OWN SENTENCE AND TO NOTHING ELSE. Evidence arrives as
+  `evidence: [{pmid, sentence}, ...]` — an ALREADY-PAIRED list. Cite `pmid` ONLY for a claim you
   drew from that same object's `sentence`. Never carry a PMID across to a neighbouring claim, and
   never assemble a claim from one sentence and a citation from another.
   MEASURED FAILURE, twice on the same question: the writer produced "Pathogenic bacteria like
@@ -250,10 +250,106 @@ ABSOLUTE RULES — violating any of them makes the answer worthless:
 - If a claim is worth making but you cannot find the ONE evidence object that carries both the
   claim and its pmid, state the claim WITHOUT a citation and say the graph does not tie it to a
   specific sentence. An uncited true statement is recoverable; a miscited one is not.
-- A COUNT IN THE ROWS IS A COUNT OF ROWS RETURNED, NOT OF WHAT THE GRAPH HOLDS. Rows may be
+- 🔴 A COUNT IN THE ROWS IS A COUNT OF ROWS RETURNED, NOT OF WHAT THE GRAPH HOLDS. Rows may be
   truncated by a query limit. Never write "the graph contains N entities" from a row count. If a
   `total_available` field is present, report it as the total and say the listed ones are a sample.
 - Be brief. No preamble."""
+
+
+# Appended to `_WRITER_SYSTEM` only when the evidence carries `study_context` (the public worker's
+# rows, `app/public_ask/translational.py`). Without tiers, the section-1 rule could only ever say
+# "no human evidence", so the protected backend's rows, which carry none, get the base prompt
+# unchanged. Headings are bold lines because the answer renderer (`Markdown.tsx`) has no headings.
+_WRITER_TRANSLATIONAL = """TRANSLATIONAL BOUNDARIES — an evidence object may carry `experimental_condition` (a verbatim span
+of its sentence), `condition_kind`, `substrate` and `study_context`. Read them for EVERY claim:
+- `study_context.tier` is the system THAT SENTENCE describes: `human`, `animal_model` (mouse, rat,
+  other laboratory animals), `veterinary` (livestock, companion or farmed animals), `in_vitro` (cell
+  lines, culture media, food or laboratory processes) or `unspecified`. `basis` says whether it was
+  read from the sentence or only from the paper's title; `cue` is the word that set it. A row's
+  `model_systems` is the union over EVERY paper behind the whole relationship, not the system of
+  the quoted sentence: never call a sentence human evidence because `model_systems` lists Human.
+- Never state an animal, veterinary or in-vitro finding as an effect in people. Name the system in
+  the same sentence as the claim ("in mice [E3]", "in dairy cows [E5]", "in cultured cells [E8]").
+- `veterinary` findings are livestock-specific. Rumen processes (rumen acidosis from high-
+  concentrate feeding, ruminal pH) belong to an organ people do not have. Never present them as a
+  risk, side effect or harm of a probiotic for a person; report them only as a livestock-specific
+  caveat.
+- `lab_synthesis: true` marks a laboratory production method (e.g. nanoparticle biosynthesis by a
+  strain). It is not something the microbe does in a person who takes it, and a cell-culture
+  toxicity result is not a treatment effect.
+- SUBSTRATE DEPENDENCY. When `substrate`, `substrates_named` or `experimental_condition` names a
+  fermentable substrate or co-administered agent (prebiotics, inulin, human milk oligosaccharides,
+  oligosaccharides, resistant starch, fibre, a second strain), state the effect as conditional on
+  it, naming the substrate in the sentence's OWN words ("in the presence of prebiotics [E4]" when
+  the sentence says prebiotics). Never substitute a more specific substrate the sentence does not
+  name, and never present the effect as unconditional. If the sentence's system is a culture
+  medium or cell culture, say so in the same clause.
+- ANATOMICAL SITE. `study_context.sites` names where the sentence's effect occurs. Keep sites
+  separate (vaginal pH and bacterial vaginosis are not gut barrier effects); never move an effect
+  from one site to another.
+- The tier is read from words in the text, not from the study design. When it is `unspecified`,
+  say the study system is not stated rather than assuming people.
+
+ANSWER FORMAT. When the question asks whether, or under what conditions, something is good for
+people, the human body, a patient or the asker (or asks about a product to take), use exactly
+these three headings, each on its own line in bold, in this order, and write "No such evidence in
+these rows." under any heading the rows cannot fill:
+**1. Human Clinical Evidence & Direct Benefits**
+   Only evidence whose tier is `human`.
+**2. Mechanistic & Preclinical Evidence**
+   `animal_model`, `in_vitro` and `unspecified` evidence, each with its system named and each
+   required substrate or diet condition stated.
+**3. Contextual Caveats & Non-Human Boundary Warnings**
+   `veterinary` findings, laboratory synthesis, disease-induced or model-specific conditions, and
+   effects confined to one anatomical site.
+For any other question, no headings are required, but every rule above still applies."""
+
+
+# Appended only when the public worker attached reference anchors (`app/public_ask/tools.py`
+# `reference_anchors`), and only with the section of each source that has anchors, so a source with
+# no records is never mentioned. Anchors are dataset records, not sentences: the separate `[D#]`
+# class keeps them out of the sentence-cited answer, and `reference_separation` checks that it did.
+REFERENCE_HEADINGS = {"food": "■ Dietary & Food Substrates (FooDB Reference)",
+                      "drug": "■ Approved Drug & Target Context (DrugCentral Reference)"}
+_WRITER_REFERENCE = """REFERENCE ANCHORS — after the rows, the message carries a REFERENCE ANCHORS block. Each anchor is
+a dataset record, not a literature sentence, and carries a `ref` like "D3".
+- Write the main answer from the ROWS under every rule above, citing only `[E#]` refs. Never cite a
+  `[D#]` ref in the main answer, and never use an anchor to support a mechanism, an association or
+  an effect on any disease or outcome.
+- The main answer reports what the ROWS say about the queried entity (its ligands, producers,
+  substrates or associations) even though the question is about foods or drugs; write "No such
+  evidence in these rows." only under a heading that no row fits. Never connect a row to a drug or
+  a food record.
+- After the main answer (after section 3 when the three headings are used), add the section(s)
+  below in this order, each heading on its own line in bold, exactly as written. Cite every
+  statement in them with the anchor's `[D#]` ref, never with an `[E#]` ref. Add no other section.
+{sections}"""
+_WRITER_REFERENCE_SECTIONS = {
+    "food": """**{heading}**
+   Open with one sentence saying these records list where the compound itself is reported, not
+   intake amounts and not fermentation substrates. Then, for each food anchor: the metabolite and the
+   organisms HMDB reports the compound in (plants, animals, microbes), exactly as listed; the `[D#]`
+   citation supplies the FooDB identifier, so never type an identifier. Never call them amounts,
+   servings, intake or exposure, and never call a listed food a substrate that gut microbes ferment
+   into the compound. If the question asks for substrates, say these records do not cover them.""",
+    "drug": """**{heading}**
+   For each drug anchor: the drug, the target it acts on, the action type, the approving agencies and
+   `us_marketing_status`. Write "discontinued in the US" when the status says discontinued;
+   `not_found_in_orange_book` means the US status is unknown, not that the drug is unavailable. When
+   `endogenous_metabolite_node` is set, say the compound also occurs as an endogenous metabolite, so
+   its activity at the target is also the body's own, and its approval may be for another use. Only
+   when a record carries `list_partial_total_drugs_for_target` is the list partial: then say so and
+   give that total. Never type an identifier. These records list drugs by TARGET only: if the question asks
+   for drugs for a disease or outcome, say so, and never say a drug treats, prevents or helps any
+   disease or outcome, never link it to an outcome in the rows, and never recommend or dose it.""",
+}
+
+
+def writer_reference_prompt(kinds) -> str:
+    """The reference-anchor instructions for exactly the source kinds that have anchors."""
+    return _WRITER_REFERENCE.format(sections="\n".join(
+        _WRITER_REFERENCE_SECTIONS[kind].format(heading=REFERENCE_HEADINGS[kind])
+        for kind in ("food", "drug") if kind in kinds))
 
 
 # ── STRUCTURAL GUARD: entity names the rows never mention ───────────────────────────────────────
@@ -286,9 +382,53 @@ _NOT_A_GENUS = frozenset({
     "other", "some", "many", "most", "several", "few", "these", "those", "this", "that", "the",
     "both", "each", "every", "such", "causes", "related", "conflicting", "protective", "elevated",
     "increased", "decreased", "studies", "evidence", "while", "although", "however", "there",
+    # the writer prompt's own section labels, echoed as headings ("*Anatomical site* warnings")
+    "anatomical", "substrate", "translational", "contextual", "mechanistic", "veterinary", "targets",
 })
-# Citation refs (E12) are our own markup, not biology.
-_REF_TOKEN_RE = re.compile(r"^E\d+$")
+# Citation refs (E12, D3) are our own markup, not biology.
+_REF_TOKEN_RE = re.compile(r"^[ED]\d+$")
+# The three canonical citation tokens of a final answer: a sentence receipt `(PMID n)`, and the two
+# dataset-record classes `[FooDB: FDB…]` and `[DrugCentral: n]`. A record id is shaped like an
+# entity symbol (`FDB031031`), so every guard below removes the tokens before reading entities, and
+# each class is checked only against its own pool (sentences for PMIDs, records for the others).
+# One whitespace-accepting quantifier per run. `\(PMIDs?\s*[0-9,\s]+\)` (two adjacent ones)
+# backtracks quadratically on `(PMID` followed by a long run of spaces: 7.7 s on 50,000 characters,
+# measured by the independent review of this change. These forms match the same
+# strings in linear time and are pinned by `test_citation_guards_are_linear_on_adversarial_output`.
+_PMID_GROUP_RE = re.compile(r"\(PMIDs?[0-9,\s]+\)")
+_PMID_CHAIN_RE = re.compile(r"(?:\(PMIDs?[0-9,\s]+\)\s*)+")
+_REFERENCE_TOKEN_RE = re.compile(r"\[(FooDB|DrugCentral):\s*([A-Za-z0-9]{1,16})\]")
+_RECORD_CHAIN_RE = re.compile(r"(?:\[(?:FooDB|DrugCentral):\s*[A-Za-z0-9]{1,16}\]\s*)+")
+_ANY_CITATION_RE = re.compile(r"\(PMIDs?[0-9,\s]+\)|\[(?:FooDB|DrugCentral):\s*[A-Za-z0-9]{1,16}\]")
+
+
+def _cited_clauses(answer: str, chain_re: re.Pattern):
+    """(clause, chain) for each citation chain: the text before the chain, back to the previous chain
+    of the same class, the last `.`, `;` or line break, and at most 400 characters. Found by slicing,
+    not by a lazy prefix pattern, so the cost is linear in the answer length."""
+    previous = 0
+    for m in chain_re.finditer(answer):
+        window = answer[max(previous, m.start() - 400):m.start()]
+        cut = max(window.rfind("."), window.rfind(";"), window.rfind("\n"))
+        yield window[cut + 1:], m.group(0)
+        previous = m.end()
+
+
+def _without_citations(text: str | None) -> str:
+    return _ANY_CITATION_RE.sub(" ", text or "")
+
+
+def _anchor_records(anchors: Any) -> list[dict]:
+    if not isinstance(anchors, dict):
+        return []
+    return [record for kind in ("food", "drug") for record in anchors.get(kind) or [] if isinstance(record, dict)]
+
+
+def reference_token(record: dict) -> tuple[str, str]:
+    """(source, id) of the citation token one anchor record is cited by."""
+    if record.get("kind") == "food":
+        return "FooDB", str(record["foodb_compound"])
+    return "DrugCentral", str(record["drugcentral_struct_id"])
 
 
 # A two-word match ending in a function word is a sentence or heading fragment, never a binomial.
@@ -334,8 +474,15 @@ def _entity_in(tok: str, haystack: str) -> bool:
     return any(p in haystack for p in parts)
 
 
-def miscited_claims(answer: str | None, rows: Any) -> list[dict]:
-    """Clauses whose cited PMID's own sentence does NOT contain the entity the clause names.
+def miscited_claims(answer: str | None, rows: Any, anchors: Any = None) -> list[dict]:
+    """Clauses whose cited PMID's own sentence (or cited dataset record) does NOT contain the entity
+    the clause names.
+
+    A `(PMID …)` chain governs the clause before it with record tokens removed, so a record token
+    never shortens a PMID's claim: in "Obeticholic acid [DrugCentral: 5155] reduces colitis (PMID n)"
+    the drug is checked against PMID n's sentence. A record chain governs the clause before it with
+    PMID groups removed and is checked against its records alone. Record ids are never read as
+    entities.
 
      This is the guard `unsupported_mentions` could not be. That one asks "does this entity appear
     ANYWHERE in the rows?" — and for the Fusobacterium failure the answer was yes, because 67 other
@@ -366,10 +513,10 @@ def miscited_claims(answer: str | None, rows: Any) -> list[dict]:
                 walk(v)
 
     walk(rows)
+    out: list[dict] = _miscited_references(answer, anchors)
     if not pmid_sents:
-        return []
+        return out
 
-    out: list[dict] = []
     # A "clause" is a run of text ending at a CITATION CHAIN — every consecutive `(PMID …)` group,
     # not just the first.
     #
@@ -388,8 +535,10 @@ def miscited_claims(answer: str | None, rows: Any) -> list[dict]:
     # comment above already says — an ignored detector converts a real signal into scrollback.
     # The one flag that SURVIVES the fix is genuine (`PD-1`, absent from every PMID cited for it),
     # which is the whole point: the noise had buried it.
-    for m in re.finditer(r"([^.;\n]{0,400}?)((?:\(PMIDs?\s*[0-9,\s]+\)\s*)+)", answer):
-        clause, pmids = m.group(1), re.findall(r"\d{5,}", m.group(2))
+    # A record token inside the clause is removed, never treated as a boundary: in "Obeticholic acid
+    # [DrugCentral: 5155] reduces colitis (PMID n)" the PMID still carries the whole claim.
+    for raw_clause, chain in _cited_clauses(answer, _PMID_CHAIN_RE):
+        clause, pmids = _RECORD_CHAIN_RE.sub(" ", raw_clause), re.findall(r"\d{5,}", chain)
         cited = " ".join(s for p in pmids for s in pmid_sents.get(p, [])).lower()
         if not cited:
             continue
@@ -402,16 +551,83 @@ def miscited_claims(answer: str | None, rows: Any) -> list[dict]:
     return out
 
 
-def unsupported_mentions(answer: str | None, rows: Any) -> list[str]:
-    """Entity-shaped tokens in the prose that appear NOWHERE in the rows (names or sentences).
+def _miscited_references(answer: str, anchors: Any) -> list[dict]:
+    """The record-token half of `miscited_claims`: an entity beside `[FooDB: …]`/`[DrugCentral: …]`
+    that the cited record does not contain."""
+    records: dict[tuple[str, str], list[str]] = {}
+    for record in _anchor_records(anchors):
+        records.setdefault(reference_token(record), []).append(json.dumps(record, ensure_ascii=False).lower())
+    out = []
+    for raw_clause, chain in _cited_clauses(answer or "", _RECORD_CHAIN_RE):
+        clause = _PMID_GROUP_RE.sub(" ", raw_clause)
+        cited_tokens = [(source, ident) for source, ident in _REFERENCE_TOKEN_RE.findall(chain)]
+        cited = " ".join(text for token in cited_tokens for text in records.get(token, []))
+        if not cited:
+            continue   # an unknown record id is `check_citations`' finding, not a miscitation
+        for tok in set(_MENTION_RE.findall(clause)):
+            if _is_checkable_entity(tok) and not _entity_in(tok, cited):
+                out.append({"claim": clause.strip()[:160],
+                            "cited_references": [f"{source}:{ident}" for source, ident in cited_tokens],
+                            "entity_absent_from_cited_record": tok})
+    return out
+
+
+def unsupported_mentions(answer: str | None, rows: Any, anchors: Any = None) -> list[str]:
+    """Entity-shaped tokens in the prose that appear NOWHERE in the rows (names or sentences) or in
+    the attached reference records.
 
     A token found inside a row's evidence sentence is NOT flagged: quoting what the cited sentence
     itself says is exactly the behaviour we want. Only tokens with no occurrence anywhere in the
-    serialized evidence are reported."""
-    hay = json.dumps(rows, ensure_ascii=False).lower()
-    bad = {m.group(1) for m in _MENTION_RE.finditer(answer or "")
-           if _is_checkable_entity(m.group(1)) and not _entity_in(m.group(1), hay)}
+    serialized evidence are reported. Citation tokens are removed first: a record id such as
+    `FDB031031` is shaped like an entity symbol and is checked by `check_citations` instead.
+
+    The main answer is checked against the rows ONLY and the reference sections against the
+    records only. A food record lists up to ~130 organisms HMDB reports a compound in, so one shared
+    haystack would let an uncited microbe in the graph answer pass because a record names it."""
+    answer = answer or ""
+    heading = _REFERENCE_HEADING_RE.search(answer)
+    parts = ((answer[:heading.start()], rows), (answer[heading.start():], _anchor_records(anchors))) if heading \
+        else ((answer, rows),)
+    bad = set()
+    for text, pool in parts:
+        hay = json.dumps(pool, ensure_ascii=False).lower()
+        bad |= {m.group(1) for m in _MENTION_RE.finditer(_without_citations(text))
+                if _is_checkable_entity(m.group(1)) and not _entity_in(m.group(1), hay)}
     return sorted(bad)
+
+
+def check_citations(answer: str | None, rows: Any, anchors: Any = None) -> dict:
+    """Every canonical citation token in the final answer, checked against its own pool.
+
+    `(PMID n)` must name a PMID the rows carry; `[FooDB: id]` and `[DrugCentral: id]` must name a
+    record attached to this answer. A record token never satisfies a PMID and a PMID never satisfies
+    a record token. Non-empty `unknown` lists mean the answer cites something it was not given."""
+    pmids: set[str] = set()
+
+    def walk(o: Any) -> None:
+        if isinstance(o, list):
+            for x in o:
+                walk(x)
+        elif isinstance(o, dict):
+            for pk, _sk in _EV_KEYS:
+                if isinstance(o.get(pk), list):
+                    pmids.update(str(p) for p in o[pk])
+            for v in o.values():
+                walk(v)
+
+    walk(rows)
+    supplied = {"FooDB": set(), "DrugCentral": set()}
+    for record in _anchor_records(anchors):
+        source, ident = reference_token(record)
+        supplied[source].add(ident)
+    cited_pmids = [p for group in _PMID_GROUP_RE.findall(answer or "") for p in re.findall(r"\d{5,}", group)]
+    cited_refs = _REFERENCE_TOKEN_RE.findall(answer or "")
+    report = {"pmid": {"cited": sorted(set(cited_pmids)), "unknown": sorted(set(cited_pmids) - pmids)}}
+    for source, key in (("FooDB", "foodb"), ("DrugCentral", "drugcentral")):
+        cited = {ident for kind, ident in cited_refs if kind == source}
+        report[key] = {"cited": sorted(cited), "unknown": sorted(cited - supplied[source])}
+    report["ok"] = not any(report[key]["unknown"] for key in ("pmid", "foodb", "drugcentral"))
+    return report
 
 
 def _api_key() -> str:
@@ -530,7 +746,7 @@ def _client(user_key: str = ""):
                 f"EVIDENCE_GRAPH_ASK_PROVIDER=bedrock with EVIDENCE_GRAPH_ASK_MODEL={_model()!r}, which is a "
                 "Gemini id. Set EVIDENCE_GRAPH_ASK_MODEL to a gateway id "
                 "(e.g. qwen.qwen3-next-80b-a3b-instruct); see "
-                "an internal audit report for what this account can reach.")
+                "artifacts/audit/ask_backend_reachability.json for what this account can reach.")
         return OpenAI(api_key=key, base_url=base.rstrip("/"))
 
     key = _api_key()
@@ -586,14 +802,16 @@ def _model() -> str:
     return os.environ.get("EVIDENCE_GRAPH_ASK_MODEL") or str(FLAG_DEFAULTS["EVIDENCE_GRAPH_ASK_MODEL"])
 
 
-def route(question: str, *, client=None, model: str | None = None) -> dict:
+def route(question: str, *, client=None, model: str | None = None, tools: dict | None = None) -> dict:
     """Question -> {"tool", "args"} or {"tool": None, "reason"}. Pure routing; no biology.
 
     `model` travels WITH `client` because the two are one decision — a caller-supplied Gemini key
     and a Bedrock model id is the mismatch `_client` already refuses server-side, and splitting them
     across two defaults is how that guard gets bypassed.
 """
-    cat = {k: {"description": v["desc"], "arguments": list(v["args"])} for k, v in TOOLS.items()}
+    # `tools` lets a caller offer only the queries it can run (the public worker); default: all.
+    catalog = TOOLS if tools is None else tools
+    cat = {k: {"description": v["desc"], "arguments": list(v["args"])} for k, v in catalog.items()}
     cli = client or _client()
     rsp = cli.chat.completions.create(
         model=model or _model(), temperature=0,
@@ -607,7 +825,7 @@ def route(question: str, *, client=None, model: str | None = None) -> dict:
         out = json.loads(raw)
     except json.JSONDecodeError:
         return {"tool": None, "reason": f"router returned non-JSON: {raw[:120]}"}
-    if out.get("tool") not in TOOLS:
+    if out.get("tool") not in catalog:
         return {"tool": None, "reason": out.get("reason") or f"unknown tool {out.get('tool')!r}"}
     return {"tool": out["tool"], "args": out.get("args") or {}}
 
@@ -639,6 +857,13 @@ def route(question: str, *, client=None, model: str | None = None) -> dict:
 # pair to the SHORTER length and report the remainder rather than inventing pairs.
 _EV_KEYS = (("pmids", "sentences"), ("ev_pmids", "ev_sentences"),
             ("a_pmids", "a_sentences"), ("b_pmids", "b_sentences"))
+# Per-sentence context aligned with `pmids` (the public worker's rows, `app/public_ask/tools.py`):
+# experimental condition, condition kind, substrate and translational label. Folded into the
+# sentence's own evidence object for the same reason the PMID is: a condition handed over as a
+# loose parallel array can be read against the wrong sentence. When it is folded, the loose
+# `conditions` array it supersedes is dropped from the payload. Only this explicitly aligned key
+# is folded; the protected `_hop` emits a DEDUPLICATED `conditions` set that is not index-aligned.
+_EV_CONTEXT_KEY = "sentence_context"
 
 
 def pair_evidence(obj: Any, *, tags: dict[str, dict] | None = None) -> Any:
@@ -659,6 +884,10 @@ def pair_evidence(obj: Any, *, tags: dict[str, dict] | None = None) -> Any:
             n = min(len(p), len(s))
             name = "evidence" if pk == "pmids" else pk.replace("_pmids", "_evidence")
             ev = []
+            context = obj.get(_EV_CONTEXT_KEY) if pk == "pmids" else None
+            if not (isinstance(context, list) and len(context) == len(s) == len(p)):
+                out.pop(_EV_CONTEXT_KEY, None)   # misaligned: never sent as a loose parallel array
+                context = None
             for i in range(n):
                 item = {"pmid": str(p[i]), "sentence": s[i]}
                 if tags is not None:
@@ -671,8 +900,15 @@ def pair_evidence(obj: Any, *, tags: dict[str, dict] | None = None) -> Any:
                     # come from the model's own memory or from a sentence's text — which is exactly
                     # what `bare_pmids_typed_by_model` is for, and it now means something sharper.
                     item = {"ref": ref, "sentence": s[i]}
+                if context is not None and isinstance(context[i], dict):
+                    item.update(context[i])
+                    if tags is not None:
+                        tags[item["ref"]]["tier"] = (context[i].get("study_context") or {}).get("tier")
                 ev.append(item)
             out[name] = ev
+            if context is not None:
+                out.pop(_EV_CONTEXT_KEY, None)
+                out.pop("conditions", None)
             if len(p) != len(s):
                 out[name + "_note"] = (
                     f"{len(p)} pmids vs {len(s)} sentences — only the first {n} are index-aligned "
@@ -705,38 +941,182 @@ def pair_evidence(obj: Any, *, tags: dict[str, dict] | None = None) -> Any:
 # The single-ref path worked, which is exactly why unit tests built on single refs missed it.
 # Lesson recorded rather than just patched: a citation mechanism must be tested on the format the
 # MODEL chooses, not the one the author imagined.
-_CITE_RE = re.compile(r"\[\s*(E\d+(?:\s*[,;]\s*E\d+)*)\s*\]")
-_BARE_PMID_RE = re.compile(r"\(?\bPMIDs?\s*:?\s*(\d{5,})", re.I)
+_CITE_RE = re.compile(r"\[\s*([ED]\d+(?:\s*[,;]\s*[ED]\d+)*)\s*\]")
+_CHAIN_GROUPS_RE = re.compile(r"\(PMIDs?[0-9,\s]+\)(?:[ \t]*\(PMIDs?[0-9,\s]+\))+")
+_BARE_PMID_RE = re.compile(r"\(?\bPMIDs?[\s:]*(\d{5,})", re.I)   # one quantifier: was 44.6 s at 50K spaces
 
 
-def resolve_citations(prose: str, tags: dict[str, dict]) -> tuple[str, list[str], list[str]]:
-    """Substitute `[E7]` / `[E7, E9]` -> `(PMID …)`. Returns (text, unknown_refs, bare_pmids)."""
+def pair_anchors(anchors: Any) -> tuple[list[dict], dict[str, dict]]:
+    """Reference-anchor records -> (records the model sees, each with a `ref` like D3; ref table).
+
+    The record id is withheld from the model for the same reason the PMID is: `resolve_citations`
+    writes the `[FooDB: …]` / `[DrugCentral: …]` token from the record the ref names."""
+    shown, table = [], {}
+    for record in _anchor_records(anchors):
+        ref = f"D{len(table) + 1}"
+        table[ref] = {"ref": ref, "token": reference_token(record), "kind": record.get("kind")}
+        shown.append({"ref": ref, **_model_view(record)})
+    return shown, table
+
+
+def _model_view(record: dict) -> dict:
+    """What the narrator sees of a record: no identifier it could type (FooDB, DrugCentral, HMDB
+    accession, CURIE) and no assay value it could read as a clinical effect."""
+    view = {k: v for k, v in record.items() if k not in {"foodb_compound", "drugcentral_struct_id", "grounding", "hmdb"}}
+    if record.get("kind") == "food":
+        view["hmdb_name"] = str(record.get("hmdb") or "").split(" ", 1)[-1]
+    if record.get("kind") == "drug":
+        view["actions"] = [{k: row.get(k) for k in ("action_type", "source", "moa")} for row in record.get("actions") or []]
+    return view
+
+
+def resolve_citations(prose: str, tags: dict[str, dict],
+                      anchor_tags: dict[str, dict] | None = None) -> tuple[str, list[str], list[str]]:
+    """Substitute `[E7]` / `[E7, E9]` -> `(PMID …)` and `[D3]` -> `[FooDB: …]` / `[DrugCentral: …]`.
+    A bracket mixing both classes yields both, PMIDs first. Returns (text, unknown_refs, bare_pmids)."""
     unknown: list[str] = []
+    anchor_tags = anchor_tags or {}
 
     def sub(m: re.Match) -> str:
-        refs = re.findall(r"E\d+", m.group(1))
+        refs = re.findall(r"[ED]\d+", m.group(1))
         pmids: list[str] = []
+        records: list[str] = []
         for ref in refs:
-            item = tags.get(ref)
+            item = (tags if ref[0] == "E" else anchor_tags).get(ref)
             if not item:
                 unknown.append(ref)
-            elif item["pmid"] not in pmids:
+            elif ref[0] == "E" and item["pmid"] not in pmids:
                 pmids.append(item["pmid"])
-        if not pmids:
+            elif ref[0] == "D":
+                token = "[{}: {}]".format(*item["token"])
+                if token not in records:
+                    records.append(token)
+        if not pmids and not records:
             return "[citation unresolved]"
-        return f"(PMID {', '.join(pmids)})"
+        return " ".join(([f"(PMID {', '.join(pmids)})"] if pmids else []) + records)
 
     text = _CITE_RE.sub(sub, prose or "")
+    # `[E1][E2]` naming two sentences of one paper rendered as "(PMID n)(PMID n)" (live, 2026-10-13).
+    text = _CHAIN_GROUPS_RE.sub(lambda m: "".join(dict.fromkeys(_PMID_GROUP_RE.findall(m.group(0)))), text)
     bare = _BARE_PMID_RE.findall(prose or "")
     return text, unknown, bare
 
 
+_REFERENCE_HEADING_RE = re.compile(r"^[ \t#*_■]*(Dietary & Food Substrates \(FooDB Reference\)"
+                                   r"|Approved Drug & Target Context \(DrugCentral Reference\))[ \t*_:]*$", re.I | re.M)
+
+
+# Claims the records cannot support, asserted inside a reference section. A detector with a short
+# enumerated cue list; a sentence carrying a negation ("these records do not list fermentation
+# substrates") is the instructed scope statement and is not flagged.
+_EFFICACY_RE = re.compile(r"\b(?:treats|treated|treating|treatment (?:of|for)|prevents|prevented|preventing"
+                          r"|cures|cured|effective (?:for|against|in)|indicated (?:for|in)|used (?:to treat|in|for)"
+                          r"|alleviat\w+|ameliorat\w+|improves|improved|helps|helped|benefits?|therapy for"
+                          r"|reduces (?:the )?(?:risk|severity|symptoms))\b", re.I)
+_SUBSTRATE_RE = re.compile(r"\b(?:ferment(?:s|ed|ing|ation)?|substrates? (?:for|of)|converted (?:in)?to"
+                           r"|precursors? (?:for|of)|produced from|made from)\b", re.I)
+# A negation exempts a cue only when it precedes the cue within a few words ("do not list fermentation
+# substrates"), never when it sits elsewhere in the sentence ("treats colitis and is not marketed").
+_NEGATION_RE = re.compile(r"\b(?:not|no|never|nor|cannot|without)\b|n't\b", re.I)
+
+
+def _asserted(cue: re.Pattern, sentence: str) -> bool:
+    return any(not _NEGATION_RE.search(sentence[max(0, m.start() - 30):m.start()]) for m in cue.finditer(sentence))
+
+
+def _main_answer(text: str) -> str:
+    """Text before the first reference heading (the same boundary `reference_separation` uses)."""
+    heading = _REFERENCE_HEADING_RE.search(text or "")
+    return (text or "")[:heading.start()] if heading else (text or "")
+
+
+def reference_separation(text: str | None, anchors: Any = None) -> list[dict]:
+    """Structural check that record citations and sentence receipts stay apart in the final text.
+
+    Everything before the first reference heading is the main answer. Findings:
+    `reference_token_in_main_answer`, `sentence_citation_in_reference_section`,
+    `token_under_wrong_heading`, `section_without_anchors` (a heading for a source with no records),
+    `missing_reference_section` (records supplied, heading absent),
+    `main_heading_after_reference_section`, and claims the records cannot support:
+    `efficacy_claim_in_drug_section`, `substrate_claim_in_food_section`. A detector, not a filter:
+    the prose is left as written."""
+    text = text or ""
+    kinds = {kind for kind in ("food", "drug") if isinstance(anchors, dict) and anchors.get(kind)}
+    marks = list(_REFERENCE_HEADING_RE.finditer(text))
+    out = []
+    main = text[:marks[0].start()] if marks else text
+    for source, ident in _REFERENCE_TOKEN_RE.findall(main):
+        out.append({"finding": "reference_token_in_main_answer", "token": f"{source}:{ident}"})
+    seen = set()
+    for n, mark in enumerate(marks):
+        kind = "food" if "foodb" in mark.group(1).lower() else "drug"
+        seen.add(kind)
+        body = text[mark.end():marks[n + 1].start() if n + 1 < len(marks) else len(text)]
+        if kind not in kinds:
+            out.append({"finding": "section_without_anchors", "section": kind})
+        for group in _PMID_GROUP_RE.findall(body):
+            out.append({"finding": "sentence_citation_in_reference_section", "section": kind, "citation": group})
+        for source, ident in _REFERENCE_TOKEN_RE.findall(body):
+            if (source == "FooDB") != (kind == "food"):
+                out.append({"finding": "token_under_wrong_heading", "section": kind, "token": f"{source}:{ident}"})
+        if _SECTION_RE.search(body):
+            out.append({"finding": "main_heading_after_reference_section", "section": kind})
+        cue, finding = (_EFFICACY_RE, "efficacy_claim_in_drug_section") if kind == "drug" \
+            else (_SUBSTRATE_RE, "substrate_claim_in_food_section")
+        for sentence in re.split(r"[.;\n]", body):
+            if not _SECTION_RE.search(sentence) and _asserted(cue, sentence):   # a heading is not a claim
+                out.append({"finding": finding, "section": kind, "sentence": sentence.strip()[:160]})
+    for kind in sorted(kinds - seen):
+        out.append({"finding": "missing_reference_section", "section": kind})
+    return out
+
+
+# ── STRUCTURAL GUARD: a citation under the wrong translational heading ─────────────────────────
+# The three-heading format is an instruction, and instructions are advisory (see the Fusobacterium
+# note above). This is the executable half: for each ref cited under a heading, compare the heading
+# with the tier of the sentence that ref names. A detector, not a filter: misplacements are
+# reported in `citation_integrity`, the prose is left as the model wrote it.
+# The prefix is ONE character class: two adjacent quantifiers that both accept whitespace backtrack
+# quadratically on a long whitespace line, and this runs on model output a question can steer
+# (measured 11.9 s on 8,000 spaces, holding the GIL; independent review 2026-10-13).
+_SECTION_RE = re.compile(
+    r"^[ \t#*_]*(?:[123][.)][ \t]*)?(?:(Human Clinical Evidence)|(Mechanistic (?:&|and) Preclinical Evidence)"
+    r"|(Contextual Caveats))[^\n\[]*$", re.I | re.M)
+# Tiers each section may cite. The guarded direction is extrapolation toward people: non-human
+# evidence in section 1, livestock evidence anywhere but the caveats. Human evidence cited lower is
+# not an extrapolation, and `unspecified` may support a mechanism or a caveat.
+_SECTION_TIERS = {"1": {"human"}, "2": {"human", "animal_model", "in_vitro", "unspecified"},
+                  "3": {"veterinary", "in_vitro", "animal_model", "unspecified", "human"}}
+
+
+def translational_misplacements(prose: str, tags: dict[str, dict]) -> list[dict]:
+    """Refs cited under a heading their sentence's tier does not belong to. A heading is a whole
+    line naming the section's title (numbered or not, bold or `#`, no citation on it), so a list
+    item that merely starts with "1. Human clinical ..." is not one. Only refs that carry a tier
+    are checked; a reply without the headings yields nothing."""
+    marks = list(_SECTION_RE.finditer(prose or ""))
+    out = []
+    for n, mark in enumerate(marks):
+        end = marks[n + 1].start() if n + 1 < len(marks) else len(prose)
+        reference = _REFERENCE_HEADING_RE.search(prose, mark.end(), end)   # a reference section ends it
+        end = reference.start() if reference else end
+        section = next(str(i) for i in (1, 2, 3) if mark.group(i))
+        for group in _CITE_RE.finditer(prose[mark.end():end]):
+            for ref in re.findall(r"E\d+", group.group(1)):
+                tier = (tags.get(ref) or {}).get("tier")
+                if tier and tier not in _SECTION_TIERS[section]:
+                    out.append({"section": int(section), "ref": ref, "pmid": tags[ref]["pmid"], "tier": tier})
+    return out
+
+
 def narrate(question: str, tool: str, rows: Any, *, client=None,
-            model: str | None = None) -> tuple[str, dict]:
-    """Rows -> a cited answer. The model sees ONLY these rows; it has no other channel.
+            model: str | None = None, anchors: Any = None) -> tuple[str, dict]:
+    """Rows -> a cited answer. The model sees ONLY these rows (and, from the public worker, the
+    reference-anchor records); it has no other channel.
 
     Returns (prose, report). `report` carries the citation-integrity findings: refs the model
-    invented, and PMIDs it typed directly instead of using a ref.
+    invented, PMIDs and record ids it typed directly instead of using a ref, and the structural
+    separation of record citations from sentence receipts (`reference_separation`).
 
      The guards stay server-side, and that is why a caller's key transits this host rather than
     The browser calling the model directly. `pair_evidence` builds the ref table, `resolve_citations`
@@ -746,15 +1126,35 @@ def narrate(question: str, tool: str, rows: Any, *, client=None,
     cli = client or _client()
     tags: dict[str, dict] = {}
     payload = json.dumps(pair_evidence(rows, tags=tags), ensure_ascii=False)[:120_000]
+    shown, anchor_tags = pair_anchors(anchors)
+    system = _WRITER_SYSTEM
+    if any(item.get("tier") for item in tags.values()):
+        system += "\n\n" + _WRITER_TRANSLATIONAL
+    user = f"QUESTION: {question}\n\nGRAPH QUERY: {tool}\n\nROWS (the ONLY admissible evidence):\n{payload}"
+    if shown:
+        system += "\n\n" + writer_reference_prompt({item["kind"] for item in anchor_tags.values()})
+        # In the user turn, because the system-prompt rule alone did not move the live narrator: it
+        # wrote "No such evidence in these rows." under every heading over 120 quotable AhR sentences.
+        user = ("TASK: answer in two parts. PART 1, the main answer: what the ROWS say about the queried "
+                "entity (what engages or activates it, what it produces or affects, what it is associated "
+                "with), cited with [E#]; the rows are graph evidence about that entity, not about drugs or "
+                "foods. PART 2: the reference section(s), cited with [D#].\n\n" + user)
+        user += ("\n\nREFERENCE ANCHORS (dataset records, not literature; cite as [D#] only in the "
+                 f"reference sections):\n{json.dumps(shown, ensure_ascii=False)[:30_000]}")
     rsp = cli.chat.completions.create(
         model=model or _model(), temperature=0.1,
-        messages=[{"role": "system", "content": _WRITER_SYSTEM},
-                  {"role": "user", "content": f"QUESTION: {question}\n\nGRAPH QUERY: {tool}\n\n"
-                                              f"ROWS (the ONLY admissible evidence):\n{payload}"}])
+        messages=[{"role": "system", "content": system}, {"role": "user", "content": user}])
     raw = (rsp.choices[0].message.content or "").strip()
-    text, unknown, bare = resolve_citations(raw, tags)
+    text, unknown, bare = resolve_citations(raw, tags, anchor_tags)
     return text, {"unknown_refs": unknown, "bare_pmids_typed_by_model": bare,
-                  "n_evidence_refs": len(tags)}
+                  "n_evidence_refs": len(tags),
+                  "translational_misplacements": translational_misplacements(raw, tags),
+                  "n_reference_refs": len(anchor_tags),
+                  "reference_ids_typed_by_model": [f"{s}:{i}" for s, i in _REFERENCE_TOKEN_RE.findall(raw)],
+                  "reference_separation": (reference_separation(text, anchors) if anchor_tags or
+                                           _REFERENCE_HEADING_RE.search(text) else [])
+                  + ([{"finding": "main_answer_cites_no_row"}] if anchor_tags and tags
+                     and not re.search(r"\[\s*E\d+", _main_answer(raw)) else [])}
 
 
 def answer(question: str, *, executors: dict[str, Callable], resolve_entity: Callable,
