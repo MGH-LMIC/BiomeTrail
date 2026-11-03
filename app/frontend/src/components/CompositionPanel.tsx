@@ -7,7 +7,7 @@ import { BarList, Donut, Panel, StatTile, Treemap } from "./charts";
 import type { BarRow } from "./charts";
 import type { Filters } from "./Sidebar";
 
-/**
+/*
  * "what's in here" — the composition of the graph currently loaded.
  * Extracted from `Dashboard.tsx` on 2026-08-18, when that file held five unrelated tab bodies in one
  * 405-line component. Each tab reads a disjoint slice of data; splitting on that seam means this
@@ -18,9 +18,10 @@ import type { Filters } from "./Sidebar";
  *   · classes    -> DONUT. A closed set that sums to the whole; part-to-whole at a glance.
  *   · edge types -> TREEMAP. Fifteen categories with a long tail; area shows the tail in one block
  *                   where fifteen bars would be a scroll.
- */
 
-/**
+*/
+
+/*
  * Tier hues for lane bars and treemap cells.
  *  The treemap is coloured by tier, not by edge type, and that is deliberate. Fifteen categorical
  * hues is past the point where adjacent classes blur, and shading each cell darker-where-bigger
@@ -28,7 +29,8 @@ import type { Filters } from "./Sidebar";
  * channel is free to carry something the geometry cannot. `mechanistic` vs `association` is the
  * distinction the whole product is organised around, so that is what it carries: two classes, both
  * in the legend.
- */
+
+*/
 export const TIER_COLOR: Record<string, string> = {
   mechanistic: "#4cc2f5",
   association: "#8a5cf6",
@@ -45,8 +47,10 @@ export function CompositionPanel(props: {
   totalLinks: number;
   filters: Filters;
   setFilters: (f: Filters) => void;
-  /** Live corpus counts, when the literature endpoint has resolved. Null until then, and null
-   *  FOREVER on a host without the harvest artifact — the tiles degrade rather than block. */
+  /*
+* Live corpus counts, when the literature endpoint has resolved. Null until then, and null
+   *  FOREVER on a host without the harvest artifact — the tiles degrade rather than block.
+*/
   corpus: { harvested: number | null; papers: number | null; domains: number | null } | null;
 }) {
   const { nodes, links, totalNodes, totalLinks, filters, setFilters, corpus } = props;
@@ -62,9 +66,9 @@ export function CompositionPanel(props: {
     key: c.cls, n: c.n, color: CLASS_COLOR[c.cls as SpineClass] ?? CLASS_COLOR.Unknown,
   }));
 
-  // Tier for an edge type, so the treemap can colour by it. An edge type appearing under BOTH tiers
-  // is reported as `mixed` rather than silently taking whichever was seen first — a structural
-  // assumption that stops holding should become visible, which is the same rule `laneStats` applies.
+  //  Tier for an edge type, so the treemap can colour by it. An edge type appearing under BOTH tiers
+  //  is reported as `mixed` rather than silently taking whichever was seen first — a structural
+  //  assumption that stops holding should become visible, which is the same rule `laneStats` applies.
   const typeTier = useMemo(() => {
     const seen = new Map<string, Set<string>>();
     for (const l of links) {
@@ -91,9 +95,11 @@ export function CompositionPanel(props: {
         <StatTile label="edges in view" value={links.length} sub={`of ${fmt(totalLinks)} loaded`} />
         <StatTile label="lanes present" value={lanes.length} sub="microbe→host interface" />
         <StatTile label="kinds of entity" value={classes.length} sub="layers in use" />
-        {/* The corpus tiles are whole-graph and say so. Everything above follows the sidebar
+        {/*
+  The corpus tiles are whole-graph and say so. Everything above follows the sidebar
             filters; these two do not, and mixing a filtered chart with a global statistic without
-            labelling it is the frame error this project keeps a protocol about. */}
+            labelling it is the frame error this project keeps a protocol about.
+*/}
         {corpus?.papers != null && (
           <StatTile label="🌐 papers cited" value={corpus.papers}
                     sub="whole graph — not the filter" />
@@ -111,7 +117,8 @@ export function CompositionPanel(props: {
         * and how much evidence sits on each pairing.
         *  `laneRows` was computed and never rendered between those two dates — a dead variable
         * `tsc` cannot see, which made five `verify_a.mjs` assertions fail against a product defect
-        * nobody had noticed. That is the declared-not-wired shape this repo tracks. */}
+        * nobody had noticed. That is the declared-not-wired shape this repo tracks.
+*/}
       <Panel
         kicker="layer to layer"
         title="Which connections carry the evidence"
@@ -121,12 +128,14 @@ export function CompositionPanel(props: {
       >
         <BarList group="lane" rows={laneRows} total={links.length} maxRows={14}
                  activeKey={filters.lane === "all" ? null : filters.lane}
-                 /* Writes the lane and nothing else. A first pass also forced `tier: "all"`,
+                 /*
+  Writes the lane and nothing else. A first pass also forced `tier: "all"`,
                     reasoning that an association lane would be empty under `tier=mechanistic`. That
                     case cannot occur: `laneStats` is computed from the FILTERED links, so every row
                     shown is already inside the current tier and clicking it can only narrow. The
                     extra write silently widened the canvas past what the bar represented — and
-                    `verify_a.mjs` caught it by running its remaining checks on the wrong graph. */
+                    `verify_a.mjs` caught it by running its remaining checks on the wrong graph.
+*/
                  onPick={(lane) => setFilters({
                    ...filters, lane: filters.lane === lane ? "all" : lane,
                  })} />

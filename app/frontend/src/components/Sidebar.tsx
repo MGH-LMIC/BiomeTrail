@@ -1,24 +1,27 @@
 import { useState } from "react";
+import { IS_PUBLIC } from "../lib/audience";
 import { CLASS_COLOR, LAYER_ORDER } from "../lib/spine";
 import type { SpineClass } from "../lib/spine";
 import type { Traversal } from "../lib/api";
 import type { PathResult } from "../lib/causalPath";
 
-/**
+/*
  * The single home for every control. Persistent, narrow, scrollable, collapsible.
  * The canvas holds nothing but the graph, and the header holds nothing but identity + counts.
  * Anything that explains the product lives behind an affordance here, not permanently in the
  * frame — chrome that explains itself is debug output.
- */
 
-/**
+*/
+
+/*
  * The three views, and they answer three different questions — which is why ego is a MODE and not
  * a filter on the full graph:
  *   full       "what does the whole graph look like"  — 16,509 nodes, structure only
  *   traversal  "walk me down this named chain"        — a fixed itinerary we chose
  *   ego        "start HERE and show me what it touches, then what THAT touches"
  * Only the third is driven by where the user wants to start.
- */
+
+*/
 export type ViewMode = "full" | "traversal" | "ego";
 
 export interface Filters {
@@ -26,8 +29,10 @@ export interface Filters {
   lane: string;
   ms: string;
   minDeg: number;
-  /** Minimum distinct-paper corroboration on an edge. 1 = no filter. See the control's comment for
-   *  why this replaced minDeg as the primary knob (measured: minDeg cuts links 16%, support 66%). */
+  /*
+* Minimum distinct-paper corroboration on an edge. 1 = no filter. See the control's comment for
+   *  why this replaced minDeg as the primary knob (measured: minDeg cuts links 16%, support 66%).
+*/
   minSupport?: number;
 }
 
@@ -44,7 +49,9 @@ function Section({ title, children, defaultOpen = true }: {
                 padding: "var(--s3) var(--s4)", color: "var(--ink-3)",
                 fontSize: "var(--fs-xs)", letterSpacing: ".07em", textTransform: "uppercase",
               }}>
-        {/* CSS triangle, not a glyph — U+25B6 is Extended_Pictographic and counts as an emoji. */}
+        {/*
+ CSS triangle, not a glyph — U+25B6 is Extended_Pictographic and counts as an emoji.
+*/}
         <span aria-hidden="true" style={{
           display: "inline-block", width: 0, height: 0, flex: "0 0 auto",
           borderTop: "4px solid transparent", borderBottom: "4px solid transparent",
@@ -61,8 +68,14 @@ function Section({ title, children, defaultOpen = true }: {
 
 export function Sidebar(props: {
   open: boolean;
-  /** Opens the About panel. The sidebar's own explanation moved there 2026-08-17; this keeps a
-   *  route to it from where the old text used to be, so the knowledge is relocated, not deleted. */
+  allowCausalPath?: boolean;
+  maxSeeds?: number;
+  displayName?: (id: string) => string;
+  overlay?: boolean;
+  /*
+* Opens the About panel. The sidebar's own explanation moved there 2026-08-17; this keeps a
+   *  route to it from where the old text used to be, so the knowledge is relocated, not deleted.
+*/
   onOpenAbout: () => void;
   mode: ViewMode;
   setMode: (m: ViewMode) => void;
@@ -71,7 +84,9 @@ export function Sidebar(props: {
   setTraversal: (t: string) => void;
   filters: Filters;
   setFilters: (f: Filters) => void;
-  /** Causal Path search. Owned by App so the URL and the canvas highlight read one source. */
+  /*
+* Causal Path search. Owned by App so the URL and the canvas highlight read one source.
+*/
   pathStart: string;
   pathEnd: string;
   setPathStart: (v: string) => void;
@@ -81,21 +96,29 @@ export function Sidebar(props: {
   pathSkipDirect: boolean;
   setPathSkipDirect: (v: boolean) => void;
   pathResult: PathResult | null;
-  /** Names offered to the typeahead — the entities actually in the loaded graph, so a name that
-   *  autocompletes is a name the search can resolve. */
+  /*
+* Names offered to the typeahead — the entities actually in the loaded graph, so a name that
+   *  autocompletes is a name the search can resolve.
+*/
   entityNames: string[];
   lanes: string[];
-  /** links each lane would yield under the current tier — 0 means the combination is empty. */
+  /*
+* links each lane would yield under the current tier — 0 means the combination is empty.
+*/
   laneCounts: Map<string, number>;
   msTags: string[];
   counts: { all: number; mechanistic: number; association: number } | null;
-  /** per-class counts of the LOADED payload, so the legend can disclose what the
-   *  current filters are hiding rather than presenting a slice as the whole. */
+  /*
+* per-class counts of the LOADED payload, so the legend can disclose what the
+   *  current filters are hiding rather than presenting a slice as the whole.
+*/
   loadedClasses?: Map<string, number>;
   presentClasses: Map<string, number>;
   presentEdgeTypes: Map<string, number>;
   exportHref: string;
-  /** Seeds currently expanded in ego mode, in click order. */
+  /*
+* Seeds currently expanded in ego mode, in click order.
+*/
   egoSeeds: string[];
   setEgoSeeds: (s: string[]) => void;
   egoDepth: number;
@@ -104,7 +127,7 @@ export function Sidebar(props: {
              bounds: { min_support: number; per_node: number; cap: number } } | null;
 }) {
   const {
-    open, mode, setMode, traversals, traversal, setTraversal,
+    open, allowCausalPath = true, maxSeeds = 8, displayName = (id) => id, overlay = false, mode, setMode, traversals, traversal, setTraversal,
     filters, setFilters, lanes, laneCounts, msTags, counts, presentClasses, loadedClasses,
     presentEdgeTypes,
     pathStart, pathEnd, setPathStart, setPathEnd, pathHops, setPathHops, pathResult, entityNames,
@@ -112,13 +135,14 @@ export function Sidebar(props: {
     exportHref, egoSeeds, setEgoSeeds, egoDepth, setEgoDepth, egoMeta, onOpenAbout} = props;
   const set = <K extends keyof Filters>(k: K, v: Filters[K]) => setFilters({ ...filters, [k]: v });
 
-  /**
+  /*
    * Entity suggestions for one of the path inputs.
    * Substring rather than prefix: a reader looking for "colorectal cancer" may well type "cancer",
    * and the graph's own names are inconsistent about word order. Prefix matches are ranked first so
    * exact-start typing still behaves the way a datalist normally does.
    * Capped at 40 AFTER filtering — the cap trims a list the user narrowed, never the corpus.
-   */
+
+*/
   const suggest = (q: string): string[] => {
     const s = q.trim().toLowerCase();
     if (s.length < 2) return [];
@@ -134,7 +158,10 @@ export function Sidebar(props: {
   };
 
   return (
-    <nav aria-label="Controls" style={{
+    <nav aria-label="Controls" aria-hidden={!open} style={{
+      visibility: open ? "visible" : "hidden",
+      position: overlay ? "absolute" : "relative", top: overlay ? 0 : undefined,
+      bottom: overlay ? 0 : undefined, left: overlay ? 0 : undefined, zIndex: overlay ? 40 : undefined,
       width: open ? "var(--sidebar-w)" : 0,
       flex: `0 0 ${open ? "var(--sidebar-w)" : "0px"}`,
       borderRight: open ? "1px solid var(--line)" : "none",
@@ -148,25 +175,29 @@ export function Sidebar(props: {
             top of a filter panel made the panel two things at once, and — the concrete cost — made
             them unreachable whenever the sidebar was collapsed. The header already carries
             mode-independent state, which is what they are.
-            */}
-        {/* Section defaults, operator-set 2026-08-07: the two LEGENDS open, the two CONTROL groups
+*/}
+        {/*
+ Section defaults, operator-set 2026-08-07: the two LEGENDS open, the two CONTROL groups
             closed. A legend answers "what am I looking at" on arrival; a control group is reached
-            for deliberately. */}
+            for deliberately.
+*/}
         <Section title="View" defaultOpen={false}>
-          {/* LABELS RENAMED 2026-08-17, values deliberately not. The buttons now read in the
+          {/*
+  LABELS RENAMED 2026-08-17, values deliberately not. The buttons now read in the
               language of the question a researcher is asking — Overview / Causal Path / Entity
               Focus — while `ViewMode` stays `full | traversal | ego`. Those three strings are the
               `?mode=` URL contract, and every link anyone has shared carries them; renaming the
               values to match the labels would silently open the wrong view on an old link, which is
               a worse failure than an unfashionable identifier. The mapping is stated once here so
-              nobody later "fixes" the inconsistency. */}
+              nobody later "fixes" the inconsistency.
+*/}
           <div style={{ display: "flex", gap: "var(--s2)" }}>
             <button className="btn" style={{ flex: 1 }} aria-pressed={mode === "full"}
                     title="The whole map — every entity and every edge"
                     onClick={() => setMode("full")}>Overview</button>
-            <button className="btn" style={{ flex: 1 }} aria-pressed={mode === "traversal"}
+            {allowCausalPath && <button className="btn" style={{ flex: 1 }} aria-pressed={mode === "traversal"}
                     title="Trace the route between two entities"
-                    onClick={() => setMode("traversal")}>Causal Path</button>
+                    onClick={() => setMode("traversal")}>Causal Path</button>}
             <button className="btn" style={{ flex: 1 }} aria-pressed={mode === "ego"}
                     title="Start at one entity and expand outward"
                     onClick={() => setMode("ego")}>Entity Focus</button>
@@ -177,8 +208,7 @@ export function Sidebar(props: {
               {egoSeeds.length === 0 ? (
                 <p className="dim" style={{ margin: 0, fontSize: "var(--fs-xs)" }}>
                   No seed yet. Search for an entity in the header, or switch to the full graph and
-                  click a node — either sets the starting point. Then click any node in the view to
-                  expand it, one deliberate hop at a time.
+                  click a node — either sets the starting point. {maxSeeds === 1 ? "Public exploration uses one seed at a time." : "Then click any node in the view to expand it, one deliberate hop at a time."}
                 </p>
               ) : (
                 <>
@@ -186,9 +216,9 @@ export function Sidebar(props: {
                   <div style={{ display: "flex", flexWrap: "wrap", gap: 4, margin: "4px 0 0" }}>
                     {egoSeeds.map((s, i) => (
                       <span key={s} className="chip" style={{ gap: 4, fontSize: "var(--fs-xs)" }}>
-                        <span className="dim mono">{i + 1}</span>{s}
+                        <span className="dim mono">{i + 1}</span>{displayName(s)}
                         <button className="btn" style={{ padding: "0 5px", lineHeight: 1.2 }}
-                                aria-label={`Remove ${s}`}
+                                aria-label={`Remove ${displayName(s)}`}
                                 onClick={() => setEgoSeeds(egoSeeds.filter((x) => x !== s))}>×</button>
                       </span>
                     ))}
@@ -206,8 +236,10 @@ export function Sidebar(props: {
                   <option value={2}>2 — neighbours of neighbours</option>
                 </select>
               </label>
-              {/* Depth stops at 2 on purpose: three hops from a hub is the whole graph again, which
-                  is the thing this view exists to avoid. */}
+              {/*
+ Depth stops at 2 on purpose: three hops from a hub is the whole graph again, which
+                  is the thing this view exists to avoid.
+*/}
 
               {egoMeta && (
                 <p className="dim" style={{ margin: "var(--s3) 0 0", fontSize: "var(--fs-xs)" }}>
@@ -216,14 +248,16 @@ export function Sidebar(props: {
                   total.
                 </p>
               )}
-              {/* Both of these must render. A capped ego network looks identical to a complete
+              {/*
+  Both of these must render. A capped ego network looks identical to a complete
                   one, and a seed the graph could not resolve looks identical to a seed with no
-                  neighbours — silence in either case is the view lying by omission. */}
+                  neighbours — silence in either case is the view lying by omission.
+*/}
               {egoMeta?.truncated && (
                 <p style={{ margin: "var(--s2) 0 0", fontSize: "var(--fs-xs)",
                             color: "var(--warn)" }}>
-                  Hit the {egoMeta.bounds.cap}-edge cap — this neighbourhood is INCOMPLETE. Reduce
-                  depth, or expand from fewer seeds, to see all of it.
+                  Some neighbours are omitted by the traversal limits: {egoMeta.bounds.per_node} edges
+                  per entity and {egoMeta.bounds.cap} edges overall. Search another entity to inspect its neighbourhood.
                 </p>
               )}
               {!!egoMeta?.unresolved.length && (
@@ -236,17 +270,20 @@ export function Sidebar(props: {
             </div>
           )}
 
-          {mode === "traversal" && (
+          {allowCausalPath && mode === "traversal" && (
             <div className="fade-in" style={{ marginTop: "var(--s3)" }}>
-              {/* ── START → end path search ────────────────────────────────────────────────────
+              {/*
+ ── START → end path search ────────────────────────────────────────────────────
                 * The named chains below answer "walk me down a route we chose". This answers the
                 * question a researcher actually arrives with: "are these two connected, and how".
                 * A datalist rather than a select: 16,509 entities will not fit in a dropdown, and
                 * an exact-match text field with no suggestions is unusable when the names are
                 * things like `ruminococcus flavefaciens`. Typeahead over the loaded names is the
-                * only affordance that works at this cardinality. */}
+                * only affordance that works at this cardinality.
+*/}
               <div style={{ display: "grid", gap: "var(--s2)" }}>
-                {/* Each input gets its own list, filtered by what is typed in it.
+                {/*
+  Each input gets its own list, filtered by what is typed in it.
                   * The first version shared one `<datalist>` built from `entityNames.slice(0, 1200)`
                   * — the first 1,200 names ALPHABETICALLY out of 16,509. Operator-reported: typing
                   * "colorectal cancer" offered no suggestion, because the alphabetical slice ends
@@ -255,7 +292,8 @@ export function Sidebar(props: {
                   * A blind slice is the wrong shape for a 16,509-item list at any size — the browser
                   * filters a datalist by prefix, so a cap applied BEFORE the filter silently decides
                   * which entities are discoverable. Filtering first and capping second means the cap
-                  * only ever trims a list the user has already narrowed. */}
+                  * only ever trims a list the user has already narrowed.
+*/}
                 <label>
                   <span className="lbl">from</span>
                   <input className="field" list="evidence-graph-entities-from" value={pathStart}
@@ -282,13 +320,15 @@ export function Sidebar(props: {
                     <option value="indirect">what lies between — set the direct claim aside</option>
                   </select>
                 </label>
-                {/* This control is not a preference, it is the difference between the feature
+                {/*
+  This control is not a preference, it is the difference between the feature
                     Working and not. Measured on the served graph, every realistic pair
                     (e.coli→crc, butyrate→crc, lactobacillus→nafld, prevotella→t2dm,
                     bifidobacterium→obese) resolves in ONE hop, because Microbe→Outcome alone is
                     63,402 direct association edges. "Shortest" therefore restates the claim the
                     user already had; "what lies between" is where the mechanism becomes visible —
-                    the same five pairs become 2-hop routes over 43–374 intermediates. */}
+                    the same five pairs become 2-hop routes over 43–374 intermediates.
+*/}
                 <label>
                   <span className="lbl">max hops</span>
                   <select className="field" value={pathHops}
@@ -298,14 +338,18 @@ export function Sidebar(props: {
                     <option value={3}>3 — up to two in between</option>
                   </select>
                 </label>
-                {/* Bounded at 3 for the reason the ego view stops at 2: a fourth hop from a hub is
+                {/*
+ Bounded at 3 for the reason the ego view stops at 2: a fourth hop from a hub is
                     the whole graph again, and a highlight covering the whole graph is the same
-                    picture as no highlight. */}
+                    picture as no highlight.
+*/}
               </div>
 
-              {/* Every outcome of the search renders, including the empty one. A path search
+              {/*
+  Every outcome of the search renders, including the empty one. A path search
                 * that silently does nothing when there is no route is indistinguishable from a
-                * broken control — the single most common way this app has read as broken. */}
+                * broken control — the single most common way this app has read as broken.
+*/}
               {pathResult && (
                 <div className="card fade-in" style={{ marginTop: "var(--s3)",
                                                        padding: "var(--s2) var(--s3)" }}>
@@ -348,7 +392,8 @@ export function Sidebar(props: {
                   {traversals.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
                 </select>
               </label>
-              {/* "path limit" removed from the ui 2026-08-15 (operator). It is now the fixed
+              {/*
+  "path limit" removed from the ui 2026-08-15 (operator). It is now the fixed
                   constant `TRAVERSAL_LIMIT` (5,000) in App.tsx, still overridable via `?plimit=` for
                   anyone who needs it, and still sent to the API — so this is one less knob, NOT a
                   hidden constraint (the bound is a named constant and the URL can move it).
@@ -357,7 +402,8 @@ export function Sidebar(props: {
                   unbounded aggregate is what OOM'd Neo4j earlier today and surfaced as HTTP 200
                   with an empty graph. Measured at 5,000: slowest traversal 23.4 s, rest under 9 s.
                    `four_hop` is already capped below this by `_FOUR_HOP_PER_METABOLITE`, so
-                  raising the number further does nothing for it. */}
+                  raising the number further does nothing for it.
+*/}
             </div>
           )}
         </Section>
@@ -403,7 +449,8 @@ export function Sidebar(props: {
                 {msTags.map((t) => <option key={t} value={t}>{t}</option>)}
               </select>
             </label>
-            {/* CORROBORATION REPLACED "minimum degree" as the primary knob, and the reason is
+            {/*
+  CORROBORATION REPLACED "minimum degree" as the primary knob, and the reason is
               * measured, not aesthetic. minDeg prunes NODES but barely touches LINKS, because the
               * hubs survive every threshold and carry most of the edges: at minDeg=5 the node count
               * falls 12,214 -> 4,010 (-67%) while links fall only 83,251 -> 69,555 (-16%). So it
@@ -412,7 +459,8 @@ export function Sidebar(props: {
               * paper, so support>=2 cuts 83,251 -> 28,527 (-66%) — and unlike degree it means
               * something a reader can act on: "show me only what more than one paper says".
               * minDeg is kept below as a secondary control rather than deleted; it is still the
-              * right tool for hiding leaf nodes. */}
+              * right tool for hiding leaf nodes.
+*/}
             <label style={{ display: "block", marginTop: "var(--s3)" }}>
               <span className="lbl">minimum corroboration (papers)</span>
               <select className="field" value={filters.minSupport ?? 1}
@@ -431,13 +479,15 @@ export function Sidebar(props: {
           </Section>
         )}
 
-        {/* A legend is a legend, not a headline: small, collapsible, at the bottom.
+        {/*
+ A legend is a legend, not a headline: small, collapsible, at the bottom.
           *  The title says "DRAWN NOW" because that is what these numbers are. Under the default
           * mechanistic tier this section read `Outcome 6` against 3,475 served — the filter drops
           * every Outcome association edge, so the class all but vanishes from the canvas. Titled
           * "What's on the map" that is a false statement about the graph; titled "Drawn now", with
           * the hidden remainder shown beside it, the same numbers become an accurate statement
-          * about the view. */}
+          * about the view.
+*/}
         <Section title="Drawn now">
           {LAYER_ORDER.filter((c) => presentClasses.get(c) || loadedClasses?.get(c)).map((c) => {
             const drawn = presentClasses.get(c) ?? 0;
@@ -462,19 +512,24 @@ export function Sidebar(props: {
             </div>
           );})}
           <p className="dim" style={{ margin: "var(--s3) 0 0", fontSize: "var(--fs-xs)" }}>
-            {/* Field names are for the schema, not the legend. A reader looking at a coloured edge
+            {/*
+ Field names are for the schema, not the legend. A reader looking at a coloured edge
                 needs to know what the colour MEANS; `strength_tier` tells them only where the value
                 is stored, and its own footnote then has to explain that it does not mean what it
                 sounds like. Say the meaning instead.
+
                  The sentence about edge colour was stale and is corrected. It read
                 "Edge colour is how many papers back that link", which was true while the renderer
                 coloured by `strength_tier` — the encoding this app's own README forbids reading as
                 quality. Colour now carries the edge's ROUTE. A legend that describes a retired
-                encoding is worse than no legend: it is believed. */}
-            Dot size is how connected an entity is; height is its causal layer.
+                encoding is worse than no legend: it is believed.
+*/}
+            Node size reflects connectivity; organization follows the selected view.
           </p>
-          {/* Naming the cause is what makes the number actionable. Without this the reader sees a
-              small count and concludes the evidence is thin, when the evidence is merely filtered. */}
+          {/*
+ Naming the cause is what makes the number actionable. Without this the reader sees a
+              small count and concludes the evidence is thin, when the evidence is merely filtered.
+*/}
           {(() => {
             const hiddenTotal = LAYER_ORDER.reduce(
               (a, c) => a + Math.max(0, (loadedClasses?.get(c) ?? 0) - (presentClasses.get(c) ?? 0)), 0);
@@ -486,7 +541,8 @@ export function Sidebar(props: {
                   ? " — the mechanistic tier draws no association edges, and outcomes are reached"
                     + " almost entirely by association."
                   : "."}
-                {/* The action lives in the masthead, not here (operator, 2026-08-21).
+                {/*
+  The action lives in the masthead, not here (operator, 2026-08-21).
                   * A "Show all links" control sat here as well as on the `mechanistic slice` chip
                   * beside the edge count. Two buttons doing one thing is two places for the
                   * asked for one.
@@ -495,16 +551,19 @@ export function Sidebar(props: {
                   * together; and it survives the sidebar being collapsed, which this line does
                   * not. What stays here is the EXPLANATION — without it `Outcome 6 / 3,474` reads
                   * as missing evidence rather than an active filter, and that sentence is the only
-                  * thing on either surface that says why. */}
+                  * thing on either surface that says why.
+*/}
               </p>
             );
           })()}
         </Section>
 
-        {/* ── the edge-route legend ────────────────────────────────────────────────────────────
+        {/*
+ ── the edge-route legend ────────────────────────────────────────────────────────────
           * This is the one encoding a reader cannot guess, so it is open by default while the node
           * palette below it is a reference. The picture makes a claim — "this evidence went round
-          * the mechanism rather than through it" — and a claim with no key is decoration. */}
+          * the mechanism rather than through it" — and a claim with no key is decoration.
+*/}
         <Section title="How links are drawn">
           <div style={{ display: "flex", gap: "var(--s2)", alignItems: "flex-start",
                         margin: "0 0 var(--s3)" }}>
@@ -534,10 +593,10 @@ export function Sidebar(props: {
             Warm arcs read positively-associated, cool ones negatively; unsigned stays grey, because
             the source sentence stated no direction.
           </p>
-          <p className="dim" style={{ margin: "var(--s2) 0 0", fontSize: "var(--fs-xs)" }}>
+          {!IS_PUBLIC && <p className="dim" style={{ margin: "var(--s2) 0 0", fontSize: "var(--fs-xs)" }}>
             The separation is measured, not stylistic: 99.7% of mechanistic edges stay inside the
             stack and 89.9% of associations land directly on an outcome.
-          </p>
+          </p>}
         </Section>
 
         <Section title="Kinds of link">
@@ -551,7 +610,8 @@ export function Sidebar(props: {
           {presentEdgeTypes.size === 0 && <span className="dim">—</span>}
         </Section>
 
-        {/* ── ABOUT ─────────────────────────────────────────────────────────────────────────
+        {/*
+ ── ABOUT ─────────────────────────────────────────────────────────────────────────
           *  REWRITTEN 2026-08-17 as three cards. It was three dense paragraphs written from the
           * inside of the pipeline — "production lanes", "the spine runs", "PMID" — which answer
           * "how was this built" to someone who already knows. The question a reader actually opens
@@ -560,18 +620,20 @@ export function Sidebar(props: {
           *  The last card is a limitation, and it stays in. A value panel that lists only
           * strengths is marketing; this graph has a real, measured gap where a credibility axis
           * would go, and burying it while claiming trustworthiness is the one thing this product
-          * cannot afford to do. */}
+          * cannot afford to do.
+*/}
         <Section title="Reading the map" defaultOpen={false}>
-          {/* SHORTENED 2026-08-17 — the explanation moved to the About tab in the header.
+          {/*
+  SHORTENED 2026-08-17 — the explanation moved to the About tab in the header.
             * This block had grown to ~3,000 characters of product explanation inside a control
             * panel, which is the wrong surface for it twice over: someone opening the sidebar is
             * looking for a filter, and someone who wants to know what the evidence graph IS should not have to
             * find a collapsed accordion to be told. What stays here are the two caveats that are
-            * about the CONTROLS above them and would be lost out of context. */}
+            * about the CONTROLS above them and would be lost out of context.
+*/}
           <p className="muted" style={{ margin: 0, fontSize: "var(--fs-sm)", lineHeight: 1.6 }}>
-            Height is meaning — every entity sits on its own causal layer, so the map reads top to
-            bottom the way the biology runs. Every edge was read out of a published sentence and
-            carries that sentence, the paper it came from, and how accurate that lane was measured to be.
+            The 3D view arranges entity classes in layers; Atlas separates them into class groups. Every edge was read out of a published sentence and
+            carries that sentence and the paper it came from{!IS_PUBLIC && ", and how accurate that lane was measured to be"}.
           </p>
           <button className="btn" style={{ marginTop: "var(--s3)" }} onClick={onOpenAbout}>
             What is BiomeTrail? →
@@ -579,9 +641,7 @@ export function Sidebar(props: {
           <p className="dim" style={{ margin: "var(--s3) 0 0", fontSize: "var(--fs-xs)",
                                       lineHeight: 1.5 }}>
             <strong>More papers is not better papers.</strong> The count tells you how many
-            reported it, not how well — there is no quality score here, because the study-design
-            field this build would need is empty and a filter over an empty field would imply a
-            distinction we cannot make.
+            reported it, not how well{IS_PUBLIC ? ". Study quality must be evaluated from the source." : " — there is no quality score here, because the study-design field this build would need is empty and a filter over an empty field would imply a distinction we cannot make."}
           </p>
           <p className="dim" style={{ margin: "var(--s2) 0 0", fontSize: "var(--fs-xs)",
                                       lineHeight: 1.5 }}>

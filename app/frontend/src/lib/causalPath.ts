@@ -1,4 +1,4 @@
-/**
+/*
  * CAUSAL PATH — the connecting routes between two entities, found in the browser.
  *  Client-side, over the payload already loaded, and that is a correctness argument rather than a
  * PERFORMANCE ONE. The whole graph is already in memory (one 6.7 MB fetch, then cached), and the
@@ -13,28 +13,40 @@
  * (`Enzyme→Metabolite` 818 edges exist alongside `Metabolite→Enzyme` 1,681, for exactly this
  * reason). Each hop's own direction is preserved in the returned edges, so the picture stays honest
  * about which way each individual claim runs.
- */
+
+*/
 
 export interface PathEdge { source: string; target: string; edge_type?: string | null }
 
 export interface PathResult {
-  /** Every node on any route found, including both endpoints. Drives the highlight. */
+  /*
+* Every node on any route found, including both endpoints. Drives the highlight.
+*/
   nodes: Set<string>;
-  /** How many hops the shortest route takes. 0 when no route exists within the bound. */
+  /*
+* How many hops the shortest route takes. 0 when no route exists within the bound.
+*/
   hops: number;
-  /** How many distinct routes were found at that hop count. */
+  /*
+* How many distinct routes were found at that hop count.
+*/
   routes: number;
-  /** True when the search hit `maxHops` without reaching the target. */
+  /*
+* True when the search hit `maxHops` without reaching the target.
+*/
   unreachable: boolean;
-  /** True when a direct edge was dropped to force an indirect route — so the UI can say so. */
+  /*
+* True when a direct edge was dropped to force an indirect route — so the UI can say so.
+*/
   skippedDirect: boolean;
 }
 
-/**
+/*
  * Adjacency over the rendered links. Built once per filtered set by the caller and reused across
  * searches, because rebuilding it per keystroke on 162,159 links is the one part of this that is
  * genuinely expensive.
- */
+
+*/
 export function buildAdjacency(links: PathEdge[]): Map<string, Set<string>> {
   const adj = new Map<string, Set<string>>();
   const add = (a: string, b: string) => {
@@ -51,16 +63,18 @@ export function buildAdjacency(links: PathEdge[]): Map<string, Set<string>> {
   return adj;
 }
 
-/** react-force-graph mutates endpoints from ids into node OBJECTS after the first render, so every
+/*
+* react-force-graph mutates endpoints from ids into node OBJECTS after the first render, so every
  *  reader of a link endpoint has to tolerate both shapes. Getting this wrong yields an adjacency
- *  keyed by `[object Object]` and a path search that always returns unreachable. */
+ *  keyed by `[object Object]` and a path search that always returns unreachable.
+*/
 function endName(v: unknown): string {
   if (v == null) return "";
   if (typeof v === "object") return String((v as { id?: unknown }).id ?? "");
   return String(v);
 }
 
-/**
+/*
  * Find the shortest routes from `start` to `end`, up to `maxHops`.
  *  Shortest-only, not all-paths. The number of ≤3-hop routes through a hub is combinatorial —
  * butyrate alone has 705 producers — so "every path" would return tens of thousands of nodes and
@@ -69,7 +83,8 @@ function endName(v: unknown): string {
  * to "how are these two connected, most directly" and keeps the lit set small enough to read.
  * Bounded at `maxHops` (default 3) because a fourth hop from a hub is the whole graph again — the
  * same reason the ego view stops at depth 2.
- */
+
+*/
 export function findCausalPath(
   adj: Map<string, Set<string>>, start: string, end: string, maxHops = 3,
   skipDirect = false,
@@ -79,7 +94,7 @@ export function findCausalPath(
   if (!start || !end || start === end) return empty;
   if (!adj.has(start) || !adj.has(end)) return empty;
 
-  /**
+  /*
    *  `skipDirect` exists because a shortest-path search on this graph is almost always useless,
    * and that was measured rather than guessed. Sampling real pairs across the served payload —
    * `escherichia coli -> crc`, `butyrate -> crc`, `lactobacillus -> nafld`, `prevotella -> t2dm`,
@@ -95,7 +110,8 @@ export function findCausalPath(
    * in the graph's interior and never touch the Outcome plane. That is a true property of the
    * evidence, not a gap to work around, so the control would be a dropdown whose every setting
    * says "no route" — which reads as a broken product rather than as a finding.
-   */
+
+*/
   const hadDirect = !!adj.get(start)?.has(end);
   if (skipDirect) {
     const pruned = new Map(adj);
@@ -108,7 +124,7 @@ export function findCausalPath(
     adj = pruned;
   }
 
-  // Forward BFS from `start`, recording the depth at which each node is first reached.
+  //  Forward BFS from `start`, recording the depth at which each node is first reached.
   const depth = new Map<string, number>([[start, 0]]);
   let frontier = [start];
   let found = -1;
@@ -127,9 +143,9 @@ export function findCausalPath(
   }
   if (found < 0) return empty;
 
-  // Walk BACK from `end`, keeping only nodes whose depth is exactly one less — i.e. nodes that lie
-  // on a SHORTEST route. Without the strict `depth[v] === depth[u] - 1` test this collects the
-  // whole visited ball rather than the routes through it.
+  //  Walk BACK from `end`, keeping only nodes whose depth is exactly one less — i.e. nodes that lie
+  //  on a SHORTEST route. Without the strict `depth[v] === depth[u] - 1` test this collects the
+  //  whole visited ball rather than the routes through it.
   const nodes = new Set<string>([end]);
   let layer = [end];
   for (let d = found; d > 0; d--) {
@@ -144,9 +160,9 @@ export function findCausalPath(
   }
   nodes.add(start);
 
-  // "Routes" is the count of distinct shortest paths, computed by the standard BFS path-count
-  // recurrence. Reported rather than the raw node count because "7 routes of 3 hops" is a claim a
-  // reader can check, whereas "23 nodes lit" is not.
+  //  "Routes" is the count of distinct shortest paths, computed by the standard BFS path-count
+  //  recurrence. Reported rather than the raw node count because "7 routes of 3 hops" is a claim a
+  //  reader can check, whereas "23 nodes lit" is not.
   const ways = new Map<string, number>([[start, 1]]);
   const byDepth: string[][] = Array.from({ length: found + 1 }, () => []);
   for (const id of nodes) {
@@ -167,7 +183,7 @@ export function findCausalPath(
            skippedDirect: skipDirect && hadDirect };
 }
 
-/**
+/*
  * The subgraph a path result is drawn on.
  *  Operator-reported, and it made the feature unusable: searching `akkermansia → colorectal
  * cancer` reported "2 hops · 24 entities lit" in the banner and then sat on "settling layout" with
@@ -183,24 +199,27 @@ export function findCausalPath(
  *  The cap is disclosed, never silent. `truncated` is returned so the UI can say the context was
  * bounded. A view that quietly drops context reads as a complete picture of a small neighbourhood,
  * which is a different and false claim.
- */
+
+*/
 export interface PathSubgraph<N, L> {
   nodes: N[];
   links: L[];
-  /** True when the 1-hop context was cut short by `cap`. The ROUTE is never truncated. */
+  /*
+* True when the 1-hop context was cut short by `cap`. The ROUTE is never truncated.
+*/
   truncated: boolean;
 }
 
 export function buildPathSubgraph<N extends { id: string }, L extends PathEdge>(
   nodes: N[], links: L[], core: Set<string>, cap = 2600,
 ): PathSubgraph<N, L> {
-  // The route is admitted first and whole. Context is what gets trimmed, never the answer —
-  // a capped route would be a wrong answer rendered confidently.
+  //   The route is admitted first and whole. Context is what gets trimmed, never the answer —
+  //  a capped route would be a wrong answer rendered confidently.
   const keep = new Set<string>(core);
   let truncated = false;
 
-  // One hop of context, added in the order the links appear so the result is deterministic across
-  // reloads and two screenshots stay comparable.
+  //  One hop of context, added in the order the links appear so the result is deterministic across
+  //  reloads and two screenshots stay comparable.
   for (const l of links) {
     if (keep.size >= cap) { truncated = true; break; }
     const a = endName(l.source), b = endName(l.target);

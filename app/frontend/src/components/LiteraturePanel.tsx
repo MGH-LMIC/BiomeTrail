@@ -2,7 +2,7 @@ import type { LiteraturePayload } from "../lib/api";
 import { Panel, StatTile } from "./charts";
 import { AreaTrend, Funnel, Sparkline } from "./charts.trend";
 
-/**
+/*
  * "where this comes from" — the harvested corpus behind the graph.
  *  This panel describes the **INPUT CORPUS**, not the served graph, and every chart on it says so.
  * That is not caution for its own sake — it is the one thing a reader can get wrong here, and the
@@ -21,10 +21,13 @@ import { AreaTrend, Funnel, Sparkline } from "./charts.trend";
  * (237,666) by a factor of 1.25. A stacked area would therefore draw a total that does not exist,
  * and it would look exactly like a correct stacked area. Each domain gets its own baseline and
  * nothing is summed. See `charts.trend.tsx`, which records the same constraint at the primitive.
- */
 
-/** Display names for the eight harvest axes. Keyed on the artifact's own axis ids so a renamed or
- *  added axis falls back to its raw id rather than disappearing from the grid. */
+*/
+
+/*
+* Display names for the eight harvest axes. Keyed on the artifact's own axis ids so a renamed or
+ *  added axis falls back to its raw id rather than disappearing from the grid.
+*/
 const NICE: Record<string, string> = {
   pharmacomicrobiomics: "Pharmacomicrobiomics",
   immune: "Immune",
@@ -38,12 +41,13 @@ const NICE: Record<string, string> = {
 
 const fmt = (n: number) => n.toLocaleString();
 
-/**
+/*
  *  PURE PRESENTATION — the fetch lives in `Dashboard`, not here.
  * Two tabs read this endpoint: the corpus tiles in "What's in here" and every chart on this panel.
  * Fetching in both would issue the same request twice and let the two surfaces disagree while one
  * of them was still in flight. One owner, one payload, passed down.
- */
+
+*/
 export function LiteraturePanel({ data: d, err }: {
   data: LiteraturePayload | null;
   err: string | null;
@@ -61,9 +65,9 @@ export function LiteraturePanel({ data: d, err }: {
 
   const papers = d.graph?.papers ?? 0;
 
-  // `available: false` is a normal state, not an error — the harvest artifact lives under
-  // `artifacts/`, which the deployment sync excludes by default. The graph-side count still works,
-  // so the panel degrades to what it can honestly show rather than rendering broken charts.
+  //   `available: false` is a normal state, not an error — the harvest artifact lives under
+  //  `artifacts/`, which the deployment sync excludes by default. The graph-side count still works,
+  //  so the panel degrades to what it can honestly show rather than rendering broken charts.
   if (!d.available || !d.harvest) {
     return (
       <Panel kicker="where the papers come from" title="Where this comes from"
@@ -87,15 +91,15 @@ export function LiteraturePanel({ data: d, err }: {
   const unionTotal = h.union.reduce((a, b) => a + b, 0);
   const overlap = unionTotal > 0 ? sumAxes / unionTotal : 0;
 
-  // The full realized corpus by year — a genuine non-overlapping total, so it earns the one area
-  // chart. `ondisk_all_years` reaches back to 1935; the per-axis window starts at 1990.
+  //  The full realized corpus by year — a genuine non-overlapping total, so it earns the one area
+  //  chart. `ondisk_all_years` reaches back to 1935; the per-axis window starts at 1990.
   const allYears = h.ondisk_all_years ?? {};
   const yearKeys = Object.keys(allYears).map(Number).sort((a, b) => a - b);
   const areaLabels = yearKeys.length ? yearKeys : h.years;
   const areaValues = yearKeys.length ? yearKeys.map((y) => allYears[String(y)] ?? 0) : h.ondisk_total;
 
-  // Shared peak across the eight tiles, so the small multiples are comparable in MAGNITUDE — the
-  // question the grid is asking is "which domain is biggest", not "which grew fastest".
+  //  Shared peak across the eight tiles, so the small multiples are comparable in MAGNITUDE — the
+  //  question the grid is asking is "which domain is biggest", not "which grew fastest".
   const sharedPeak = Math.max(1, ...axes.flatMap((a) => h.per_axis[a] ?? []));
 
   return (
@@ -140,7 +144,7 @@ export function LiteraturePanel({ data: d, err }: {
                    incompleteFrom={Math.max(0, areaValues.length - 2)} valueLabel="papers" />
         <p className="dim" style={{ fontSize: "var(--fs-xs)", marginTop: "var(--s3)",
                                     marginBottom: 0, lineHeight: 1.6 }}>
-           The final year is <b>incomplete</b> — {h.meta.recent_year_note}
+          ⚠️ The final year is <b>incomplete</b> — {h.meta.recent_year_note}
         </p>
       </Panel>
 
@@ -160,9 +164,11 @@ export function LiteraturePanel({ data: d, err }: {
           ))}
         </div>
 
-        {/* ── the three caveats, on the panel ─────────────────────────────────────────────────
+        {/*
+ ── the three caveats, on the panel ─────────────────────────────────────────────────
           * Not a footnote and not a tooltip. Each one can make a reader wrong on its own, and the
-          * first is the reason these are eight separate tiles instead of one stacked area. */}
+          * first is the reason these are eight separate tiles instead of one stacked area.
+*/}
         <div className="card" style={{ marginTop: "var(--s4)", padding: "var(--s3)",
                                        borderColor: "var(--warn)" }}>
           <div className="lbl" style={{ color: "var(--warn)" }}>How to read these curves</div>

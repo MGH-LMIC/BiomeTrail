@@ -1,0 +1,19 @@
+/*
+ Public boundary/disclosure only. Shared interface styles come from index.html.
+*/
+.public-boundary { position: fixed; inset: 0; display: grid; place-items: center; padding: 24px; background: var(--bg); color: var(--ink); }
+.public-boundary > .card { max-width: 520px; padding: 32px; text-align: center; }
+.public-boundary h1 { font-size: 24px; font-weight: 550; margin: 0 0 16px; }
+.public-boundary p { color: var(--ink-2); line-height: 1.7; }
+.public-boundary .dim { font-size: 11px; margin-top: 24px; }
+.public-citation-attribution { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 14px; color: var(--ink-2); font-size: 11px; line-height: 1.7; }
+.public-citation-attribution strong { font-size: 13px; color: var(--ink); }
+.public-citation-attribution p { margin: 6px 0; overflow-wrap: anywhere; }
+.public-citation-attribution a { color: var(--link); text-underline-offset: 3px; }
+.public-citation-attribution a:hover { color: var(--link-hover); }
+.public-evidence-context { border-left: 2px solid var(--accent); padding-left: 12px; font-size: 12px; line-height: 1.7; color: var(--ink-2); margin-bottom: 18px; }
+.public-withheld { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; background: color-mix(in srgb, var(--ink) 4%, transparent); }
+.public-withheld-head { font-size: 12px; font-weight: 600; color: var(--ink); letter-spacing: .01em; }
+.public-withheld p { margin: 4px 0 8px; }
+.public-withheld-links { display: flex; gap: 8px; flex-wrap: wrap; }
+.public-withheld-links a { font-size: 11px; text-decoration: none; }

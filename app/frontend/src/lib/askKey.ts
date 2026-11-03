@@ -1,4 +1,4 @@
-/**
+/*
  * The visitor's OWN Google AI Studio key, held in this browser.
  *  Why BYOK at all. Free-text asking is the one paid thing this app does (~$0.008/answer,
  * measured). Everything else — the graph, the six worked examples, every evidence drill-down and
@@ -22,15 +22,19 @@
  * and the visitor's own history. See the route's docstring; that constraint is load-bearing.
  * Every read is defensive, for the reason `askHistory` records: localStorage throws outright in
  * Safari private mode. A storage layer must never be able to break the feature it decorates.
- */
+
+*/
+
+import { IS_PUBLIC } from "./audience";
 
 const KEY = "evidence_graph.ask.gemini_key.v1";
 
 function storage(): Storage | null {
+  if (IS_PUBLIC) return null;
   try {
     return typeof localStorage === "undefined" ? null : localStorage;
   } catch {
-    return null; // Safari private mode throws on ACCESS, not on use
+    return null; //  Safari private mode throws on ACCESS, not on use
   }
 }
 
@@ -53,7 +57,9 @@ export function save(key: string): string {
   return k;
 }
 
-/** Called on sign-out and by the explicit "forget" control. See the header note. */
+/*
+* Called on sign-out and by the explicit "forget" control. See the header note.
+*/
 export function clear(): string {
   try {
     storage()?.removeItem(KEY);
@@ -63,17 +69,18 @@ export function clear(): string {
   return "";
 }
 
-/**
+/*
  * Show enough to recognise which key is stored, never enough to reconstruct it. A stored secret
  * the user cannot identify is one they will not know to rotate.
- */
+
+*/
 export function masked(key: string): string {
   const k = (key || "").trim();
   if (!k) return "";
   return k.length <= 10 ? "•".repeat(k.length) : `${k.slice(0, 4)}…${k.slice(-4)}`;
 }
 
-/**
+/*
  * A cheap shape check so an obvious paste error is caught in the browser instead of costing a round
  * trip and coming back as a provider error.
  *  DELIBERATELY PERMISSIVE. Google has shipped at least two AI Studio key formats — the older
@@ -81,7 +88,8 @@ export function masked(key: string): string {
  * that Gemini rejected while a 53-char `AQ.` key worked). Rejecting anything that does not match
  * today's format would break the moment they ship a third, so this only refuses input that could
  * not be a key at all.
- */
+
+*/
 export function looksLikeKey(key: string): boolean {
   const k = (key || "").trim();
   return k.length >= 20 && !/\s/.test(k);

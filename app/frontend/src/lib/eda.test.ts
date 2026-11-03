@@ -27,14 +27,15 @@ describe("endId — the renderer mutates link endpoints in place", () => {
   });
 });
 
-/**
+/*
  *  The silent-zero case.
  * react-force-graph MUTATES the link objects it is handed: after the first render `link.source` is
  * no longer the string id, it is the NODE OBJECT (FullGraph.tsx:90-95 — d3-force-3d resolves an
  * endpoint only when it is not already an object). An aggregation keyed on the raw value therefore
  * produces OBJECT keys on every re-filter and counts nothing — while the chart still renders, just
  * empty. A screenshot cannot catch that, so it is pinned here.
- */
+
+*/
 describe("aggregation survives object endpoints", () => {
   const nodes = [N("bacteroides", "Microbe"), N("acetate", "Metabolite")];
   const mutated = [L(nodes[0], nodes[1]), L(nodes[0], nodes[1], { support: 3 })];
@@ -62,8 +63,8 @@ describe("aggregation survives object endpoints", () => {
 });
 
 describe("topEntitiesByLane counts degree WITHIN the lane", () => {
-  // `acetate` has degree 3 overall but only 1 inside Metabolite->Outcome. A hub of the whole graph
-  // is not a hub of a lane — the same reasoning FullGraph.tsx:87-89 applies to node sizing.
+  //  `acetate` has degree 3 overall but only 1 inside Metabolite->Outcome. A hub of the whole graph
+  //  is not a hub of a lane — the same reasoning FullGraph.tsx:87-89 applies to node sizing.
   const nodes = [N("acetate", "Metabolite"), N("bacteroides", "Microbe"),
                  N("colitis", "Outcome"), N("ffar2", "Receptor")];
   const links = [
@@ -138,23 +139,24 @@ describe("distributions", () => {
   });
 });
 
-/**
+/*
  *  The case that motivates the function existing at all.
  * `topEntitiesByLane` ranks WITHIN a lane, so an entity that is moderately connected in many lanes
  * appears in the top-N of none of them and is structurally invisible. `bridge` below is exactly
  * that shape: it never leads a lane, and it spans three. If a future change makes `entityCoverage`
  * rank within lanes too, this test fails — which is the point.
- */
+
+*/
 describe("entityCoverage — breadth, which per-lane ranking cannot represent", () => {
   const nodes = [
     N("hub", "Metabolite"), N("bridge", "Receptor"),
     N("a", "Microbe"), N("b", "Microbe"), N("c", "Outcome"), N("d", "Pathway"),
   ];
   const links = [
-    // `hub` is deep in ONE lane: five edges, all Microbe->Metabolite.
+    //  `hub` is deep in ONE lane: five edges, all Microbe->Metabolite.
     ...Array.from({ length: 5 }, (_, i) =>
       L(`a`, "hub", { lane: "Microbe->Metabolite" })),
-    // `bridge` is shallow but WIDE: one edge in each of three different lanes.
+    //  `bridge` is shallow but WIDE: one edge in each of three different lanes.
     L("bridge", "c", { lane: "Receptor->Outcome" }),
     L("bridge", "d", { lane: "Receptor->Pathway" }),
     L("b", "bridge", { lane: "Metabolite->Receptor" }),
@@ -202,5 +204,15 @@ describe("entityCoverage — breadth, which per-lane ranking cannot represent", 
 
   it("returns an empty array for an empty set rather than throwing", () => {
     expect(entityCoverage([], [])).toEqual([]);
+  });
+});
+
+describe("studyModelSplit", () => {
+  it("counts each edge once by its most human-proximal tag", async () => {
+    const { studyModelSplit } = await import("./eda");
+    const l = (model_systems: string[] | undefined) => ({ model_systems } as never);
+    expect(studyModelSplit([l(["Animal", "Human"]), l(["Clinical Trial"]), l(["Mouse", "In vitro"]),
+                            l(["In vitro"]), l(["N/A"]), l(undefined), l([])]))
+      .toEqual({ human: 2, animal: 1, in_vitro: 1, not_indexed: 3 });
   });
 });

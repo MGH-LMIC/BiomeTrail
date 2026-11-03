@@ -1,4 +1,4 @@
-/**
+/*
  * The renderer is only useful if it handles what the WRITER actually emits — so these fixtures are
  * lifted verbatim from a live `/api/ask/nl` answer, not invented.
  *  The case that matters most is the citation group. A cited answer whose citations are inert
@@ -7,7 +7,8 @@
  * `(PMID 36387258, 26100814, 35832644)` must become one anchor PER pmid — the format the model
  * chooses, not the one the author imagined (the same lesson that cost `_CITE_RE` a silent failure
  * server-side).
- */
+
+*/
 import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import React from "react";
@@ -28,6 +29,28 @@ describe("Markdown", () => {
       expect(h).toContain(`https://pubmed.ncbi.nlm.nih.gov/${p}/`);
     }
     expect((h.match(/<a /g) || []).length).toBe(3);
+  });
+
+  it("never links a record token when the answer was given no records", () => {
+    expect(html("Obeticholic acid [DrugCentral: 5155].")).not.toContain("drugcard");
+  });
+
+  it("links dataset-record tokens to their own source, not to PubMed", () => {
+    const h = renderToStaticMarkup(React.createElement(Markdown, {
+      text: "- HMDB reports butyrate in cocoa [FooDB: FDB031031]. Obeticholic acid [DrugCentral: 5155].",
+      knownRecords: new Set(["FooDB:FDB031031", "DrugCentral:5155"]) }));
+    expect(h).toContain('href="https://foodb.ca/compounds/FDB031031"');
+    expect(h).toContain('href="https://drugcentral.org/drugcard/5155"');
+    expect(h).not.toContain("pubmed.ncbi.nlm.nih.gov/FDB031031");
+  });
+
+  it("does not link a record id the answer was not given", () => {
+    const h = renderToStaticMarkup(React.createElement(Markdown, {
+      text: "Obeticholic acid [DrugCentral: 5155]. Invented [DrugCentral: 9999].",
+      knownRecords: new Set(["DrugCentral:5155"]) }));
+    expect(h).toContain('href="https://drugcentral.org/drugcard/5155"');
+    expect(h).not.toContain("drugcard/9999");
+    expect(h).toContain("DrugCentral: 9999 — unverified");
   });
 
   it("renders bold section heads and italic binomials", () => {

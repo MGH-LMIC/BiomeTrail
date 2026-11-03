@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
 import { api } from "../lib/api";
-import type { FullLink } from "../lib/api";
-import { provenanceSplit, supportHistogram } from "../lib/eda";
+import type { FullLink, GraphPrecision, GraphProfilePayload } from "../lib/api";
+import { provenanceSplit, studyModelSplit, supportHistogram } from "../lib/eda";
+import { IS_PUBLIC } from "../lib/audience";
 import { DotPlot, Histogram, Panel, SplitBar, StatTile } from "./charts";
 import type { DotRow } from "./charts";
 
-/**
+/*
  * "EVIDENCE & TRUST" — how much to believe what is on screen.
  *  This is the merge of two tabs ("How well supported" + "How far to trust it"), AT OPERATOR
  * Request, and the ruling that shaped it was specific: *lead with the strengths, keep the caveats.*
@@ -26,22 +27,11 @@ import type { DotRow } from "./charts";
  *  Precision is the one field cypher cannot produce. It comes from a BLIND audit and is JOINED
  * onto the live lane counts server-side from `data/lane_precision.json`. A lane with no entry reads
  * UNMEASURED rather than inheriting a sibling's number.
- */
 
-type Precision = {
-  display: string; precision_pct: number; ci95: [number, number] | null; n: number;
-  instrument: string; measured: string; source: string;
-  note?: string; corroboration?: string; dominant_defect?: string;
-};
-type LaneRow = { lane: string; edges: number; precision: Precision | null };
-type Profile = {
-  lanes: LaneRow[];
-  coverage: { edges_total: number; edges_with_precision: number; pct: number; _note: string };
-  evidence_depth: { bucket: string; n: number }[];
-  connectivity: { bucket: string; n: number }[];
-  corpus: { papers: number; with_mesh: number; top_mesh: { term: string; n: number }[] };
-  integrity: { self_pairs: number; multi_class: number; above_genus: number; _note: string };
-};
+*/
+
+type Precision = GraphPrecision;
+type Profile = GraphProfilePayload;
 type Census = {
   rels?: number; rels_any_confirmed_pct?: number; confirmed_pct_of_evidence_rows?: number;
   unverifiable?: number; not_found?: number; total?: number;
@@ -49,9 +39,11 @@ type Census = {
 
 const fmt = (n: number) => n.toLocaleString();
 
-/** Green ≥90, amber ≥75, red below. Grey = NO MEASUREMENT, which is not the same as bad — a status
+/*
+* Green ≥90, amber ≥75, red below. Grey = NO MEASUREMENT, which is not the same as bad — a status
  *  hue must never imply a verdict the audit did not make. Every row prints its number beside the
- *  mark, so the colour is never the only carrier. */
+ *  mark, so the colour is never the only carrier.
+*/
 function tint(p: number | null): string {
   if (p == null) return "#64748b";
   if (p >= 90) return "#22c55e";
@@ -94,11 +86,12 @@ export function EvidencePanel({ links }: { links: FullLink[] }) {
 
   const support = useMemo(() => supportHistogram(links), [links]);
   const prov = useMemo(() => provenanceSplit(links), [links]);
+  const study = useMemo(() => studyModelSplit(links), [links]);
+  const permissions = IS_PUBLIC ? api.publicMetadata()?.permissions ?? null : null;
 
   useEffect(() => {
     let live = true;
-    fetch("/api/dashboard/graph_profile")
-      .then((r) => r.json())
+    api.graphProfile()
       .then((j) => live && setD(j))
       .catch((e) => live && setErr(String(e)));
     api.stats()
@@ -107,7 +100,7 @@ export function EvidencePanel({ links }: { links: FullLink[] }) {
     return () => { live = false; };
   }, []);
 
-  /**
+  /*
    *  The client-side panels do not wait on the server fetch, and that is a fix, not an
    * optimisation.
    * This component first read `if (!d) return <>Profiling the served graph…</>` — one early return
@@ -121,7 +114,8 @@ export function EvidencePanel({ links }: { links: FullLink[] }) {
    * than the two it replaced.
    * So each section now owns its own readiness: server sections render a skeleton, local sections
    * render immediately.
-   */
+
+*/
   if (err) return <div style={{ fontSize: 13, color: "var(--ink-2)" }}>Could not load — {err}</div>;
 
   const measured = (d?.lanes ?? []).filter((l) => l.precision);
@@ -129,7 +123,7 @@ export function EvidencePanel({ links }: { links: FullLink[] }) {
   const best = [...measured].sort(
     (a, b) => b.precision!.precision_pct - a.precision!.precision_pct)[0];
 
-  /**
+  /*
    *  One row per audit, not one row per lane — and this is a correctness fix, not tidying.
    * `graph_profile` returns one row per LANE, and several lanes legitimately share a SINGLE
    * measurement: `Microbe-POSITIVELY_ASSOCIATED_WITH->Outcome`,
@@ -142,7 +136,8 @@ export function EvidencePanel({ links }: { links: FullLink[] }) {
    * project keeps a protocol about, and it also collided React keys.
    * Grouped on the audit's own identity (display + n + source), the row states what is true: one
    * measurement, the lanes it covers, and their combined edge count.
-   */
+
+*/
   const byAudit = new Map<string, { p: Precision; lanes: string[]; edges: number }>();
   for (const l of measured) {
     const p = l.precision!;
@@ -162,15 +157,19 @@ export function EvidencePanel({ links }: { links: FullLink[] }) {
       color: tint(g.p.precision_pct),
       meta: `${fmt(g.edges)} edges`
           + (g.lanes.length > 1 ? ` across ${g.lanes.length} lanes` : ""),
-      note: g.p.dominant_defect ? `dominant defect — ${g.p.dominant_defect}` : undefined,
+      //  The defect narrative is audit working detail (pattern codes, item ids); the public site
+      //  shows the measured precision, interval and n only.
+      note: !IS_PUBLIC && g.p.dominant_defect ? `dominant defect — ${g.p.dominant_defect}` : undefined,
     }));
 
   return (
     <div style={{ display: "grid", gap: "var(--s4)" }}>
-      {/* ── 1 · what is actually verified ────────────────────────────────────────────────────
+      {/*
+ ── 1 · what is actually verified ────────────────────────────────────────────────────
         * The strongest true claims, first, because they are the ones a reader needs in order to
         * weigh everything below. Each carries its denominator inline — a bare percentage with no
-        * denominator is a reporting failure this project has recorded more than once. */}
+        * denominator is a reporting failure this project has recorded more than once.
+*/}
       <Panel
         kicker="verified against the source papers"
         title="What we can actually stand behind"
@@ -203,8 +202,10 @@ export function EvidencePanel({ links }: { links: FullLink[] }) {
                       sub={`${best.precision!.display || best.lane} · n=${best.precision!.n}`} />
           )}
         </div>
-        {/* The fail-open rule is stated where the number is, not in a footnote — it is the
-            difference between "we checked and it was wrong" and "we could not check". */}
+        {/*
+  The fail-open rule is stated where the number is, not in a footnote — it is the
+            difference between "we checked and it was wrong" and "we could not check".
+*/}
         <p className="dim" style={{ fontSize: "var(--fs-xs)", marginTop: "var(--s3)",
                                     marginBottom: 0, lineHeight: 1.6 }}>
           UNVERIFIABLE means no local full text exists for that PMID
@@ -216,7 +217,39 @@ export function EvidencePanel({ links }: { links: FullLink[] }) {
         </p>
       </Panel>
 
-      {/* ── 2 · precision by lane ────────────────────────────────────────────────────────────── */}
+      {/*
+ ── 1b · study model and source text ──────────────────────────────────────────────────
+        * Study model follows the filters (it is computed from `links`); the quotation split is a
+        * whole-release count from the catalog and says so.
+*/}
+      <Panel kicker={`study model · ${fmt(links.length)} edges in view`}
+             title="What kind of study stands behind an edge"
+             lede={"Each edge is counted once, by the most human-proximal study type among its "
+                   + "supporting papers (MeSH). Tags are a union over all of an edge's papers: "
+                   + "\u201chuman\u201d means at least one supporting paper is a human study, not that "
+                   + "every cited sentence describes people."}>
+        <SplitBar total={links.length} parts={[
+          { label: "includes human or clinical-trial papers", n: study.human, color: "var(--pos)" },
+          { label: "in vivo animal only", n: study.animal, color: "var(--accent)" },
+          { label: "in vitro only", n: study.in_vitro, color: "var(--warn)" },
+          { label: "not indexed by MeSH", n: study.not_indexed, color: "var(--line-2)" },
+        ]} />
+      </Panel>
+      {permissions && (
+        <Panel kicker="source text · cited sentences in this release" title="How much of the evidence can be quoted"
+               lede={"Every relationship cites its PMID. A cited sentence is quoted verbatim where "
+                     + "the source licence permits; otherwise it is cited and its text withheld. "
+                     + "Counts cover the citations this release keeps (up to 25 per relationship)."}>
+          <SplitBar total={permissions.permitted_quotes + permissions.citation_only} parts={[
+            { label: "quoted verbatim", n: permissions.permitted_quotes, color: "var(--pos)" },
+            { label: "cited, text withheld", n: permissions.citation_only, color: "var(--line-2)" },
+          ]} />
+        </Panel>
+      )}
+
+      {/*
+ ── 2 · precision by lane ──────────────────────────────────────────────────────────────
+*/}
       <Panel
         kicker={d ? `${d.coverage.pct}% of edges sit in a measured lane` : "profiling the graph…"}
         title="How much to trust each kind of claim"
@@ -253,7 +286,9 @@ export function EvidencePanel({ links }: { links: FullLink[] }) {
         )}
       </Panel>
 
-      {/* ── 3 · CORROBORATION — the honest weak spot, kept ──────────────────────────────────── */}
+      {/*
+ ── 3 · CORROBORATION — the honest weak spot, kept ────────────────────────────────────
+*/}
       <Panel
         kicker="corroboration"
         title="How many papers stand behind an edge"
@@ -276,7 +311,9 @@ export function EvidencePanel({ links }: { links: FullLink[] }) {
            : <div className="skel" style={{ height: 110 }} />}
       </Panel>
 
-      {/* ── 4 · CITATION PROVENANCE ─────────────────────────────────────────────────────────── */}
+      {/*
+ ── 4 · CITATION PROVENANCE ───────────────────────────────────────────────────────────
+*/}
       <Panel
         kicker="citation provenance"
         title="Does the citing paper assert it, or cite someone else?"
@@ -290,7 +327,9 @@ export function EvidencePanel({ links }: { links: FullLink[] }) {
         ]} />
       </Panel>
 
-      {/* ── 5 · SCOPE DISCLOSURE ────────────────────────────────────────────────────────────── */}
+      {/*
+ ── 5 · SCOPE DISCLOSURE ──────────────────────────────────────────────────────────────
+*/}
       <Panel kicker={d ? `${fmt(d.corpus.papers)} papers · ${fmt(d.corpus.with_mesh)} with MeSH`
                        : "corpus scope"}
              title="What the underlying literature is about"

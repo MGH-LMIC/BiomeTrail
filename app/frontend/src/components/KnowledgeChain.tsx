@@ -1,4 +1,4 @@
-/**
+/*
  * KNOWLEDGE CHAIN — the structured traversal behind a chat answer.
  *  Why this exists. The ask panel rendered `nl.answer` as prose and discarded `nl.rows`, so the
  * one thing separating this system from a general model — a typed, cited traversal — was invisible
@@ -18,7 +18,8 @@
  * through `_hop`, named by hop position), and a flattened scalar `pmid`/`sentence`. v1 read two of
  * them, which produced chains that rendered and could not be opened — worse than not rendering,
  * because it reads as missing evidence rather than unread evidence.
- */
+
+*/
 import { useState } from "react";
 import { CLASS_COLOR } from "../lib/spine";
 
@@ -33,7 +34,9 @@ export interface ChainNode {
   support?: number;
   pmids: string[];
   sentences: string[];
-  /** Every predicate this entity was returned under, after merging. One entry in the common case. */
+  /*
+* Every predicate this entity was returned under, after merging. One entry in the common case.
+*/
   edgeTypes?: { type: string; support: number }[];
 }
 interface Band { label: string; nodes: ChainNode[] }
@@ -41,19 +44,21 @@ interface Band { label: string; nodes: ChainNode[] }
 const strArr = (v: unknown): string[] =>
   Array.isArray(v) ? v.filter((x): x is string => typeof x === "string" && x.length > 0) : [];
 
-/** Every naming the ask layer uses for a (pmid, sentence) pair. */
+/*
+* Every naming the ask layer uses for a (pmid, sentence) pair.
+*/
 function evidence(r: Record<string, unknown>): { pmids: string[]; sentences: string[] } {
   const pmids = [...strArr(r.pmids), ...strArr(r.ev_pmids), ...strArr(r.a_pmids), ...strArr(r.b_pmids)];
   const sentences = [...strArr(r.sentences), ...strArr(r.ev_sentences),
                      ...strArr(r.a_sentences), ...strArr(r.b_sentences)];
   if (!pmids.length && typeof r.pmid === "string") pmids.push(r.pmid);
   if (!sentences.length && typeof r.sentence === "string") sentences.push(r.sentence);
-  // Descend one level. `path` carries its evidence on a nested `hop1` object, not on the bridge
-  // row itself, and several tools nest a sub-list the same way. The first generic rewrite read only
-  // the row's own keys and silently regressed `path` from 8 citable hops to 0 — the chain still
-  // rendered, so nothing looked broken; the hops just would not open. One level is deliberate: it
-  // covers every shape the ask layer actually emits without turning this into a whole-tree walk
-  // that could pick up an unrelated PMID from somewhere else in the payload.
+  //   Descend one level. `path` carries its evidence on a nested `hop1` object, not on the bridge
+  //  row itself, and several tools nest a sub-list the same way. The first generic rewrite read only
+  //  the row's own keys and silently regressed `path` from 8 citable hops to 0 — the chain still
+  //  rendered, so nothing looked broken; the hops just would not open. One level is deliberate: it
+  //  covers every shape the ask layer actually emits without turning this into a whole-tree walk
+  //  that could pick up an unrelated PMID from somewhere else in the payload.
   if (!pmids.length) {
     for (const v of Object.values(r)) {
       if (v && typeof v === "object" && !Array.isArray(v)) {
@@ -71,7 +76,8 @@ function evidence(r: Record<string, unknown>): { pmids: string[]; sentences: str
   return { pmids, sentences };
 }
 
-/** Field names that are never the display name of a row.
+/*
+* Field names that are never the display name of a row.
  *  The evidence keys are in here because of a real bug. `outcome_edges` rows carry
  * NO name field at all — their keys are edge_type / support / strength_tier / pmid / sentence /
  * n_pmids / conditions / b_pmids / b_sentences. Every one of the first three was already excluded,
@@ -79,19 +85,20 @@ function evidence(r: Record<string, unknown>): { pmids: string[]; sentences: str
  * labelled `35752764`, `40626716`, `28077427`. A PMID is the CITATION for a claim, never the name
  * of the thing the claim is about, and showing one as an entity name is the single most confusing
  * thing this component could do — it looks like the graph stores numbers as entities.
- */
+
+*/
 const NOT_A_NAME = new Set([
   "edge_type", "direction", "node_class", "other_class", "entity_class", "source_class",
   "via_class", "strength_tier", "classification", "grounding", "question", "note", "_note",
   "lane_quality", "provenance_tier",
-  // evidence + provenance payload, never a display name
+  //  evidence + provenance payload, never a display name
   "pmid", "pmids", "sentence", "sentences", "n_pmids", "conditions", "condition",
   "a_pmids", "b_pmids", "a_sentences", "b_sentences", "ev_pmids", "ev_sentences",
   "lane", "tier", "provenance", "corroboration_tier", "study_quality_tier", "citation_context",
 ]);
-// `transporter` added 2026-08-15 with the class itself. This list and `guessCls` below are the two
-// places a new node class has to be taught about here; miss them and its band still renders but
-// unnamed or grey, which looks like a data problem rather than a missing enumeration.
+//  `transporter` added 2026-08-15 with the class itself. This list and `guessCls` below are the two
+//  places a new node class has to be taught about here; miss them and its band still renders but
+//  unnamed or grey, which looks like a data problem rather than a missing enumeration.
 const NAME_KEYS = ["entity", "other", "metabolite", "microbe", "receptor", "transporter", "outcome",
                    "pathway", "enzyme", "cytokine", "source", "name", "id"];
 
@@ -108,9 +115,9 @@ function toNode(r: Record<string, unknown>, fallbackCls: Cls,
       }
     }
   }
-  // A row with no name of its own is usually an EDGE to the subject the payload is already about:
-  // `outcome_edges` rows are all edges to one outcome, distinguished by edge_type and support. The
-  // subject lives at the payload's top level, so the caller passes it down.
+  //  A row with no name of its own is usually an EDGE to the subject the payload is already about:
+  //  `outcome_edges` rows are all edges to one outcome, distinguished by edge_type and support. The
+  //  subject lives at the payload's top level, so the caller passes it down.
   if (!name) name = fallbackName;
   if (!name) return null;
   const cls = [r.other_class, r.node_class, r.entity_class, r.source_class, r.via_class]
@@ -127,13 +134,17 @@ function toNode(r: Record<string, unknown>, fallbackCls: Cls,
   };
 }
 
-/** A row-shaped object: a dict carrying at least one plausible name field. */
+/*
+* A row-shaped object: a dict carrying at least one plausible name field.
+*/
 const rowish = (v: unknown): v is Record<string, unknown> =>
   !!v && typeof v === "object" && !Array.isArray(v);
 
-/** Exported for `KnowledgeChain.test.ts`. The naming rules here produced a user-visible bug
- *  (PMIDs rendered as entity names), and a rule that cannot be tested will produce another. */
-/**
+/*
+* Exported for `KnowledgeChain.test.ts`. The naming rules here produced a user-visible bug
+ *  (PMIDs rendered as entity names), and a rule that cannot be tested will produce another.
+*/
+/*
  * One chip per entity, not one per predicate.
  *  OPERATOR-REPORTED. Asking "why and how does melanoma happen?" returned a Receptor band reading
  * `pd-1 associated with ·244`, `pd-1 negatively associated with ·22`, `pd-1 positively associated
@@ -149,7 +160,8 @@ const rowish = (v: unknown): v is Record<string, unknown> =>
  * Evidence is concatenated pairwise so `pmids[i]` still names `sentences[i]` after the merge — the
  * two arrays are index-aligned by contract and a merge that broke that alignment would attach the
  * wrong sentence to a PMID, which is the one error this product cannot make.
- */
+
+*/
 export function mergeByName(nodes: ChainNode[]): ChainNode[] {
   const byName = new Map<string, ChainNode>();
   for (const n of nodes) {
@@ -167,7 +179,7 @@ export function mergeByName(nodes: ChainNode[]): ChainNode[] {
       else prev.edgeTypes!.push({ type: n.edgeType, support: n.support ?? 0 });
     }
     prev.support = (prev.support ?? 0) + (n.support ?? 0);
-    // Pairwise, so the index alignment that the detail panel relies on survives the merge.
+    //  Pairwise, so the index alignment that the detail panel relies on survives the merge.
     for (let i = 0; i < n.pmids.length; i++) {
       if (prev.pmids.includes(n.pmids[i])) continue;
       prev.pmids.push(n.pmids[i]);
@@ -175,19 +187,20 @@ export function mergeByName(nodes: ChainNode[]): ChainNode[] {
     }
     prev.grounding = prev.grounding ?? n.grounding;
   }
-  // Strongest first: the entity carrying the most evidence is the one worth reading first, and the
-  // merge would otherwise preserve whatever order the tool happened to return.
+  //  Strongest first: the entity carrying the most evidence is the one worth reading first, and the
+  //  merge would otherwise preserve whatever order the tool happened to return.
   return [...byName.values()].sort((a, b) => (b.support ?? 0) - (a.support ?? 0));
 }
 
-/**
+/*
  * The entities the question was ABOUT, as opposed to the ones it returned.
  *  OPERATOR-REPORTED: asking about melanoma and pressing "Focus in 3D" lit the receptors,
  * pathways and microbes the answer named — and NOT melanoma. The subject of a query is a scalar on
  * the payload (`{outcome: "melanoma"}`), never a row, so a chain built from rows alone cannot
  * contain it. Focusing an answer without the thing it is about is the one entity a reader is
  * guaranteed to look for.
- */
+
+*/
 export function subjectsOf(payload: Record<string, unknown>): string[] {
   const out: string[] = [];
   for (const k of NAME_KEYS) {
@@ -199,8 +212,10 @@ export function subjectsOf(payload: Record<string, unknown>): string[] {
 
 export function bandsFrom(payload: Record<string, unknown>): Band[] {
   const out: Band[] = [];
-  /** The payload's own subject scalars — `{outcome: "colorectal cancer", metabolite: "butyrate"}`.
-   *  A band of nameless rows is about one of these; which one is decided by the band's label. */
+  /*
+* The payload's own subject scalars — `{outcome: "colorectal cancer", metabolite: "butyrate"}`.
+   *  A band of nameless rows is about one of these; which one is decided by the band's label.
+*/
   const subjects = new Map<string, string>();
   for (const k of NAME_KEYS) {
     if (typeof payload[k] === "string" && (payload[k] as string).trim()) {
@@ -209,7 +224,7 @@ export function bandsFrom(payload: Record<string, unknown>): Band[] {
   }
   const subjectFor = (label: string): string => {
     const l = label.toLowerCase();
-    for (const [k, v] of subjects) if (l.includes(k)) return v;   // `outcome_edges` -> outcome
+    for (const [k, v] of subjects) if (l.includes(k)) return v;   //  `outcome_edges` -> outcome
     return "";
   };
   const push = (label: string, arr: unknown[], fallback: Cls) => {
@@ -222,9 +237,9 @@ export function bandsFrom(payload: Record<string, unknown>): Band[] {
     const l = label.toLowerCase();
     if (l.includes("microbe") || l.includes("produc") || l.includes("encoded")) return "Microbe";
     if (l.includes("metabolit") || l.includes("catalys")) return "Metabolite";
-    // Transporter BEFORE Receptor: `TRANSPORTED_BY` bands are named "transporters" and would
-    // otherwise fall through to the generic protein guess only if a "receptor" substring appeared —
-    // but "transport" is the specific signal and must win wherever both could match.
+    //  Transporter BEFORE Receptor: `TRANSPORTED_BY` bands are named "transporters" and would
+    //  otherwise fall through to the generic protein guess only if a "receptor" substring appeared —
+    //  but "transport" is the specific signal and must win wherever both could match.
     if (l.includes("transport")) return "Transporter";
     if (l.includes("receptor") || l.includes("bind") || l.includes("engage")) return "Receptor";
     if (l.includes("cytokine")) return "Cytokine";
@@ -238,7 +253,7 @@ export function bandsFrom(payload: Record<string, unknown>): Band[] {
     if (Array.isArray(val)) {
       push(key, val, guessCls(key));
     } else if (rowish(val)) {
-      // grouping dict: by_class / by_lane / anything shaped like it
+      //  grouping dict: by_class / by_lane / anything shaped like it
       for (const [sub, arr] of Object.entries(val)) {
         if (Array.isArray(arr)) push(sub, arr, isCls(sub) ? sub : guessCls(sub));
       }
@@ -264,11 +279,13 @@ function Chip({ n, onOpen, open }: { n: ChainNode; onOpen: () => void; open: boo
       <span style={{ fontWeight: 600, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
         {n.name}
       </span>
-      {/* Every predicate this entity came back under, not just the first. `mergeByName` folds
+      {/*
+  Every predicate this entity came back under, not just the first. `mergeByName` folds
         * `pd-1 associated`, `pd-1 positively associated` and `pd-1 negatively associated` into ONE
         * chip; showing only `edgeType` here would have hidden the split and made the merge look
         * like data loss. Polarity is abbreviated to +/− because a chip cannot carry three
-        * "…ASSOCIATED_WITH" strings, and the full predicate stays in the tooltip. */}
+        * "…ASSOCIATED_WITH" strings, and the full predicate stays in the tooltip.
+*/}
       {(n.edgeTypes?.length ? n.edgeTypes : n.edgeType ? [{ type: n.edgeType, support: n.support ?? 0 }] : [])
         .map((e) => (
           <span key={e.type} title={`${e.type.toLowerCase().replace(/_/g, " ")} · ${e.support}`}
@@ -289,7 +306,7 @@ function Chip({ n, onOpen, open }: { n: ChainNode; onOpen: () => void; open: boo
 export default function KnowledgeChain(
   { tool, rows, onFocus3D }:
   { tool?: string; rows?: unknown;
-    /**
+    /*
      * Light this answer's entities on the 3D canvas.
      *  The names come from the chain, not from the prose, and that is the whole reason this is
      * safe to wire. `bandsFrom` walks the RETRIEVED ROWS — the same rows the answer was written
@@ -298,7 +315,8 @@ export default function KnowledgeChain(
      * drive the canvas, which is precisely the failure the `/api/ask` design exists to prevent
      * (the model routes and narrates; it is never a source of biology).
      * Optional so the chain still renders anywhere no canvas is listening.
-     */
+
+*/
     onFocus3D?: (names: string[]) => void }) {
   const [open, setOpen] = useState<string | null>(null);
   if (!rows || typeof rows !== "object" || Array.isArray(rows)) return null;
@@ -307,7 +325,7 @@ export default function KnowledgeChain(
   try {
     bands = bandsFrom(rows as Record<string, unknown>);
   } catch {
-    return null;                    // never take the answer down with the diagram
+    return null;                    //  never take the answer down with the diagram
   }
   if (!bands.length) return null;
 
@@ -319,11 +337,11 @@ export default function KnowledgeChain(
     return null;
   })();
   const citableTotal = bands.reduce((a, b) => a + b.nodes.filter(n => n.pmids.length).length, 0);
-  // Every entity the retrieval actually returned, de-duplicated across bands. Deliberately NOT
-  // capped at the 14 chips a band renders: the chip cap is a layout decision about a sidebar, and
-  // silently focusing 14 of 60 retrieved entities would make the canvas disagree with the answer.
-  // SUBJECTS FIRST. The focus caps its seed list, so ordering decides what survives the cap —
-  // and the entity the user asked about must never be the one that gets dropped.
+  //  Every entity the retrieval actually returned, de-duplicated across bands. Deliberately NOT
+  //  capped at the 14 chips a band renders: the chip cap is a layout decision about a sidebar, and
+  //  silently focusing 14 of 60 retrieved entities would make the canvas disagree with the answer.
+  //   SUBJECTS FIRST. The focus caps its seed list, so ordering decides what survives the cap —
+  //  and the entity the user asked about must never be the one that gets dropped.
   const chainNames = [...new Set([
     ...subjectsOf(rows as Record<string, unknown>),
     ...bands.flatMap((b) => b.nodes.map((n) => n.name)),
@@ -337,11 +355,13 @@ export default function KnowledgeChain(
                       textTransform: "uppercase", letterSpacing: ".04em" }}>
           knowledge chain{tool ? ` · ${tool}` : ""} · {citableTotal} cited hop{citableTotal === 1 ? "" : "s"}
         </div>
-        {/* Rendered only when there is something to focus. A button that dims the whole graph
+        {/*
+  Rendered only when there is something to focus. A button that dims the whole graph
           * and lights nothing is worse than no button — the canvas would read as broken and the
           * user would have no way to connect that state back to the click that caused it.
           * `BatchedGraph.setHighlight` also treats an empty set as "clear", so the two guards agree
-          * rather than one relying on the other. */}
+          * rather than one relying on the other.
+*/}
         {onFocus3D && chainNames.length > 0 && (
           <button className="btn" style={{ padding: "2px 9px", fontSize: 11, whiteSpace: "nowrap" }}
                   title={`Light these ${chainNames.length} entities on the 3D map and dim the rest`}

@@ -1,10 +1,10 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { append, clear, load, MAX_ENTRIES, remove } from "./askHistory";
 
-// The suite runs in the `node` environment (no jsdom/happy-dom in this project), so localStorage is
-// stubbed in memory rather than pulling in a DOM dependency for one module. This also lets the
-// failure paths — throwing getItem, throwing setItem — be exercised directly, which a real
-// localStorage cannot be made to do on demand.
+//  The suite runs in the `node` environment (no jsdom/happy-dom in this project), so localStorage is
+//  stubbed in memory rather than pulling in a DOM dependency for one module. This also lets the
+//  failure paths — throwing getItem, throwing setItem — be exercised directly, which a real
+//  localStorage cannot be made to do on demand.
 class MemStorage {
   private m = new Map<string, string>();
   getItem(k: string) { return this.m.has(k) ? this.m.get(k)! : null; }
@@ -35,7 +35,7 @@ describe("askHistory", () => {
     append({ ts: 1, q: "what is butyrate", ok: true });
     append({ ts: 2, q: "  What Is Butyrate  ", ok: true });
     expect(load()).toHaveLength(1);
-    expect(load()[0].ts).toBe(2); // the re-ask replaces, and moves to the top
+    expect(load()[0].ts).toBe(2); //  the re-ask replaces, and moves to the top
   });
 
   it("records refusals, because 'not in this graph' is a real answer", () => {
@@ -52,7 +52,7 @@ describe("askHistory", () => {
   it("caps the list so provenance sentences cannot fill the quota", () => {
     for (let i = 0; i < MAX_ENTRIES + 20; i++) append({ ts: i, q: `q${i}`, ok: true });
     expect(load()).toHaveLength(MAX_ENTRIES);
-    expect(load()[0].q).toBe(`q${MAX_ENTRIES + 19}`); // newest survives
+    expect(load()[0].q).toBe(`q${MAX_ENTRIES + 19}`); //  newest survives
   });
 
   it("removes one entry by ts", () => {
@@ -99,7 +99,7 @@ describe("askHistory", () => {
       getItem: (k: string) => mem.getItem(k),
       removeItem: (k: string) => mem.removeItem(k),
       setItem: (k: string, v: string) => {
-        // Fail the first write of every append, succeed the retry — the quota-recovery path.
+        //  Fail the first write of every append, succeed the retry — the quota-recovery path.
         if (++calls % 2 === 1) throw new Error("QuotaExceededError");
         mem.setItem(k, v);
       },
