@@ -3,6 +3,7 @@
 */
 import type { AuthConfig, AuthMe, EgoPayload, EntityCardPayload, EvidencePayload, FullLink, FullNode, FullPayload, PublicMetadata, PublicReceipt, AskOptions, BindersPayload, PathPayload, ConflictsPayload, ProducesPayload, EnzymePayload, ConflictOutcomesPayload, LiteraturePayload, GraphProfilePayload, GraphPayload, Traversal, NlAnswer, PublicQuota } from "./api";
 import { clear as clearAskSession } from "./askSession";
+import { publicApiUrl } from "./publicPaths";
 export type * from "./api";
 export { dedupeLinks } from "./api.shared";
 
@@ -83,7 +84,7 @@ async function requestBytes(path: string, epoch: number, media: string): Promise
   current.signal.addEventListener("abort", abort, { once: true });
   const timer = setTimeout(abort, route === "/api/graph/full" ? 45000 : 8000);
   try {
-    const response = await fetch(path, { method: "GET", credentials: "omit", cache: "no-store", redirect: "error", headers: { Accept: media }, signal: local.signal });
+    const response = await fetch(publicApiUrl(path), { method: "GET", credentials: "omit", cache: "no-store", redirect: "error", headers: { Accept: media }, signal: local.signal });
     assertCurrent(epoch);
     requireValue(response.ok && response.headers.get("Content-Type")?.includes(media));
     if (path !== "/healthz") {
@@ -135,7 +136,7 @@ async function askFetch(path: string, headers: Record<string, string>): Promise<
   current.signal.addEventListener("abort", abort, { once: true });
   const timer = setTimeout(abort, ASK_TIMEOUT_MS);
   try {
-    const response = await fetch(path, { method: "GET", credentials: "omit", cache: "no-store", redirect: "error",
+    const response = await fetch(publicApiUrl(path), { method: "GET", credentials: "omit", cache: "no-store", redirect: "error",
                                          headers: { Accept: "application/json", ...headers }, signal: local.signal });
     const raw = new Uint8Array(await response.arrayBuffer());
     if (raw.byteLength > RESPONSE_BYTES) return { status: 0, value: null };

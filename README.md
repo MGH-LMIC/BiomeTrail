@@ -2,9 +2,15 @@
 
 Source for the public, permission-filtered BiomeTrail application and its MINERVA integration preparation.
 
-This update adds the October public application to the previously published software repository. It does **not** publish the research corpus, graph database, quotations, private evaluations or manuscript. Existing protected/research code remains as a historical software surface; it is **not** the MINERVA backend and is not refreshed or validated as a complete protected deployment by this update.
+This repository contains the October public application and the reviewed MINERVA integration foundation. This source-only update does **not** publish the research corpus, graph database, quotations, private evaluations or manuscript. Existing protected/research code remains as a historical software surface; it is **not** the MINERVA backend and is not refreshed or validated as a complete protected deployment by this update.
 
 ## Version and scope
+
+The reviewed MINERVA foundation adds configurable public mount/API paths and a synthetic-only
+reference demonstration. It is a source-only, undeployed engineering update on the reviewed source
+below. See [integration instructions, validation and Dr. Kim handoff](docs/MINERVA_INTEGRATION.md).
+The original source manifest remains the frozen export
+receipt; it does not claim the new engineering changes were deployed.
 
 - Public application source: `10d03313588b1d5345a308abe7300294d506e5bf` from the upstream development repository.
 - Compatible recorded public release: `debf250726642dab1f3916f9b2287b4170753a9f4e79c66a6f9d70e4fd8205e1` (byok-v14, 14 October 2026).
@@ -18,7 +24,11 @@ The public runtime is a small ASGI service reading an immutable SQLite projectio
 
 ## Quick source-build and fixture checks
 
-Requirements: Python 3.12; Node.js 20 with npm (Node 20.14.0/npm 10.7.0 used for local verification, subject to the accompanying validation report). Use an isolated environment; the public runtime does not need the root research requirements or a Neo4j server.
+The MINERVA foundation was validated with **Node 25.8.2, npm 11.11.1 and Python 3.12.3** using the
+existing lockfile. The earlier source-handoff record named Node 20.14.0/npm 10.7.0; that is historical
+validation of the earlier source delivery. **Node 20 was not tested for this integration foundation.**
+Use Python 3.12 and an isolated environment; the public runtime does not need the root research
+requirements or a Neo4j server.
 
 From the repository root:
 

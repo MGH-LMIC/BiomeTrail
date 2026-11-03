@@ -188,3 +188,26 @@ describe("real graph public adapter", () => {
     await expect(api.search("butyrate")).rejects.toThrow(); await expect(api.search("butyrate")).rejects.toThrow();
   });
 });
+
+describe("mounted public transport", () => {
+  it("prefixes binary, JSON, quota and health requests while keeping release binding", async () => {
+    vi.stubGlobal("__PUBLIC_API_PREFIX__", "/biometrail/api");
+    const fetcher = serve();
+    const root = fetcher.getMockImplementation()!;
+    fetcher.mockImplementation(async (input: RequestInfo | URL) => {
+      const path = String(input);
+      if (!path.startsWith("/biometrail/api/")) throw new Error("Request escaped the mount");
+      const logical = path === "/biometrail/api/healthz" ? "/healthz" : path.replace("/biometrail/api/", "/api/");
+      if (logical === "/api/quota") return json({ hour: { limit: 120, remaining: 100, resets_at: 1 }, day: { limit: 400, remaining: 380, resets_at: 2 }, ask_cost: 10, ask_available: false });
+      return root(logical);
+    });
+    const { api, publicSession } = await import("./api.public");
+    publicSession.start();
+    expect((await api.full()).nodes).toHaveLength(8);
+    expect((await api.search("entity")).results).toHaveLength(1);
+    expect(await publicSession.check()).toBe(true);
+    expect((await api.quota())?.ask_available).toBe(false);
+    expect(fetcher.mock.calls.map(([path]) => path)).toContain(`/biometrail/api/graph/full?release=${digest}`);
+    publicSession.stop();
+  });
+});

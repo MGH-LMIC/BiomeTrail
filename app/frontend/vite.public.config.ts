@@ -1,10 +1,15 @@
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import { publicBuildPaths } from "./src/lib/publicPaths";
+
+const paths = publicBuildPaths(process.env);
 
 //  Both audiences build the same App and HTML/CSS source. The public build substitutes only
 //  the data adapter, capability constants and fail-closed entry boundary.
 export default defineConfig({
+  base: paths.base,
+  define: { __PUBLIC_API_PREFIX__: JSON.stringify(paths.apiPrefix) },
   mode: "public",
   resolve: { alias: [{ find: /^(?:\.\/lib\/api|\.\.\/lib\/api)$/, replacement: fileURLToPath(new URL("./src/lib/api.public.ts", import.meta.url)) }] },
   plugins: [react(), {
