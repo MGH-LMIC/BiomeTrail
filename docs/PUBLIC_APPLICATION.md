@@ -1,3 +1,4 @@
+<!-- status=living; reviewed_as_of=2026-11-03 -->
 # Public application: source build, configuration and limits
 
 ## Serving boundaries
@@ -9,6 +10,11 @@ The runtime requirements reproduce the recorded Dockerfile package pins: Uvicorn
 ## Reproducible source checks
 
 Run the commands in the root README. `build:public` typechecks the shared frontend and builds the public adapter. Do not use an old protected-only Vite configuration for MINERVA.
+
+Public builds accept explicit `BIOMETRAIL_PUBLIC_BASE_PATH` and `BIOMETRAIL_PUBLIC_API_PREFIX`
+settings, defaulting to `/` and `/api`. The new [MINERVA foundation](MINERVA_INTEGRATION.md)
+documents root/subpath builds, the loopback synthetic routing reference, shared-component demo and
+browser checks. Those local tools require the test dependencies and never load a real dataset.
 
 The explicit Python test configuration selects public quota, store/API, source-permission fixtures, Ask mocks and packaging tests. Its fixture policy replaces assessment metadata with an empty synthetic mapping; it never reads a new scientific fidelity dataset. One protected-provider parity test is deselected because it imports unrelated research configuration. No current production graph or external model call is needed.
 
