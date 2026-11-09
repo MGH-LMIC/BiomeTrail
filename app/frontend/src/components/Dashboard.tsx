@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { api } from "../lib/api";
+import { ASK_ENABLED } from "../lib/publicFeatures";
 import type { FullLink, FullNode, LiteraturePayload } from "../lib/api";
 import { CompositionPanel } from "./CompositionPanel";
 import { CoveragePanel } from "./CoveragePanel";
@@ -117,7 +118,7 @@ export function Dashboard(props: {
      * move together, and a state copy in one of them drifts from the other two.
 */
     <aside className="fade-in" style={{
-      position: "absolute", top: 0, right: 0, bottom: 0, width: "var(--dash-w)", zIndex: 20,
+      position: "absolute", top: 0, right: 0, bottom: 0, width: "var(--dash-w)", maxWidth: "100%", zIndex: 20,
       background: "color-mix(in srgb, var(--bg) 92%, transparent)",
       borderLeft: "1px solid var(--line)",
       backdropFilter: "blur(6px)", WebkitBackdropFilter: "blur(6px)",
@@ -164,7 +165,9 @@ export function Dashboard(props: {
         <div style={{ display: "flex", gap: "var(--s1)", flexWrap: "wrap" }} role="tablist">
           {TABS.map((t) => (
             <button key={t.id} className="btn" role="tab" aria-selected={tab === t.id}
-                    aria-pressed={tab === t.id} onClick={() => setTab(t.id)}>{t.label}</button>
+                    aria-pressed={tab === t.id} disabled={!ASK_ENABLED && t.id === "conflicts"}
+                    title={!ASK_ENABLED && t.id === "conflicts" ? "Unavailable in this browsing-only instance" : undefined}
+                    onClick={() => setTab(t.id)}>{t.label}</button>
           ))}
         </div>
         {/*
@@ -195,7 +198,7 @@ export function Dashboard(props: {
 
           {tab === "evidence" && <EvidencePanel links={links} />}
 
-          {tab === "conflicts" && <ConflictsPanel />}
+          {ASK_ENABLED && tab === "conflicts" && <ConflictsPanel />}
 
           {tab === "literature" && <LiteraturePanel data={lit} err={litErr} />}
         </div>

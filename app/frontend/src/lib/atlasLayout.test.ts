@@ -51,6 +51,30 @@ describe('Atlas search scope', () => {
 });
 
 describe('Atlas camera content insets', () => {
+  it('uses one DOM coordinate system while the imperative canvas catches up with a resize', async () => {
+    const { atlasContentInsets, fitAtlasCamera } = await import('./atlasLayout');
+    const THREE = await import('three');
+    // React has requested 672px, but the current rendered container/note still share 852/752.
+    const pending = atlasContentInsets({ containerHeight: 852, toolbarTop: 18, toolbarHeight: 97, noteTop: 752 });
+    const settled = atlasContentInsets({ containerHeight: 672, toolbarTop: 18, toolbarHeight: 97, noteTop: 572 });
+    expect(pending).toEqual({ top: 131, bottom: 116, side: 24 });
+    expect(settled).toEqual(pending);
+    const bounds = { minX: -4305.4378873328415, maxX: 4305.4378873328415,
+      minZ: -3343.9377804824026, maxZ: 3343.9377804824026 };
+    const width = 928, height = 672, pose = fitAtlasCamera(bounds, width, height, settled);
+    const camera = new THREE.PerspectiveCamera(30, width / height, 1, 200000);
+    camera.position.set(pose.position.x, pose.position.y, pose.position.z);
+    camera.up.set(0, 0, -1); camera.lookAt(pose.target.x, pose.target.y, pose.target.z); camera.updateMatrixWorld();
+    for (const x of [bounds.minX, bounds.maxX]) for (const z of [bounds.minZ, bounds.maxZ]) {
+      const p = new THREE.Vector3(x, 0, z).project(camera);
+      const sx = (p.x / 2 + .5) * width, sy = (.5 - p.y / 2) * height;
+      expect(sx).toBeGreaterThanOrEqual(settled.side);
+      expect(sx).toBeLessThanOrEqual(width - settled.side);
+      expect(sy).toBeGreaterThanOrEqual(settled.top);
+      expect(sy).toBeLessThanOrEqual(height - settled.bottom);
+    }
+  });
+
   it('fits class bounds below wrapped controls and above bottom controls on mobile and desktop', async () => {
     const {fitAtlasCamera} = await import('./atlasLayout');
     const THREE = await import('three');

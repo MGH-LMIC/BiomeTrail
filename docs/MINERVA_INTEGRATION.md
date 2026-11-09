@@ -241,3 +241,47 @@ above for Dr. Kim's follow-up. Use `main` after the foundation PR is merged; whi
 use `feat/minerva-integration-foundation-20261102`. Once hosting, identity/quota and release ownership
 are agreed, scope a separate production integration change. Source publication grants no dataset
 transfer or service-deployment authorization, and no collaborator email is sent by this work.
+
+
+## November browsing-only source update
+
+This source update retains one shared App and enables a browsing-only public build when
+`BIOMETRAIL_PUBLIC_ASK_ENABLED=false`. The default remains Ask-enabled. The browsing-only build
+omits the Ask menu, deep-link activation, QueryPanel chunk and Ask-backed disagreement requests;
+map, search, entity/evidence views, About, Guide and the other Breakdown views remain available.
+Camera framing, foreground-node sizing, resize handling and Dashboard label rendering are also
+updated. These changes do not modify the public backend or the historical export manifest.
+
+From `app/frontend`, build either mount into a fresh output directory:
+
+```sh
+BIOMETRAIL_PUBLIC_ASK_ENABLED=false npm run build:public -- --outDir ../../artifacts/minerva-validation/noask-root
+BIOMETRAIL_PUBLIC_ASK_ENABLED=false BIOMETRAIL_PUBLIC_BASE_PATH=/biometrail/ \
+  BIOMETRAIL_PUBLIC_API_PREFIX=/biometrail/api \
+  ./node_modules/.bin/vite build --config vite.public.config.ts --outDir ../../artifacts/minerva-validation/noask-subpath
+```
+
+The first command passes Vite's output-directory option through the npm script. Run
+`./node_modules/.bin/tsc --noEmit` when checking the subpath build independently.
+
+`scripts/minerva_runtime_local.py` is a loopback-only verification ingress over an already
+supplied immutable snapshot/SQLite/geometry set. Use its `--help` for required paths and provide
+a private scratch directory for temporary state/quota. It refuses Ask and private routes,
+discards caller identity/key headers and never starts an Ask worker. Its temporary allowance
+is for local verification only. `scripts/verify_minerva_runtime.py` and the three
+`app/frontend/tools/test-minerva-{real,failure-states,ui-boundaries}.mjs` tools retain the
+frozen-runtime acceptance checks; they require a separately supplied compatible dataset.
+Their expected real-data identities are specific to that snapshot, not generic fixtures.
+
+`config/minerva-ingress.conf.example` is an unvalidated production reference with explicit
+hostname/TLS/trusted-ingress placeholders. The frontend flag alone does not secure an ingress;
+production must also refuse Ask routes and use persistent state and quotas. Local verification
+does not certify MINERVA hosting, browser compatibility, capacity, biological validity or data rights.
+No runtime dataset or compiled build is included in this source publication.
+
+Fresh source-publication checks on 9 November 2026: all 330 frontend tests and 377 public Python
+tests passed, with the existing protected-provider parity check deselected. The default two-audience
+build and the opt-in root/subpath builds passed. Both no-Ask manifests omit QueryPanel; the
+default manifest retains it. An independent reviewer found
+no material blocker in the 25-file engineering patch. Earlier real-data browser acceptance remains
+the November 8 record; it is not rerun or newly certified by this source publication.

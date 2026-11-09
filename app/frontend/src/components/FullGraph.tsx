@@ -3,11 +3,14 @@ import ForceGraph3D from "react-force-graph-3d";
 import * as THREE from "three";
 import { classifyStall, nextRecoveryStep, type StallKind } from "../lib/renderWatchdog";
 import { CLASS_COLOR, ELEVATION_DEG, LAYER_GAP, LAYER_ORDER, PLANE_RADIUS, buildLayerMap,
-         getSectorForNode,
+         getSectorForNode, routeOf,
          layerY } from "../lib/spine";
 import { readGraphLayout, withGraphLayout, type GraphLayoutMode } from "../lib/graphLayoutUrl";
-import { atlasGroupBounds, atlasHubIds, declutterAtlasLabels, atlasScopeForFocus, buildAtlasLayout, fitAtlasCamera } from "../lib/atlasLayout";
-import { BatchedGraph } from "../lib/batchedScene";
+import { atlasContentInsets, atlasGroupBounds, atlasHubIds, declutterAtlasLabels, atlasScopeForFocus, buildAtlasLayout, fitAtlasCamera } from "../lib/atlasLayout";
+import { BatchedGraph, maximumDrawnRadius } from "../lib/batchedScene";
+import { cameraFramingOwner, cameraRangeForDistance, fitPerspectiveDistance, focusDistance, highlightDistance,
+         pointFocusPose, sceneFocusDistance, type CameraPoint } from "../lib/cameraFraming";
+import { retainProjectedLabels } from "../lib/projectedLabels";
 import { assignSectors, detectCommunities, evidenceWeight } from "../lib/communities";
 import type { SpineClass } from "../lib/spine";
 import type { FullLink, FullNode, FullPayload, RawLink } from "../lib/api";
@@ -105,6 +108,8 @@ export function FullGraph(props: {
 * Fired when the camera has been eased onto a new highlight, so the caller can drop a banner.
 */
   onHighlightFramed?: (count: number) => void;
+  /** Reset must clear parent-owned search/highlight targets before they can reapply a close-up. */
+  onResetFocus?: () => void;
   /*
 * Optional presentation labels; stable graph IDs still own identity and picking.
 */
@@ -115,7 +120,7 @@ export function FullGraph(props: {
   supportUnit?: "paper" | "citation";
 }) {
   const { payload, filters, onPickLink, onPickNode, onStats, width, height, dark, focusId,
-          highlightIds, onHighlightFramed, displayName, supportUnit = "paper", pickedId } = props;
+          highlightIds, onHighlightFramed, onResetFocus, displayName, supportUnit = "paper", pickedId } = props;
   const fgRef = useRef<any>(null);
   /*
    * ── the hover readout is colour-coded by what is under the cursor ──────────────────────────
@@ -159,13 +164,17 @@ export function FullGraph(props: {
   useEffect(() => {
     if (viewMode !== "atlas" || !atlasToolbarRef.current || !atlasNoteRef.current) return;
     const toolbar = atlasToolbarRef.current, note = atlasNoteRef.current;
+    const container = note.offsetParent;
+    if (!(container instanceof HTMLElement) || toolbar.offsetParent !== container) return;
     const measure = () => {
-      const top = Math.ceil(toolbar.offsetTop + toolbar.offsetHeight + 16);
-      const bottom = Math.ceil(height - note.offsetTop + 16);
-      setAtlasInsets(previous => previous.top === top && previous.bottom === bottom ? previous : {...previous,top,bottom});
+      //  The imperative canvas may still have its old height when React's new height prop arrives.
+      //  Measure all offsets against that same current DOM parent, then observe its eventual resize.
+      const next = atlasContentInsets({ containerHeight: container.clientHeight,
+        toolbarTop: toolbar.offsetTop, toolbarHeight: toolbar.offsetHeight, noteTop: note.offsetTop });
+      setAtlasInsets(previous => previous.top === next.top && previous.bottom === next.bottom ? previous : next);
     };
     const observer = new ResizeObserver(measure);
-    observer.observe(toolbar);observer.observe(note);measure();
+    observer.observe(container);observer.observe(toolbar);observer.observe(note);measure();
     return () => observer.disconnect();
   }, [viewMode,width,height]);
 
@@ -899,6 +908,19 @@ export function FullGraph(props: {
     c.update?.();
   }, [panMode, settled, viewMode, glEpoch]);
 
+  //  The renderer defaults to a 50,000-unit control limit. Narrow/telephoto fits can legitimately
+  //  exceed it; reserve finite headroom before moving so controls and the far plane cannot undo a fit.
+  const moveCamera = (position: CameraPoint, target: CameraPoint | undefined, duration: number) => {
+    const fg = fgRef.current, cam = fg?.camera?.(), controls = fg?.controls?.();
+    if (!fg || !cam) return;
+    const lookAt = target ?? controls?.target ?? { x: 0, y: 0, z: 0 };
+    const distance = Math.max(1, Math.hypot(position.x - lookAt.x, position.y - lookAt.y, position.z - lookAt.z));
+    const range = cameraRangeForDistance(distance, controls?.maxDistance ?? 50000, cam.far ?? 125000);
+    if (controls) controls.maxDistance = range.maxDistance;
+    if (cam.far !== range.far) { cam.far = range.far; cam.updateProjectionMatrix(); }
+    fg.cameraPosition(position, target, duration);
+  };
+
   /*
 * Dolly the camera along its own view vector. `factor < 1` moves closer.
 */
@@ -907,9 +929,25 @@ export function FullGraph(props: {
     if (!fg) return;
     const p = fg.cameraPosition();
     const target = fg.controls?.()?.target ?? {x:0,y:0,z:0};
-    fg.cameraPosition({ x: target.x+(p.x-target.x)*factor, y: target.y+(p.y-target.y)*factor,
+    moveCamera({ x: target.x+(p.x-target.x)*factor, y: target.y+(p.y-target.y)*factor,
       z: target.z+(p.z-target.z)*factor }, undefined, 300);
   };
+
+  //  Resolve route/vertical-span bounds once per dataset, not from millions of curve vertices per frame.
+  const framingEnvelope = useMemo(() => {
+    const nodeRadius = Math.max(0.34, ...layerScale.scale.values()) * PLANE_RADIUS;
+    const byId = new Map(data.nodes.map(n => [n.id, n]));
+    const end = (value: unknown) => typeof value === "object" && value !== null ? String((value as { id: unknown }).id) : String(value);
+    let halfHeight = 0, hasBypass = false, interiorVerticalSpan: number | null = null;
+    for (const node of data.nodes) halfHeight = Math.max(halfHeight, Math.abs(node.fy));
+    for (const link of data.links) {
+      const a = byId.get(end(link.source)), b = byId.get(end(link.target));
+      if (!a || !b) continue;
+      if (routeOf(link.tier, b.cls) === "bypass") hasBypass = true;
+      else interiorVerticalSpan = Math.max(interiorVerticalSpan ?? 0, Math.abs(a.fy - b.fy));
+    }
+    return { radius: maximumDrawnRadius(nodeRadius, hasBypass, interiorVerticalSpan), halfHeight };
+  }, [data, layerScale]);
 
   //   The region quick-nav chips were removed (2026-08-16, operator-reported). They rendered a
   //  floating pill bar over the canvas with SCFA / Gut-Immune / Lipid / Gut-Brain and a "Show all"
@@ -966,8 +1004,6 @@ export function FullGraph(props: {
     //  mechanistic view (which is 99.7% interior by construction) for a sweep it does not contain
     //  left the graph occupying the middle third of the canvas with empty margin all round — the
     //  same "small graph floating in a large canvas" the tight framing margin above exists to avoid.
-    const hasBypass = data.links.some((l) => l.tier === "association");
-    const ARC_ENVELOPE = hasBypass ? 1.45 : 1.02;
     const el = (ELEVATION_DEG * Math.PI) / 180;
 
     //   Frame the content, not the constants.
@@ -981,11 +1017,8 @@ export function FullGraph(props: {
 
     //  Both terms come from the same numbers the LAYOUT uses — the populated layer count and the
     //  per-layer disc scale — so the frame cannot drift from the thing it frames.
-    const presentLayers = new Set(data.nodes.map((n) => n.cls)).size || LAYER_ORDER.length;
-    let widest = 0.34;
-    for (const sc of layerScale.scale.values()) widest = Math.max(widest, sc);
-    const contentR = widest * PLANE_RADIUS * ARC_ENVELOPE;
-    const screenH = Math.max(1, presentLayers - 1) * LAYER_GAP * Math.cos(el)
+    const contentR = framingEnvelope.radius;
+    const screenH = 2 * framingEnvelope.halfHeight * Math.cos(el)
                   + 2 * contentR * Math.sin(el);
     const screenW = 2 * contentR;
     //  1.35: measured, and it is a HEADROOM setting rather than a clipping one — the distinction
@@ -1017,8 +1050,8 @@ export function FullGraph(props: {
     //   `fill_x` is 36-38% and that is NOT a second knob to turn. The span is framed against the
     //  VERTICAL field of view, so on any landscape canvas the width is slack by construction; the
     //  empty side margin is the layer stack being tall, not the camera being far.
-    const span = Math.max(screenH, screenW) * 1.35;
-    const dist = span / (2 * Math.tan((25 * Math.PI) / 180));
+    const nearDepth = framingEnvelope.halfHeight * Math.sin(el) + contentR * Math.cos(el);
+    const dist = fitPerspectiveDistance({ width: screenW, height: screenH }, { width, height }, 50, 1.35, nearDepth);
     return { x: 0, y: dist * Math.sin(el), z: dist * Math.cos(el) };
   };
 
@@ -1046,14 +1079,21 @@ export function FullGraph(props: {
    * singularity.
 
 */
-  const STACK_H = LAYER_GAP * (LAYER_ORDER.length - 1);
+  const flatFrameDistance = (mode: "blueprint" | "top") => {
+    const { radius, halfHeight } = framingEnvelope;
+    const span = mode === "blueprint"
+      ? { width: radius * 2, height: halfHeight * 2 }
+      : { width: radius * 2, height: radius * 2 };
+    const nearDepth = mode === "blueprint" ? radius : halfHeight;
+    return fitPerspectiveDistance(span, { width, height }, mode === "blueprint" ? 9 : 28, 1.35, nearDepth);
+  };
 
   const frameAtlas = (duration = 700) => {
     const fg = fgRef.current, cam = fg?.camera?.();
     if (!fg || !cam) return;
     const pose = fitAtlasCamera(atlasLayout.bounds,width,height,atlasInsets);
     cam.fov = 30; cam.up.set(0,0,-1); cam.updateProjectionMatrix();
-    fg.cameraPosition(pose.position,pose.target,duration);
+    moveCamera(pose.position,pose.target,duration);
   };
 
   const applyViewMode = (mode: ViewMode) => {
@@ -1071,27 +1111,30 @@ export function FullGraph(props: {
     if (mode === "3d") {
       setFov(50);                                   //  the library default; restores free orbit feel
       if (ctrls?.target?.set) { ctrls.target.set(0, 0, 0); ctrls.update?.(); }
-      fg.cameraPosition(isoPose(), { x: 0, y: 0, z: 0 }, 900);
+      moveCamera(isoPose(), { x: 0, y: 0, z: 0 }, 900);
       return;
     }
     if (mode === "blueprint") {
-      //  FOV 9 deg: half-angle 4.5 deg, so the distance that frames the whole stack is
-      //  (H/2)/tan(4.5 deg) ~= 6.35 H. Padded to 7 H so the widest disc is not clipped at the ends.
+      //  Frame the current layers and their horizontal extent in the actual CSS aspect ratio.
       setFov(9);
       if (ctrls?.target?.set) { ctrls.target.set(0, 0, 0); ctrls.update?.(); }
-      fg.cameraPosition({ x: STACK_H * 7, y: 0, z: 0 }, { x: 0, y: 0, z: 0 }, 900);
+      moveCamera({ x: flatFrameDistance("blueprint"), y: 0, z: 0 }, { x: 0, y: 0, z: 0 }, 900);
       return;
     }
     if (mode === "atlas") { frameAtlas(); return; }
     //  top: straight down the stack axis, to read the radial sectors as a pie.
     setFov(28);
     if (ctrls?.target?.set) { ctrls.target.set(0, 0, 0); ctrls.update?.(); }
-    fg.cameraPosition({ x: 1, y: STACK_H * 2.6, z: 0 }, { x: 0, y: 0, z: 0 }, 900);
+    moveCamera({ x: 1, y: flatFrameDistance("top"), z: 0 }, { x: 0, y: 0, z: 0 }, 900);
   };
 
   const resetView = () => {
     const fg = fgRef.current;
     if (!fg) return;
+    onResetFocus?.();
+    flySilentClear.current = true;
+    setAtlasFly(null);
+    setAtlasSelectedId(null);
     const c: any = fg.controls?.();
     if (c?.target?.set) { c.target.set(0, 0, 0); c.update?.(); }
     //  Reset is "show me everything from the reading angle", which is the 3D pose by definition —
@@ -1118,7 +1161,7 @@ export function FullGraph(props: {
     posedEpoch.current = glEpoch;
     if (viewMode === "atlas") frameAtlas(0);
     else if (viewMode !== "3d") applyViewMode(viewMode);
-    else fg.cameraPosition(isoPose(), { x: 0, y: 0, z: 0 }, 0);
+    else moveCamera(isoPose(), { x: 0, y: 0, z: 0 }, 0);
   });
 
   /*
@@ -1141,11 +1184,17 @@ export function FullGraph(props: {
     lastTier.current = filters.tier;
     const fg = fgRef.current;
     if (!fg?.cameraPosition) return;
-    const c: any = fg.controls?.();
-    if (c?.target?.set) { c.target.set(0, 0, 0); c.update?.(); }
-    if (viewMode === "atlas") frameAtlas();
-    else fg.cameraPosition(isoPose(), { x: 0, y: 0, z: 0 }, 700);
+    //  Keep the selected projection and its matching FOV when the dataset's extent changes.
+    applyViewMode(viewMode);
   }, [filters.tier]);
+
+  const lastViewport = useRef({ width, height });
+  useEffect(() => {
+    if (lastViewport.current.width === width && lastViewport.current.height === height) return;
+    lastViewport.current = { width, height };
+    //  Atlas and focused/highlighted views have their own viewport-aware framing effects.
+    if (viewMode !== "atlas" && !focusId && !highlightIds?.size) applyViewMode(viewMode);
+  }, [width, height]);
 
   //  General layout framing precedes entity focus so a scope change cannot overwrite the search camera.
   useEffect(() => {
@@ -1156,20 +1205,35 @@ export function FullGraph(props: {
   //  `settled` because before that the coordinates are still moving and the camera would chase a
   //  node that is not where it will end up.
   useEffect(() => {
-    if (!focusId || !fgRef.current) return;
-    const n: any = (data.nodes as any[]).find((x) => x.id === focusId);
-    if (!n) return;
-    if (viewMode === "atlas") {
-      const p = atlasLayout.positions.get(n.id);
-      if (p) fgRef.current.cameraPosition({x:p.x,y:2100,z:p.z+.01},p,900);
-      return;
-    }
-    if (n.x == null) return;
-    const d = 220;
-    const r = 1 + d / Math.hypot(n.x || 1, n.y || 1, n.z || 1);
-    fgRef.current.cameraPosition({ x: (n.x || 0) * r, y: (n.y || 0) * r, z: (n.z || 0) * r },
-                                 { x: n.x, y: n.y, z: n.z }, 900);
-  }, [focusId, settled, data, viewMode, atlasLayout, atlasInsets]);
+    if (cameraFramingOwner(focusId, highlightIds?.size ?? 0) !== "point" || !focusId
+      || !fgRef.current || (viewMode !== "atlas" && !settled)) return;
+    //  Wait until this commit's batched geometry has received the new data/layout.
+    const frame = requestAnimationFrame(() => {
+      const fg = fgRef.current, cam = fg?.camera?.(), scene = batchRef.current, geometry = scene?.focusGeometry(focusId);
+      if (!fg || !cam || !scene || !geometry) return;
+      const distance = focusDistance({ radius: geometry.radius, viewport: { width, height },
+        verticalFovDegrees: cam.fov, contextDistance: viewMode === "atlas" ? 2100 : 220,
+        contextFovDegrees: viewMode === "atlas" ? 30 : 50, maxDiameterFraction: 0.12 });
+      const target = geometry.position;
+      let pose;
+      if (viewMode === "atlas") {
+        pose = { position: { x: target.x, y: target.y + distance, z: target.z + .01 }, target };
+      } else {
+        const position = viewMode === "blueprint" ? { x: 1, y: 0, z: 0 }
+          : viewMode === "top" ? { x: .0001, y: 1, z: 0 } : fg.cameraPosition();
+        const oldTarget = viewMode === "3d" ? fg.controls?.()?.target ?? { x: 0, y: 0, z: 0 }
+          : { x: 0, y: 0, z: 0 };
+        pose = pointFocusPose(target, position, oldTarget, distance);
+      }
+      const direction = { x: pose.position.x - target.x, y: pose.position.y - target.y, z: pose.position.z - target.z };
+      const contextDistance = sceneFocusDistance({ target, direction,
+        minimumDistance: Math.hypot(direction.x, direction.y, direction.z), spheres: scene.framingSpheres(),
+        viewport: { width, height }, verticalFovDegrees: cam.fov, maxDiameterFraction: 0.12 });
+      const framed = pointFocusPose(target, pose.position, target, contextDistance);
+      moveCamera(framed.position, framed.target, 900);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [focusId, highlightIds, settled, data, viewMode, atlasLayout, atlasInsets, width, height]);
 
   useEffect(() => {
     const byClass = new Map<string, number>();
@@ -1277,39 +1341,31 @@ export function FullGraph(props: {
     if (!group) return;
     const pose = fitAtlasCamera(atlasGroupBounds(group), width, height, atlasInsets);
     cam.fov = 30; cam.up.set(0,0,-1); cam.updateProjectionMatrix();
-    fg.cameraPosition(pose.position, pose.target, 900);
+    moveCamera(pose.position, pose.target, 900);
   }, [atlasFly]);
 
   useEffect(() => {
     if (!highlightIds || !highlightIds.size || !settled) return;
-    const fg = fgRef.current;
-    if (!fg?.cameraPosition) return;
+    const fg = fgRef.current, cam = fg?.camera?.();
+    if (!fg?.cameraPosition || !cam) return;
     const c = batch.current.highlightCentroid();
     if (!c) return;
+    const dist = highlightDistance(c.radius, { width, height }, cam.fov, viewMode === "atlas");
+    const target = { x: c.x, y: c.y, z: c.z };
     if (viewMode === "atlas") {
-      const d = Math.max(1800,c.radius*1.3 / Math.tan(Math.PI/12));
-      fg.cameraPosition({x:c.x,y:d,z:c.z+.01},{x:c.x,y:c.y,z:c.z},900);
+      moveCamera({ x: c.x, y: c.y + dist, z: c.z + .01 }, target, 900);
       onHighlightFramed?.(highlightIds.size);
       return;
     }
-    //  Pull back far enough to fit the lit cloud through the same ~50 degree vertical FOV the
-    //  opening pose assumes, with a floor so a single lit node does not put the camera inside it.
-    const dist = Math.max(420, (c.radius * 2.4) / (2 * Math.tan((25 * Math.PI) / 180)) + 260);
-    const el = (ELEVATION_DEG * Math.PI) / 180;
-
-    //  rotation precisely so they can choose an angle, and a focus action that also reorients the
-    //  whole scene throws that away. Only the distance and the look-at target change.
-    const p = fg.cameraPosition();
-    const az = Math.atan2(p.x ?? 0, p.z ?? 1);
-    fg.cameraPosition(
-      { x: c.x + Math.sin(az) * dist * Math.cos(el),
-        y: c.y + dist * Math.sin(el),
-        z: c.z + Math.cos(az) * dist * Math.cos(el) },
-      { x: c.x, y: c.y, z: c.z },
-      1100,
-    );
+    //  Honor the selected axis-aligned projection, or retain the visitor's free 3D orbit.
+    const position = viewMode === "blueprint" ? { x: 1, y: 0, z: 0 }
+      : viewMode === "top" ? { x: .0001, y: 1, z: 0 } : fg.cameraPosition();
+    const oldTarget = viewMode === "3d" ? fg.controls?.()?.target ?? { x: 0, y: 0, z: 0 }
+      : { x: 0, y: 0, z: 0 };
+    const pose = pointFocusPose(target, position, oldTarget, dist);
+    moveCamera(pose.position, pose.target, 1100);
     onHighlightFramed?.(highlightIds.size);
-  }, [highlightIds, settled, viewMode, atlasLayout, atlasInsets]);
+  }, [highlightIds, settled, viewMode, atlasLayout, atlasInsets, width, height]);
   useEffect(() => { batch.current.setFocus(focusId ?? null); }, [focusId, data]);
   useEffect(() => () => batch.current.dispose(), []);
 
@@ -1364,16 +1420,17 @@ export function FullGraph(props: {
       if (!cam) return;
       if (viewMode === "atlas") {
         const groups = atlasLayer === "all" ? [...(atlasLayout.core ? [atlasLayout.core] : []), ...atlasLayout.classes] : atlasLayout.sectors;
-        setLayerAxis([]);
-        setLobeLabels(declutterAtlasLabels(groups.flatMap(c => {
+        setLayerAxis(previous => retainProjectedLabels(previous, []));
+        const nextLabels = declutterAtlasLabels(groups.flatMap(c => {
           const v = new THREE.Vector3(c.x,0,c.labelZ).project(cam);
           const x = (v.x*.5+.5)*width, y = (-v.y*.5+.5)*height;
           return v.z < -1 || v.z > 1 || x < 20 || x > width-20 || y < 70 || y > height-65 ? [] :
             [{key:c.key,cls:c.cls,name:c.name,n:c.count,x,y,isClass:atlasLayer === "all" && c.key !== "core"}];
-        })));
+        }));
+        setLobeLabels(previous => retainProjectedLabels(previous, nextLabels));
         return;
       }
-      setLobeLabels([]);
+      setLobeLabels(previous => retainProjectedLabels(previous, []));
       const present = new Map<string, number>();
       for (const n of data.nodes) if (!present.has(n.cls)) present.set(n.cls, n.fy);
       const raw: { cls: string; x: number; y: number }[] = [];
@@ -1386,7 +1443,7 @@ export function FullGraph(props: {
         if (v.z < -1 || v.z > 1) continue;
         raw.push({ cls, x: (v.x * 0.5 + 0.5) * width, y: (-v.y * 0.5 + 0.5) * height });
       }
-      if (!raw.length) { setLayerAxis([]); return; }
+      if (!raw.length) { setLayerAxis(previous => retainProjectedLabels(previous, [])); return; }
 
       //  Which screen axis are the layers actually spread along? That is the axis to label along.
       const xs = raw.map((r) => r.x), ys = raw.map((r) => r.y);
@@ -1425,7 +1482,8 @@ export function FullGraph(props: {
         const prev = i ? (sorted[i - 1] as any)[key] : -Infinity;
         (sorted[i] as any)[key] = Math.max((sorted[i] as any)[key], prev + MIN_GAP, lo);
       }
-      setLayerAxis(raw.map((r) => ({ ...r, horizontal })));
+      const nextAxis = raw.map((r) => ({ ...r, horizontal }));
+      setLayerAxis(previous => retainProjectedLabels(previous, nextAxis));
 
 
     };

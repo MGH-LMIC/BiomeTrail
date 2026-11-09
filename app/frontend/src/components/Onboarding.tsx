@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 
 /*
  * First-visit guide. Opens once (flag in `lib/onboarding`), reopens from the header "?" button.
- * The three statements are claims about the product, so each says only what the release supports:
+ * The guide statements are claims about the product, so each says only what the release supports:
  * condition-aware labelling applies to custom-question answers, not to the map; the quoted share is
  * computed from the release's own permission counts (`quoted`), never typed here.
 
@@ -15,7 +15,7 @@ export function Onboarding({ quoted, askLabel, onClose, onExplorePath, onAsk }: 
   askLabel: string;
   onClose: () => void;
   onExplorePath: () => void;
-  onAsk: () => void;
+  onAsk?: () => void;
 }) {
   const start = useRef<HTMLButtonElement>(null);
   const dialog = useRef<HTMLElement>(null);
@@ -43,8 +43,8 @@ export function Onboarding({ quoted, askLabel, onClose, onExplorePath, onAsk }: 
   const points: [string, string][] = [
     ["Mechanistic causal paths",
      "Connected routes from microbes through metabolites, receptors and pathways to disease. Each hop is a typed, cited relationship; mechanism and association hops are drawn differently."],
-    ["Condition-aware context",
-     "Answers to custom questions separate human evidence from animal, livestock and cell-culture findings, and keep each finding's stated conditions."],
+    ...(onAsk ? [["Condition-aware context",
+     "Answers to custom questions separate human evidence from animal, livestock and cell-culture findings, and keep each finding's stated conditions."] as [string, string]] : []),
     ["Literature provenance",
      "Every relationship cites its PMID and source sentence"
      + (quoted == null ? "." : `; ${(quoted * 100).toFixed(1)}% of the cited sentences in this release are quoted verbatim, the rest cited where the licence withholds the text.`)],
@@ -83,10 +83,10 @@ export function Onboarding({ quoted, askLabel, onClose, onExplorePath, onAsk }: 
             <span><strong>Butyrate → colitis</strong><br />
               <span className="dim" style={{ fontSize: "var(--fs-xs)" }}>Trace the connecting routes in the causal path view</span></span>
           </button>
-          <button className="btn" onClick={onAsk} style={{ justifyContent: "flex-start", textAlign: "left", padding: "var(--s2) var(--s3)" }}>
+          {onAsk && <button className="btn" onClick={onAsk} style={{ justifyContent: "flex-start", textAlign: "left", padding: "var(--s2) var(--s3)" }}>
             <span><strong>Probiotics &amp; metabolic health</strong><br />
               <span className="dim" style={{ fontSize: "var(--fs-xs)" }}>{askLabel}</span></span>
-          </button>
+          </button>}
         </div>
         <div style={{ display: "flex", justifyContent: "flex-end", marginTop: "var(--s4)" }}>
           <button ref={start} className="btn" onClick={onClose}

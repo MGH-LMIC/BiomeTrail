@@ -2,6 +2,7 @@ import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { publicBuildPaths } from "./src/lib/publicPaths";
+import { publicAskEnabled } from "./src/lib/publicFeatures";
 
 const paths = publicBuildPaths(process.env);
 
@@ -9,7 +10,10 @@ const paths = publicBuildPaths(process.env);
 //  the data adapter, capability constants and fail-closed entry boundary.
 export default defineConfig({
   base: paths.base,
-  define: { __PUBLIC_API_PREFIX__: JSON.stringify(paths.apiPrefix) },
+  define: {
+    __PUBLIC_API_PREFIX__: JSON.stringify(paths.apiPrefix),
+    __PUBLIC_ASK_ENABLED__: JSON.stringify(publicAskEnabled(process.env)),
+  },
   mode: "public",
   resolve: { alias: [{ find: /^(?:\.\/lib\/api|\.\.\/lib\/api)$/, replacement: fileURLToPath(new URL("./src/lib/api.public.ts", import.meta.url)) }] },
   plugins: [react(), {

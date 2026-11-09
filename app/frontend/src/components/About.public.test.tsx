@@ -12,4 +12,12 @@ describe("public About preserves the shared narrative", () => {
     expect(html).toContain("16,523"); expect(html).toContain("162,155");
     expect(html).toContain("Junseong Lee"); expect(html).toContain("Citations and source terms");
   });
+  it("keeps the complete About and notices without an Ask entry point", () => {
+    const html = renderToStaticMarkup(<About onClose={() => {}} meta={{ nodes: 16523, links: 162155 }} />);
+    expect(html).not.toContain("Ask a question →");
+    expect(html).toContain("Explore the graph →");
+    expect(html).toContain("Junseong Lee");
+    expect(html).toContain("Citations and source terms");
+    expect(html).toContain("Microbe–disease associations are black boxes");
+  });
 });

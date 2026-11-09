@@ -17,4 +17,13 @@ describe("first-visit guide", () => {
     expect(html).toContain("Every relationship cites its PMID and source sentence.");
     expect(html).not.toMatch(/\d% of the cited/);
   });
+  it("keeps exploration and receipt context when Ask is unavailable", () => {
+    const html = renderToStaticMarkup(<Onboarding quoted={0.9} askLabel="Custom question" onClose={noop} onExplorePath={noop} />);
+    expect(html).toContain("Butyrate → colitis");
+    expect(html).toContain("Literature provenance");
+    expect(html).toContain("Start exploring");
+    expect(html).not.toContain("Probiotics &amp; metabolic health");
+    expect(html).not.toContain("Custom question");
+    expect(html).not.toContain("Answers to custom questions");
+  });
 });
