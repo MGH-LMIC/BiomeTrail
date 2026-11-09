@@ -2,12 +2,13 @@
 
 Source for the public, permission-filtered BiomeTrail application and its MINERVA integration preparation.
 
-This repository contains the October public application and the reviewed MINERVA integration foundation. This source-only update does **not** publish the research corpus, graph database, quotations, private evaluations or manuscript. Existing protected/research code remains as a historical software surface; it is **not** the MINERVA backend and is not refreshed or validated as a complete protected deployment by this update.
+This repository contains the October public application, the reviewed MINERVA integration foundation, and the November optional browsing-only interface and camera/rendering fixes. This source-only update does **not** publish the research corpus, graph database, quotations, private evaluations or manuscript. Existing protected/research code remains as a historical software surface; it is **not** the MINERVA backend and is not refreshed or validated as a complete protected deployment by this update.
 
 ## Version and scope
 
 The reviewed MINERVA foundation adds configurable public mount/API paths and a synthetic-only
-reference demonstration. It is a source-only, undeployed engineering update on the reviewed source
+reference demonstration. The November update adds an opt-in no-Ask build, camera/framing and
+Dashboard rendering fixes, plus loopback-only verification tools for separately supplied runtime data. It is a source-only, undeployed engineering update on the reviewed source
 below. See [integration instructions, validation and Dr. Kim handoff](docs/MINERVA_INTEGRATION.md).
 The original source manifest remains the frozen export
 receipt; it does not claim the new engineering changes were deployed.
@@ -46,6 +47,8 @@ python scripts/smoke_public_fixture.py
 ```
 
 The frontend build emits `app/frontend/dist-public/public.html`, a manifest and hashed assets. Tests generate **synthetic** temporary fixtures and mock model transport; they do not evaluate biomedical accuracy or call a provider. The smoke check exercises the ASGI application in process and exits. It is not a full browser demo or a listener bound to the public internet.
+
+For the optional browsing-only build, see [no-Ask source update](docs/MINERVA_INTEGRATION.md#november-browsing-only-source-update). Ask remains enabled by default.
 
 See [public build/run guide](docs/PUBLIC_APPLICATION.md) for the data/configuration boundary and [MINERVA integration notes](docs/MINERVA_INTEGRATION.md) for path mounting, API contracts and quota implications.
 

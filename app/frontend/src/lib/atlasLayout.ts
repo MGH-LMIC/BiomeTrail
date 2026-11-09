@@ -149,6 +149,13 @@ export function atlasScopeForFocus(scope: string, focusId: string | null | undef
 /*
 * Fit the organizational map into the unobscured canvas, including an asymmetric top toolbar.
 */
+export function atlasContentInsets(metrics: {
+  containerHeight: number; toolbarTop: number; toolbarHeight: number; noteTop: number;
+}) {
+  return { top: Math.ceil(Math.max(0, metrics.toolbarTop + metrics.toolbarHeight) + 16),
+    bottom: Math.ceil(Math.max(0, metrics.containerHeight - metrics.noteTop) + 16), side: 24 };
+}
+
 export function fitAtlasCamera(bounds: AtlasBounds, width: number, height: number,
   insets: {top: number; bottom: number; side: number}) {
   const h = Math.max(1,height), w = Math.max(1,width), tan = Math.tan(Math.PI/12);

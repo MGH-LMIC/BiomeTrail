@@ -1,5 +1,7 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { IS_PUBLIC } from "./lib/audience";
+import { ASK_ENABLED, readPanel } from "./lib/publicFeatures";
+import type { Panel } from "./lib/publicFeatures";
 import { EvidenceDrawer } from "./components/EvidenceDrawer";
 import { EntityCard } from "./components/EntityCard";
 import { FullGraph } from "./components/FullGraph";
@@ -12,7 +14,7 @@ import { patch as patchAskSession } from "./lib/askSession";
 const AuthButton = IS_PUBLIC ? null : lazy(() => import("./components/AuthButton").then((module) => ({ default: module.AuthButton })));
 const SignInGate = IS_PUBLIC ? null : lazy(() => import("./components/SignInGate").then((module) => ({ default: module.SignInGate })));
 import type { AuthMe } from "./lib/api";
-const QueryPanel = lazy(() => import("./components/QueryPanel").then((module) => ({ default: module.QueryPanel })));
+const QueryPanel = ASK_ENABLED ? lazy(() => import("./components/QueryPanel").then((module) => ({ default: module.QueryPanel }))) : null;
 import { SearchBox } from "./components/SearchBox";
 import { Sidebar } from "./components/Sidebar";
 import type { Filters, ViewMode } from "./components/Sidebar";
@@ -45,7 +47,7 @@ const THEME_KEY = "evidence_graph.theme";
 /*
 * The full-bleed overlays over the canvas. A second one made this a KIND, not a boolean flag.
 */
-export type Panel = null | "ask" | "dashboard" | "about";
+export type { Panel } from "./lib/publicFeatures";
 
 /*
  * ── the canvas notice ────────────────────────────────────────────────────────────────────────
@@ -122,8 +124,7 @@ const initial = {
   //  `?panel=` is written. Dropping it would silently open the wrong view on an old link.
   pathStart: P.get("from") || "",
   pathEnd: P.get("to") || "",
-  panel: ((["ask", "dashboard", "about"].includes(P.get("panel") || ""))
-    ? P.get("panel") : P.get("ask") === "1" ? "ask" : null) as Panel,
+  panel: readPanel(P),
 };
 
 export default function App() {
@@ -203,6 +204,7 @@ export default function App() {
   //  something they already knew. Opening on "what lies between" is what makes it answer a question.
   const [pathSkipDirect, setPathSkipDirect] = useState(true);
   const [highlight, setHighlight] = useState<Set<string> | null>(null);
+  const resetGraphFocus = () => { setFocusId(null); setHighlight(null); };
   const [highlightNote, setHighlightNote] = useState<string | null>(null);
   //  Dark by default — the graph reads better on it. The choice persists.
   const [dark, setDark] = useState(() => IS_PUBLIC || (localStorage.getItem(THEME_KEY) ?? "dark") === "dark");
@@ -900,7 +902,7 @@ export default function App() {
               that, every other control there narrows what is drawn. Living here also makes them
               reachable with the sidebar collapsed, which they were not before.
 */}
-          {<button className="btn" onClick={() => { setPanel("ask"); setPicked(null); setSelected(null); }}
+          {ASK_ENABLED && <button className="btn" onClick={() => { setPanel("ask"); setPicked(null); setSelected(null); }}
                   aria-pressed={panel === "ask"}
                   title="Ask in plain language — every step comes back with the paper it came from">
             Ask the map
@@ -935,11 +937,11 @@ export default function App() {
             closeGuide(); setPanel(null); setPicked(null); setSelected(null);
             setMode("traversal"); setPathStart("butyrate"); setPathEnd("colitis");
           }}
-          onAsk={() => {
+          onAsk={ASK_ENABLED ? () => {
             closeGuide(); setPicked(null); setSelected(null);
             patchAskSession({ tab: "ask", nlQ: "Which probiotic strains in this graph are linked to metabolic health, through which metabolites, and under what conditions?" });
             setPanel("ask");
-          }} />
+          } : undefined} />
       )}
 
       <div style={{ position: "relative", flex: 1, minHeight: 0, display: "flex" }}>
@@ -1048,7 +1050,7 @@ export default function App() {
 */
                                    onPickNode={(n) => { setSelected(null); setPicked({ name: n.id, curie: n.grounding ?? null }); }}
                                    pickedId={picked?.name ?? (selected ? undefined : null)}
-                                   width={box.w} height={box.h} focusId={focusId && api.viewId(focusId)}
+                                   width={box.w} height={box.h} onResetFocus={resetGraphFocus} focusId={focusId && api.viewId(focusId)}
                                    highlightIds={highlight} />
                       : null)
                   /*
@@ -1109,7 +1111,7 @@ export default function App() {
                                 setSelected(null);
                                 setEgoSeeds(egoSeeds.includes(n.id) ? egoSeeds : [...egoSeeds, n.id].slice(-8));
                               }}
-                              width={box.w} height={box.h} focusId={focusId}
+                              width={box.w} height={box.h} onResetFocus={resetGraphFocus} focusId={focusId}
                               /*
  Ask's "Focus in 3D" now lands HERE, so this canvas has to carry
                                  the highlight channel — otherwise the answer's entities would be
@@ -1160,7 +1162,7 @@ export default function App() {
                   onPickLink={(l) => { setPicked(null); setSelected(l); }}
                   onStats={setShown}
                   onPickNode={(n) => { setSelected(null); setPicked({ name: n.id, curie: n.grounding ?? null }); }}
-                  width={box.w} height={box.h} focusId={focusId && api.viewId(focusId)}
+                  width={box.w} height={box.h} onResetFocus={resetGraphFocus} focusId={focusId && api.viewId(focusId)}
                   highlightIds={highlight} />
             : emptyReason
               ? <div style={{ display: "flex", alignItems: "center", justifyContent: "center",
@@ -1193,7 +1195,7 @@ export default function App() {
                     onPickLink={(l) => { setPicked(null); setSelected(l); }}
                     onStats={setShown}
                     onPickNode={(n) => { setSelected(null); setPicked({ name: n.id, curie: n.grounding ?? null }); }}
-                    width={box.w} height={box.h} focusId={focusId} />
+                    width={box.w} height={box.h} onResetFocus={resetGraphFocus} focusId={focusId} />
                 : null}
 
           {/*
@@ -1277,7 +1279,7 @@ export default function App() {
 */
             <div style={{ position: "absolute",
                           right: rightInset,
-                          top: "var(--s4)", width: 380,
+                          top: "var(--s4)", width: 380, maxWidth: "calc(100% - var(--s4) * 2)",
                           maxHeight: "calc(100% - var(--s4) * 2)", overflow: "auto", zIndex: 30,
                           /*
  OPAQUE, not translucent. This card floats over a live 3D graph, so a
@@ -1298,7 +1300,7 @@ export default function App() {
                           onPick={(n, c) => setPicked({ name: n, curie: c })} />
             </div>
           )}
-          {panel === "ask" && QueryPanel && (
+          {ASK_ENABLED && panel === "ask" && QueryPanel && (
             <Suspense fallback={<span className="spin" />}><QueryPanel
               onClose={() => setPanel(null)}
               /*
@@ -1368,7 +1370,7 @@ export default function App() {
             /></Suspense>
           )}
           {panel === "about" && (
-            <About onClose={() => setPanel(null)} onOpenAsk={() => setPanel("ask")}
+            <About onClose={() => setPanel(null)} onOpenAsk={ASK_ENABLED ? () => setPanel("ask") : undefined}
                    /*
  The SAME payload the header chips and the canvas read, so About can
                       never contradict the numbers rendered three inches above it.

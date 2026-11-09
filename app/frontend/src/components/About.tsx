@@ -490,7 +490,7 @@ function Attribution() {
 }
 
 export function About({ onClose, onOpenAsk, meta }:
-                      { onClose: () => void; onOpenAsk: () => void;
+                      { onClose: () => void; onOpenAsk?: () => void;
                         /*
 * `full.meta` — null until the whole-graph payload has loaded, which is
                          *  the normal state in traversal/ego mode. The stat row is then omitted
@@ -625,7 +625,7 @@ export function About({ onClose, onOpenAsk, meta }:
           <div style={{ maxWidth: 760 }}><Attribution /></div>
 
           <div style={{ display: "flex", gap: "var(--s3)", flexWrap: "wrap", paddingBottom: "var(--s5)" }}>
-            <button className="btn" onClick={onOpenAsk}>Ask a question →</button>
+            {onOpenAsk && <button className="btn" onClick={onOpenAsk}>Ask a question →</button>}
             <button className="btn" onClick={onClose}>Explore the graph →</button>
           </div>
           {IS_PUBLIC && <Card kicker="source permissions" title="Citations and source terms">

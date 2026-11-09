@@ -111,6 +111,7 @@ const CURVE_SEG = 6;
  *  apart, not enough to make a two-layer hop look like it visits a third layer.
 */
 const CURVE_BOW = 0.18;
+const INTERIOR_OPENNESS_BOOST = 2.2;
 
 /*
  * Two batches, split by literature support, because a single global opacity cannot separate them.
@@ -194,6 +195,20 @@ export function boostedOpacity(base: number, linkCount: number): number {
 
 const BYPASS_R0 = 1.10;
 const BYPASS_R1 = 0.75;
+
+/** Conservative radial curve envelope, derived from the renderer's control-point rules. */
+export function maximumDrawnRadius(nodeRadius: number, hasBypass: boolean, interiorVerticalSpan: number | null): number {
+  let radius = nodeRadius;
+  // Quadratic control has weight at most one half; bypass reach never scales with a sparse disc.
+  if (hasBypass) radius = Math.max(radius, (nodeRadius + PLANE_RADIUS * (BYPASS_R0 + BYPASS_R1)) / 2);
+  if (interiorVerticalSpan !== null) {
+    // |midpoint|² + |half-chord in xz|² <= R². Bound midpoint + maximum interior bow by Cauchy-Schwarz.
+    const bow = CURVE_BOW * (1 + INTERIOR_OPENNESS_BOOST);
+    const controlRadius = Math.hypot(1, 2 * bow) * Math.hypot(nodeRadius, interiorVerticalSpan / 2);
+    radius = Math.max(radius, (nodeRadius + controlRadius) / 2);
+  }
+  return radius;
+}
 
 /*
  * HIGHLIGHT — how a selected subgraph is made to read as lit against a dimmed map.
@@ -723,6 +738,21 @@ export class BatchedGraph {
     });
   }
 
+  /** Read-only framing target, using the exact displayed center and focus-ring radius. */
+  focusGeometry(id: string): { position: { x: number; y: number; z: number }; radius: number } | null {
+    const node = this.nodeById.get(id), position = this.disp.get(id);
+    if (!node || !position) return null;
+    return { position: { ...position }, radius: this.nodeRadius(node.degree) * 2.6 };
+  }
+
+  /** One-pass, read-only scene context for camera framing; radius is the node sphere, not its ring. */
+  *framingSpheres(): IterableIterator<{ id: string; position: { x: number; y: number; z: number }; radius: number }> {
+    for (const node of this.nodes) {
+      const position = this.disp.get(node.id);
+      if (position) yield { id: node.id, position: { ...position }, radius: this.nodeRadius(node.degree) };
+    }
+  }
+
   setFocus(id: string | null) {
     this.focusId = id;
     if (!this.focusRing) {
@@ -947,7 +977,7 @@ export class BatchedGraph {
       //  line, which is no less opaque.
       const spread = jitter * (0.30 + 1.45 * openness);
       const ang = baseAng + spread;
-      const bow = chord * CURVE_BOW * (1 + 2.2 * openness);
+      const bow = chord * CURVE_BOW * (1 + INTERIOR_OPENNESS_BOOST * openness);
       this._cx = mx + Math.cos(ang) * bow;
       this._cy = my;
       this._cz = mz + Math.sin(ang) * bow;
