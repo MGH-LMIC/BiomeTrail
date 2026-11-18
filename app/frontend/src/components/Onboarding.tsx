@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { WALKTHROUGH_TITLE } from "../lib/roseburiaWalkthrough";
 
 /*
  * First-visit guide. Opens once (flag in `lib/onboarding`), reopens from the header "?" button.
@@ -7,7 +8,7 @@ import { useEffect, useRef } from "react";
  * computed from the release's own permission counts (`quoted`), never typed here.
 
 */
-export function Onboarding({ quoted, askLabel, onClose, onExplorePath, onAsk }: {
+export function Onboarding({ quoted, askLabel, onClose, onExplorePath, onAsk, onWalkthrough }: {
   /*
 * Fraction of source sentences quoted verbatim, or null when the counts are unavailable.
 */
@@ -16,6 +17,7 @@ export function Onboarding({ quoted, askLabel, onClose, onExplorePath, onAsk }: 
   onClose: () => void;
   onExplorePath: () => void;
   onAsk?: () => void;
+  onWalkthrough?: () => void;
 }) {
   const start = useRef<HTMLButtonElement>(null);
   const dialog = useRef<HTMLElement>(null);
@@ -79,6 +81,11 @@ export function Onboarding({ quoted, askLabel, onClose, onExplorePath, onAsk }: 
         <hr className="ed-rule" style={{ margin: "var(--s4) 0" }} />
         <div className="ed-kicker" style={{ marginBottom: "var(--s2)" }}>Start from an example</div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "var(--s2)" }}>
+          {onWalkthrough && <button className="btn" onClick={onWalkthrough}
+            style={{ gridColumn: "1 / -1", justifyContent: "flex-start", textAlign: "left", padding: "var(--s2) var(--s3)" }}>
+            <span><strong>{WALKTHROUGH_TITLE}</strong><br />
+              <span className="dim">Follow the evidence in 60–90 seconds</span></span>
+          </button>}
           <button className="btn" onClick={onExplorePath} style={{ justifyContent: "flex-start", textAlign: "left", padding: "var(--s2) var(--s3)" }}>
             <span><strong>Butyrate → colitis</strong><br />
               <span className="dim" style={{ fontSize: "var(--fs-xs)" }}>Trace the connecting routes in the causal path view</span></span>

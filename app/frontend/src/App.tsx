@@ -3,6 +3,8 @@ import { IS_PUBLIC } from "./lib/audience";
 import { ASK_ENABLED, readPanel } from "./lib/publicFeatures";
 import type { Panel } from "./lib/publicFeatures";
 import { EvidenceDrawer } from "./components/EvidenceDrawer";
+import { RoseburiaWalkthrough } from "./components/RoseburiaWalkthrough";
+import { ROSEBURIA, WALKTHROUGH_HASH, WALKTHROUGH_TITLE, type WalkthroughSource, type WalkthroughStep } from "./lib/roseburiaWalkthrough";
 import { EntityCard } from "./components/EntityCard";
 import { FullGraph } from "./components/FullGraph";
 import type { FullRenderNode } from "./components/FullGraph";
@@ -89,6 +91,7 @@ const P = new URLSearchParams(window.location.search);
 */
 const TRAVERSAL_LIMIT = Math.max(50, Math.min(20000, Number(P.get("plimit")) || 5000));
 const _mode = P.get("mode");
+const walkthroughDeepLink = IS_PUBLIC && location.hash === WALKTHROUGH_HASH;
 const initial = {
   mode: (_mode === "traversal" || _mode === "ego" ? _mode : "full") as ViewMode,
   traversal: P.get("chain") || HERO,
@@ -161,6 +164,10 @@ export default function App() {
   const [traversal, setTraversal] = useState(initial.traversal);
   const [payload, setPayload] = useState<GraphPayload | null>(null);
   const [selected, setSelected] = useState<RawLink | null>(null);
+  const [walkthroughStep, setWalkthroughStep] = useState<WalkthroughStep | null>(walkthroughDeepLink ? 1 : null);
+  const walkthroughActive = walkthroughStep !== null;
+  const [walkthroughSource, setWalkthroughSource] = useState<WalkthroughSource | null>(null);
+  const walkthroughOpener = useRef<HTMLButtonElement>(null);
   /*
  The entity whose summary card is open. `curie` may be null — a node with no grounding still
      has a name, a class and a lane profile worth showing; only the external link is withheld.
@@ -168,13 +175,13 @@ export default function App() {
   const [picked, setPicked] = useState<{ name: string; curie: string | null } | null>(null);
   const [notice, setNotice] = useState<Notice | null>(null);
   const [busy, setBusy] = useState(false);
-  const [mode, setMode] = useState<ViewMode>(initial.mode);
+  const [mode, setMode] = useState<ViewMode>(walkthroughDeepLink ? "ego" : initial.mode);
   const [full, setFull] = useState<import("./lib/api").FullPayload | null>(null);
   const [fullErr, setFullErr] = useState<string | null>(null);
   const [ego, setEgo] = useState<EgoPayload | null>(null);
   const [egoErr, setEgoErr] = useState<string | null>(null);
-  const [egoSeeds, setEgoSeeds] = useState<string[]>(initial.egoSeeds);
-  const [egoDepth, setEgoDepth] = useState<number>(initial.egoDepth);
+  const [egoSeeds, setEgoSeeds] = useState<string[]>(walkthroughDeepLink ? [ROSEBURIA] : initial.egoSeeds);
+  const [egoDepth, setEgoDepth] = useState<number>(walkthroughDeepLink ? 1 : initial.egoDepth);
   const [compactViewport, setCompactViewport] = useState(() => window.matchMedia("(max-width: 640px)").matches);
   const [sidebar, setSidebar] = useState(() => !window.matchMedia("(max-width: 640px)").matches);
   useEffect(() => {
@@ -186,12 +193,12 @@ export default function App() {
     query.addEventListener("change", update);
     return () => query.removeEventListener("change", update);
   }, []);
-  const [panel, setPanel] = useState<Panel>(initial.panel);
+  const [panel, setPanel] = useState<Panel>(walkthroughDeepLink ? null : initial.panel);
   //  First-visit guide: opens once, unless the URL already names a view (a shared link should land
   //  on that view, not behind a modal); the header "?" reopens it.
-  const [guide, setGuide] = useState(() => !guideSeen() && !location.search);
+  const [guide, setGuide] = useState(() => !walkthroughDeepLink && !guideSeen() && !location.search);
   const closeGuide = () => { markGuideSeen(); setGuide(false); };
-  const [focusId, setFocusId] = useState<string | null>(initial.focus);
+  const [focusId, setFocusId] = useState<string | null>(walkthroughDeepLink ? ROSEBURIA : initial.focus);
   //  ── CAUSAL PATH + HIGHLIGHT ────────────────────────────────────────────────────────────────
   //  `highlight` is ONE channel written by three surfaces (Causal Path, Ask's Focus in 3D, the
   //  dashboard's entity drill-down). Keeping it single means a second selection REPLACES the first
@@ -206,6 +213,58 @@ export default function App() {
   const [highlight, setHighlight] = useState<Set<string> | null>(null);
   const resetGraphFocus = () => { setFocusId(null); setHighlight(null); };
   const [highlightNote, setHighlightNote] = useState<string | null>(null);
+
+  function focusWalkthrough(seeds: string[]) {
+    setMode("ego");
+    setEgoDepth(1);
+    setEgoSeeds(seeds);
+    setFocusId(seeds[0]);
+    setHighlight(null);
+    setHighlightNote(null);
+    setPicked(null);
+    setSelected(null);
+    setPanel(null);
+  }
+
+  function goToWalkthroughStep(step: WalkthroughStep) {
+    setWalkthroughStep(step);
+    setWalkthroughSource(null);
+    setSelected(null);
+  }
+
+  function openWalkthrough() {
+    closeGuide();
+    goToWalkthroughStep(1);
+    focusWalkthrough([ROSEBURIA]);
+  }
+
+  function leaveWalkthrough() {
+    setBusy(false);
+    setWalkthroughStep(null);
+    setWalkthroughSource(null);
+    setSelected(null);
+    setPicked(null);
+    setPanel(null);
+    setEgoSeeds([]);
+    resetGraphFocus();
+    setMode("full");
+    walkthroughOpener.current?.focus();
+  }
+
+  function openWalkthroughEvidence(source: WalkthroughSource) {
+    focusWalkthrough([source.link.source, source.link.target]);
+    setWalkthroughSource(source);
+  }
+  useEffect(() => {
+    if (!IS_PUBLIC) return;
+    function onHashChange() {
+      if (location.hash === WALKTHROUGH_HASH && walkthroughStep === null) openWalkthrough();
+      else if (location.hash !== WALKTHROUGH_HASH && walkthroughStep !== null) leaveWalkthrough();
+    }
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
+  }, [walkthroughStep]);
+
   //  Dark by default — the graph reads better on it. The choice persists.
   const [dark, setDark] = useState(() => IS_PUBLIC || (localStorage.getItem(THEME_KEY) ?? "dark") === "dark");
   const [filters, setFilters] = useState<Filters>({
@@ -379,7 +438,12 @@ export default function App() {
 
   //  Both audiences retain the same view and panel deep links.
   useEffect(() => {
+    if (walkthroughStep !== null) {
+      window.history.replaceState(window.history.state, "", window.location.pathname + WALKTHROUGH_HASH);
+      return;
+    }
     const p = new URLSearchParams(window.location.search);
+    const hash = IS_PUBLIC && location.hash === WALKTHROUGH_HASH ? "" : location.hash;
     //  Rewrite only this component's keys; FullGraph owns `layout` and other deep links may coexist.
     for (const key of ["mode", "chain", "from", "to", "seeds", "edepth", "tier", "lane", "ms", "deg", "sup", "focus", "panel", "ask"]) p.delete(key);
     if (mode === "traversal") {
@@ -405,8 +469,8 @@ export default function App() {
     if (focusName) p.set("focus", focusName);
     if (panel) p.set("panel", panel);
     const qs = p.toString();
-    window.history.replaceState(window.history.state, "", `${window.location.pathname}${qs ? `?${qs}` : ""}${window.location.hash}`);
-  }, [mode, traversal, filters, focusId, panel, egoSeeds, egoDepth, pathStart, pathEnd]);
+    window.history.replaceState(window.history.state, "", `${window.location.pathname}${qs ? `?${qs}` : ""}${hash}`);
+  }, [mode, traversal, filters, focusId, panel, egoSeeds, egoDepth, pathStart, pathEnd, walkthroughStep]);
 
   useEffect(() => {
     document.documentElement.dataset.theme = dark ? "dark" : "light";
@@ -467,6 +531,7 @@ export default function App() {
    * contradicts its own controls, which reads as a broken filter rather than an empty selection.
 
 */
+  const egoMinSupport = walkthroughStep === null ? filters.minSupport ?? 1 : 1;
   useEffect(() => {
     if (!ready || mode !== "ego") return;
     if (!egoSeeds.length) { setEgo(null); setEgoErr(null); return; }
@@ -476,12 +541,12 @@ export default function App() {
     //  means. Following the default down to 1 is safe: ego's protection against a hub like
     //  `lipopolysaccharide` (66,573 paths) was never min_support — it is `per_node` 60 and the
     //  1,500-edge cap, both still in force and both reported in `meta.bounds`.
-    api.ego(egoSeeds, egoDepth, filters.minSupport ?? 1)
+    api.ego(egoSeeds, egoDepth, egoMinSupport)
       .then((d) => { if (!dead) setEgo(d); })
       .catch((e) => { if (!dead) { setEgo(null); setEgoErr(String(e)); } })
       .finally(() => { if (!dead) setBusy(false); });
     return () => { dead = true; };
-  }, [ready, mode, egoSeeds, egoDepth, filters.minSupport]);
+  }, [ready, mode, egoSeeds, egoDepth, egoMinSupport]);
 
   //  The traversal query is bounded by `limit`; it is fetched ONLY in traversal mode. Fetching it
   //  in full mode was the old behaviour and it made `limit` look like it affected a view it cannot.
@@ -607,8 +672,11 @@ export default function App() {
 
 */
   const serverBoundedFilters = useMemo(
-    () => ({ ...filters, tier: "all" as const, minDeg: 1, minSupport: 1 }),
-    [filters]);
+    () => ({
+      ...filters,
+      ...(walkthroughActive ? { lane: "all", ms: "all" } : {}),
+      tier: "all" as const, minDeg: 1, minSupport: 1,
+    }), [filters, walkthroughActive]);
 
   /*
    * TRAVERSAL → the full-graph renderer.
@@ -902,6 +970,8 @@ export default function App() {
               that, every other control there narrows what is drawn. Living here also makes them
               reachable with the sidebar collapsed, which they were not before.
 */}
+          {IS_PUBLIC && <button ref={walkthroughOpener} className="btn" title={WALKTHROUGH_TITLE}
+                                onClick={openWalkthrough}>Walkthrough</button>}
           {ASK_ENABLED && <button className="btn" onClick={() => { setPanel("ask"); setPicked(null); setSelected(null); }}
                   aria-pressed={panel === "ask"}
                   title="Ask in plain language — every step comes back with the paper it came from">
@@ -933,6 +1003,7 @@ export default function App() {
           quoted={IS_PUBLIC ? quotedShare(api.publicMetadata()?.permissions) : null}
           askLabel={IS_PUBLIC ? "Custom question with your own Gemini key" : "Ask the map in plain language"}
           onClose={closeGuide}
+          onWalkthrough={IS_PUBLIC ? openWalkthrough : undefined}
           onExplorePath={() => {
             closeGuide(); setPanel(null); setPicked(null); setSelected(null);
             setMode("traversal"); setPathStart("butyrate"); setPathEnd("colitis");
@@ -944,10 +1015,11 @@ export default function App() {
           } : undefined} />
       )}
 
-      <div style={{ position: "relative", flex: 1, minHeight: 0, display: "flex" }}>
-        {compactViewport && sidebar && <button aria-label="Close controls" className="sidebar-backdrop" onClick={() => setSidebar(false)} />}
+      <div style={{ position: "relative", flex: 1, minHeight: 0, display: "flex",
+                    flexDirection: walkthroughStep !== null && compactViewport ? "column" : "row" }}>
+        {compactViewport && sidebar && walkthroughStep === null && <button aria-label="Close controls" className="sidebar-backdrop" onClick={() => setSidebar(false)} />}
         <Sidebar
-          open={sidebar} overlay={compactViewport} mode={mode} setMode={setMode}
+          open={sidebar && walkthroughStep === null} overlay={compactViewport} mode={mode} setMode={setMode}
           onOpenAbout={() => setPanel("about")}
           traversals={traversals} traversal={traversal} setTraversal={setTraversal}
           filters={filters} setFilters={setFilters}
@@ -978,8 +1050,12 @@ export default function App() {
                            bounds: ego.meta.bounds } : null}
         />
 
+        {walkthroughStep !== null && (
+          <RoseburiaWalkthrough step={walkthroughStep} compact={compactViewport}
+            onStep={goToWalkthroughStep} onEvidence={openWalkthroughEvidence} onExit={leaveWalkthrough} />
+        )}
         <main ref={canvasRef as any}
-              style={{ position: "relative", flex: 1, minWidth: 0, background: "var(--canvas)" }}>
+              style={{ position: "relative", flex: 1, minWidth: 0, minHeight: 0, background: "var(--canvas)" }}>
           {/*
  ── NOTICE ──────────────────────────────────────────────────────────────────────
             * Dismissible ALWAYS, self-expiring when it carries a `ttl` — see the `Notice` note at
@@ -1099,7 +1175,7 @@ export default function App() {
 */
                               filters={serverBoundedFilters}
                               dark={dark}
-                              onPickLink={(l) => { setPicked(null); setSelected(l); }}
+                              onPickLink={(l) => { setWalkthroughSource(null); setPicked(null); setSelected(l); }}
                               onStats={setShown}
                               /*
  THE EXPANSION. Clicking a node in ego mode appends it as a seed
@@ -1108,6 +1184,7 @@ export default function App() {
                                  duplicate.
 */
                               onPickNode={(n) => {
+                                setWalkthroughSource(null);
                                 setSelected(null);
                                 setEgoSeeds(egoSeeds.includes(n.id) ? egoSeeds : [...egoSeeds, n.id].slice(-8));
                               }}
@@ -1256,7 +1333,9 @@ export default function App() {
             </div>
           )}
 
-          <EvidenceDrawer link={selected} onClose={() => setSelected(null)}
+          <EvidenceDrawer key={walkthroughSource?.label ?? "explore"}
+                          link={walkthroughSource?.link ?? selected} walkthroughSource={walkthroughSource}
+                          onClose={() => { setWalkthroughSource(null); setSelected(null); }}
                           rightInset={rightInset}
                           lookup={(id) => nodeById.get(id)} />
 

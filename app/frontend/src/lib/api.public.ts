@@ -34,6 +34,8 @@ function remember(idx: unknown, name: unknown) {
   tokenName.set(token, name); nameToken.set(name, token);
 }
 
+class MissingEvidence extends Error {}
+
 function requireValue(condition: unknown): asserts condition { if (!condition) throw new Error(UNAVAILABLE); }
 function object(value: unknown, required: readonly string[], optional: readonly string[] = []): asserts value is Record<string, unknown> {
   requireValue(value !== null && typeof value === "object" && !Array.isArray(value));
@@ -71,11 +73,11 @@ export const publicSession = {
 /*
 * Stream caps apply after browser gzip decoding, before a complete response is allocated.
 */
-async function request(path: string, epoch: number): Promise<unknown> {
-  const bytes = await requestBytes(path, epoch, "application/json");
+async function request(path: string, epoch: number, allowMissingEvidence = false): Promise<unknown> {
+  const bytes = await requestBytes(path, epoch, "application/json", allowMissingEvidence);
   return JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes)) as unknown;
 }
-async function requestBytes(path: string, epoch: number, media: string): Promise<Uint8Array> {
+async function requestBytes(path: string, epoch: number, media: string, allowMissingEvidence = false): Promise<Uint8Array> {
   assertCurrent(epoch);
   const route = path.split("?")[0];
   const maxBytes = route === "/api/graph/full" ? 64 * 1024 * 1024 : route === "/api/graph" ? 2 * RESPONSE_BYTES : RESPONSE_BYTES;
@@ -86,8 +88,11 @@ async function requestBytes(path: string, epoch: number, media: string): Promise
   try {
     const response = await fetch(publicApiUrl(path), { method: "GET", credentials: "omit", cache: "no-store", redirect: "error", headers: { Accept: media }, signal: local.signal });
     assertCurrent(epoch);
-    requireValue(response.ok && response.headers.get("Content-Type")?.includes(media));
-    if (path !== "/healthz") {
+    // A guided source can be absent from a release. Only this API's explicit missing response
+    // is recoverable. Shutdown, quota, malformed responses and release changes still clear data.
+    const missing = allowMissingEvidence && route === "/api/evidence" && response.status === 404;
+    requireValue((response.ok || missing) && response.headers.get("Content-Type")?.includes(media));
+    if (!missing && path !== "/healthz") {
       const digest = response.headers.get("X-Public-Snapshot-SHA256");
       requireValue(digest !== null && /^[a-f0-9]{64}$/.test(digest));
       requireValue(releaseDigest === null || releaseDigest === digest); releaseDigest = digest;
@@ -108,8 +113,23 @@ async function requestBytes(path: string, epoch: number, media: string): Promise
     const bytes = new Uint8Array(size); let offset = 0;
     for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
     assertCurrent(epoch);
+    if (missing) {
+      const payload: unknown = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes));
+      object(payload, ["error"]);
+      requireValue(payload.error === "not_found");
+      const declared = response.headers.get("X-Public-Snapshot-SHA256");
+      // The backend's error responses omit the release header. Confirm the current release and
+      // enabled state with a fresh catalog read, which uses normal digest and response checks.
+      validateMetadata(await request("/api/public/catalog", epoch));
+      assertCurrent(epoch);
+      requireValue(declared === null || declared === releaseDigest);
+      throw new MissingEvidence("Relationship unavailable");
+    }
     return bytes;
-  } catch (error) { return fail(epoch, error); }
+  } catch (error) {
+    if (error instanceof MissingEvidence) throw error;
+    return fail(epoch, error);
+  }
   finally { clearTimeout(timer); current.signal.removeEventListener("abort", abort); }
 }
 
@@ -505,10 +525,13 @@ function validateGraphProfile(value: unknown): GraphProfilePayload {
   return value as unknown as GraphProfilePayload;
 }
 function limitRows(limit: number) { requireValue(Number.isInteger(limit) && limit >= 1); return Math.min(limit, 20); }
-async function checked<T>(path: string, validate: (value: unknown) => T): Promise<T> {
+async function checked<T>(path: string, validate: (value: unknown) => T, allowMissingEvidence = false): Promise<T> {
   const epoch = generation;
-  try { const result = validate(await request(path, epoch)); assertCurrent(epoch); return result; }
-  catch (error) { return fail(epoch, error); }
+  try { const result = validate(await request(path, epoch, allowMissingEvidence)); assertCurrent(epoch); return result; }
+  catch (error) {
+    if (error instanceof MissingEvidence) throw error;
+    return fail(epoch, error);
+  }
 }
 const disabled = async (): Promise<never> => { throw new Error(DISABLED); };
 
@@ -555,8 +578,9 @@ export const api = {
     for (const row of value.results) { object(row, ["id", "idx", "name", "label"]); text(row.name, 512); count(row.idx); if (row.id !== null) text(row.id, 512); if (Array.isArray(row.label)) strings(row.label); else text(row.label, 80); remember(row.idx, row.name); }
     return value as unknown as { results: { id: string; name: string; label: string }[] };
   }),
-  evidence: async (src: string, dst: string): Promise<EvidencePayload> => {
-    if (!TOKEN.test(src) || !TOKEN.test(dst)) return checked(queryPath("/api/evidence", { src, dst }), (value) => validateEvidence(value, src, dst));
+  evidence: async (src: string, dst: string, allowMissingEvidence = false): Promise<EvidencePayload> => {
+    if (!TOKEN.test(src) || !TOKEN.test(dst)) return checked(queryPath("/api/evidence", { src, dst }),
+      (value) => validateEvidence(value, src, dst), allowMissingEvidence);
     const [srcIdx, dstIdx] = [src, dst].map((token) => Number(token.slice(1)));
     return checked(queryPath("/api/evidence", { src_idx: srcIdx, dst_idx: dstIdx }), (value) => {
       object(value, ["src", "dst", "src_idx", "dst_idx", "edges"], ["src_grounding", "dst_grounding"]); text(value.src, 512); text(value.dst, 512);

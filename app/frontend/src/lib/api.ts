@@ -533,7 +533,7 @@ export const api = {
       `/api/graph?traversal=${encodeURIComponent(traversal)}` +
       `&model_systems=${encodeURIComponent(modelSystems.join(","))}` +
       `&limit=${limit}`),
-  evidence: (src: string, dst: string) =>
+  evidence: (src: string, dst: string, _allowMissingEvidence = false) =>
     get<EvidencePayload>(
       `/api/evidence?src=${encodeURIComponent(src)}&dst=${encodeURIComponent(dst)}`),
 

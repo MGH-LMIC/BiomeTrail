@@ -7,18 +7,12 @@ import { openCurie } from "../lib/curie";
 import { IS_PUBLIC } from "../lib/audience";
 import { safePublicUrl } from "../lib/publicLinks";
 import type { PublicReceipt } from "../lib/api";
+import { walkthroughReceiptLabel, walkthroughReceipts, type WalkthroughSource } from "../lib/roseburiaWalkthrough";
 
 export function EvidenceQuote({ text }: { text: string }) {
   return <blockquote className="ed-quote" data-testid="verbatim-sentence" style={{
     margin: 0, color: "var(--ink)", overflowWrap: "anywhere", whiteSpace: "pre-wrap",
   }}>{text}</blockquote>;
-}
-
-/*
-* A map node keeps its class; a grounding supplied with the evidence fills a missing CURIE.
-*/
-function withGrounding(node: FullNode | undefined, grounding: string | null | undefined): FullNode | undefined {
-  return node && !node.grounding && grounding ? { ...node, grounding } : node;
 }
 
 /*
@@ -146,15 +140,15 @@ export function rowsClickedFirst<T extends { edge_type?: string }>(
 * Colour-coded entity badge. Colour is the node's CLASS colour from the graph palette, so the
  *  badge and the sphere the user just clicked are visibly the same thing.
 */
-function EntityBadge(props: { name: string; node?: FullNode; align?: "start" | "end" }) {
-  const { name, node, align = "start" } = props;
+function EntityBadge(props: { name: string; node?: FullNode; grounding?: string | null; align?: "start" | "end" }) {
+  const { name, node, grounding, align = "start" } = props;
   const cls = (node?.node_class ?? "Unknown") as SpineClass;
   const color = CLASS_COLOR[cls] ?? CLASS_COLOR.Unknown;
   //  The badge states the primary class and DISCLOSES a judge-confirmed second role rather than
   //  picking one — `zip-9` is a zinc transporter AND a membrane androgen receptor. Colour stays on
   //  the primary so the badge and the sphere the user clicked remain visibly the same thing.
   const label = classLabel(cls, node as DualRole | undefined);
-  const curie = node?.grounding;
+  const curie = node?.grounding ?? grounding;
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 4, minWidth: 0,
                   alignItems: align === "end" ? "flex-end" : "flex-start" }}>
@@ -210,8 +204,9 @@ export function EvidenceDrawer(props: {
 * How far to hold off the right edge, so a docked panel does not cover this. Owned by App.
 */
   rightInset?: string;
+  walkthroughSource?: WalkthroughSource | null;
 }) {
-  const { link, onClose, lookup, rightInset } = props;
+  const { link, onClose, lookup, rightInset, walkthroughSource } = props;
   const [data, setData] = useState<EvidencePayload | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -219,15 +214,19 @@ export function EvidenceDrawer(props: {
   useEffect(() => {
     if (!link) { setData(null); setErr(null); return; }
     setBusy(true); setErr(null); setData(null);
-    api.evidence(String(link.source), String(link.target))
-      .then(setData)
-      .catch((e) => setErr(String(e)))
-      .finally(() => setBusy(false));
-  }, [link?.source, link?.target]);
+    let current = true;
+    api.evidence(String(link.source), String(link.target), !!walkthroughSource)
+      .then((result) => { if (current) setData(result); })
+      .catch((e) => { if (current) setErr(String(e)); })
+      .finally(() => { if (current) setBusy(false); });
+    return () => { current = false; };
+  }, [link?.source, link?.target, walkthroughSource]);
 
   if (!link) return null;
 
-  const rows = rowsClickedFirst(data?.edges ?? [], link.edge_type);
+  const guidedReceipts = walkthroughSource ? walkthroughReceipts(data, walkthroughSource) : null;
+  const rows = guidedReceipts ? [...guidedReceipts.keys()] : rowsClickedFirst(data?.edges ?? [], link.edge_type);
+  const unavailable = walkthroughSource && !busy && (err || (data && rows.length === 0));
   const noEvidence = !busy && !err && rows.length > 0 && rows.every((edge) => !hasEvidenceReceipt(edge));
 
   const src = String(link.source);
@@ -259,7 +258,7 @@ export function EvidenceDrawer(props: {
         padding: "var(--s4)",
       }}>
         <div style={{ display: "flex", alignItems: "flex-start", gap: "var(--s3)" }}>
-          <div className="ed-kicker" style={{ flex: 1 }}>Evidence · the paper and the sentence itself</div>
+          <div className="ed-kicker" style={{ flex: 1 }}>{walkthroughSource ? "Walkthrough source" : "Evidence · source receipts"}</div>
           <button className="btn" onClick={onClose} aria-label="Close evidence"
                   style={{ padding: "2px 8px", lineHeight: 1.2 }}>×</button>
         </div>
@@ -271,9 +270,9 @@ export function EvidenceDrawer(props: {
             to the top and offsetting the capsule by exactly one kicker-line puts it on the name row
             and keeps it there regardless of how either name wraps.
 */}
-        <div style={{ display: "grid", gridTemplateColumns: "1fr auto 1fr",
+        {(!walkthroughSource || rows.length > 0) && <div style={{ display: "grid", gridTemplateColumns: "1fr auto 1fr",
                       alignItems: "start", gap: "var(--s3)", marginTop: "var(--s3)" }}>
-          <EntityBadge name={api.displayName(src)} node={withGrounding(lookup?.(src), data?.src_grounding)} />
+          <EntityBadge name={api.displayName(src)} node={lookup?.(src)} grounding={data?.src_grounding} />
 
           {/*
  the predicate, as an accent capsule with the direction of the claim
@@ -299,8 +298,8 @@ export function EvidenceDrawer(props: {
             </span>
           </div>
 
-          <EntityBadge name={api.displayName(dst)} node={withGrounding(lookup?.(dst), data?.dst_grounding)} align="end" />
-        </div>
+          <EntityBadge name={api.displayName(dst)} node={lookup?.(dst)} grounding={data?.dst_grounding} align="end" />
+        </div>}
       </header>
 
       <div style={{ padding: "var(--s4)" }}>
@@ -311,12 +310,18 @@ export function EvidenceDrawer(props: {
             <div className="skel" style={{ height: 82, opacity: .6 }} />
           </div>
         )}
-        {err && <div style={{ color: "var(--neg)" }}>Evidence request failed: {err}</div>}
+        {err && !walkthroughSource && <div style={{ color: "var(--neg)" }}>Evidence request failed: {err}</div>}
+        {unavailable && (
+          <div role="status">
+            <p>The indexed relationship or its receipt could not be opened in this release.</p>
+            <a className="btn" href={`https://pubmed.ncbi.nlm.nih.gov/${walkthroughSource.pmid}/`}
+               target="_blank" rel="noopener noreferrer">Read PMID {walkthroughSource.pmid}</a>
+          </div>
+        )}
         {noEvidence && (
           <div className="card" style={{ padding: "var(--s3)", borderColor: "var(--warn)",
                                          color: "var(--warn)" }}>
-            This edge returned <b>no verbatim sentence</b>. That is a provenance defect worth
-            reporting — every served edge is supposed to carry one.
+            No source receipt was returned for this relationship.
           </div>
         )}
 
@@ -344,7 +349,7 @@ export function EvidenceDrawer(props: {
 
           return (
             <section key={i} style={{ marginBottom: "var(--s5)" }}>
-              <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--s2)",
+              {!walkthroughSource && <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--s2)",
                             alignItems: "center", marginBottom: "var(--s3)" }}>
                 <span className="chip mono">{e.edge_type}</span>
                 {e.strength_tier && (
@@ -442,12 +447,20 @@ export function EvidenceDrawer(props: {
                 <span className="dim" style={{ fontSize: "var(--fs-xs)" }}>
                   {pmids.length} PMID{pmids.length === 1 ? "" : "s"}
                 </span>
-              </div>
+              </div>}
 
-              {receiptItems(sents.length, e.public_receipts).map(({ index: j, ...held }) => { const s = sents[j]; return (
+              {receiptItems(sents.length, e.public_receipts)
+                .filter(({ index }) => !guidedReceipts || guidedReceipts.get(e)?.has(index))
+                .map(({ index: j, ...held }) => {
+                  const receipt = e.public_receipts?.[j];
+                  const receiptLabel = walkthroughSource && receipt ? walkthroughReceiptLabel(receipt) : null;
+                  const s = receipt?.permission_status === "citation_only" || receiptLabel === "Indexed article title"
+                    ? null : sents[j];
+                  return (
                 <figure key={j} data-surface="glass"
                         style={{ margin: "0 0 var(--s3)", padding: "var(--s3) var(--s4)",
                                  borderLeft: `3px solid ${tint}` }}>
+                  {receiptLabel && <div className="ed-kicker" style={{ marginBottom: "var(--s2)" }}>{receiptLabel}</div>}
                   {s && <><div style={{ display: "flex", gap: "var(--s3)" }}>
                     <span aria-hidden="true" style={{
                       fontSize: 34, lineHeight: .82, color: tint, opacity: .5,
@@ -539,7 +552,7 @@ export function EvidenceDrawer(props: {
                 </figure>
               ); })}
 
-              {pmids.length > sents.length && (
+              {!walkthroughSource && pmids.length > sents.length && (
                 <div className="dim" style={{ fontSize: "var(--fs-xs)" }}>
                   Further cited PMIDs: <span className="mono">{pmids.slice(sents.length).join(", ")}</span>
                 </div>
@@ -553,7 +566,7 @@ export function EvidenceDrawer(props: {
                 reproducibility, not for a clinician reading the mechanism.
 
 */}
-              {(vocabs.length > 0 || gates.length > 0 || runs.length > 0) && (
+              {!walkthroughSource && (vocabs.length > 0 || gates.length > 0 || runs.length > 0) && (
                 <details style={{ marginTop: "var(--s3)" }}>
                   <summary className="dim" style={{ fontSize: "var(--fs-xs)", cursor: "pointer" }}>
                     Build provenance
