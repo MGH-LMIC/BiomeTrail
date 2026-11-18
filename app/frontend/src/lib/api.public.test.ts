@@ -59,6 +59,54 @@ beforeEach(() => vi.resetModules());
 afterEach(() => { vi.unstubAllGlobals(); vi.useRealTimers(); });
 
 describe("real graph public adapter", () => {
+  it("keeps browsing after an explicit missing relationship in the walkthrough", async () => {
+    const fetcher = serve();
+    const { api, publicSession } = await import("./api.public");
+    const notify = vi.fn();
+    publicSession.subscribeUnavailable(notify);
+    publicSession.start();
+    fetcher.mockResolvedValueOnce(new Response('{"error":"not_found"}', {
+      status: 404, headers: { "Content-Type": "application/json" },
+    }));
+    await expect(api.evidence("a microbe", "a metabolite", true)).rejects.toThrow("Relationship unavailable");
+    expect(notify).not.toHaveBeenCalled();
+    expect(await publicSession.check()).toBe(true);
+  });
+
+  it.each([
+    [404, "local_route_unavailable"], [503, "public_disabled"],
+  ])("still clears the session on a guided evidence error %d %s", async (status, error) => {
+    const fetcher = serve();
+    const { api, publicSession } = await import("./api.public");
+    const notify = vi.fn();
+    publicSession.subscribeUnavailable(notify);
+    publicSession.start();
+    fetcher.mockResolvedValueOnce(json({ error }, status));
+    await expect(api.evidence("a microbe", "a metabolite", true)).rejects.toThrow();
+    expect(notify).toHaveBeenCalledTimes(1);
+  });
+
+  it.each(["mismatched 404 digest", "headerless 404 after release rollover"])(
+    "still clears cached public data on a %s", async (scenario) => {
+      const fetcher = serve();
+      const { api, publicSession } = await import("./api.public");
+      publicSession.start();
+      await api.full();
+      const notify = vi.fn();
+      publicSession.subscribeUnavailable(notify);
+      if (scenario === "mismatched 404 digest") {
+        fetcher.mockResolvedValueOnce(json({ error: "not_found" }, 404, "b".repeat(64)));
+      } else {
+        fetcher.mockResolvedValueOnce(new Response('{"error":"not_found"}', {
+          status: 404, headers: { "Content-Type": "application/json" },
+        })).mockResolvedValueOnce(json(catalog, 200, "b".repeat(64)));
+      }
+      await expect(api.evidence("a microbe", "a metabolite", true)).rejects.toThrow();
+      expect(notify).toHaveBeenCalledTimes(1);
+      expect(api.publicMetadata()).toBeNull();
+    },
+  );
+
   it("uses anonymous metadata without contacting an authentication endpoint", async () => {
     const fetcher = serve(); const { api } = await import("./api.public");
     expect((await api.authConfig()).configured).toBe(false);

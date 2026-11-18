@@ -382,13 +382,12 @@ const STEPS = [
   },
   {
     kicker: "step 3 · the receipt",
-    title: "Every hop carries the sentence it came from",
+    title: "Follow each relationship to its sources",
     body: (
       <>
-        Each relationship was read out of one specific sentence in one specific paper, and that
-        sentence travels with it into the graph: the PubMed ID, the verbatim words, and a content
-        hash over the evidence. Click any edge and you get the text itself — not a summary, not a
-        paraphrase.{" "}
+        Open a relationship to see its source citations. Public receipts show excerpts when the
+        recorded permissions allow them. Some records show an article title as a citation, and
+        withheld text is represented by a citation and a source link.{" "}
         <strong>The gate runs at build time, not on trust:</strong> when an edge records the
         conditions a finding held under, that span has to appear verbatim in the cited sentence, or
         the build fails and the edge never exists.
@@ -481,7 +480,8 @@ function Attribution() {
         <div style={{ height: 1, background: "var(--line)", margin: "var(--s3) 0" }} />
         <div className="muted" style={{ fontSize: "var(--fs-sm)", lineHeight: 1.6 }}>
           Designed &amp; engineered by{" "}
-          <span style={{ color: "var(--ink)", fontWeight: 620 }}>Junseong Lee</span>
+          <a href="https://github.com/junjslee" target="_blank" rel="noopener noreferrer"
+             style={{ color: "var(--ink)", fontWeight: 620, textDecoration: "underline" }}>Junseong Lee</a>
           <span className="dim"> · Lead Developer &amp; System Architect</span>
         </div>
       </div>
@@ -526,14 +526,13 @@ export function About({ onClose, onOpenAsk, meta }:
           <div style={{ maxWidth: 760 }}>
             <h2 style={{ margin: 0, fontSize: 28, fontWeight: 660, letterSpacing: "-.02em",
                          lineHeight: 1.22 }}>
-              A map of how gut microbes reach human biology — where every link shows the sentence
-              it came from.
+              A map of how gut microbes reach human biology, with source citations for its relationships.
             </h2>
             <p className="muted" style={{ marginTop: "var(--s3)", fontSize: 15, lineHeight: 1.7 }}>
               Microbes in the gut make molecules. Those molecules bind human receptors. Those
               receptors drive pathways that end in health outcomes. BiomeTrail lays that chain out as a
-              graph you can walk — and behind every single arrow sits a published sentence, its
-              PubMed ID, and the exact words that asserted it.
+              graph you can explore. The evidence drawer provides PubMed IDs, permitted excerpts,
+              and citation-only records where text is withheld.
             </p>
             {stats.length > 0 && (
               <div style={{ display: "flex", gap: "var(--s5)", marginTop: "var(--s4)", flexWrap: "wrap" }}>

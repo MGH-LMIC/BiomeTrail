@@ -2,6 +2,8 @@
 
 Source for the public, permission-filtered BiomeTrail application and its MINERVA integration preparation.
 
+[Open BiomeTrail](https://biometrail.com/)
+
 This repository contains the October public application, the reviewed MINERVA integration foundation, and the November optional browsing-only interface and camera/rendering fixes. This source-only update does **not** publish the research corpus, graph database, quotations, private evaluations or manuscript. Existing protected/research code remains as a historical software surface; it is **not** the MINERVA backend and is not refreshed or validated as a complete protected deployment by this update.
 
 ## Version and scope
@@ -57,6 +59,12 @@ See [public build/run guide](docs/PUBLIC_APPLICATION.md) for the data/configurat
 No production `graph.sqlite`, geometry, release-data manifest or food/drug reference files are included. A real instance requires an explicitly approved, separately supplied **public projection**, matching snapshot/geometry hashes and source permissions, plus reviewed configuration and a trusted ingress. A Neo4j dump alone does not supply these.
 
 Do not point this source checkout at private research databases or disable source permissions to obtain a demonstration. Fixture success and source compilation do not reproduce the deployed scientific dataset or its historical evaluations.
+
+## Credits
+
+- Laboratory of Medical Imaging & Computation, Department of Radiology, Massachusetts General Hospital and Harvard Medical School
+- Principal investigator — Dr. Synho Do
+- Lead developer and system architect — [Junseong Lee](https://github.com/junjslee)
 
 ## License and evidence
 
