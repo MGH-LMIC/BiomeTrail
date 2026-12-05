@@ -1969,7 +1969,7 @@
    "curie": "UniProtKB:Q9H255",
    "assigned_class": "Receptor",
    "verdict": "KEEP_A",
-   "rationale": "OR51E2/PSGR is a class-A odorant G-protein-coupled receptor activated by short-chain fatty acids (propionate/acetate) outside olfactory tissue.",
+   "rationale": "OR51E2 (PSGR) belongs to the class A odorant receptor family. Outside the olfactory system, propionate and acetate can act as ligands.",
    "also_valid": [],
    "source": "blind Opus adjudication, batch T3-170; conflict was Receptor/TranscriptionFactor",
    "adjudicated_by": "blind-opus-grounding-judge",

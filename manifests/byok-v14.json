@@ -1,0 +1,54 @@
+{
+  "attribution_semantics": "Stored aggregate provenance tier of the relationship. PRIMARY means at least one primary assertion; CITED_PROXY is attributed via a citation marker. The flag does not classify each PMID.",
+  "class_semantics": "Stored relationship-specific lane roles.",
+  "field_order": [
+    "subject_id",
+    "subject_class",
+    "relation_type",
+    "object_id",
+    "object_class",
+    "pmid",
+    "attribution_flag",
+    "support_count"
+  ],
+  "granularity": "One row per directed canonical endpoint-predicate triple.",
+  "pmid_semantics": "Sorted unique PubMed IDs from the retained evidence window (maximum 25 receipt slots per edge); retained witness coverage only.",
+  "private_source_fingerprints": {
+    "phase1_numbers.json": "94e11e95b4d5995079b0186a21be6581ef76b8e52e5687a88f10573e283d6af3",
+    "phase2_overlap.json": "b55b50746843b8e430fc14df2e0025ba1b33fafd4b3b1f3e31e1549328be7561",
+    "phase3_diagnostic_qa.json": "72a5347d66033b99a164cb114468e1b0f735b7d49fbbdbeeeb2b314035233ea7",
+    "phase3_dryrun/question_pool.v1.json": "3e4d6896857859536d7f07bafdc7d0069262d2c35e27a8ef0c75ac9d7de7e8a3",
+    "phase3_dryrun/rehydration/build_receipt.json": "0b4e245f261e2d83de4d3eeb211d38cbeddb72c25719db9040234fb92cef8c53",
+    "phase3_dryrun/rehydration/receipt.json": "389e8a95288e990d97009909d74a8eabf8e6fe8a72fb7c868bc09fc897124fa4"
+  },
+  "prompt_template_matched_requests": {
+    "generator": 220,
+    "judge": 220
+  },
+  "public_projections": {
+    "phase1_numbers.json": "Excluded private checkout and environment bookkeeping; normalized paths relative to the research checkout.",
+    "phase2_overlap.json": "Byte-identical to the verified metric source.",
+    "phase3_diagnostic_qa.json": "Removed verbatim_examples (source spans, answer units and quotations within verdicts). Normalized corpus paths and digest-map keys. All reported numeric metrics preserved.",
+    "question_pool.v1.json": "Byte-identical to the evaluated question pool."
+  },
+  "release": "byok-v14",
+  "source_graph_sha256": "892172453506f9ac42302353c63b3c7680ceb1fc03c2469aaa88240426ae95b9",
+  "source_snapshot_sha256": "081a8af85f930c5a2f81e522bf11d8f6c19ea49e9f486574f31b74f250a756bc",
+  "support_count_semantics": "Stored aggregate support across assertions at extraction. This is neither the number of distinct articles nor the length of the retained receipt window.",
+  "topology": {
+    "attribution_counts": {
+      "CITED_PROXY": 21414,
+      "PRIMARY": 140741
+    },
+    "bytes": 2956390,
+    "edge_pmid_witness_pairs": 394849,
+    "edges_without_retained_pmid": 0,
+    "nodes": 16523,
+    "relationships": 162155,
+    "sha256": "09788d67d3928eb9690a8ecb479bfadbef6b3ac7f594f604da0e935f093db6c3",
+    "sum_stored_support": 563447,
+    "uncompressed_sha256": "25791995351b28cebdba3e94fbc8eedd43140e17add715c36fe0dbcbc363c8c9",
+    "unique_witness_pmids": 88740
+  },
+  "topology_file": "data/preprint_v1/byok-v14.topology.jsonl.gz"
+}

@@ -4,7 +4,51 @@ Source for the public, permission-filtered BiomeTrail application and its MINERV
 
 [Open BiomeTrail](https://biometrail.com/)
 
-This repository contains the October public application, the reviewed MINERVA integration foundation, and the November optional browsing-only interface and camera/rendering fixes. This source-only update does **not** publish the research corpus, graph database, quotations, private evaluations or manuscript. Existing protected/research code remains as a historical software surface; it is **not** the MINERVA backend and is not refreshed or validated as a complete protected deployment by this update.
+This repository contains the October public application, the reviewed MINERVA integration foundation, and the November optional browsing-only interface and camera/rendering fixes. The November application update did **not** publish the research corpus, graph database, quotations, private evaluations or manuscript. Existing protected/research code remains as a historical software surface; it is **not** the MINERVA backend and is not refreshed or validated as a complete protected deployment by this update.
+
+## Reproduce the preprint
+
+The [public explorer](https://biometrail.com) serves the v1 evidence graph. This companion release provides the frozen schema, provenance identifiers, question pool and coded judgments needed to check the reported results offline. The source release is `byok-v14`.
+
+| Path | Contents |
+| --- | --- |
+| `schema/` | Eight entity classes, identifier namespaces, and the directed relation grammar |
+| `prompts/` | Extraction and verification templates, four-arm generation and judgment instructions, and an offline request renderer |
+| `manifests/` | Exact PubMed query, ordered July PMID list, release and corpus checksums, Phase 1–3 metric files, and the 55-question evaluation pool |
+| `data/preprint_v1/byok-v14.topology.jsonl.gz` | One structural record per directed endpoint–predicate triple, including the retained PMID list and the aggregate number of supporting assertions |
+| `scripts/preprint_v1/` | Read-only corpus and crosswalk evaluators, questionnaire sampling, exact-span validation, coded judgments, cluster bootstrap, and table and figure generation |
+
+From the repository root, use Python 3.10 and the recorded analysis dependencies.
+
+```sh
+python3.10 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r scripts/preprint_v1/requirements.txt
+python scripts/preprint_v1/export_topology.py data/preprint_v1/byok-v14.topology.jsonl.gz --expect-sha256 09788d67d3928eb9690a8ecb479bfadbef6b3ac7f594f604da0e935f093db6c3
+python -m pytest -q scripts/preprint_v1
+python -m scripts.preprint_v1.reproduce --output build/preprint-v1
+```
+
+The last command recalculates the Wilson intervals from the Phase 1 tallies, reconciles the Phase 2 overlap partitions, and regenerates the Phase 3-B estimates from coded judgments for 220 answers. It checks every reported point estimate and all 2,000-resample cluster intervals before writing the bootstrap JSON, CSV and LaTeX tables and the two comparison PDFs. For Table S4, `phase3_host_targets_display.tex` applies two-sided Wilson bounds to the ten zero-success binary yields; `phase3_host_targets.tex` retains the original bootstrap intervals. The coded judgments contain only the question and arm identifiers, per-claim scope and attribution labels, host-target/link indicators and answer-level ratings.
+
+### Reanalysis with independently obtained inputs
+
+Raw dictionary mirrors, annotation packets, external database tables, private provider ledgers and licensed publication text require separate access. The source paths, provenance and frozen digests in the manifests identify the versions used for the preprint. Authors or reviewers with the complete retained research input tree can rerun the following read-only checks under the applicable source terms.
+
+```sh
+export BIOMETRAIL_INPUT_ROOT="/path/to/frozen-input-tree"
+python -m scripts.preprint_v1.dictionary > build/preprint-v1/dictionary_recount.json
+python -m scripts.preprint_v1.funnel > build/preprint-v1/funnel_recount.json
+python -m scripts.preprint_v1.table3 > build/preprint-v1/fidelity_recount.json
+python -m scripts.preprint_v1.eval_external_overlap --input-root "$BIOMETRAIL_INPUT_ROOT" --inspect > build/preprint-v1/overlap_recount.json
+python -m scripts.preprint_v1.replay_scoring "$BIOMETRAIL_INPUT_ROOT/reports/preprint_v1/phase3_full/run/calls.jsonl"
+```
+
+The raw funnel and fidelity recounts use pinned historical revisions in the original source tree. For the Phase 2 crosswalk, `manifests/phase2_overlap.json` records the four external CSV digests, grounding input digests and MINERVA input inventory. Replaying the judge validates each of the 220 raw responses against its exact cited spans and the original call-ledger digest, without contacting a model provider. The paper's public aggregate JSON omits the four quotation-bearing examples. Live provider aliases can change after the recorded evaluation.
+
+### License and attribution
+
+BiomeTrail source code and project-authored prompt templates are MIT-licensed. The identifier-only structural topology, `data/preprint_v1/byok-v14.topology.jsonl.gz`, is provided for **non-commercial academic research**, subject to applicable upstream database and ontology terms. HMDB data carry non-commercial terms. We credit HMDB, the IUPHAR/BPS Guide to Pharmacology (GtoPdb), ChEBI, UniProt, NCBI Taxonomy, Mondo (MONDO), the Human Phenotype Ontology (HPO), Disease Ontology (DO), Gene Ontology (GO), Reactome and WikiPathways. Each upstream resource retains its own terms. [MIT license](LICENSE) · [Data terms and source credits](DATA.md) · [Notices](NOTICE)
 
 ## Version and scope
 
@@ -20,6 +64,8 @@ receipt; it does not claim the new engineering changes were deployed.
 - Existing shared-repository base: `5b515d5a51108037b7d914675541f9eabd1c9224`.
 - [PUBLIC_SOURCE_MANIFEST.json](PUBLIC_SOURCE_MANIFEST.json) records every exported path, source/output hash and sanitization. Sanitized source is not a byte-identical copy of the deployed image.
 - Later local directed-path retrieval and source/title repairs are excluded. Known limitations of the deployed version remain.
+
+The preprint release also replaces inherited publication snippets in public curation notes, segmentation examples, and test fixtures with original descriptions or synthetic examples. The historical source manifest retains its original digests.
 
 The manifest distinguishes the raw legacy marker gate from the production-source gate: four exact prompt markers and three existing interface warning glyphs are retained to preserve deployed behavior. These seven hash-bound, non-secret exceptions do not exempt credentials or reserved names. Five test-title glyphs are removed cosmetically; test assertions and runtime strings are preserved.
 
@@ -68,6 +114,6 @@ Do not point this source checkout at private research databases or disable sourc
 
 ## License and evidence
 
-Software is MIT-licensed; see [LICENSE](LICENSE), [NOTICE](NOTICE) and [DATA.md](DATA.md). Underlying vocabulary resources, publications, quotations, reference anchors and institutional marks retain their own terms. An approved public display is not a bulk-data redistribution license.
+Publications, reference anchors and institutional marks retain their own terms. The public topology links to publications by PMID. Permissions for individual quotation display in the explorer apply to those displays. [Topology terms](DATA.md)
 
 Citation linkage is not biological correctness. A connected route is not an experimentally validated mechanism. Preserve source-reported conditions, signed versus unsigned associations, additional biological roles and citation-only states when integrating the interface.

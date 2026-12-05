@@ -1,0 +1,20 @@
+{
+  "call_site": "24854bb74257cd90871f1f5ae3e17fec3e01cbeb:scripts/run_astar_bake.py#_two_pass_chunk",
+  "name": "Stage B pass 2, Microbe → Metabolite",
+  "recorded_model_alias": "gpt-oss-120b",
+  "run_id": "20260813T052733Z",
+  "run_manifest": "artifacts/run_manifests/astar_bake_20260813T052733Z.json",
+  "settings": {
+    "lenient": true,
+    "max_new_tokens": 1024,
+    "temperature": 0.0
+  },
+  "source": "24854bb74257cd90871f1f5ae3e17fec3e01cbeb:src/spine_relation.py#build_prompt_type_cite",
+  "substitutions": {
+    "{{object}}": "Candidate's grounded metabolite surface",
+    "{{source_sentence}}": "Candidate sentence from Stage A, numbered [1] by the builder",
+    "{{subject}}": "Candidate's grounded microbe surface"
+  },
+  "system": "You are an expert in microbiome-host molecular signaling. The following microbe or taxon and metabolite ARE related in the sentences below; your job is only to choose which kind of relationship it is and which sentence states it. Be faithful only to the sentences; do not use outside knowledge. Answer with a single label letter and the number of the sentence that states it.",
+  "user": "Label definitions:\na) produces: {{subject}} produces, synthesizes, or generates {{object}}.\nb) converts: {{subject}} converts or metabolizes a substrate into {{object}}.\n\nNumbered sentences:\n[1] {{source_sentence}}\n\nThe microbe or taxon '{{subject}}' and the metabolite '{{object}}' are related in these sentences. Which relationship is it? Answer the letter (a, b) then the number of the one sentence that most directly states it (e.g. 'a 2'). Rely only on the sentences, not background knowledge. A relationship counts as stated if a sentence expresses it directly OR through standard biomedical phrasing — e.g. 'Y, the receptor of X' / 'receptor for X' (X binds or activates Y), 'Y in an X-dependent manner' (X drives Y), or 'X-derived Y' / 'Y from X' (X produces Y).\n\nThen, on separate lines, add these fields — omit a line entirely if the sentences do not state it. Do NOT guess and do NOT paraphrase.\nCONDITION: the experimental or physiological condition under which the relationship holds, COPIED WORD-FOR-WORD from the sentence you cited (an exact substring of it). Omit if the sentence states no condition.\nKIND: one of [host_state, intervention, model_system, physiological] describing that condition. Only if CONDITION is given.\nSUBSTRATE: the compound the microbe consumed or converted to produce '{{object}}', copied word-for-word from the cited sentence. Omit if unstated.\n"
+}

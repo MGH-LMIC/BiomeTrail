@@ -179,10 +179,8 @@ def _rule_spans(text: str) -> list[tuple[int, int]]:
 
 # A sentence may NEVER end on " X." — whitespace, one capital letter, a period. Operator rule,
 # 2026-07-27. `_is_protected_period` already vetoes this boundary, so in the CURRENT pipeline this
-# is unreachable; it exists because the rule was violated anyway, in the Jul-14 gold, producing
-# "...host response to LPS of L." (source: "LPS of L. pneumophila"). Whatever layer did that —
-# an older segmenter, a chunker, a truncation — a boundary predicate cannot stop it, because the
-# predicate is consulted at CUT time and the damage can be introduced afterwards.
+# is normally unreachable. A historical annotation contained an initial separated from its species
+# epithet after segmentation. Inspecting completed spans catches splits introduced by later stages.
 #
 # This is a post-condition, not a predicate. It inspects the RESULT and repairs it, so it holds
 # regardless of which layer produced the tail. That is the whole point: the same defect class has
@@ -273,10 +271,8 @@ def _wc(text: str, s: int, e: int) -> int:
 #
 # The enumeration test asks "did a depth-0 comma already occur?", which is only evidence of a LIST
 # for a coordinating conjunction. For a contrastive one the earlier comma is an introductory phrase
-# or an appositive, so the test fired on ~4,100 cuts it had no business touching — and the inspected
-# false suppressions cluster exactly there ("...compared to the healthy controls, while the IL-10 was
-# decreased..." is a genuine clause boundary). Restricting the enumeration arm to `and`/`or` keeps
-# the 80-85% suppression where it is correct and returns the contrastive cuts.
+# or an appositive, so the test incorrectly suppressed about 4,100 clause boundaries. Restricting
+# this guard to `and` and `or` retains its 80–85% suppression rate for coordinating conjunctions.
 #
 # `in` is left cutting for now and is FLAGGED, not fixed: ", in " introduces a prepositional phrase
 # and is almost certainly not a clause delimiter at all, but removing it from `_ENUM` changes the
@@ -307,22 +303,12 @@ def _split_on_pattern(text: str, s: int, e: int, pattern: re.Pattern[str],
     """Cut ``text[s:e]`` at every ``pattern`` match, gaplessly.
 
     ``enum_guard`` (used for ``_ENUM``, never for ``_SEMI``) suppresses two cut classes that
-    were Measured to sever real sentences on operator-supplied corpus cases:
+    were observed in corpus examples:
 
-    1. **Inside brackets.** ``"...(including Clostridia, Tenericutes, Proteus, Shigella,
-       Prevotella, and Aerobacter)."`` — the ``, and `` sits at paren depth 1, so cutting there
-       emits ``"...Prevotella"`` and strands ``"Aerobacter)."``. A cut inside a delimited region is
-       never a clause boundary.
-    2. **The tail of a coordinated list.** ``"...regulating energy homeostasis, insulin
-       sensitivity, and the expression of the genes involved in lipogenesis"`` — the ``, and ``
-       closes a three-item enumeration, and cutting it truncates the sentence at
-       ``"insulin sensitivity"``. Signature: a depth-0 comma already occurred in this segment, so
-       the conjunction is coordinating list items rather than joining independent clauses.
+    1. A comma inside a bracketed list belongs to that list.
+    2. The final coordinating conjunction after a depth-zero comma can close a list.
 
-     The guard is deliberately NARROW. ``"...development of metabolic syndrome, but the role of
-    intestinal dendritic cells (DCs) in this context is incompletely understood."`` has NO earlier
-    is the arm §2c requires be measured rather than assumed: the convention "``, and`` joins
-    clauses" is violated exactly where the corpus writes enumerations, which is most of the time.
+    A contrasting clause introduced by `but` or `whereas` can still form a boundary.
 """
     out: list[tuple[int, int]] = []
     prev = s
@@ -444,20 +430,10 @@ def trim_enum_delimiter(text: str) -> str:
 # (`_split_citation_boundaries`), or a boundary that should not have fired
 # (`_merge_protected_boundaries`). the project documentation measures that class and only that
 # class. This is the mirror image — ONE sentence cut into fragments — and the existing detectors are
-# structurally blind to it because they scan for joins, not for tears.
-#
-# The first sentence is 111 words, so `_clause_split` fires (SEGMENTER_MAX_WORDS=100) and `_ENUM`
-# tiles it mid-clause. `Rhizobium etli`'s provenance became:
-#
-#     "a keto-sugar, 2-acetamido-2,6-dideoxy-d-xylo-hexos-4-ulose, previously found only in the LPS
-#      of the mutant strain Rhizobium etli CE166 as the junction point of the OPS to the core [31],
-#      and"
-#
-# — lowercase start, dangling ", and", and an unbalanced ")" in the sibling tile. That string is
-# NOT a sentence the paper contains as a thought; it is one this module manufactured. On a
-# provenance-gated graph whose entire novelty claim is "PMID + verbatim sentence", emitting a
-# fabricated thought unit is the most expensive defect shape available, because the SHA still
-# verifies — the substring really is in the source. Verbatim is necessary and not sufficient.
+# One 111-word source sentence exceeded the 100-word limit. Splitting at a conjunction
+# left a lowercase fragment ending in a delimiter and another fragment with unbalanced
+# parentheses. Both were exact substrings, but neither conveyed the entire observation.
+# The repair checks the output of splitting for these boundary defects.
 #
 # TWO PREDICATES, both pure form, no domain knowledge, no LLM:
 #   * a tile starting with a lowercase letter did not start a clause (the codebase already leans on
@@ -474,10 +450,8 @@ def trim_enum_delimiter(text: str) -> str:
 _TILE_OPENERS = {")": "(", "]": "[", "}": "{"}
 _TERMINATORS = ".!?"
 
-# A citation marker orphaned onto the HEAD of the following sentence: "...inflammation.[ 73 ] Bile
-# acids further contribute..." segments with `[ 73 ]` leading the SECOND unit, because the terminator
-# precedes the bracket. The bracket belongs to the sentence that earned the citation. Tolerates the
-# space-injected form ("[ 73 ]") because the shipped JATS flatten produces exactly that.
+# After a period, a reference such as "[ 73 ]" can drift to the next unit. Move it back to
+# the preceding sentence, allowing the spaces inserted during XML flattening.
 # NO `^` ANCHOR: this is used with `pattern.match(text, s, e)`, which already anchors at `s`, while
 # `^` would still mean STRING start and therefore never match for s > 0. That silently disabled the
 # rule on every span except the first — caught by testing the real case, not by reading the regex.

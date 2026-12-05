@@ -1,0 +1,30 @@
+{
+  "additional_declared_classes_outside_served_primary_classes": [
+    "Complex",
+    "Drug",
+    "Host",
+    "TranscriptionFactor"
+  ],
+  "class_count_frame": "Eight primary classes occur in the release. The declared grammar includes additional reserved classes.",
+  "nodes_by_primary_class": {
+    "Cytokine": 117,
+    "Enzyme": 1876,
+    "Metabolite": 162,
+    "Microbe": 7586,
+    "Outcome": 3475,
+    "Pathway": 2170,
+    "Receptor": 939,
+    "Transporter": 198
+  },
+  "release": "byok-v14",
+  "served_classes": [
+    "Cytokine",
+    "Enzyme",
+    "Metabolite",
+    "Microbe",
+    "Outcome",
+    "Pathway",
+    "Receptor",
+    "Transporter"
+  ]
+}

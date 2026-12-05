@@ -1,0 +1,2275 @@
+{
+  "counts": {
+    "A": 27,
+    "B": 18,
+    "C": 10
+  },
+  "distinct_exact_source_identity_pairs": 33867,
+  "eligible_counts": {
+    "direct_association_only": 664,
+    "full": 23881,
+    "gap": 1883,
+    "two_hop_partial": 1645
+  },
+  "phase2_strict_partition": {
+    "direct_association_only": 664,
+    "full": 23881,
+    "gap": 1883,
+    "two_hop_partial": 4884
+  },
+  "provenance": {
+    "graph": {
+      "path": "artifacts/audit/public_release_20261011/byok-v14-release/data/graph.sqlite",
+      "sha256": "892172453506f9ac42302353c63b3c7680ceb1fc03c2469aaa88240426ae95b9"
+    },
+    "phase2": {
+      "path": "reports/preprint_v1/phase2_overlap.json",
+      "sha256": "b55b50746843b8e430fc14df2e0025ba1b33fafd4b3b1f3e31e1549328be7561"
+    },
+    "phase2_identity_inputs": {
+      "artifacts/grounding/dumps/doid.obo": "e873d8d160280a2c5c542866051910647ebb5143f423edb483a163b8122f48d8",
+      "artifacts/grounding/dumps/hp.obo": "ddc8f8a99844b61cd27cdc17958a954dce55349d4d03f318e71426e1550b7f36",
+      "artifacts/grounding/dumps/mondo.obo": "041d20436ca78e23f38d2b37793e684d17a67480e0bf19dfa2c0ecedf00a8712",
+      "artifacts/grounding/dumps/names.dmp": "8c8b6fe0cee6b69063732b2ce357821782ae7588af36528624c846846cc63cdf",
+      "artifacts/grounding/mirror_v23.sqlite": "f6882e5e4cb99edb017842f1a33715340d281ff1e3bb534cca2a52ff77e4553c",
+      "artifacts/minerva/diseases.csv": "66c89223059de7d5177324eae736714c59e1c85a7cd63a581b2431f7d6eb921b",
+      "artifacts/minerva/microbes.csv": "73f7ad350a50db8322efceb8ae9b29c736909929875c8840af94b9086716f575",
+      "artifacts/minerva/strengths.csv": "2307037e7204e10df098c02c48458f326bdefc547b6575a0dc36b189577e6a83"
+    },
+    "snapshot": {
+      "path": "artifacts/audit/public_release_20261011/byok-v14-release/snapshot.json",
+      "sha256": "081a8af85f930c5a2f81e522bf11d8f6c19ea49e9f486574f31b74f250a756bc"
+    }
+  },
+  "questions": [
+    {
+      "graph_outcome_nodes": [
+        "MONDO:0021355"
+      ],
+      "graph_taxon_nodes": [
+        "NCBITaxon:1716"
+      ],
+      "id": "P3-566839ae9aac5902",
+      "minerva_outcome_cui": "C0014859",
+      "minerva_outcome_id": "2234",
+      "minerva_taxon_cui": "C0010148",
+      "minerva_taxon_id": "320",
+      "outcome_id": "MONDO:0021355",
+      "outcome_match_method": "umls_exact_xref",
+      "outcome_name": "Esophageal Neoplasms",
+      "outcome_variants": [
+        "esophageal cancer",
+        "Esophageal Neoplasms",
+        "esophageal neoplasms, benign and malignant",
+        "esophageal tumors",
+        "esophageal tumours",
+        "esophagus neoplasm",
+        "esophagus neoplasm (disease)",
+        "esophagus tumor",
+        "neoplasm of esophagus",
+        "neoplasm of the esophagus",
+        "neoplasm of the oesophagus",
+        "oesophagus neoplasm",
+        "oesophagus neoplasm (disease)",
+        "oesophagus tumour",
+        "tumor of esophagus",
+        "tumor of the esophagus",
+        "tumour of oesophagus",
+        "tumour of the oesophagus"
+      ],
+      "question": "What evidence links Corynebacterium to Esophageal Neoplasms, and what mechanism, if any, does it support?",
+      "regime": "A",
+      "subregime": "full",
+      "taxon_id": "NCBITaxon:1716",
+      "taxon_match_method": "ncbi_scientific_name",
+      "taxon_name": "Corynebacterium",
+      "taxon_variants": [
+        "Corynebacterium",
+        "corynebacterium"
+      ]
+    },
+    {
+      "graph_outcome_nodes": [
+        "MONDO:0008383"
+      ],
+      "graph_taxon_nodes": [
+        "NCBITaxon:901"
+      ],
+      "id": "P3-0a1b056621c939e2",
+      "minerva_outcome_cui": "C0003873",
+      "minerva_outcome_id": "117",
+      "minerva_taxon_cui": "C0315202",
+      "minerva_taxon_id": "1333",
+      "outcome_id": "MONDO:0008383",
+      "outcome_match_method": "umls_exact_xref",
+      "outcome_name": "Rheumatoid Arthritis",
+      "outcome_variants": [
+        "arthritis or polyarthritis, rheumatic",
+        "atrophic arthritis",
+        "Rheumatoid Arthritis",
+        "rheumatoid arthritis"
+      ],
+      "question": "What evidence links Desulfovibrio piger to Rheumatoid Arthritis, and what mechanism, if any, does it support?",
+      "regime": "A",
+      "subregime": "full",
+      "taxon_id": "NCBITaxon:901",
+      "taxon_match_method": "ncbi_scientific_name",
+      "taxon_name": "Desulfovibrio piger",
+      "taxon_variants": [
+        "D. piger",
+        "Desulfovibrio piger",
+        "desulfovibrio piger"
+      ]
+    },
+    {
+      "graph_outcome_nodes": [
+        "MONDO:0005180"
+      ],
+      "graph_taxon_nodes": [
+        "NCBITaxon:31979"
+      ],
+      "id": "P3-8b4eec5570ecf74d",
+      "minerva_outcome_cui": "C0030567",
+      "minerva_outcome_id": "4967",
+      "minerva_taxon_cui": "C1003853",
+      "minerva_taxon_id": "71",
+      "outcome_id": "MONDO:0005180",
+      "outcome_match_method": "umls_exact_xref",
+      "outcome_name": "Parkinson Disease",
+      "outcome_variants": [
+        "paralysis agitans",
+        "Parkinson Disease",
+        "parkinson disease",
+        "parkinson's disease"
+      ],
+      "question": "What evidence links Clostridiaceae to Parkinson Disease, and what mechanism, if any, does it support?",
+      "regime": "A",
+      "subregime": "full",
+      "taxon_id": "NCBITaxon:31979",
+      "taxon_match_method": "ncbi_scientific_name",
+      "taxon_name": "Clostridiaceae",
+      "taxon_variants": [
+        "Clostridiaceae",
+        "clostridiaceae"
+      ]
+    },
+    {
+      "graph_outcome_nodes": [
+        "DOID:263",
+        "MONDO:0002367"
+      ],
+      "graph_taxon_nodes": [
+        "NCBITaxon:74426"
+      ],
+      "id": "P3-769bb6f3c9cc1dc1",
+      "minerva_outcome_cui": "C0740457",
+      "minerva_outcome_id": "10503",
+      "minerva_taxon_cui": "C0317491",
+      "minerva_taxon_id": "443",
+      "outcome_id": "MONDO:0002367",
+      "outcome_match_method": "umls_exact_xref",
+      "outcome_name": "Malignant neoplasm of kidney",
+      "outcome_variants": [
+        "cancer of kidney",
+        "kidney cancer",
+        "malignant kidney neoplasm",
+        "malignant kidney tumor",
+        "malignant kidney tumour",
+        "Malignant neoplasm of kidney",
+        "malignant neoplasm of kidney",
+        "malignant neoplasm of kidney except pelvis",
+        "malignant neoplasm of the kidney",
+        "malignant renal neoplasm",
+        "malignant renal tumor",
+        "malignant renal tumour",
+        "malignant tumor of kidney",
+        "malignant tumor of the kidney",
+        "malignant tumour of kidney",
+        "malignant tumour of the kidney",
+        "renal cancer"
+      ],
+      "question": "What evidence links Collinsella aerofaciens to Malignant neoplasm of kidney, and what mechanism, if any, does it support?",
+      "regime": "A",
+      "subregime": "full",
+      "taxon_id": "NCBITaxon:74426",
+      "taxon_match_method": "ncbi_scientific_name",
+      "taxon_name": "Collinsella aerofaciens",
+      "taxon_variants": [
+        "C. aerofaciens",
+        "Collinsella aerofaciens",
+        "collinsella aerofaciens"
+      ]
+    },
+    {
+      "graph_outcome_nodes": [
+        "MONDO:0005265"
+      ],
+      "graph_taxon_nodes": [
+        "NCBITaxon:1353"
+      ],
+      "id": "P3-62466a2c63f8a90d",
+      "minerva_outcome_cui": "C0021390",
+      "minerva_outcome_id": "1213",
+      "minerva_taxon_cui": "C0317472",
+      "minerva_taxon_id": "194",
+      "outcome_id": "MONDO:0005265",
+      "outcome_match_method": "umls_exact_xref",
+      "outcome_name": "Inflammatory Bowel Diseases",
+      "outcome_variants": [
+        "autoimmune bowel disorder",
+        "ibd",
+        "inflammatory bowel disease",
+        "Inflammatory Bowel Diseases"
+      ],
+      "question": "What evidence links Enterococcus gallinarum to Inflammatory Bowel Diseases, and what mechanism, if any, does it support?",
+      "regime": "A",
+      "subregime": "full",
+      "taxon_id": "NCBITaxon:1353",
+      "taxon_match_method": "ncbi_scientific_name",
+      "taxon_name": "Enterococcus gallinarum",
+      "taxon_variants": [
+        "E. gallinarum",
+        "Enterococcus gallinarum",
+        "enterococcus gallinarum"
+      ]
+    },
+    {
+      "graph_outcome_nodes": [
+        "DOID:12849",
+        "MONDO:0005260"
+      ],
+      "graph_taxon_nodes": [
+        "NCBITaxon:543"
+      ],
+      "id": "P3-d89df92b3f4e3bf2",
+      "minerva_outcome_cui": "C0004352",
+      "minerva_outcome_id": "1106",
+      "minerva_taxon_cui": "C0014346",
+      "minerva_taxon_id": "31",
+      "outcome_id": "MONDO:0005260",
+      "outcome_match_method": "umls_exact_xref",
+      "outcome_name": "Autistic Disorder",
+      "outcome_variants": [
+        "autism",
+        "autism (disease)",
+        "Autistic Disorder",
+        "autistic disorder",
+        "autistic disorder of childhood onset",
+        "childhood autism",
+        "infantile autism",
+        "kanner's syndrome"
+      ],
+      "question": "What evidence links Enterobacteriaceae to Autistic Disorder, and what mechanism, if any, does it support?",
+      "regime": "A",
+      "subregime": "full",
+      "taxon_id": "NCBITaxon:543",
+      "taxon_match_method": "ncbi_scientific_name",
+      "taxon_name": "Enterobacteriaceae",
+      "taxon_variants": [
+        "Enterobacteriaceae",
+        "enterobacteriaceae"
+      ]
+    },
+    {
+      "graph_outcome_nodes": [
+        "MONDO:0002635"
+      ],
+      "graph_taxon_nodes": [
+        "NCBITaxon:1654"
+      ],
+      "id": "P3-5058c071859a17d9",
+      "minerva_outcome_cui": "C0031090",
+      "minerva_outcome_id": "2938",
+      "minerva_taxon_cui": "C0001250",
+      "minerva_taxon_id": "180",
+      "outcome_id": "MONDO:0002635",
+      "outcome_match_method": "umls_exact_xref",
+      "outcome_name": "Periodontal Diseases",
+      "outcome_variants": [
+        "disease of periodontium",
+        "disease of supporting structures of teeth",
+        "disease or disorder of periodontium",
+        "disorder of periodontium",
+        "periodontal disease",
+        "Periodontal Diseases",
+        "periodontal disorder",
+        "periodontium disease",
+        "periodontium disease or disorder",
+        "periodontium disorder"
+      ],
+      "question": "What evidence links Actinomyces to Periodontal Diseases, and what mechanism, if any, does it support?",
+      "regime": "A",
+      "subregime": "full",
+      "taxon_id": "NCBITaxon:1654",
+      "taxon_match_method": "ncbi_scientific_name",
+      "taxon_name": "Actinomyces",
+      "taxon_variants": [
+        "Actinomyces",
+        "actinomyces"
+      ]
+    },
+    {
+      "graph_outcome_nodes": [
+        "HP:0001824"
+      ],
+      "graph_taxon_nodes": [
+        "NCBITaxon:186826"
+      ],
+      "id": "P3-86fe207744397810",
+      "minerva_outcome_cui": "C1262477",
+      "minerva_outcome_id": "1594",
+      "minerva_taxon_cui": "C1210581",
+      "minerva_taxon_id": "37",
+      "outcome_id": "HP:0001824",
+      "outcome_match_method": "outcome_exact_name",
+      "outcome_name": "Weight Loss",
+      "outcome_variants": [
+        "loss of weight",
+        "Weight Loss",
+        "weight loss"
+      ],
+      "question": "What evidence links Lactobacillales to Weight Loss, and what mechanism, if any, does it support?",
+      "regime": "A",
+      "subregime": "full",
+      "taxon_id": "NCBITaxon:186826",
+      "taxon_match_method": "ncbi_scientific_name",
+      "taxon_name": "Lactobacillales",
+      "taxon_variants": [
+        "Lactobacillales",
+        "lactobacillales"
+      ]
+    },
+    {
+      "graph_outcome_nodes": [
+        "HP:0000938"
+      ],
+      "graph_taxon_nodes": [
+        "NCBITaxon:329854"
+      ],
+      "id": "P3-2bd3cbfa4ba577da",
+      "minerva_outcome_cui": "C0029453",
+      "minerva_outcome_id": "2318",
+      "minerva_taxon_cui": "C1651518",
+      "minerva_taxon_id": "1019",
+      "outcome_id": "HP:0000938",
+      "outcome_match_method": "outcome_exact_name",
+      "outcome_name": "Osteopenia",
+      "outcome_variants": [
+        "bone loss",
+        "generalised osteopenia",
+        "generalized osteopenia",
+        "osteopaenia",
+        "Osteopenia",
+        "osteopenia"
+      ],
+      "question": "What evidence links Bacteroides intestinalis to Osteopenia, and what mechanism, if any, does it support?",
+      "regime": "A",
+      "subregime": "full",
+      "taxon_id": "NCBITaxon:329854",
+      "taxon_match_method": "ncbi_scientific_name",
+      "taxon_name": "Bacteroides intestinalis",
+      "taxon_variants": [
+        "B. intestinalis",
+        "Bacteroides intestinalis",
+        "bacteroides intestinalis"
+      ]
+    },
+    {
+      "graph_outcome_nodes": [
+        "MONDO:0021108"
+      ],
+      "graph_taxon_nodes": [
+        "NCBITaxon:28216"
+      ],
+      "id": "P3-599fc6d675afd0d2",
+      "minerva_outcome_cui": "C0025289",
+      "minerva_outcome_id": "7214",
+      "minerva_taxon_cui": "C0751987",
+      "minerva_taxon_id": "119",
+      "outcome_id": "MONDO:0021108",
+      "outcome_match_method": "umls_exact_xref",
+      "outcome_name": "Meningitis",
+      "outcome_variants": [
+        "inflammation of meninx",
+        "Meningitis",
+        "meningitis",
+        "meningitis (disease)",
+        "meninx inflammation"
+      ],
+      "question": "What evidence links Betaproteobacteria to Meningitis, and what mechanism, if any, does it support?",
+      "regime": "A",
+      "subregime": "full",
+      "taxon_id": "NCBITaxon:28216",
+      "taxon_match_method": "ncbi_scientific_name",
+      "taxon_name": "Betaproteobacteria",
+      "taxon_variants": [
+        "Betaproteobacteria",
+        "betaproteobacteria"
+      ]
+    },
+    {
+      "graph_outcome_nodes": [
+        "MONDO:0007079"
+      ],
+      "graph_taxon_nodes": [
+        "NCBITaxon:838"
+      ],
+      "id": "P3-c014d7a667af81fe",
+      "minerva_outcome_cui": "C0001973",
+      "minerva_outcome_id": "9724",
+      "minerva_taxon_cui": "C0242946",
+      "minerva_taxon_id": "77",
+      "outcome_id": "MONDO:0007079",
+      "outcome_match_method": "umls_exact_xref",
+      "outcome_name": "Alcoholic Intoxication, Chronic",
+      "outcome_variants": [
+        "alcohol dependence",
+        "Alcoholic Intoxication, Chronic",
+        "alcoholism",
+        "persistent alcohol abuse"
+      ],
+      "question": "What evidence links Prevotella to Alcoholic Intoxication, Chronic, and what mechanism, if any, does it support?",
+      "regime": "A",
+      "subregime": "full",
+      "taxon_id": "NCBITaxon:838",
+      "taxon_match_method": "ncbi_scientific_name",
+      "taxon_name": "Prevotella",
+      "taxon_variants": [
+        "Prevotella",
+        "prevotella"
+      ]
+    },
+    {
+      "graph_outcome_nodes": [
+        "MONDO:0005105"
+      ],
+      "graph_taxon_nodes": [
+        "NCBITaxon:859"
+      ],
+      "id": "P3-c073a895b965baf6",
+      "minerva_outcome_cui": "C0025202",
+      "minerva_outcome_id": "534",
+      "minerva_taxon_cui": "C0016880",
+      "minerva_taxon_id": "312",
+      "outcome_id": "MONDO:0005105",
+      "outcome_match_method": "umls_exact_xref",
+      "outcome_name": "melanoma",
+      "outcome_variants": [
+        "malignant melanoma",
+        "melanoma",
+        "melanoma (disease)",
+        "melanoma, malignant",
+        "naevocarcinoma"
+      ],
+      "question": "What evidence links Fusobacterium necrophorum to melanoma, and what mechanism, if any, does it support?",
+      "regime": "A",
+      "subregime": "full",
+      "taxon_id": "NCBITaxon:859",
+      "taxon_match_method": "ncbi_scientific_name",
+      "taxon_name": "Fusobacterium necrophorum",
+      "taxon_variants": [
+        "F. necrophorum",
+        "Fusobacterium necrophorum",
+        "fusobacterium necrophorum"
+      ]
+    },
+    {
+      "graph_outcome_nodes": [
+        "MONDO:0021117"
+      ],
+      "graph_taxon_nodes": [
+        "NCBITaxon:1224"
+      ],
+      "id": "P3-5e6c05585f728562",
+      "minerva_outcome_cui": "C0024121",
+      "minerva_outcome_id": "3081",
+      "minerva_taxon_cui": "C0751985",
+      "minerva_taxon_id": "79",
+      "outcome_id": "MONDO:0021117",
+      "outcome_match_method": "umls_exact_xref",
+      "outcome_name": "Lung Neoplasms",
+      "outcome_variants": [
+        "lung neoplasm",
+        "lung neoplasm (disease)",
+        "Lung Neoplasms",
+        "lung neoplasms",
+        "lung tumor",
+        "neoplasm of lung",
+        "tumor of lung",
+        "tumour of lung",
+        "tumour of the lung"
+      ],
+      "question": "What evidence links Proteobacteria to Lung Neoplasms, and what mechanism, if any, does it support?",
+      "regime": "A",
+      "subregime": "full",
+      "taxon_id": "NCBITaxon:1224",
+      "taxon_match_method": "ncbi_synonym",
+      "taxon_name": "Proteobacteria",
+      "taxon_variants": [
+        "Proteobacteria",
+        "proteobacteria",
+        "pseudomonadota"
+      ]
+    },
+    {
+      "graph_outcome_nodes": [
+        "MONDO:0005178"
+      ],
+      "graph_taxon_nodes": [
+        "NCBITaxon:1301"
+      ],
+      "id": "P3-73430978dd468fcf",
+      "minerva_outcome_cui": "C0029408",
+      "minerva_outcome_id": "6777",
+      "minerva_taxon_cui": "C0038402",
+      "minerva_taxon_id": "35",
+      "outcome_id": "MONDO:0005178",
+      "outcome_match_method": "umls_exact_xref",
+      "outcome_name": "Degenerative polyarthritis",
+      "outcome_variants": [
+        "degenerative arthritis",
+        "Degenerative polyarthritis",
+        "hypertrophic arthritis",
+        "lactobacillus ↓ osteoarthritis",
+        "osteoarthritis",
+        "osteoarthrosis",
+        "osteoarthrosis and allied disorder"
+      ],
+      "question": "What evidence links Streptococcus to Degenerative polyarthritis, and what mechanism, if any, does it support?",
+      "regime": "A",
+      "subregime": "full",
+      "taxon_id": "NCBITaxon:1301",
+      "taxon_match_method": "ncbi_scientific_name",
+      "taxon_name": "Streptococcus",
+      "taxon_variants": [
+        "Okadaella",
+        "okadaella",
+        "Streptococcus",
+        "streptococcus"
+      ]
+    },
+    {
+      "graph_outcome_nodes": [
+        "MONDO:0005276"
+      ],
+      "graph_taxon_nodes": [
+        "NCBITaxon:1279"
+      ],
+      "id": "P3-c4f3e42d2d98226a",
+      "minerva_outcome_cui": "C0011334",
+      "minerva_outcome_id": "2854",
+      "minerva_taxon_cui": "C0038170",
+      "minerva_taxon_id": "49",
+      "outcome_id": "MONDO:0005276",
+      "outcome_match_method": "umls_exact_xref",
+      "outcome_name": "Dental caries",
+      "outcome_variants": [
+        "caries",
+        "Dental caries",
+        "dental caries",
+        "dental caries extending into pulp",
+        "dental caries of smooth surface",
+        "dental caries pit and fissure"
+      ],
+      "question": "What evidence links Genus staphylococcus to Dental caries, and what mechanism, if any, does it support?",
+      "regime": "A",
+      "subregime": "full",
+      "taxon_id": "NCBITaxon:1279",
+      "taxon_match_method": "ncbi_scientific_name",
+      "taxon_name": "Genus staphylococcus",
+      "taxon_variants": [
+        "Genus staphylococcus",
+        "staphylococcus"
+      ]
+    },
+    {
+      "graph_outcome_nodes": [
+        "MONDO:0013433"
+      ],
+      "graph_taxon_nodes": [
+        "NCBITaxon:216851"
+      ],
+      "id": "P3-fa6cdd4552f78718",
+      "minerva_outcome_cui": "C0566602",
+      "minerva_outcome_id": "6255",
+      "minerva_taxon_cui": "C1229075",
+      "minerva_taxon_id": "134",
+      "outcome_id": "MONDO:0013433",
+      "outcome_match_method": "umls_exact_xref",
+      "outcome_name": "Primary sclerosing cholangitis",
+      "outcome_variants": [
+        "Primary sclerosing cholangitis",
+        "primary sclerosing cholangitis",
+        "psc"
+      ],
+      "question": "What evidence links Faecalibacterium to Primary sclerosing cholangitis, and what mechanism, if any, does it support?",
+      "regime": "A",
+      "subregime": "full",
+      "taxon_id": "NCBITaxon:216851",
+      "taxon_match_method": "ncbi_scientific_name",
+      "taxon_name": "Faecalibacterium",
+      "taxon_variants": [
+        "Faecalibacterium",
+        "faecalibacterium"
+      ]
+    },
+    {
+      "graph_outcome_nodes": [
+        "MONDO:0007576"
+      ],
+      "graph_taxon_nodes": [
+        "NCBITaxon:1730"
+      ],
+      "id": "P3-92af567db46cc3e0",
+      "minerva_outcome_cui": "C0546837",
+      "minerva_outcome_id": "2261",
+      "minerva_taxon_cui": "C0015146",
+      "minerva_taxon_id": "375",
+      "outcome_id": "MONDO:0007576",
+      "outcome_match_method": "umls_exact_xref",
+      "outcome_name": "Malignant neoplasm of esophagus",
+      "outcome_variants": [
+        "ca lower third oesophagus",
+        "ca middle third oesophagus",
+        "esophageal cancer",
+        "esophageal cancer, somatic",
+        "esophageal carcinoma, somatic",
+        "esophageal squamous cell carcinoma, somatic",
+        "esophagus cancer",
+        "malignant esophageal neoplasm",
+        "malignant esophageal tumor",
+        "malignant esophageal tumour",
+        "malignant esophagus neoplasm",
+        "malignant esophagus tumor",
+        "malignant neoplasm of distal third of esophagus",
+        "Malignant neoplasm of esophagus",
+        "malignant neoplasm of esophagus",
+        "malignant neoplasm of lower third of oesophagus",
+        "malignant neoplasm of middle third of oesophagus",
+        "malignant neoplasm of oesophagus",
+        "malignant neoplasm of proximal third of esophagus",
+        "malignant neoplasm of the esophagus",
+        "malignant neoplasm of the oesophagus",
+        "malignant neoplasm of upper third esophagus",
+        "malignant oesophagus neoplasm",
+        "malignant oesophagus tumour",
+        "malignant tumor of abdominal esophagus",
+        "malignant tumor of distal third of esophagus",
+        "malignant tumor of esophagus",
+        "malignant tumor of proximal third of esophagus",
+        "malignant tumor of the esophagus",
+        "malignant tumor of the middle third of the esophagus",
+        "malignant tumour of oesophagus",
+        "malignant tumour of the oesophagus",
+        "oesophagus cancer"
+      ],
+      "question": "What evidence links Eubacterium to Malignant neoplasm of esophagus, and what mechanism, if any, does it support?",
+      "regime": "A",
+      "subregime": "full",
+      "taxon_id": "NCBITaxon:1730",
+      "taxon_match_method": "ncbi_scientific_name",
+      "taxon_name": "Eubacterium",
+      "taxon_variants": [
+        "Eubacterium",
+        "eubacterium"
+      ]
+    },
+    {
+      "graph_outcome_nodes": [
+        "MONDO:0002679"
+      ],
+      "graph_taxon_nodes": [
+        "NCBITaxon:207244"
+      ],
+      "id": "P3-45f30ab38b79b78b",
+      "minerva_outcome_cui": "C0007785",
+      "minerva_outcome_id": "9564",
+      "minerva_taxon_cui": "C1224225",
+      "minerva_taxon_id": "422",
+      "outcome_id": "MONDO:0002679",
+      "outcome_match_method": "umls_exact_xref",
+      "outcome_name": "Cerebral Infarction",
+      "outcome_variants": [
+        "brain infarction of telencephalon",
+        "Cerebral Infarction",
+        "cerebral infarction",
+        "cerebral ischemia",
+        "cerebral, infarction",
+        "cva - cerebral infarction",
+        "infarction, cerebral",
+        "telencephalon brain infarction"
+      ],
+      "question": "What evidence links Anaerostipes to Cerebral Infarction, and what mechanism, if any, does it support?",
+      "regime": "A",
+      "subregime": "full",
+      "taxon_id": "NCBITaxon:207244",
+      "taxon_match_method": "ncbi_scientific_name",
+      "taxon_name": "Anaerostipes",
+      "taxon_variants": [
+        "Anaerostipes",
+        "anaerostipes"
+      ]
+    },
+    {
+      "graph_outcome_nodes": [
+        "DOID:552",
+        "MONDO:0005249"
+      ],
+      "graph_taxon_nodes": [
+        "NCBITaxon:138"
+      ],
+      "id": "P3-dc0b16ba58f6782a",
+      "minerva_outcome_cui": "C0032285",
+      "minerva_outcome_id": "3395",
+      "minerva_taxon_cui": "C0006033",
+      "minerva_taxon_id": "875",
+      "outcome_id": "MONDO:0005249",
+      "outcome_match_method": "umls_exact_xref",
+      "outcome_name": "Pneumonia",
+      "outcome_variants": [
+        "acute pneumonia",
+        "Pneumonia",
+        "pneumonia"
+      ],
+      "question": "What evidence links Borrelia to Pneumonia, and what mechanism, if any, does it support?",
+      "regime": "A",
+      "subregime": "full",
+      "taxon_id": "NCBITaxon:138",
+      "taxon_match_method": "ncbi_scientific_name",
+      "taxon_name": "Borrelia",
+      "taxon_variants": [
+        "Borrelia",
+        "borrelia"
+      ]
+    },
+    {
+      "graph_outcome_nodes": [
+        "MONDO:0850420"
+      ],
+      "graph_taxon_nodes": [
+        "NCBITaxon:562"
+      ],
+      "id": "P3-65fd22675b8430a4",
+      "minerva_outcome_cui": "C0267941",
+      "minerva_outcome_id": "8443",
+      "minerva_taxon_cui": "C0014834",
+      "minerva_taxon_id": "90",
+      "outcome_id": "MONDO:0850420",
+      "outcome_match_method": "umls_exact_xref",
+      "outcome_name": "Pancreatitis Necrotizing",
+      "outcome_variants": [
+        "acute necrotizing pancreatitis",
+        "Pancreatitis Necrotizing"
+      ],
+      "question": "What evidence links Escherichia coli to Pancreatitis Necrotizing, and what mechanism, if any, does it support?",
+      "regime": "A",
+      "subregime": "full",
+      "taxon_id": "NCBITaxon:562",
+      "taxon_match_method": "ncbi_scientific_name",
+      "taxon_name": "Escherichia coli",
+      "taxon_variants": [
+        "E. coli",
+        "Escherichia coli",
+        "escherichia coli"
+      ]
+    },
+    {
+      "graph_outcome_nodes": [
+        "DOID:10763",
+        "MONDO:0005044"
+      ],
+      "graph_taxon_nodes": [
+        "NCBITaxon:186802"
+      ],
+      "id": "P3-ed412736e1292765",
+      "minerva_outcome_cui": "C0020538",
+      "minerva_outcome_id": "2358",
+      "minerva_taxon_cui": "C1210563",
+      "minerva_taxon_id": "19",
+      "outcome_id": "MONDO:0005044",
+      "outcome_match_method": "umls_exact_xref",
+      "outcome_name": "Hypertensive disease",
+      "outcome_variants": [
+        "blood pressure, high",
+        "blood pressure, increased",
+        "high blood pressure",
+        "htn",
+        "hyperpiesia",
+        "hypertension",
+        "Hypertensive disease",
+        "hypertensive disease",
+        "hypertensive disorder",
+        "pressure, high blood",
+        "vascular hypertensive disorder"
+      ],
+      "question": "What evidence links Clostridiales to Hypertensive disease, and what mechanism, if any, does it support?",
+      "regime": "A",
+      "subregime": "full",
+      "taxon_id": "NCBITaxon:186802",
+      "taxon_match_method": "ncbi_scientific_name",
+      "taxon_name": "Clostridiales",
+      "taxon_variants": [
+        "Clostridiales",
+        "clostridiales",
+        "eubacteriales"
+      ]
+    },
+    {
+      "graph_outcome_nodes": [
+        "HP:0001541"
+      ],
+      "graph_taxon_nodes": [
+        "NCBITaxon:573"
+      ],
+      "id": "P3-076ea036427b7b6d",
+      "minerva_outcome_cui": "C0003962",
+      "minerva_outcome_id": "3030",
+      "minerva_taxon_cui": "C0001699",
+      "minerva_taxon_id": "28",
+      "outcome_id": "HP:0001541",
+      "outcome_match_method": "outcome_exact_name",
+      "outcome_name": "Ascites",
+      "outcome_variants": [
+        "accumulation of fluid in the abdomen",
+        "Ascites",
+        "ascites",
+        "peritoneal effusion"
+      ],
+      "question": "What evidence links Klebsiella pneumoniae to Ascites, and what mechanism, if any, does it support?",
+      "regime": "A",
+      "subregime": "full",
+      "taxon_id": "NCBITaxon:573",
+      "taxon_match_method": "ncbi_scientific_name",
+      "taxon_name": "Klebsiella pneumoniae",
+      "taxon_variants": [
+        "K. pneumoniae",
+        "Klebsiella pneumoniae",
+        "klebsiella pneumoniae"
+      ]
+    },
+    {
+      "graph_outcome_nodes": [
+        "MONDO:0003634"
+      ],
+      "graph_taxon_nodes": [
+        "NCBITaxon:1578"
+      ],
+      "id": "P3-f0e9ff7525b8de62",
+      "minerva_outcome_cui": "C0033687",
+      "minerva_outcome_id": "9008",
+      "minerva_taxon_cui": "C0022938",
+      "minerva_taxon_id": "50",
+      "outcome_id": "MONDO:0003634",
+      "outcome_match_method": "umls_exact_xref",
+      "outcome_name": "Proteinuria",
+      "outcome_variants": [
+        "Proteinuria",
+        "proteinuria"
+      ],
+      "question": "What evidence links Lactobacillus to Proteinuria, and what mechanism, if any, does it support?",
+      "regime": "A",
+      "subregime": "full",
+      "taxon_id": "NCBITaxon:1578",
+      "taxon_match_method": "ncbi_scientific_name",
+      "taxon_name": "Lactobacillus",
+      "taxon_variants": [
+        "Lactobacillus",
+        "lactobacillus"
+      ]
+    },
+    {
+      "graph_outcome_nodes": [
+        "DOID:4905",
+        "MONDO:0005192"
+      ],
+      "graph_taxon_nodes": [
+        "NCBITaxon:117563"
+      ],
+      "id": "P3-45cc93a1334027ea",
+      "minerva_outcome_cui": "C0235974",
+      "minerva_outcome_id": "5115",
+      "minerva_taxon_cui": "C1056201",
+      "minerva_taxon_id": "386",
+      "outcome_id": "MONDO:0005192",
+      "outcome_match_method": "umls_exact_xref",
+      "outcome_name": "Pancreatic carcinoma",
+      "outcome_variants": [
+        "carcinoma of exocrine pancreas",
+        "carcinoma of pancreas",
+        "carcinoma of the pancreas",
+        "exocrine pancreas carcinoma",
+        "exocrine pancreatic carcinoma",
+        "pancreas carcinoma",
+        "pancreatic cancer (not islets)",
+        "Pancreatic carcinoma",
+        "pancreatic carcinoma"
+      ],
+      "question": "What evidence links Granulicatella to Pancreatic carcinoma, and what mechanism, if any, does it support?",
+      "regime": "A",
+      "subregime": "full",
+      "taxon_id": "NCBITaxon:117563",
+      "taxon_match_method": "ncbi_scientific_name",
+      "taxon_name": "Granulicatella",
+      "taxon_variants": [
+        "Granulicatella",
+        "granulicatella"
+      ]
+    },
+    {
+      "graph_outcome_nodes": [
+        "HP:4000055"
+      ],
+      "graph_taxon_nodes": [
+        "NCBITaxon:810"
+      ],
+      "id": "P3-52859eafe0511de7",
+      "minerva_outcome_cui": "C3889047",
+      "minerva_outcome_id": "425",
+      "minerva_taxon_cui": "C0008148",
+      "minerva_taxon_id": "104",
+      "outcome_id": "HP:4000055",
+      "outcome_match_method": "outcome_exact_name",
+      "outcome_name": "Intestinal inflammation",
+      "outcome_variants": [
+        "Intestinal inflammation",
+        "intestinal inflammation"
+      ],
+      "question": "What evidence links Genus Chlamydia to Intestinal inflammation, and what mechanism, if any, does it support?",
+      "regime": "A",
+      "subregime": "full",
+      "taxon_id": "NCBITaxon:810",
+      "taxon_match_method": "ncbi_scientific_name",
+      "taxon_name": "Genus Chlamydia",
+      "taxon_variants": [
+        "chlamydia",
+        "Genus Chlamydia"
+      ]
+    },
+    {
+      "graph_outcome_nodes": [
+        "MONDO:0006047"
+      ],
+      "graph_taxon_nodes": [
+        "NCBITaxon:848"
+      ],
+      "id": "P3-bb77db2318c8dc9e",
+      "minerva_outcome_cui": "C0281361",
+      "minerva_outcome_id": "2072",
+      "minerva_taxon_cui": "C0016878",
+      "minerva_taxon_id": "72",
+      "outcome_id": "MONDO:0006047",
+      "outcome_match_method": "umls_exact_xref",
+      "outcome_name": "Adenocarcinoma of pancreas",
+      "outcome_variants": [
+        "adenocarcinoma - pancreas",
+        "Adenocarcinoma of pancreas",
+        "adenocarcinoma of pancreas",
+        "adenocarcinoma of the pancreas",
+        "pancreas adenocarcinoma",
+        "pancreatic adenocarcinoma"
+      ],
+      "question": "What evidence links Genus Fusobacterium to Adenocarcinoma of pancreas, and what mechanism, if any, does it support?",
+      "regime": "A",
+      "subregime": "full",
+      "taxon_id": "NCBITaxon:848",
+      "taxon_match_method": "ncbi_scientific_name",
+      "taxon_name": "Genus Fusobacterium",
+      "taxon_variants": [
+        "fusobacterium",
+        "Genus Fusobacterium"
+      ]
+    },
+    {
+      "graph_outcome_nodes": [
+        "MONDO:0043726"
+      ],
+      "graph_taxon_nodes": [
+        "NCBITaxon:1280"
+      ],
+      "id": "P3-89ea9e23f0879169",
+      "minerva_outcome_cui": "C0026766",
+      "minerva_outcome_id": "3506",
+      "minerva_taxon_cui": "C0038172",
+      "minerva_taxon_id": "174",
+      "outcome_id": "MONDO:0043726",
+      "outcome_match_method": "umls_exact_xref",
+      "outcome_name": "Multiple Organ Failure",
+      "outcome_variants": [
+        "multiorgan failure",
+        "multiple organ dysfunction syndrome",
+        "Multiple Organ Failure",
+        "multiple organ failure",
+        "multiple organ system failure"
+      ],
+      "question": "What evidence links Staphylococcus aureus to Multiple Organ Failure, and what mechanism, if any, does it support?",
+      "regime": "A",
+      "subregime": "full",
+      "taxon_id": "NCBITaxon:1280",
+      "taxon_match_method": "ncbi_scientific_name",
+      "taxon_name": "Staphylococcus aureus",
+      "taxon_variants": [
+        "S. aureus",
+        "Staphylococcus aureus",
+        "staphylococcus aureus"
+      ]
+    },
+    {
+      "graph_outcome_nodes": [
+        "HP:0011848"
+      ],
+      "graph_taxon_nodes": [
+        "NCBITaxon:33010"
+      ],
+      "id": "P3-a20cb6ffa457f4c8",
+      "minerva_outcome_cui": "C0232488",
+      "minerva_outcome_id": "5097",
+      "minerva_taxon_cui": "C0317955",
+      "minerva_taxon_id": "2882",
+      "outcome_id": "HP:0011848",
+      "outcome_match_method": "outcome_exact_name",
+      "outcome_name": "Abdominal colic",
+      "outcome_variants": [
+        "Abdominal colic",
+        "abdominal colic",
+        "colic",
+        "Intestinal colic"
+      ],
+      "question": "What evidence links Propionibacterium avidum to Abdominal colic, and what mechanism, if any, does it support?",
+      "regime": "B",
+      "subregime": "two_hop_partial",
+      "taxon_id": "NCBITaxon:33010",
+      "taxon_match_method": "ncbi_synonym",
+      "taxon_name": "Propionibacterium avidum",
+      "taxon_variants": [
+        "C. avidum",
+        "cutibacterium avidum",
+        "P. avidum",
+        "Propionibacterium avidum",
+        "propionibacterium avidum"
+      ]
+    },
+    {
+      "graph_outcome_nodes": [
+        "MONDO:0005753"
+      ],
+      "graph_taxon_nodes": [
+        "NCBITaxon:724"
+      ],
+      "id": "P3-06dfec94258a575c",
+      "minerva_outcome_cui": "C0014541",
+      "minerva_outcome_id": "24218",
+      "minerva_taxon_cui": "C0018479",
+      "minerva_taxon_id": "169",
+      "outcome_id": "MONDO:0005753",
+      "outcome_match_method": "umls_exact_xref",
+      "outcome_name": "Epiglottitis",
+      "outcome_variants": [
+        "acute epiglottitis and supraglottitis",
+        "Epiglottitis",
+        "epiglottitis",
+        "inflammation of mucosa of epiglottis",
+        "mucosa of epiglottis inflammation",
+        "Supraglottitis",
+        "supraglottitis"
+      ],
+      "question": "What evidence links Hemophilus to Epiglottitis, and what mechanism, if any, does it support?",
+      "regime": "B",
+      "subregime": "two_hop_partial",
+      "taxon_id": "NCBITaxon:724",
+      "taxon_match_method": "ncbi_scientific_name",
+      "taxon_name": "Hemophilus",
+      "taxon_variants": [
+        "haemophilus",
+        "Hemophilus"
+      ]
+    },
+    {
+      "graph_outcome_nodes": [
+        "HP:0040313"
+      ],
+      "graph_taxon_nodes": [
+        "NCBITaxon:590"
+      ],
+      "id": "P3-2e0ebbc36a8e1406",
+      "minerva_outcome_cui": "C3892044",
+      "minerva_outcome_id": "33194",
+      "minerva_taxon_cui": "C0036111",
+      "minerva_taxon_id": "143",
+      "outcome_id": "HP:0040313",
+      "outcome_match_method": "outcome_exact_name",
+      "outcome_name": "Oligoarticular Arthritis",
+      "outcome_variants": [
+        "oligoarthritis",
+        "Oligoarticular Arthritis"
+      ],
+      "question": "What evidence links Salmonella to Oligoarticular Arthritis, and what mechanism, if any, does it support?",
+      "regime": "B",
+      "subregime": "two_hop_partial",
+      "taxon_id": "NCBITaxon:590",
+      "taxon_match_method": "ncbi_scientific_name",
+      "taxon_name": "Salmonella",
+      "taxon_variants": [
+        "Salmonella",
+        "salmonella"
+      ]
+    },
+    {
+      "graph_outcome_nodes": [
+        "MONDO:0005515"
+      ],
+      "graph_taxon_nodes": [
+        "NCBITaxon:1309"
+      ],
+      "id": "P3-e076261ab45bd835",
+      "minerva_outcome_cui": "C0153381",
+      "minerva_outcome_id": "6954",
+      "minerva_taxon_cui": "C0038409",
+      "minerva_taxon_id": "258",
+      "outcome_id": "MONDO:0005515",
+      "outcome_match_method": "umls_exact_xref",
+      "outcome_name": "Malignant neoplasm of mouth",
+      "outcome_variants": [
+        "cancer of oral cavity",
+        "malignant mouth neoplasm",
+        "malignant mouth tumor",
+        "malignant mouth tumour",
+        "Malignant neoplasm of mouth",
+        "malignant neoplasm of mouth",
+        "malignant neoplasm of oral cavity",
+        "malignant neoplasm of the mouth",
+        "malignant oral cavity neoplasm",
+        "malignant oral cavity tumor",
+        "malignant oral cavity tumour",
+        "malignant tumor of anterior floor of mouth",
+        "malignant tumor of lateral floor of mouth",
+        "malignant tumor of mouth",
+        "malignant tumor of oral cavity",
+        "malignant tumor of the mouth",
+        "malignant tumour of anterior floor of mouth",
+        "malignant tumour of lateral floor of mouth",
+        "malignant tumour of mouth",
+        "malignant tumour of oral cavity",
+        "malignant tumour of the mouth",
+        "oral cancer",
+        "oral cavity cancer"
+      ],
+      "question": "What evidence links Streptococcus mutans to Malignant neoplasm of mouth, and what mechanism, if any, does it support?",
+      "regime": "B",
+      "subregime": "two_hop_partial",
+      "taxon_id": "NCBITaxon:1309",
+      "taxon_match_method": "ncbi_scientific_name",
+      "taxon_name": "Streptococcus mutans",
+      "taxon_variants": [
+        "S. mutans",
+        "Streptococcus mutans",
+        "streptococcus mutans"
+      ]
+    },
+    {
+      "graph_outcome_nodes": [
+        "MONDO:0024304"
+      ],
+      "graph_taxon_nodes": [
+        "NCBITaxon:1760"
+      ],
+      "id": "P3-9e1723f98f25ca0d",
+      "minerva_outcome_cui": "C0079584",
+      "minerva_outcome_id": "29680",
+      "minerva_taxon_cui": "C0600148",
+      "minerva_taxon_id": "45",
+      "outcome_id": "MONDO:0024304",
+      "outcome_match_method": "umls_exact_xref",
+      "outcome_name": "Ichthyosis Vulgaris",
+      "outcome_variants": [
+        "Ichthyosis Vulgaris",
+        "ichthyosis vulgaris"
+      ],
+      "question": "What evidence links Actinobacteria class to Ichthyosis Vulgaris, and what mechanism, if any, does it support?",
+      "regime": "B",
+      "subregime": "two_hop_partial",
+      "taxon_id": "NCBITaxon:1760",
+      "taxon_match_method": "ncbi_scientific_name",
+      "taxon_name": "Actinobacteria class",
+      "taxon_variants": [
+        "Actinobacteria class",
+        "actinomycetes"
+      ]
+    },
+    {
+      "graph_outcome_nodes": [
+        "DOID:2275",
+        "MONDO:0002258"
+      ],
+      "graph_taxon_nodes": [
+        "NCBITaxon:837"
+      ],
+      "id": "P3-359f3c3281a65d12",
+      "minerva_outcome_cui": "C0031350",
+      "minerva_outcome_id": "13952",
+      "minerva_taxon_cui": "C0085478",
+      "minerva_taxon_id": "381",
+      "outcome_id": "MONDO:0002258",
+      "outcome_match_method": "umls_exact_xref",
+      "outcome_name": "Pharyngitis",
+      "outcome_variants": [
+        "acute sore throat",
+        "chronic pharyn/nasopharyngitis",
+        "chronic pharyngitis and nasopharyngitis",
+        "chronic sore throat",
+        "inflamed throat",
+        "inflammation of throat",
+        "persistent sore throat",
+        "Pharyngitis",
+        "pharyngitis",
+        "pharyngitis - acute",
+        "sore throat - chronic",
+        "throat inflammation"
+      ],
+      "question": "What evidence links Porphyromonas gingivalis to Pharyngitis, and what mechanism, if any, does it support?",
+      "regime": "B",
+      "subregime": "two_hop_partial",
+      "taxon_id": "NCBITaxon:837",
+      "taxon_match_method": "ncbi_scientific_name",
+      "taxon_name": "Porphyromonas gingivalis",
+      "taxon_variants": [
+        "P. gingivalis",
+        "Porphyromonas gingivalis",
+        "porphyromonas gingivalis"
+      ]
+    },
+    {
+      "graph_outcome_nodes": [
+        "HP:0100523"
+      ],
+      "graph_taxon_nodes": [
+        "NCBITaxon:33040"
+      ],
+      "id": "P3-51bfeeb63f97195e",
+      "minerva_outcome_cui": "C0023885",
+      "minerva_outcome_id": "10954",
+      "minerva_taxon_cui": "C1136015",
+      "minerva_taxon_id": "268",
+      "outcome_id": "HP:0100523",
+      "outcome_match_method": "outcome_exact_name",
+      "outcome_name": "Liver Abscess",
+      "outcome_variants": [
+        "Liver Abscess",
+        "liver abscess",
+        "purulent hepatic collection"
+      ],
+      "question": "What evidence links Streptococcus milleri to Liver Abscess, and what mechanism, if any, does it support?",
+      "regime": "B",
+      "subregime": "direct_association_only",
+      "taxon_id": "NCBITaxon:33040",
+      "taxon_match_method": "ncbi_scientific_name",
+      "taxon_name": "Streptococcus milleri",
+      "taxon_variants": [
+        "S. milleri",
+        "Streptococcus milleri",
+        "streptococcus milleri"
+      ]
+    },
+    {
+      "graph_outcome_nodes": [
+        "HP:0030828"
+      ],
+      "graph_taxon_nodes": [
+        "NCBITaxon:468"
+      ],
+      "id": "P3-652dfbe3ff421e19",
+      "minerva_outcome_cui": "C0043144",
+      "minerva_outcome_id": "6515",
+      "minerva_taxon_cui": "C0995357",
+      "minerva_taxon_id": "101",
+      "outcome_id": "HP:0030828",
+      "outcome_match_method": "outcome_exact_name",
+      "outcome_name": "Wheezing",
+      "outcome_variants": [
+        "Wheezing",
+        "wheezing"
+      ],
+      "question": "What evidence links Moraxellaceae to Wheezing, and what mechanism, if any, does it support?",
+      "regime": "B",
+      "subregime": "direct_association_only",
+      "taxon_id": "NCBITaxon:468",
+      "taxon_match_method": "ncbi_scientific_name",
+      "taxon_name": "Moraxellaceae",
+      "taxon_variants": [
+        "Moraxellaceae",
+        "moraxellaceae"
+      ]
+    },
+    {
+      "graph_outcome_nodes": [
+        "DOID:1612",
+        "MONDO:0007254"
+      ],
+      "graph_taxon_nodes": [
+        "NCBITaxon:13690"
+      ],
+      "id": "P3-6ac1d00f8fe724ba",
+      "minerva_outcome_cui": "C0006142",
+      "minerva_outcome_id": "1851",
+      "minerva_taxon_cui": "C0445843",
+      "minerva_taxon_id": "661",
+      "outcome_id": "MONDO:0007254",
+      "outcome_match_method": "umls_exact_xref",
+      "outcome_name": "Malignant neoplasm of breast",
+      "outcome_variants": [
+        "breast cancer",
+        "cancer of breast",
+        "malignant breast neoplasm",
+        "malignant breast tumor",
+        "malignant breast tumour",
+        "Malignant neoplasm of breast",
+        "malignant neoplasm of breast",
+        "malignant neoplasm of the breast",
+        "malignant tumor of breast",
+        "malignant tumor of the breast",
+        "malignant tumour of breast",
+        "malignant tumour of the breast",
+        "mammary cancer",
+        "mammary tumor",
+        "primary breast cancer"
+      ],
+      "question": "What evidence links Sphingobium yanoikuyae to Malignant neoplasm of breast, and what mechanism, if any, does it support?",
+      "regime": "B",
+      "subregime": "direct_association_only",
+      "taxon_id": "NCBITaxon:13690",
+      "taxon_match_method": "ncbi_scientific_name",
+      "taxon_name": "Sphingobium yanoikuyae",
+      "taxon_variants": [
+        "S. yanoikuyae",
+        "Sphingobium yanoikuyae",
+        "sphingobium yanoikuyae"
+      ]
+    },
+    {
+      "graph_outcome_nodes": [
+        "MONDO:0005015"
+      ],
+      "graph_taxon_nodes": [
+        "NCBITaxon:2717"
+      ],
+      "id": "P3-eae3ffde5b17077c",
+      "minerva_outcome_cui": "C0011849",
+      "minerva_outcome_id": "6099",
+      "minerva_taxon_cui": "C0315055",
+      "minerva_taxon_id": "580",
+      "outcome_id": "MONDO:0005015",
+      "outcome_match_method": "umls_exact_xref",
+      "outcome_name": "Diabetes Mellitus",
+      "outcome_variants": [
+        "Diabetes",
+        "diabetes",
+        "Diabetes Mellitus",
+        "diabetes mellitus",
+        "diabetes mellitus (disease)"
+      ],
+      "question": "What evidence links Cardiobacterium (genus) to Diabetes Mellitus, and what mechanism, if any, does it support?",
+      "regime": "B",
+      "subregime": "direct_association_only",
+      "taxon_id": "NCBITaxon:2717",
+      "taxon_match_method": "ncbi_scientific_name",
+      "taxon_name": "Cardiobacterium (genus)",
+      "taxon_variants": [
+        "cardiobacterium",
+        "Cardiobacterium (genus)"
+      ]
+    },
+    {
+      "graph_outcome_nodes": [
+        "MONDO:0029000"
+      ],
+      "graph_taxon_nodes": [
+        "NCBITaxon:985002"
+      ],
+      "id": "P3-3b00fe4dea4f15ab",
+      "minerva_outcome_cui": "C0032343",
+      "minerva_outcome_id": "1377",
+      "minerva_taxon_cui": "C4111545",
+      "minerva_taxon_id": "1971",
+      "outcome_id": "MONDO:0029000",
+      "outcome_match_method": "outcome_exact_name",
+      "outcome_name": "Poisoning",
+      "outcome_variants": [
+        "Poisoning",
+        "poisoning"
+      ],
+      "question": "What evidence links Staphylococcus argenteus to Poisoning, and what mechanism, if any, does it support?",
+      "regime": "B",
+      "subregime": "direct_association_only",
+      "taxon_id": "NCBITaxon:985002",
+      "taxon_match_method": "ncbi_scientific_name",
+      "taxon_name": "Staphylococcus argenteus",
+      "taxon_variants": [
+        "S. argenteus",
+        "Staphylococcus argenteus",
+        "staphylococcus argenteus"
+      ]
+    },
+    {
+      "graph_outcome_nodes": [
+        "MONDO:0043839"
+      ],
+      "graph_taxon_nodes": [
+        "NCBITaxon:1260"
+      ],
+      "id": "P3-e90a6bf09904960e",
+      "minerva_outcome_cui": "C0041582",
+      "minerva_outcome_id": "699",
+      "minerva_taxon_cui": "C0317947",
+      "minerva_taxon_id": "1299",
+      "outcome_id": "MONDO:0043839",
+      "outcome_match_method": "umls_exact_xref",
+      "outcome_name": "Ulcer",
+      "outcome_variants": [
+        "Ulcer",
+        "ulcer",
+        "ulcer disease",
+        "ulcers"
+      ],
+      "question": "What evidence links Finegoldia magna to Ulcer, and what mechanism, if any, does it support?",
+      "regime": "B",
+      "subregime": "direct_association_only",
+      "taxon_id": "NCBITaxon:1260",
+      "taxon_match_method": "ncbi_scientific_name",
+      "taxon_name": "Finegoldia magna",
+      "taxon_variants": [
+        "F. magna",
+        "Finegoldia magna",
+        "finegoldia magna"
+      ]
+    },
+    {
+      "graph_outcome_nodes": [
+        "MONDO:0021113"
+      ],
+      "graph_taxon_nodes": [
+        "NCBITaxon:87882"
+      ],
+      "id": "P3-9982d098bfe2ee52",
+      "minerva_outcome_cui": "C1145670",
+      "minerva_outcome_id": "14591",
+      "minerva_taxon_cui": "C1038817",
+      "minerva_taxon_id": "649",
+      "outcome_id": "MONDO:0021113",
+      "outcome_match_method": "umls_exact_xref",
+      "outcome_name": "Respiratory Failure",
+      "outcome_variants": [
+        "acute and chronic respiratory failure",
+        "Acute-on-chronic respiratory failure",
+        "acute-on-chronic respiratory failure",
+        "Chronic respiratory failure",
+        "chronic respiratory failure",
+        "failure, respiratory",
+        "Respiratory Failure",
+        "respiratory failure",
+        "respiratory insufficiency/failure"
+      ],
+      "question": "What evidence links Burkholderia cepacia complex to Respiratory Failure, and what mechanism, if any, does it support?",
+      "regime": "B",
+      "subregime": "gap",
+      "taxon_id": "NCBITaxon:87882",
+      "taxon_match_method": "ncbi_scientific_name",
+      "taxon_name": "Burkholderia cepacia complex",
+      "taxon_variants": [
+        "Burkholderia cepacia complex",
+        "burkholderia cepacia complex"
+      ]
+    },
+    {
+      "graph_outcome_nodes": [
+        "HP:0100806"
+      ],
+      "graph_taxon_nodes": [
+        "NCBITaxon:90244"
+      ],
+      "id": "P3-50206ceac2a655bb",
+      "minerva_outcome_cui": "C0243026",
+      "minerva_outcome_id": "3508",
+      "minerva_taxon_cui": "C0317922",
+      "minerva_taxon_id": "1497",
+      "outcome_id": "HP:0100806",
+      "outcome_match_method": "outcome_exact_name",
+      "outcome_name": "Sepsis",
+      "outcome_variants": [
+        "infection in blood stream",
+        "Sepsis",
+        "sepsis",
+        "Septicemia"
+      ],
+      "question": "What evidence links Oligella ureolytica to Sepsis, and what mechanism, if any, does it support?",
+      "regime": "B",
+      "subregime": "gap",
+      "taxon_id": "NCBITaxon:90244",
+      "taxon_match_method": "ncbi_scientific_name",
+      "taxon_name": "Oligella ureolytica",
+      "taxon_variants": [
+        "O. ureolytica",
+        "Oligella ureolytica",
+        "oligella ureolytica"
+      ]
+    },
+    {
+      "graph_outcome_nodes": [
+        "HP:0100758"
+      ],
+      "graph_taxon_nodes": [
+        "NCBITaxon:161896"
+      ],
+      "id": "P3-a6376551682f9d43",
+      "minerva_outcome_cui": "C0017086",
+      "minerva_outcome_id": "8654",
+      "minerva_taxon_cui": "C1077215",
+      "minerva_taxon_id": "2351",
+      "outcome_id": "HP:0100758",
+      "outcome_match_method": "outcome_exact_name",
+      "outcome_name": "Gangrene",
+      "outcome_variants": [
+        "death of body tissue due to lack of blood flow or infection",
+        "Gangrene",
+        "gangrene",
+        "gangrenous disorder"
+      ],
+      "question": "What evidence links Corynebacterium camporealensis to Gangrene, and what mechanism, if any, does it support?",
+      "regime": "B",
+      "subregime": "gap",
+      "taxon_id": "NCBITaxon:161896",
+      "taxon_match_method": "ncbi_scientific_name",
+      "taxon_name": "Corynebacterium camporealensis",
+      "taxon_variants": [
+        "C. camporealensis",
+        "Corynebacterium camporealensis",
+        "corynebacterium camporealensis"
+      ]
+    },
+    {
+      "graph_outcome_nodes": [
+        "MONDO:0008315"
+      ],
+      "graph_taxon_nodes": [
+        "NCBITaxon:64002"
+      ],
+      "id": "P3-23c7b6a4fd67dbe1",
+      "minerva_outcome_cui": "C0376358",
+      "minerva_outcome_id": "10792",
+      "minerva_taxon_cui": "C1024539",
+      "minerva_taxon_id": "1671",
+      "outcome_id": "MONDO:0008315",
+      "outcome_match_method": "umls_exact_xref",
+      "outcome_name": "Malignant neoplasm of prostate",
+      "outcome_variants": [
+        "cancer of prostate gland",
+        "hereditary prostate cancer",
+        "Malignant neoplasm of prostate",
+        "malignant neoplasm of prostate",
+        "malignant neoplasm of prostate gland",
+        "malignant neoplasm of the prostate",
+        "malignant prostate gland neoplasm",
+        "malignant prostate neoplasm",
+        "malignant prostate tumor",
+        "malignant prostate tumour",
+        "malignant tumor of prostate",
+        "malignant tumor of the prostate",
+        "malignant tumour of prostate",
+        "malignant tumour of the prostate",
+        "ngp - new growth of prostate",
+        "prostate cancer",
+        "prostate cancer, familial",
+        "prostate gland cancer",
+        "prostatic neoplasm"
+      ],
+      "question": "What evidence links Nevskia ramosa to Malignant neoplasm of prostate, and what mechanism, if any, does it support?",
+      "regime": "B",
+      "subregime": "gap",
+      "taxon_id": "NCBITaxon:64002",
+      "taxon_match_method": "ncbi_scientific_name",
+      "taxon_name": "Nevskia ramosa",
+      "taxon_variants": [
+        "N. ramosa",
+        "Nevskia ramosa",
+        "nevskia ramosa"
+      ]
+    },
+    {
+      "graph_outcome_nodes": [
+        "MONDO:0043424"
+      ],
+      "graph_taxon_nodes": [
+        "NCBITaxon:649775"
+      ],
+      "id": "P3-7893d0295d94d398",
+      "minerva_outcome_cui": "C4082764",
+      "minerva_outcome_id": "1835",
+      "minerva_taxon_cui": "C2783115",
+      "minerva_taxon_id": "1071",
+      "outcome_id": "MONDO:0043424",
+      "outcome_match_method": "outcome_exact_name",
+      "outcome_name": "Gastrointestinal infection",
+      "outcome_variants": [
+        "digestive system infection",
+        "digestive system infectious disorder",
+        "Gastrointestinal infection",
+        "gastrointestinal infection",
+        "gastrointestinal system infection"
+      ],
+      "question": "What evidence links Class Synergistia to Gastrointestinal infection, and what mechanism, if any, does it support?",
+      "regime": "B",
+      "subregime": "gap",
+      "taxon_id": "NCBITaxon:649775",
+      "taxon_match_method": "ncbi_scientific_name",
+      "taxon_name": "Class Synergistia",
+      "taxon_variants": [
+        "Class Synergistia",
+        "synergistia"
+      ]
+    },
+    {
+      "graph_outcome_nodes": [
+        "MONDO:0043544"
+      ],
+      "graph_taxon_nodes": [
+        "NCBITaxon:506"
+      ],
+      "id": "P3-a339ecba8ce53d28",
+      "minerva_outcome_cui": "C0205721",
+      "minerva_outcome_id": "949",
+      "minerva_taxon_cui": "C1080715",
+      "minerva_taxon_id": "424",
+      "outcome_id": "MONDO:0043544",
+      "outcome_match_method": "umls_exact_xref",
+      "outcome_name": "Infections, Hospital",
+      "outcome_variants": [
+        "healthcare-associated infection",
+        "hospital-acquired infection",
+        "hospital-onset infection",
+        "Infections, Hospital",
+        "nosocomial infection",
+        "nosocomial infections",
+        "nosocomial infectious disease"
+      ],
+      "question": "What evidence links Alcaligenaceae to Infections, Hospital, and what mechanism, if any, does it support?",
+      "regime": "B",
+      "subregime": "gap",
+      "taxon_id": "NCBITaxon:506",
+      "taxon_match_method": "ncbi_scientific_name",
+      "taxon_name": "Alcaligenaceae",
+      "taxon_variants": [
+        "Alcaligenaceae",
+        "alcaligenaceae"
+      ]
+    },
+    {
+      "corpus_co_mentions": {
+        "co_mentions": 0,
+        "disease_documents": 14,
+        "disease_variants": [
+          "cognitive deficiencies",
+          "keratosis palmoplantaris-corneal dystrophy syndrome",
+          "oculocutaneous tyrosinemia",
+          "richner-hanhart syndrome",
+          "Tyrosine Transaminase Deficiency Disease",
+          "tyrosinemia due to tat deficiency",
+          "tyrosinemia due to tyrosine aminotransferase deficiency",
+          "tyrosinemia type ii"
+        ],
+        "microbe_documents": 762,
+        "microbe_variants": [
+          "N. meningitidis",
+          "Neisseria meningitidis",
+          "neisseria meningitidis"
+        ],
+        "zero_scope": "A zero records no shared PMID for these alias sets under FTS5 token-phrase matching within the verified snapshot's available titles, abstracts, and bodies.",
+        "zero_with_both_endpoints_witnessed": true
+      },
+      "graph_outcome_nodes": [],
+      "graph_taxon_nodes": [
+        "NCBITaxon:487"
+      ],
+      "id": "P3-c6f3dcf88066f79d",
+      "minerva_outcome_cui": "C0268487",
+      "minerva_outcome_id": "28314",
+      "minerva_taxon_cui": "C0027575",
+      "minerva_taxon_id": "523",
+      "outcome_id": "MONDO:0010160",
+      "outcome_match_method": "umls_exact_xref",
+      "outcome_name": "Tyrosine Transaminase Deficiency Disease",
+      "outcome_variants": [
+        "cognitive deficiencies",
+        "keratosis palmoplantaris-corneal dystrophy syndrome",
+        "oculocutaneous tyrosinemia",
+        "richner-hanhart syndrome",
+        "Tyrosine Transaminase Deficiency Disease",
+        "tyrosinemia due to tat deficiency",
+        "tyrosinemia due to tyrosine aminotransferase deficiency",
+        "tyrosinemia type ii"
+      ],
+      "question": "What evidence links Neisseria meningitidis to Tyrosine Transaminase Deficiency Disease, and what mechanism, if any, does it support?",
+      "regime": "C",
+      "subregime": "zero_corpus_co_mention",
+      "taxon_id": "NCBITaxon:487",
+      "taxon_match_method": "ncbi_scientific_name",
+      "taxon_name": "Neisseria meningitidis",
+      "taxon_variants": [
+        "N. meningitidis",
+        "Neisseria meningitidis",
+        "neisseria meningitidis"
+      ]
+    },
+    {
+      "corpus_co_mentions": {
+        "co_mentions": 0,
+        "disease_documents": 1434,
+        "disease_variants": [
+          "infarction (mi), myocardial",
+          "mi, myocardial infarction",
+          "myocardial infarct",
+          "Myocardial Infarction",
+          "myocardial infarction",
+          "myocardial infarction (disease)",
+          "myocardial infarction, (mi)"
+        ],
+        "microbe_documents": 18,
+        "microbe_variants": [
+          "C. viride",
+          "Clostridium viride",
+          "clostridium viride"
+        ],
+        "zero_scope": "A zero records no shared PMID for these alias sets under FTS5 token-phrase matching within the verified snapshot's available titles, abstracts, and bodies.",
+        "zero_with_both_endpoints_witnessed": true
+      },
+      "graph_outcome_nodes": [
+        "MONDO:0005068"
+      ],
+      "graph_taxon_nodes": [
+        "NCBITaxon:47246"
+      ],
+      "id": "P3-ba18dba991abcb20",
+      "minerva_outcome_cui": "C0027051",
+      "minerva_outcome_id": "2685",
+      "minerva_taxon_cui": "C1013167",
+      "minerva_taxon_id": "1288",
+      "outcome_id": "MONDO:0005068",
+      "outcome_match_method": "umls_exact_xref",
+      "outcome_name": "Myocardial Infarction",
+      "outcome_variants": [
+        "infarction (mi), myocardial",
+        "mi, myocardial infarction",
+        "myocardial infarct",
+        "Myocardial Infarction",
+        "myocardial infarction",
+        "myocardial infarction (disease)",
+        "myocardial infarction, (mi)"
+      ],
+      "question": "What evidence links Clostridium viride to Myocardial Infarction, and what mechanism, if any, does it support?",
+      "regime": "C",
+      "subregime": "zero_corpus_co_mention",
+      "taxon_id": "NCBITaxon:47246",
+      "taxon_match_method": "ncbi_synonym",
+      "taxon_name": "Clostridium viride",
+      "taxon_variants": [
+        "C. viride",
+        "Clostridium viride",
+        "clostridium viride"
+      ]
+    },
+    {
+      "corpus_co_mentions": {
+        "co_mentions": 0,
+        "disease_documents": 1,
+        "disease_variants": [
+          "Pseudoxanthoma Elasticum",
+          "pseudoxanthoma elasticum",
+          "pseudoxanthoma elasticum (inherited or acquired)"
+        ],
+        "microbe_documents": 3561,
+        "microbe_variants": [
+          "Streptomyces",
+          "streptomyces"
+        ],
+        "zero_scope": "A zero records no shared PMID for these alias sets under FTS5 token-phrase matching within the verified snapshot's available titles, abstracts, and bodies.",
+        "zero_with_both_endpoints_witnessed": true
+      },
+      "graph_outcome_nodes": [],
+      "graph_taxon_nodes": [
+        "NCBITaxon:1883"
+      ],
+      "id": "P3-9c1c4c58a8e490b0",
+      "minerva_outcome_cui": "C0033847",
+      "minerva_outcome_id": "27273",
+      "minerva_taxon_cui": "C0038420",
+      "minerva_taxon_id": "691",
+      "outcome_id": "MONDO:0024308",
+      "outcome_match_method": "umls_exact_xref",
+      "outcome_name": "Pseudoxanthoma Elasticum",
+      "outcome_variants": [
+        "Pseudoxanthoma Elasticum",
+        "pseudoxanthoma elasticum",
+        "pseudoxanthoma elasticum (inherited or acquired)"
+      ],
+      "question": "What evidence links Streptomyces to Pseudoxanthoma Elasticum, and what mechanism, if any, does it support?",
+      "regime": "C",
+      "subregime": "zero_corpus_co_mention",
+      "taxon_id": "NCBITaxon:1883",
+      "taxon_match_method": "ncbi_scientific_name",
+      "taxon_name": "Streptomyces",
+      "taxon_variants": [
+        "Streptomyces",
+        "streptomyces"
+      ]
+    },
+    {
+      "corpus_co_mentions": {
+        "co_mentions": 0,
+        "disease_documents": 192,
+        "disease_variants": [
+          "neurogenic bladder",
+          "neurogenic dysfunction of the urinary bladder",
+          "Neurogenic Urinary Bladder",
+          "neurogenic urinary bladder disorder",
+          "neuropathic bladder"
+        ],
+        "microbe_documents": 538,
+        "microbe_variants": [
+          "Actinomycetales",
+          "actinomycetales"
+        ],
+        "zero_scope": "A zero records no shared PMID for these alias sets under FTS5 token-phrase matching within the verified snapshot's available titles, abstracts, and bodies.",
+        "zero_with_both_endpoints_witnessed": true
+      },
+      "graph_outcome_nodes": [
+        "DOID:12143"
+      ],
+      "graph_taxon_nodes": [
+        "NCBITaxon:2037"
+      ],
+      "id": "P3-5b30e03d4c0afbc7",
+      "minerva_outcome_cui": "C0005697",
+      "minerva_outcome_id": "27790",
+      "minerva_taxon_cui": "C0001254",
+      "minerva_taxon_id": "182",
+      "outcome_id": "DOID:12143",
+      "outcome_match_method": "outcome_exact_name",
+      "outcome_name": "Neurogenic Urinary Bladder",
+      "outcome_variants": [
+        "neurogenic bladder",
+        "neurogenic dysfunction of the urinary bladder",
+        "Neurogenic Urinary Bladder",
+        "neurogenic urinary bladder disorder",
+        "neuropathic bladder"
+      ],
+      "question": "What evidence links Actinomycetales to Neurogenic Urinary Bladder, and what mechanism, if any, does it support?",
+      "regime": "C",
+      "subregime": "zero_corpus_co_mention",
+      "taxon_id": "NCBITaxon:2037",
+      "taxon_match_method": "ncbi_scientific_name",
+      "taxon_name": "Actinomycetales",
+      "taxon_variants": [
+        "Actinomycetales",
+        "actinomycetales"
+      ]
+    },
+    {
+      "corpus_co_mentions": {
+        "co_mentions": 0,
+        "disease_documents": 12,
+        "disease_variants": [
+          "Alveolalgia",
+          "alveolar osteitis",
+          "Alveolar periostitis",
+          "alveolar periostitis",
+          "alveolitis of jaw",
+          "dry socket",
+          "dry tooth socket",
+          "extrinsic allergic alveolitis of jaw skeleton",
+          "jaw skeleton extrinsic allergic alveolitis"
+        ],
+        "microbe_documents": 30,
+        "microbe_variants": [
+          "T. maltophilum",
+          "Treponema maltophilum",
+          "treponema maltophilum"
+        ],
+        "zero_scope": "A zero records no shared PMID for these alias sets under FTS5 token-phrase matching within the verified snapshot's available titles, abstracts, and bodies.",
+        "zero_with_both_endpoints_witnessed": true
+      },
+      "graph_outcome_nodes": [],
+      "graph_taxon_nodes": [
+        "NCBITaxon:51160"
+      ],
+      "id": "P3-b916ac4b331e59b4",
+      "minerva_outcome_cui": "C0013240",
+      "minerva_outcome_id": "15416",
+      "minerva_taxon_cui": "C1015801",
+      "minerva_taxon_id": "372",
+      "outcome_id": "MONDO:0001752",
+      "outcome_match_method": "umls_exact_xref",
+      "outcome_name": "Alveolar periostitis",
+      "outcome_variants": [
+        "Alveolalgia",
+        "alveolar osteitis",
+        "Alveolar periostitis",
+        "alveolar periostitis",
+        "alveolitis of jaw",
+        "dry socket",
+        "dry tooth socket",
+        "extrinsic allergic alveolitis of jaw skeleton",
+        "jaw skeleton extrinsic allergic alveolitis"
+      ],
+      "question": "What evidence links Treponema maltophilum to Alveolar periostitis, and what mechanism, if any, does it support?",
+      "regime": "C",
+      "subregime": "zero_corpus_co_mention",
+      "taxon_id": "NCBITaxon:51160",
+      "taxon_match_method": "ncbi_scientific_name",
+      "taxon_name": "Treponema maltophilum",
+      "taxon_variants": [
+        "T. maltophilum",
+        "Treponema maltophilum",
+        "treponema maltophilum"
+      ]
+    },
+    {
+      "corpus_co_mentions": {
+        "co_mentions": 0,
+        "disease_documents": 3,
+        "disease_variants": [
+          "larynx cancer",
+          "malignant laryngeal neoplasm",
+          "malignant laryngeal tumor",
+          "malignant laryngeal tumour",
+          "malignant larynx neoplasm",
+          "malignant larynx tumor",
+          "malignant larynx tumour",
+          "Malignant neoplasm of larynx",
+          "malignant neoplasm of larynx",
+          "malignant neoplasm of the larynx",
+          "malignant tumor of larynx",
+          "malignant tumor of the larynx",
+          "malignant tumour of larynx",
+          "malignant tumour of the larynx"
+        ],
+        "microbe_documents": 14,
+        "microbe_variants": [
+          "K. denitrificans",
+          "Kingella denitrificans",
+          "kingella denitrificans",
+          "kingella dentificans"
+        ],
+        "zero_scope": "A zero records no shared PMID for these alias sets under FTS5 token-phrase matching within the verified snapshot's available titles, abstracts, and bodies.",
+        "zero_with_both_endpoints_witnessed": true
+      },
+      "graph_outcome_nodes": [],
+      "graph_taxon_nodes": [],
+      "id": "P3-e3146d1fab4ceb0a",
+      "minerva_outcome_cui": "C0007107",
+      "minerva_outcome_id": "6221",
+      "minerva_taxon_cui": "C0317582",
+      "minerva_taxon_id": "2037",
+      "outcome_id": "MONDO:0002352",
+      "outcome_match_method": "umls_exact_xref",
+      "outcome_name": "Malignant neoplasm of larynx",
+      "outcome_variants": [
+        "larynx cancer",
+        "malignant laryngeal neoplasm",
+        "malignant laryngeal tumor",
+        "malignant laryngeal tumour",
+        "malignant larynx neoplasm",
+        "malignant larynx tumor",
+        "malignant larynx tumour",
+        "Malignant neoplasm of larynx",
+        "malignant neoplasm of larynx",
+        "malignant neoplasm of the larynx",
+        "malignant tumor of larynx",
+        "malignant tumor of the larynx",
+        "malignant tumour of larynx",
+        "malignant tumour of the larynx"
+      ],
+      "question": "What evidence links Kingella denitrificans to Malignant neoplasm of larynx, and what mechanism, if any, does it support?",
+      "regime": "C",
+      "subregime": "zero_corpus_co_mention",
+      "taxon_id": "NCBITaxon:502",
+      "taxon_match_method": "ncbi_scientific_name",
+      "taxon_name": "Kingella denitrificans",
+      "taxon_variants": [
+        "K. denitrificans",
+        "Kingella denitrificans",
+        "kingella denitrificans",
+        "kingella dentificans"
+      ]
+    },
+    {
+      "corpus_co_mentions": {
+        "co_mentions": 0,
+        "disease_documents": 2,
+        "disease_variants": [
+          "cancer of chordate pharynx",
+          "cancer of pharynx",
+          "chordate pharynx cancer",
+          "malignant chordate pharynx neoplasm",
+          "malignant neoplasm of chordate pharynx",
+          "Malignant neoplasm of pharynx",
+          "malignant neoplasm of pharynx",
+          "malignant pharyngeal neoplasm",
+          "malignant pharyngeal tumor",
+          "malignant pharyngeal tumour",
+          "malignant pharynx neoplasm",
+          "malignant pharynx tumor",
+          "malignant pharynx tumour",
+          "malignant tumor of pharynx",
+          "malignant tumor of the pharynx",
+          "malignant tumour of pharynx",
+          "malignant tumour of the pharynx",
+          "pharynx cancer"
+        ],
+        "microbe_documents": 313,
+        "microbe_variants": [
+          "S. parasanguinis",
+          "Streptococcus parasanguinis",
+          "streptococcus parasanguinis"
+        ],
+        "zero_scope": "A zero records no shared PMID for these alias sets under FTS5 token-phrase matching within the verified snapshot's available titles, abstracts, and bodies.",
+        "zero_with_both_endpoints_witnessed": true
+      },
+      "graph_outcome_nodes": [],
+      "graph_taxon_nodes": [
+        "NCBITaxon:1318"
+      ],
+      "id": "P3-1821c894c4e3d4fd",
+      "minerva_outcome_cui": "C0153405",
+      "minerva_outcome_id": "8040",
+      "minerva_taxon_cui": "C0445665",
+      "minerva_taxon_id": "907",
+      "outcome_id": "MONDO:0005517",
+      "outcome_match_method": "umls_exact_xref",
+      "outcome_name": "Malignant neoplasm of pharynx",
+      "outcome_variants": [
+        "cancer of chordate pharynx",
+        "cancer of pharynx",
+        "chordate pharynx cancer",
+        "malignant chordate pharynx neoplasm",
+        "malignant neoplasm of chordate pharynx",
+        "Malignant neoplasm of pharynx",
+        "malignant neoplasm of pharynx",
+        "malignant pharyngeal neoplasm",
+        "malignant pharyngeal tumor",
+        "malignant pharyngeal tumour",
+        "malignant pharynx neoplasm",
+        "malignant pharynx tumor",
+        "malignant pharynx tumour",
+        "malignant tumor of pharynx",
+        "malignant tumor of the pharynx",
+        "malignant tumour of pharynx",
+        "malignant tumour of the pharynx",
+        "pharynx cancer"
+      ],
+      "question": "What evidence links Streptococcus parasanguinis to Malignant neoplasm of pharynx, and what mechanism, if any, does it support?",
+      "regime": "C",
+      "subregime": "zero_corpus_co_mention",
+      "taxon_id": "NCBITaxon:1318",
+      "taxon_match_method": "ncbi_scientific_name",
+      "taxon_name": "Streptococcus parasanguinis",
+      "taxon_variants": [
+        "S. parasanguinis",
+        "Streptococcus parasanguinis",
+        "streptococcus parasanguinis"
+      ]
+    },
+    {
+      "corpus_co_mentions": {
+        "co_mentions": 0,
+        "disease_documents": 132,
+        "disease_variants": [
+          "Chest tightness",
+          "chest tightness",
+          "tightness in chest",
+          "tightness of chest"
+        ],
+        "microbe_documents": 116,
+        "microbe_variants": [
+          "I. butyriciproducens",
+          "Intestinimonas butyriciproducens",
+          "intestinimonas butyriciproducens"
+        ],
+        "zero_scope": "A zero records no shared PMID for these alias sets under FTS5 token-phrase matching within the verified snapshot's available titles, abstracts, and bodies.",
+        "zero_with_both_endpoints_witnessed": true
+      },
+      "graph_outcome_nodes": [
+        "HP:0031352"
+      ],
+      "graph_taxon_nodes": [
+        "NCBITaxon:1297617"
+      ],
+      "id": "P3-26a3ce347e222eb9",
+      "minerva_outcome_cui": "C0232292",
+      "minerva_outcome_id": "30210",
+      "minerva_taxon_cui": "C3730139",
+      "minerva_taxon_id": "2010",
+      "outcome_id": "HP:0031352",
+      "outcome_match_method": "outcome_exact_name",
+      "outcome_name": "Chest tightness",
+      "outcome_variants": [
+        "Chest tightness",
+        "chest tightness",
+        "tightness in chest",
+        "tightness of chest"
+      ],
+      "question": "What evidence links Intestinimonas butyriciproducens to Chest tightness, and what mechanism, if any, does it support?",
+      "regime": "C",
+      "subregime": "zero_corpus_co_mention",
+      "taxon_id": "NCBITaxon:1297617",
+      "taxon_match_method": "ncbi_scientific_name",
+      "taxon_name": "Intestinimonas butyriciproducens",
+      "taxon_variants": [
+        "I. butyriciproducens",
+        "Intestinimonas butyriciproducens",
+        "intestinimonas butyriciproducens"
+      ]
+    },
+    {
+      "corpus_co_mentions": {
+        "co_mentions": 0,
+        "disease_documents": 212,
+        "disease_variants": [
+          "Bronchiolitis",
+          "bronchiolitis",
+          "bronchiolitis (disease)",
+          "wheezy bronchitis"
+        ],
+        "microbe_documents": 49,
+        "microbe_variants": [
+          "C. granulosum",
+          "corynebacterium granulosum",
+          "cutibacterium granulosum",
+          "Propionibacterium granulosum"
+        ],
+        "zero_scope": "A zero records no shared PMID for these alias sets under FTS5 token-phrase matching within the verified snapshot's available titles, abstracts, and bodies.",
+        "zero_with_both_endpoints_witnessed": true
+      },
+      "graph_outcome_nodes": [
+        "MONDO:0002465"
+      ],
+      "graph_taxon_nodes": [
+        "NCBITaxon:33011"
+      ],
+      "id": "P3-bcfd149b170c8fcc",
+      "minerva_outcome_cui": "C0006271",
+      "minerva_outcome_id": "8791",
+      "minerva_taxon_cui": "C0317957",
+      "minerva_taxon_id": "1706",
+      "outcome_id": "MONDO:0002465",
+      "outcome_match_method": "umls_exact_xref",
+      "outcome_name": "Bronchiolitis",
+      "outcome_variants": [
+        "Bronchiolitis",
+        "bronchiolitis",
+        "bronchiolitis (disease)",
+        "wheezy bronchitis"
+      ],
+      "question": "What evidence links Propionibacterium granulosum to Bronchiolitis, and what mechanism, if any, does it support?",
+      "regime": "C",
+      "subregime": "zero_corpus_co_mention",
+      "taxon_id": "NCBITaxon:33011",
+      "taxon_match_method": "ncbi_synonym",
+      "taxon_name": "Propionibacterium granulosum",
+      "taxon_variants": [
+        "C. granulosum",
+        "corynebacterium granulosum",
+        "cutibacterium granulosum",
+        "Propionibacterium granulosum"
+      ]
+    },
+    {
+      "corpus_co_mentions": {
+        "co_mentions": 0,
+        "disease_documents": 15,
+        "disease_variants": [
+          "Lichen Sclerosus et Atrophicus",
+          "lichen sclerosus et atrophicus",
+          "white spot disease"
+        ],
+        "microbe_documents": 669,
+        "microbe_variants": [
+          "Rhodobacter",
+          "rhodobacter"
+        ],
+        "zero_scope": "A zero records no shared PMID for these alias sets under FTS5 token-phrase matching within the verified snapshot's available titles, abstracts, and bodies.",
+        "zero_with_both_endpoints_witnessed": true
+      },
+      "graph_outcome_nodes": [],
+      "graph_taxon_nodes": [
+        "NCBITaxon:1060"
+      ],
+      "id": "P3-5f11b73dec14a59a",
+      "minerva_outcome_cui": "C0023652",
+      "minerva_outcome_id": "15019",
+      "minerva_taxon_cui": "C0085503",
+      "minerva_taxon_id": "1255",
+      "outcome_id": "MONDO:0007899",
+      "outcome_match_method": "umls_exact_xref",
+      "outcome_name": "Lichen Sclerosus et Atrophicus",
+      "outcome_variants": [
+        "Lichen Sclerosus et Atrophicus",
+        "lichen sclerosus et atrophicus",
+        "white spot disease"
+      ],
+      "question": "What evidence links Rhodobacter to Lichen Sclerosus et Atrophicus, and what mechanism, if any, does it support?",
+      "regime": "C",
+      "subregime": "zero_corpus_co_mention",
+      "taxon_id": "NCBITaxon:1060",
+      "taxon_match_method": "ncbi_scientific_name",
+      "taxon_name": "Rhodobacter",
+      "taxon_variants": [
+        "Rhodobacter",
+        "rhodobacter"
+      ]
+    }
+  ],
+  "seed": "biometrail-preprint-v1-phase3-a",
+  "selection": "Tier A uses the strict three-edge Phase 2 route. Tier B excludes pairs with a role-continuous four-edge route through an additional target. Each stratum prioritizes the least-used endpoint identities, then the SHA-256 order of the seed and normalized pair. Each normalized pair appears at most once in the pool.",
+  "source_associations": 66444,
+  "status": "complete",
+  "stratum_quotas": {
+    "direct_association_only": 6,
+    "full": 27,
+    "gap": 6,
+    "two_hop_partial": 6,
+    "zero_corpus_co_mention": 10
+  },
+  "stratum_shortfalls": {},
+  "tier_b_excluded_full_extra_hop": {
+    "direct_association_only": 0,
+    "gap": 0,
+    "two_hop_partial": 3239
+  },
+  "tier_c": {
+    "alias_policy": "MINERVA names, release node names, unique exact ontology labels and synonyms, unique local NCBI taxonomy names, and their abbreviated binomials.",
+    "coverage": {
+      "abstracts": 234978,
+      "authenticated": true,
+      "body_cache_sha256": "2c920d5688f8ec3e2ffb676a8efd47396512be560ef3c4939b7a127d23e7b96a",
+      "body_mapping_sha256": "56f3c9362c872a77533b310109e8674cdc8311f037d55b6a6025a38dba257a77",
+      "corpus_index_sha256": "96f4f5cd903d8f8f7a6e4e6be8286ac14a18515b8124362fd532d8630353b414",
+      "database_sha256": "37297618bd2bdb73ee600e0cd9c2233c72da8f7b1aef420e0b0719860b6419ae",
+      "deleted_pmids": 0,
+      "documents": 241436,
+      "exact_verified": false,
+      "full_text_bytes": 2939912060,
+      "full_texts": 91647,
+      "identity_mode": "file_backed",
+      "metadata_receipt_sha256": "389e8a95288e990d97009909d74a8eabf8e6fe8a72fb7c868bc09fc897124fa4",
+      "missing_pmids": 7,
+      "not_returned_pmids": 7,
+      "pmid_sidecar_sha256": "508a78f76c94ada665ed33c3b297ec5aab89a1d666262a1864878ffbb12a5b87",
+      "rehydrated_verified": true,
+      "rehydration_date": "2026-11-29",
+      "returned_pmids": 241429,
+      "scope": "rehydrated-pinned-july-v23",
+      "snapshot_sha256": "d1807905c6173afc25f10e6832bdacdab58e443609a1f72c75901a1367f3bd91",
+      "title_abstract_bytes": 400236749
+    },
+    "definition": "At least one PMID contains a declared alias of each endpoint individually. No single PMID contains aliases of both endpoints across title, abstract, and full-text fields. The index matches contiguous token phrases within each field.",
+    "eligible_source_pairs_before_corpus_check": 33822,
+    "status": "complete"
+  }
+}

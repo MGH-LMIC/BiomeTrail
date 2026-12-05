@@ -1,0 +1,96 @@
+{
+  "canonical_topology_identity": "The stored canonical node ID normalizes UniProt and UniProtKB to UniProtKB.",
+  "declared_grounding_prefixes": {
+    "Complex": [
+      "GO",
+      "ComplexPortal"
+    ],
+    "Cytokine": [
+      "UNIPROT",
+      "GtoPdb",
+      "HGNC"
+    ],
+    "Drug": [
+      "CHEBI",
+      "DRUGBANK",
+      "RXNORM"
+    ],
+    "Enzyme": [
+      "EC",
+      "KEGG_KO",
+      "UNIPROT",
+      "BRENDA"
+    ],
+    "Host": [
+      "NCBITaxon",
+      "UMLS"
+    ],
+    "Metabolite": [
+      "CHEBI",
+      "HMDB",
+      "LIPIDMAPS",
+      "PUBCHEM"
+    ],
+    "Microbe": [
+      "NCBITaxon",
+      "UMLS"
+    ],
+    "Outcome": [
+      "MONDO",
+      "DOID",
+      "HP"
+    ],
+    "Pathway": [
+      "GO",
+      "REACTOME",
+      "WikiPathways"
+    ],
+    "Receptor": [
+      "UNIPROT",
+      "GtoPdb",
+      "HGNC"
+    ],
+    "TranscriptionFactor": [
+      "UNIPROT",
+      "GtoPdb",
+      "JASPAR"
+    ],
+    "Transporter": [
+      "TCDB",
+      "UNIPROT",
+      "HGNC"
+    ]
+  },
+  "observed_raw_grounding_prefix_counts_by_primary_class": {
+    "Cytokine": {
+      "UniProtKB": 117
+    },
+    "Enzyme": {
+      "EC": 1876
+    },
+    "Metabolite": {
+      "CHEBI": 159,
+      "HMDB": 3
+    },
+    "Microbe": {
+      "NCBITaxon": 7586
+    },
+    "Outcome": {
+      "DOID": 313,
+      "HP": 1067,
+      "MONDO": 2095
+    },
+    "Pathway": {
+      "GO": 1904,
+      "Reactome": 146,
+      "WikiPathways": 120
+    },
+    "Receptor": {
+      "UniProt": 4,
+      "UniProtKB": 935
+    },
+    "Transporter": {
+      "UniProt": 198
+    }
+  }
+}

@@ -23,7 +23,7 @@
  "excluded_recall_unsafe": {
   "note": "Documented for the audit ledger: aquatic-class cues that FAILED recall-safety and are NOT proposed. Their residual is deterministically uncatchable and belongs to the deferred LLM tier (gate 14).",
   "tilapia": "catches tilapia-derived nutraceuticals tested in mammals (PMID 32219260 DSS-colitis mice; 35407014 NAFLD C57BL/6 mice; 34945680 cognitive-impairment mice).",
-  "fish gut": "3/47 matches are human-comparison records (PMID 39858788 'vitamin B12 in... humans'; 30174665 'human and rodent models'; 21575148 pig/cow/chicken/human-infant multi-host metagenomics).",
+  "fish gut": "3/47 matches include human comparison groups. The source studies concern B12 (PMID 39858788), cross-species models (PMID 30174665), and a multi-host comparison including infants (PMID 21575148).",
   "shrimp gut / gut of shrimp / litopenaeus / penaeus": "shrimp appears as probiotic isolation-source or dietary material inside mammalian-subject records (PMID 34912891 marine E. faecium in septic RATS; 41007391 litopenaeus record bundling a HUMAN skeletal-muscle SCFA sentence; 40449394 penaeus powder in DSS-colitis MICE).",
   "grass carp": "used as a dietary protein source in a mouse NAFLD study (PMID 36035222, grass-carp vs pork/beef/chicken diet groups).",
   "fish meal / fishmeal": "common rodent/poultry feed ingredient (PMID 34712688 rat formula feed; 36139801 mouse standard diet; 26104525 poultry diet).",

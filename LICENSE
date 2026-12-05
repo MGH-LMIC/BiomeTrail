@@ -21,11 +21,11 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ===============================================================================
-SCOPE: THIS LICENSE COVERS SOURCE CODE ONLY. IT DOES NOT COVER THIRD-PARTY DATA.
+SCOPE OF THE MIT GRANT
 ===============================================================================
 
-The MIT grant above applies to the source code in this repository (src/, app/,
-scripts/, data/). It does NOT purport to license the third-party ontologies and
-databases that the grounding layer is built from, nor any derived database
-artifact assembled from them. Those carry their own terms, which travel with the
-derivative. See DATA.md and NOTICE before redistributing any data artifact.
+The MIT License above applies to BiomeTrail source code and project-authored
+prompt templates. The structural topology is provided for non-commercial
+academic research subject to applicable upstream database and ontology terms.
+Third-party data and publication content retain their respective terms.
+See DATA.md and NOTICE for source credits and conditions of reuse.

@@ -477,8 +477,8 @@ def test_a_ledger_fault_after_a_paid_answer_still_delivers_it(relay, monkeypatch
 # ── translational context (per quoted sentence, never the edge-wide model_systems union) ─────────
 class TitledPermissions(ApprovedFixturePermissions):
     """Every source is quotable and carries a title, as release receipts do."""
-    TITLES = {"901": "Effects of high concentrate rations on ruminal fermentation of yaks",
-              "905": "Lactobacillus acidophilus in adults with antibiotic-associated diarrhea"}
+    TITLES = {"901": "Synthetic veterinary fixture for rumen chemistry",
+              "905": "Synthetic adult patient fixture for antibiotic-associated diarrhea"}
 
     def receipt(self, pmid, sentence, condition=None):
         return {**super().receipt("123", sentence, condition), "pmid": pmid, "title": self.TITLES.get(pmid),
@@ -486,16 +486,15 @@ class TitledPermissions(ApprovedFixturePermissions):
 
 
 BENCHMARK_SENTENCES = {
-    # PMID 36246255 shape: rumen acidosis, on an edge whose union tags read Animal + Human.
-    "901": ("When high concentrate diets are fed for a long period, the concentrate is rapidly fermented "
-            "in the rumen, producing lactic acid causing rumen acidosis.", "When high concentrate diets are fed for a long period"),
-    # Laboratory ZnO nanoparticle synthesis, on an edge tagged Human.
-    "902": ("Novel approach for biosynthesizing of zinc oxide nanoparticles using Lactobacillus gasseri.", None),
-    # A substrate-dependent SCFA claim.
-    "903": ("Inulin and Lactobacillus rhamnosus GG combination released the highest concentrations of SCFAs.",
-            "Inulin and Lactobacillus rhamnosus GG combination"),
-    "904": ("Lactobacillus acidophilus produces lactic acid.", None),
-    "905": ("Lactobacillus acidophilus reduced diarrhea in patients receiving antibiotics.", "patients receiving antibiotics"),
+    # Invented evidence for testing site, study-system, substrate and condition handling.
+    "901": ("Under the test ration, this yak rumen example records lactic acid and acidosis.",
+            "Under the test ration"),
+    "902": ("In this laboratory fixture Lactobacillus gasseri synthesized ZnO nanoparticles.", None),
+    "903": ("With Inulin as substrate the simulated Lactobacillus rhamnosus GG sample yielded SCFAs.",
+            "With Inulin as substrate"),
+    "904": ("The fixture assigns lactic acid production to Lactobacillus acidophilus.", None),
+    "905": ("In the test dataset Lactobacillus acidophilus was linked to less diarrhea in patients receiving antibiotics.",
+            "patients receiving antibiotics"),
 }
 
 
@@ -559,7 +558,7 @@ def test_rows_tier_each_sentence_even_when_the_edge_union_says_human(benchmark_s
     assert rumen["model_systems"] == ["Animal", "Human"]
     context = rumen["sentence_context"][0]
     assert context["study_context"]["tier"] == "veterinary" and context["study_context"]["sites"] == ["rumen"]
-    assert context["experimental_condition"] == "When high concentrate diets are fed for a long period"
+    assert context["experimental_condition"] == "Under the test ration"
     zno = tools.produces("lactobacillus gasseri")[0]["sentence_context"][0]["study_context"]
     assert zno["tier"] == "in_vitro" and zno["lab_synthesis"] is True
     inulin = tools.produces("lactobacillus rhamnosus")[0]["sentence_context"][0]
@@ -575,8 +574,8 @@ def test_each_condition_reaches_the_model_inside_its_own_sentences_evidence_obje
     item = next(row for row in paired if row["target"] == "acidosis")
     assert "conditions" not in item and "sentence_context" not in item
     evidence = item["evidence"][0]
-    assert evidence["sentence"].startswith("When high concentrate") and evidence["study_context"]["tier"] == "veterinary"
-    assert evidence["experimental_condition"] == "When high concentrate diets are fed for a long period"
+    assert evidence["sentence"].startswith("Under the test ration") and evidence["study_context"]["tier"] == "veterinary"
+    assert evidence["experimental_condition"] == "Under the test ration"
     assert tags[evidence["ref"]]["tier"] == "veterinary" and "pmid" not in evidence
 
 

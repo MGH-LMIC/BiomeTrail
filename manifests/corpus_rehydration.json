@@ -1,0 +1,82 @@
+{
+  "index": {
+    "abstracts": 234978,
+    "authenticated": true,
+    "body_cache_sha256": "2c920d5688f8ec3e2ffb676a8efd47396512be560ef3c4939b7a127d23e7b96a",
+    "body_mapping_sha256": "56f3c9362c872a77533b310109e8674cdc8311f037d55b6a6025a38dba257a77",
+    "build_duration_ns": 184018834666,
+    "corpus_index_sha256": "96f4f5cd903d8f8f7a6e4e6be8286ac14a18515b8124362fd532d8630353b414",
+    "database_bytes": 2179715072,
+    "database_sha256": "37297618bd2bdb73ee600e0cd9c2233c72da8f7b1aef420e0b0719860b6419ae",
+    "deleted_pmids": 0,
+    "documents": 241436,
+    "exact_verified": false,
+    "free_after_build_bytes": 24995328000,
+    "full_text_bytes": 2939912060,
+    "full_texts": 91647,
+    "identity_mode": "file_backed",
+    "mapping_source_sha256": {
+      "artifacts/manifests/pmid_pmcid_idconv_cache.json": "c8316b3ca18a79c06c0bcf7d04a41a4bfb4d53d45544663b25067f5218fe987e",
+      "artifacts/pmid_pmc_crosswalk.json": "b484df34eb1d8430cd00808ab50abad68db90d757f645e512c7330bc6f6d77a7"
+    },
+    "metadata_receipt_sha256": "389e8a95288e990d97009909d74a8eabf8e6fe8a72fb7c868bc09fc897124fa4",
+    "missing_pmids": 7,
+    "not_returned_pmids": 7,
+    "pmid_sidecar_sha256": "508a78f76c94ada665ed33c3b297ec5aab89a1d666262a1864878ffbb12a5b87",
+    "rehydrated_verified": true,
+    "rehydration_date": "2026-11-29",
+    "returned_pmids": 241429,
+    "scope": "rehydrated-pinned-july-v23",
+    "snapshot_sha256": "d1807905c6173afc25f10e6832bdacdab58e443609a1f72c75901a1367f3bd91",
+    "source_paths": {
+      "body_root": "artifacts/full_text/text_tablefree",
+      "mapping_sources": [
+        "artifacts/pmid_pmc_crosswalk.json",
+        "artifacts/manifests/pmid_pmcid_idconv_cache.json"
+      ],
+      "metadata": "reports/preprint_v1/phase3_dryrun/rehydration/metadata.jsonl",
+      "pmid_sidecar": "artifacts/manifests/harvest_pubmed_20260717T030713Z.pmids.txt",
+      "receipt": "reports/preprint_v1/phase3_dryrun/rehydration/receipt.json"
+    },
+    "sqlite_version": "3.50.2",
+    "title_abstract_bytes": 400236749
+  },
+  "metadata": {
+    "absent_pmids": {
+      "deleted": [],
+      "not_returned": [
+        "27512603",
+        "27398229",
+        "27966110",
+        "27139578",
+        "34814167",
+        "42376849",
+        "42444636"
+      ]
+    },
+    "authenticated": true,
+    "batch_size": 150,
+    "batches": 1610,
+    "checkpoint_format": "batches/NNNN.json.gz",
+    "completed_utc": "2026-11-29T19:15:34.211597+00:00",
+    "current_pmcids": 120598,
+    "deleted": 0,
+    "endpoint": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi",
+    "metadata_path": "metadata.jsonl",
+    "metadata_sha256": "96f4f5cd903d8f8f7a6e4e6be8286ac14a18515b8124362fd532d8630353b414",
+    "method": "Current authenticated EFetch XML for July PMID membership; all omissions requested again.",
+    "missing": 7,
+    "mode": "rehydrated-pinned-july-v23",
+    "nonempty_abstracts": 234978,
+    "nonempty_titles": 241429,
+    "not_returned": 7,
+    "pmid_sidecar": "artifacts/manifests/harvest_pubmed_20260717T030713Z.pmids.txt",
+    "pmid_sidecar_sha256": "508a78f76c94ada665ed33c3b297ec5aab89a1d666262a1864878ffbb12a5b87",
+    "rehydration_date": "2026-11-29",
+    "request_rate_per_second": 7.5,
+    "requested": 241436,
+    "returned": 241429,
+    "scope": "rehydrated-pinned-july-v23",
+    "started_utc": "2026-11-29T19:09:52.308809+00:00"
+  }
+}

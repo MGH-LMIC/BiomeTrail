@@ -119,14 +119,14 @@ grounding-sense errors** of this family (`artifacts/opus_reverification/threeway
 **THE RULE — split by CAUSE first, then by ARGUMENT POSITION.**
 
 | # | Case | Verdict |
-| 1 | **Span/mention defect** — a more specific entity is named IN the sentence and a different or broader token was grounded (`"Muribaculaceae, a family within the Bacteroidales order, is crucial for producing SCFAs"` → grounded `Bacteroidales`; `"Lactobacillus plantarum YS3"` → grounded genus `Lactobacillus`) | **WRONG.** Not a granularity question at all — the wrong words were matched. Deterministically fixable by longest-match + requiring the relation argument to be the sentence's actual named subject. |
+| 1 | **Span/mention defect** — the subject is a named family, but a matching token from its enclosing order is selected. A strain-specific subject can similarly be grounded to its genus. | **WRONG.** Prefer the longest valid mention and check which entity is the argument of the asserted relation. |
 | 2 | **Granularity ceiling, OBJECT position** — the text genuinely says no more, and the entity is the thing being acted on (`"produces short-chain fatty acids"` → `fatty acid`) | **CORRECT.** Generalisation in object position is truth-preserving: `X PRODUCES SCFAs` ⊨ `X PRODUCES fatty acids`. Information is lost; truth is not. |
 | 3 | **Granularity ceiling, SUBJECT position** — the entity is the thing doing the acting | **CORRECT only if the text genuinely says no more — and the node reference MUST carry `rank`.** Never silently promote a species claim to a genus node. |
 | 4 | **Promotion in SUBJECT position** — a species-level claim stored on a genus/family/order node | **WRONG.** This converts *some member of this taxon does X* into *this taxon does X* — a quantifier substitution that manufactures a claim no source sentence made. |
 
 **Why the asymmetry is real, not a nuance.** Object-position generalisation is monotone; subject-position
 generalisation is not. The field's own correction is the proof: *Lactobacillus* — 261 species,
-"extremely diverse at phenotypic, ecological and genotypic levels" — was split into **25 genera**
+covering diverse organisms, was split into **25 genera**
 (Zheng et al. 2020, IJSEM 70:2782, PMID 32293557). Every pre-2020 claim parked on that genus node now
 spans 25 genera with divergent metabolism. Conspecific strains carry opposite disease associations
 (PMC12504321).

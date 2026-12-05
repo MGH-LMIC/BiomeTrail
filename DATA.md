@@ -1,9 +1,27 @@
 # Data, grounding artifacts and licensing
 
-**The code in this repository is MIT. The bulk data artifacts are not shipped with it, and this file
-explains exactly why.** Two independent blockers apply, and either one alone is sufficient.
+## Preprint release terms
 
-## 1. Licensing: the derived mirror is not MIT-redistributable
+BiomeTrail source code and project-authored prompt templates are MIT-licensed. The identifier-only structural topology in `data/preprint_v1/byok-v14.topology.jsonl.gz` is provided for **non-commercial academic research**, subject to applicable upstream database and ontology terms. Other uses of third-party material require the permissions specified by the source. The MIT grant and the preprint release manifest are available in this repository. [MIT license](LICENSE) · [Release manifest](manifests/byok-v14.json)
+
+The export contains directed endpoint identifiers and classes, a relation type, retained PubMed identifiers, an edge-level attribution flag and an assertion support count. It does not distribute passages from publications, ontology definitions, synonym tables or copies of the input databases. The PMIDs identify the publications that should be consulted and cited for individual findings.
+
+### Upstream sources and attribution
+
+| Resource | Contribution and applicable terms |
+| --- | --- |
+| Human Metabolome Database (HMDB) | Chemical identifiers. HMDB releases its data under CC BY-NC 4.0, requires separate permission for commercial use of its data, including commercial redistribution, and requests citation of its original publication. [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) |
+| IUPHAR/BPS Guide to Pharmacology (GtoPdb) | Receptor nomenclature used in grounding. GtoPdb identifies ODbL as its database license and CC BY-SA 4.0 as the license for its contents. Applicable attribution and share-alike conditions remain in force. [GtoPdb licensing](https://www.guidetopharmacology.org/about.jsp#license) · [GtoPdb access and reuse policy](https://www.guidetopharmacology.org/gtopdbAccessPolicy.jsp) |
+| ChEBI and UniProt | Chemical identifiers and protein accessions, respectively. ChEBI specifies CC BY 4.0 and UniProt applies CC BY 4.0 to the copyrightable parts of its databases. [ChEBI terms](https://www.ebi.ac.uk/chebi/about) · [UniProt license](https://www.uniprot.org/help/license) |
+| NCBI Taxonomy and PubMed | NCBI supplies taxon identifiers and PubMed record identifiers. Publications linked through PubMed retain the rights associated with each work. [NCBI Taxonomy](https://www.ncbi.nlm.nih.gov/datasets/taxonomy/) · [NCBI data policy](https://www.ncbi.nlm.nih.gov/home/about/policies/) |
+| Mondo (MONDO), Human Phenotype Ontology (HPO) and Disease Ontology (DO) | Disease and phenotype identifiers. Mondo uses CC BY 4.0 and DO uses CC0. BiomeTrail uses HPO under the Human Phenotype Ontology Consortium's terms, including attribution and citation. The external comparison used HPO release 2026-06-06. [Mondo license](https://mondo.monarchinitiative.org/#license) · [HPO terms](https://human-phenotype-ontology.github.io/license.html) · [Disease Ontology license](https://www.disease-ontology.org/resources/do-resources/) |
+| Gene Ontology (GO), Reactome and WikiPathways | Process and pathway identifiers. GO specifies CC BY 4.0. Reactome pathway data and WikiPathways pathway content use CC0. [Gene Ontology terms](https://geneontology.org/page/use-and-license) · [Reactome data license](https://reactome.org/license) · [WikiPathways terms](https://www.wikipathways.org/terms.html) |
+
+The academic research designation describes this BiomeTrail compilation. It preserves the permissions upstream licensors grant for their own material. The public release includes the text-free topology and evaluated metrics. The grounding mirror and bulk ontology dumps remain separate.
+
+## Grounding mirror and ontology dumps
+
+### Licensing of the historical mirror
 
 Measured directly from `artifacts/grounding/mirror_v22.sqlite` at export time (2,807,342 surface rows).
 
@@ -26,13 +44,9 @@ Measured directly from `artifacts/grounding/mirror_v22.sqlite` at export time (2
 Approximately **25.9%** of the mirror's surface rows sit behind terms that MIT cannot express.
 Two encumbrances are live:
 
-**HMDB, CC BY-NC 4.0.** HMDB is the second-largest source. Academic use and publication are fine;
-commercial redistribution is not, and that cannot be patched after a release. Resolution: license
-HMDB directly, or substitute ChEBI groundings for HMDB-only metabolites.
+**HMDB.** HMDB is the second-largest source in this mirror. Under HMDB’s published terms, commercial use of HMDB material, including redistribution for commercial purposes, requires explicit permission.
 
-**GtoPdb / IUPHAR, ODbL plus CC BY-SA 4.0 (share-alike).** ODbL share-alike propagates to a derived
-database, which would require the derived mirror to be released under ODbL -- a term MIT cannot
-satisfy. Roughly 2,428 GtoPdb-derived surfaces are involved, about 56% of them recoverable from HGNC
+**GtoPdb / IUPHAR.** Public distribution of a derivative database can trigger ODbL share-alike obligations. Roughly 2,428 GtoPdb-derived surfaces are involved, about 56% of them recoverable from HGNC
 instead.
 
 **Why a CURIE-prefix filter cannot find the GtoPdb rows.** The mirror schema is
@@ -49,7 +63,7 @@ is therefore not technical. It is the legal question of whether re-keying a cura
 vocabulary onto third-party identifiers produces a Derivative Database under ODbL -- a judgement
 this project has not yet obtained, and the reason the mirror is withheld rather than relicensed.
 
-## 2. Mechanics: the two bulk files exceed the remote's per-file limit
+### File sizes of the historical inputs
 
 | Artifact | Size | Status |
 |---|---|---|
@@ -86,9 +100,7 @@ The serving backend degrades cleanly rather than failing:
 
 ## Extracted sentences
 
-Each retained sentence is a short verbatim quotation from a cited PMID, kept so that provenance can
-be checked per edge. Redistributing a full sentence corpus is a separate question from
-redistributing graph structure, and it is not settled here.
+Per-publication terms govern public display of individual source quotations in the explorer. The structural file stores PMID witnesses for each edge and contains no quotation text.
 
 ## Attribution
 

@@ -1,0 +1,24 @@
+{
+  "claim_builder": "24854bb74257cd90871f1f5ae3e17fec3e01cbeb:src/relation_verification.py#claim_for_row",
+  "gate_decision_rule": "DROP iff every sample is an explicit NO; any YES or UNCLEAR keeps (fail-open)",
+  "gate_version": "relverify-1",
+  "name": "Post-hoc relation verification",
+  "recorded_model_id": "openai.gpt-oss-120b",
+  "recorded_scaffold_sha256_prefix": "dc3e2d2f4c3ff661",
+  "report": "artifacts/astar_bake_met_tranche1/relverify/relverify_report.json",
+  "samples": 1,
+  "scope": "Downstream check of the tranche's extracted assertions. Both model calls use the gpt-oss-120b family. The release's type-specific retention policy used only selected verifier negatives. Historical provider request bodies and immutable model IDs are unavailable.",
+  "source": "24854bb74257cd90871f1f5ae3e17fec3e01cbeb:src/relation_verification.py#build_verification_prompt",
+  "substitutions": {
+    "{{claim}}": "Pipeline-rendered directed claim. CONVERTS phrases the target as the product. Signed Outcome edges are phrased as associations.",
+    "{{source_sentence}}": "Sentence cited by the extracted assertion"
+  },
+  "system": "You are a careful fact-checker for biomedical relation extraction. You are given one sentence from a paper and a CLAIM about it. Decide whether the sentence supports the claim AS STATED, including direction.",
+  "tranche_witness": {
+    "edge_type": "CONVERTS",
+    "row_id": "MicMet:251526",
+    "run_id": "20260813T052733Z",
+    "source": "artifacts/astar_bake_met_tranche1/relverify/spine_edges_typegated.jsonl"
+  },
+  "user": "Sentence: {{source_sentence}}\n\nClaim: {{claim}}.\n\nDoes the sentence support this claim as stated, including direction? YES/NO/UNCLEAR. Judge ONLY against the sentence. Do NOT use outside biomedical knowledge to fill a gap: if the claim is true in the world but the sentence does not state it, answer NO. A relation expressed through standard passive or nominalized phrasing IS stated ('production of X', 'X-producing', 'X-derived', 'LPS from H. pylori', 'the receptor of X', 'in an X-dependent manner') — answer YES for those, do not be pedantic about voice. Otherwise answer NO if ANY of these fails: (1) SUBJECT/AGENT — the named subject must be the entity that performs the relation; NO if a different entity (the host, another organism, a cross-feeding partner) performs it, or the subject is only acted upon. (2) SUBSTRATE vs PRODUCT — NO if the molecule is something the subject is grown on, cultured on, fed, hydrolyses, degrades or oxidises, rather than something it makes. (3) DIRECTION — NO if the sentence states the reverse relation, or 'X is mediated by Y' when the claim is 'X acts on Y'. (4) NAMED TARGET — for binding/activation, NO unless THIS exact target is the one named; watch 'A and B ... X and Y, respectively' list mappings. (5) NO INDIRECT CHAIN — NO if the subject acts only via an intermediate. (6) NEGATION — NO if the sentence negates or denies the relation. Answer UNCLEAR only when you genuinely cannot decide: the sentence is truncated or malformed, an entity name is ambiguous here, or the claim sits exactly on the line. Answer with one word: YES, NO, or UNCLEAR."
+}

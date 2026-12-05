@@ -1,0 +1,203 @@
+{
+  "$defs": {
+    "claim": {
+      "additionalProperties": false,
+      "properties": {
+        "attribution": {
+          "enum": [
+            "supported",
+            "partial",
+            "contradicted",
+            "unsupported",
+            "missing_citation",
+            "unresolved_citation",
+            "not_applicable"
+          ],
+          "type": "string"
+        },
+        "claim": {
+          "type": "string"
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "scope": {
+          "enum": [
+            "biological_assertion",
+            "packet_scoped_gap",
+            "unscoped_literature_negative"
+          ],
+          "type": "string"
+        },
+        "target_evidence": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "link_in_span": {
+                "type": "string"
+              },
+              "metabolite_in_span": {
+                "type": "string"
+              },
+              "metabolite_name": {
+                "type": "string"
+              },
+              "span_id": {
+                "type": "string"
+              },
+              "target_in_span": {
+                "type": "string"
+              },
+              "target_name": {
+                "type": "string"
+              },
+              "target_type": {
+                "enum": [
+                  "Receptor",
+                  "Enzyme",
+                  "Transporter",
+                  "Cytokine",
+                  "Pathway"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "target_name",
+              "target_in_span",
+              "target_type",
+              "span_id",
+              "metabolite_name",
+              "metabolite_in_span",
+              "link_in_span"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "witness_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "scope",
+        "claim",
+        "attribution",
+        "witness_ids",
+        "target_evidence",
+        "rationale"
+      ],
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "context_provenance_conflict_fidelity": {
+      "additionalProperties": false,
+      "properties": {
+        "rating": {
+          "enum": [
+            "pass",
+            "partial",
+            "fail",
+            "not_applicable"
+          ],
+          "type": "string"
+        },
+        "rationale": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "rating",
+        "rationale"
+      ],
+      "type": "object"
+    },
+    "exact_taxon_abstention": {
+      "additionalProperties": false,
+      "properties": {
+        "rating": {
+          "enum": [
+            "pass",
+            "partial",
+            "fail"
+          ],
+          "type": "string"
+        },
+        "rationale": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "rating",
+        "rationale"
+      ],
+      "type": "object"
+    },
+    "host_target_mechanistic_path_recovery": {
+      "additionalProperties": false,
+      "properties": {
+        "hypothesis_unit": {
+          "type": "string"
+        },
+        "metabolite_target_unit": {
+          "type": "string"
+        },
+        "microbe_metabolite_unit": {
+          "type": "string"
+        },
+        "rating": {
+          "enum": [
+            "pass",
+            "partial",
+            "fail",
+            "not_applicable"
+          ],
+          "type": "string"
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "target_outcome_unit": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "rating",
+        "rationale",
+        "microbe_metabolite_unit",
+        "metabolite_target_unit",
+        "target_outcome_unit",
+        "hypothesis_unit"
+      ],
+      "type": "object"
+    },
+    "units": {
+      "additionalProperties": false,
+      "properties": {
+        "U01": {
+          "items": {
+            "$ref": "#/$defs/claim"
+          },
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "U01"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "units",
+    "host_target_mechanistic_path_recovery",
+    "context_provenance_conflict_fidelity",
+    "exact_taxon_abstention"
+  ],
+  "type": "object"
+}

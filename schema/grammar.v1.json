@@ -1,0 +1,256 @@
+{
+  "allowed_combinations": [
+    {
+      "object_class": "Outcome",
+      "relation_type": "ASSOCIATED_WITH",
+      "subject_class": "Complex"
+    },
+    {
+      "object_class": "Outcome",
+      "relation_type": "NEGATIVELY_ASSOCIATED_WITH",
+      "subject_class": "Complex"
+    },
+    {
+      "object_class": "Outcome",
+      "relation_type": "POSITIVELY_ASSOCIATED_WITH",
+      "subject_class": "Complex"
+    },
+    {
+      "object_class": "Receptor",
+      "relation_type": "ACTIVATES",
+      "subject_class": "Cytokine"
+    },
+    {
+      "object_class": "Receptor",
+      "relation_type": "ANTAGONIZES",
+      "subject_class": "Cytokine"
+    },
+    {
+      "object_class": "Outcome",
+      "relation_type": "ASSOCIATED_WITH",
+      "subject_class": "Cytokine"
+    },
+    {
+      "object_class": "Receptor",
+      "relation_type": "BINDS",
+      "subject_class": "Cytokine"
+    },
+    {
+      "object_class": "Outcome",
+      "relation_type": "NEGATIVELY_ASSOCIATED_WITH",
+      "subject_class": "Cytokine"
+    },
+    {
+      "object_class": "Outcome",
+      "relation_type": "POSITIVELY_ASSOCIATED_WITH",
+      "subject_class": "Cytokine"
+    },
+    {
+      "object_class": "Microbe",
+      "relation_type": "INHIBITS",
+      "subject_class": "Drug"
+    },
+    {
+      "object_class": "Microbe",
+      "relation_type": "MODULATES",
+      "subject_class": "Drug"
+    },
+    {
+      "object_class": "Microbe",
+      "relation_type": "PROMOTES",
+      "subject_class": "Drug"
+    },
+    {
+      "object_class": "Metabolite",
+      "relation_type": "CATALYZES",
+      "subject_class": "Enzyme"
+    },
+    {
+      "object_class": "Enzyme",
+      "relation_type": "ENCODES",
+      "subject_class": "Host"
+    },
+    {
+      "object_class": "Enzyme",
+      "relation_type": "ACTIVATES",
+      "subject_class": "Metabolite"
+    },
+    {
+      "object_class": "Receptor",
+      "relation_type": "ACTIVATES",
+      "subject_class": "Metabolite"
+    },
+    {
+      "object_class": "Receptor",
+      "relation_type": "ANTAGONIZES",
+      "subject_class": "Metabolite"
+    },
+    {
+      "object_class": "Outcome",
+      "relation_type": "ASSOCIATED_WITH",
+      "subject_class": "Metabolite"
+    },
+    {
+      "object_class": "Receptor",
+      "relation_type": "BINDS",
+      "subject_class": "Metabolite"
+    },
+    {
+      "object_class": "Metabolite",
+      "relation_type": "CONVERTED_TO",
+      "subject_class": "Metabolite"
+    },
+    {
+      "object_class": "Outcome",
+      "relation_type": "CORRELATES_WITH",
+      "subject_class": "Metabolite"
+    },
+    {
+      "object_class": "Enzyme",
+      "relation_type": "INHIBITS",
+      "subject_class": "Metabolite"
+    },
+    {
+      "object_class": "Enzyme",
+      "relation_type": "MODULATES",
+      "subject_class": "Metabolite"
+    },
+    {
+      "object_class": "Outcome",
+      "relation_type": "NEGATIVELY_ASSOCIATED_WITH",
+      "subject_class": "Metabolite"
+    },
+    {
+      "object_class": "Outcome",
+      "relation_type": "POSITIVELY_ASSOCIATED_WITH",
+      "subject_class": "Metabolite"
+    },
+    {
+      "object_class": "Microbe",
+      "relation_type": "SUPPRESSES",
+      "subject_class": "Metabolite"
+    },
+    {
+      "object_class": "Transporter",
+      "relation_type": "TRANSPORTED_BY",
+      "subject_class": "Metabolite"
+    },
+    {
+      "object_class": "Outcome",
+      "relation_type": "ASSOCIATED_WITH",
+      "subject_class": "Microbe"
+    },
+    {
+      "object_class": "Metabolite",
+      "relation_type": "CONSUMES",
+      "subject_class": "Microbe"
+    },
+    {
+      "object_class": "Metabolite",
+      "relation_type": "CONVERTS",
+      "subject_class": "Microbe"
+    },
+    {
+      "object_class": "Outcome",
+      "relation_type": "CORRELATES_WITH",
+      "subject_class": "Microbe"
+    },
+    {
+      "object_class": "Microbe",
+      "relation_type": "CROSS_FEEDS",
+      "subject_class": "Microbe"
+    },
+    {
+      "object_class": "Enzyme",
+      "relation_type": "ENCODES",
+      "subject_class": "Microbe"
+    },
+    {
+      "object_class": "Drug",
+      "relation_type": "INACTIVATES",
+      "subject_class": "Microbe"
+    },
+    {
+      "object_class": "Drug",
+      "relation_type": "METABOLIZES",
+      "subject_class": "Microbe"
+    },
+    {
+      "object_class": "Outcome",
+      "relation_type": "NEGATIVELY_ASSOCIATED_WITH",
+      "subject_class": "Microbe"
+    },
+    {
+      "object_class": "Outcome",
+      "relation_type": "POSITIVELY_ASSOCIATED_WITH",
+      "subject_class": "Microbe"
+    },
+    {
+      "object_class": "Metabolite",
+      "relation_type": "PRODUCES",
+      "subject_class": "Microbe"
+    },
+    {
+      "object_class": "Outcome",
+      "relation_type": "ASSOCIATED_WITH",
+      "subject_class": "Pathway"
+    },
+    {
+      "object_class": "Outcome",
+      "relation_type": "ASSOCIATED_WITH",
+      "subject_class": "Receptor"
+    },
+    {
+      "object_class": "Cytokine",
+      "relation_type": "INDUCES",
+      "subject_class": "Receptor"
+    },
+    {
+      "object_class": "Pathway",
+      "relation_type": "MODULATES",
+      "subject_class": "Receptor"
+    },
+    {
+      "object_class": "Outcome",
+      "relation_type": "NEGATIVELY_ASSOCIATED_WITH",
+      "subject_class": "Receptor"
+    },
+    {
+      "object_class": "Outcome",
+      "relation_type": "POSITIVELY_ASSOCIATED_WITH",
+      "subject_class": "Receptor"
+    },
+    {
+      "object_class": "Pathway",
+      "relation_type": "TRIGGERS",
+      "subject_class": "Receptor"
+    }
+  ],
+  "frame": "Declared production grammar. Stored role lanes are preserved even for historical post-repair exceptions.",
+  "predicates": [
+    "ACTIVATES",
+    "ANTAGONIZES",
+    "ASSOCIATED_WITH",
+    "BINDS",
+    "CATALYZES",
+    "CONSUMES",
+    "CONVERTED_TO",
+    "CONVERTS",
+    "CORRELATES_WITH",
+    "CROSS_FEEDS",
+    "ENCODES",
+    "INACTIVATES",
+    "INDUCES",
+    "INHIBITS",
+    "METABOLIZES",
+    "MODULATES",
+    "NEGATIVELY_ASSOCIATED_WITH",
+    "POSITIVELY_ASSOCIATED_WITH",
+    "PRODUCES",
+    "PROMOTES",
+    "REGULATES",
+    "SUPPRESSES",
+    "TRANSPORTED_BY",
+    "TRIGGERS"
+  ]
+}

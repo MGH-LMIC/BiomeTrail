@@ -1,0 +1,2093 @@
+{
+  "funnel": {
+    "batches": [
+      {
+        "assertion_metabolite_curies_in_release": 107,
+        "batch": "astar_bake",
+        "candidate_file": {
+          "distinct_typed_metabolite_curies": 110,
+          "historical_metabolite_family_match": {
+            "distinct_candidate_metabolite_curies_outside_family_curies": 67,
+            "distinct_family_curies": 50,
+            "distinct_family_surfaces": 256,
+            "family_path": "data/spine_lexicon/metabolites.json",
+            "git_commit": "29da1e33eedb81aceb6454acabd606e379041a74",
+            "metabolite_endpoint_matches": {
+              "curie": 33121,
+              "surface_only": 280474
+            }
+          },
+          "metabolite_curies_by_namespace": {
+            "CHEBI": 110
+          },
+          "path": "artifacts/astar_bake/candidates.jsonl",
+          "rows": 512442,
+          "rows_by_gate": {},
+          "rows_by_lane_or_ordered_class_pair": {
+            "MetOut_broad": 59175,
+            "MetOut_scfa": 15971,
+            "MetRec": 29870,
+            "MicMet": 208579,
+            "PathOut": 131396,
+            "RecOut": 25773,
+            "RecPath": 41678
+          },
+          "rows_by_predicate": {},
+          "rows_with_metabolite_endpoint": 313595,
+          "sha256": "75973c0674f2225d313eb65b7240f35d1878e5f9b91a9954d47e94c1a9f69265",
+          "ungrounded_metabolite_endpoints": 0
+        },
+        "cumulative_assertion_metabolite_curies": 107,
+        "emitted_assertion_file": {
+          "distinct_typed_metabolite_curies": 107,
+          "metabolite_curies_by_namespace": {
+            "CHEBI": 107
+          },
+          "path": "artifacts/astar_bake/spine_edges_verified.jsonl",
+          "rows": 264432,
+          "rows_by_gate": {},
+          "rows_by_lane_or_ordered_class_pair": {
+            "MetOut_broad": 39166,
+            "MetOut_scfa": 11321,
+            "MetRec": 13414,
+            "MicMet": 92765,
+            "PathOut": 67444,
+            "RecOut": 19074,
+            "RecPath": 21248
+          },
+          "rows_by_predicate": {
+            "ACTIVATES": 8994,
+            "ANTAGONIZES": 587,
+            "ASSOCIATED_WITH": 87732,
+            "BINDS": 3833,
+            "CONVERTS": 7455,
+            "MODULATES": 10678,
+            "NEGATIVELY_ASSOCIATED_WITH": 21992,
+            "POSITIVELY_ASSOCIATED_WITH": 27281,
+            "PRODUCES": 85310,
+            "TRIGGERS": 10570
+          },
+          "rows_with_metabolite_endpoint": 156666,
+          "sha256": "a9e7e3902a52d3036b49827b2b198d52a76080a18dce3ebf1af0a1a0eb261256",
+          "ungrounded_metabolite_endpoints": 0
+        },
+        "endpoint_lineage_assertion_file": "artifacts/astar_bake/spine_edges_verified.jsonl",
+        "new_metabolite_curies_in_assertions_vs_previous_batches": 107,
+        "post_scope_candidate_drops": null,
+        "scope_log_witness": {
+          "line": 39,
+          "message": "[12:51:21] scope: 10,403,293 pool rows -> 512,442 A*-scoped candidates (16,729 re-gated out by the CURRENT stack)",
+          "path": "artifacts/astar_bake/run.log"
+        },
+        "scope_receipt": "artifacts/astar_bake/scope.json",
+        "scoped_rows": 512442,
+        "scoped_rows_by_lane": {
+          "MetOut_broad": 59175,
+          "MetOut_scfa": 15971,
+          "MetRec": 29870,
+          "MicMet": 208579,
+          "PathOut": 131396,
+          "RecOut": 25773,
+          "RecPath": 41678
+        }
+      },
+      {
+        "assertion_metabolite_curies_in_release": 107,
+        "batch": "astar_bake_rec",
+        "candidate_file": {
+          "distinct_typed_metabolite_curies": 110,
+          "metabolite_curies_by_namespace": {
+            "CHEBI": 110
+          },
+          "path": "artifacts/astar_bake_rec/candidates.jsonl",
+          "rows": 649524,
+          "rows_by_gate": {},
+          "rows_by_lane_or_ordered_class_pair": {
+            "MetOut_broad": 59175,
+            "MetOut_scfa": 15971,
+            "MetRec": 56896,
+            "MicMet": 208579,
+            "PathOut": 131396,
+            "RecOut": 75019,
+            "RecPath": 102488
+          },
+          "rows_by_predicate": {},
+          "rows_with_metabolite_endpoint": 340621,
+          "sha256": "14b5685b68d3a0e862ab607802fa777b5de06e55fa168c2ee5c6ba9b7345e04f",
+          "ungrounded_metabolite_endpoints": 0
+        },
+        "cumulative_assertion_metabolite_curies": 107,
+        "emitted_assertion_file": {
+          "distinct_typed_metabolite_curies": 107,
+          "metabolite_curies_by_namespace": {
+            "CHEBI": 107
+          },
+          "path": "artifacts/astar_bake_rec/spine_edges_verified.jsonl",
+          "rows": 309536,
+          "rows_by_gate": {},
+          "rows_by_lane_or_ordered_class_pair": {
+            "MetOut_broad": 39166,
+            "MetOut_scfa": 11321,
+            "MetRec": 20758,
+            "MicMet": 92765,
+            "PathOut": 67444,
+            "RecOut": 40612,
+            "RecPath": 37470
+          },
+          "rows_by_predicate": {
+            "ACTIVATES": 13759,
+            "ANTAGONIZES": 975,
+            "ASSOCIATED_WITH": 95317,
+            "BINDS": 6024,
+            "CONVERTS": 7455,
+            "MODULATES": 19033,
+            "NEGATIVELY_ASSOCIATED_WITH": 28285,
+            "POSITIVELY_ASSOCIATED_WITH": 34941,
+            "PRODUCES": 85310,
+            "TRIGGERS": 18437
+          },
+          "rows_with_metabolite_endpoint": 164010,
+          "sha256": "24a96f3b8a16da0e56b3344c406c9e87ecc490f1b5e9907c361b58fc595e5143",
+          "ungrounded_metabolite_endpoints": 0
+        },
+        "endpoint_lineage_assertion_file": "artifacts/astar_bake_rec/spine_edges_verified.jsonl",
+        "new_metabolite_curies_in_assertions_vs_previous_batches": 0,
+        "post_scope_candidate_drops": null,
+        "scope_log_witness": {
+          "line": 6,
+          "message": "[13:43:57] scope: 10,403,293 pool rows -> 649,524 A*-scoped candidates (18,390 re-gated out by the CURRENT stack)",
+          "path": "artifacts/astar_bake_rec/run.log"
+        },
+        "scope_receipt": "artifacts/astar_bake_rec/scope.json",
+        "scoped_rows": 649524,
+        "scoped_rows_by_lane": {
+          "MetOut_broad": 59175,
+          "MetOut_scfa": 15971,
+          "MetRec": 56896,
+          "MicMet": 208579,
+          "PathOut": 131396,
+          "RecOut": 75019,
+          "RecPath": 102488
+        }
+      },
+      {
+        "assertion_metabolite_curies_in_release": 101,
+        "batch": "astar_bake_ext",
+        "candidate_file": {
+          "distinct_typed_metabolite_curies": 107,
+          "metabolite_curies_by_namespace": {
+            "CHEBI": 107
+          },
+          "path": "artifacts/astar_bake_ext/candidates.jsonl",
+          "rows": 311426,
+          "rows_by_gate": {},
+          "rows_by_lane_or_ordered_class_pair": {
+            "CytOut": 47245,
+            "CytRec": 69342,
+            "EnzMet": 31291,
+            "MetEnz": 31291,
+            "MicEnz": 62915,
+            "RecCyt": 69342
+          },
+          "rows_by_predicate": {},
+          "rows_with_metabolite_endpoint": 62582,
+          "sha256": "3f2534d02a90653429454ef4866a46e7430c9f52f0c61fa480e3796f27bd5893",
+          "ungrounded_metabolite_endpoints": 0
+        },
+        "cumulative_assertion_metabolite_curies": 107,
+        "emitted_assertion_file": {
+          "distinct_typed_metabolite_curies": 101,
+          "metabolite_curies_by_namespace": {
+            "CHEBI": 101
+          },
+          "path": "artifacts/astar_bake_ext/spine_edges_verified.jsonl",
+          "rows": 88282,
+          "rows_by_gate": {},
+          "rows_by_lane_or_ordered_class_pair": {
+            "CytOut": 28557,
+            "CytRec": 3373,
+            "EnzMet": 7035,
+            "MetEnz": 5015,
+            "MicEnz": 37594,
+            "RecCyt": 6708
+          },
+          "rows_by_predicate": {
+            "ACTIVATES": 3936,
+            "ANTAGONIZES": 221,
+            "ASSOCIATED_WITH": 9112,
+            "BINDS": 1190,
+            "CATALYZES": 7035,
+            "ENCODES": 37594,
+            "INDUCES": 6708,
+            "INHIBITS": 1774,
+            "MODULATES": 1267,
+            "NEGATIVELY_ASSOCIATED_WITH": 5001,
+            "POSITIVELY_ASSOCIATED_WITH": 14444
+          },
+          "rows_with_metabolite_endpoint": 12050,
+          "sha256": "4f1c075e40dc84188f3706b103093b46c5774cd4f78300dcc6b4c84ec440ba9f",
+          "ungrounded_metabolite_endpoints": 0
+        },
+        "endpoint_lineage_assertion_file": "artifacts/astar_bake_ext/spine_edges_verified.jsonl",
+        "new_metabolite_curies_in_assertions_vs_previous_batches": 0,
+        "post_scope_candidate_drops": null,
+        "scope_log_witness": {
+          "line": 77,
+          "message": "[23:28:19] scope: 10,403,293 pool rows -> 311,426 A*-scoped candidates (17,310 re-gated out by the CURRENT stack)",
+          "path": "artifacts/astar_bake_ext/run.log"
+        },
+        "scope_receipt": "artifacts/astar_bake_ext/scope.json",
+        "scoped_rows": 311426,
+        "scoped_rows_by_lane": {
+          "CytOut": 47245,
+          "CytRec": 69342,
+          "EnzMet": 31291,
+          "MetEnz": 31291,
+          "MicEnz": 62915,
+          "RecCyt": 69342
+        }
+      },
+      {
+        "assertion_metabolite_curies_in_release": 123,
+        "batch": "astar_bake_met_tranche1",
+        "candidate_file": {
+          "distinct_typed_metabolite_curies": 169,
+          "historical_metabolite_family_match": {
+            "distinct_candidate_metabolite_curies_outside_family_curies": 54,
+            "distinct_family_curies": 123,
+            "distinct_family_surfaces": 410,
+            "family_path": "data/spine_lexicon/metabolites.json",
+            "git_commit": "aeb1f8c5478f4dd3d71c97d8c8b334575744d307",
+            "metabolite_endpoint_matches": {
+              "curie": 423971,
+              "surface_only": 117378
+            }
+          },
+          "metabolite_curies_by_namespace": {
+            "CHEBI": 165,
+            "HMDB": 3,
+            "LIPIDMAPS": 1
+          },
+          "path": "artifacts/astar_bake_met_tranche1/candidates.jsonl",
+          "rows": 850252,
+          "rows_by_gate": {},
+          "rows_by_lane_or_ordered_class_pair": {
+            "MetOut_broad": 123244,
+            "MetOut_scfa": 15971,
+            "MetRec": 92441,
+            "MicMet": 309693,
+            "PathOut": 131396,
+            "RecOut": 75019,
+            "RecPath": 102488
+          },
+          "rows_by_predicate": {},
+          "rows_with_metabolite_endpoint": 541349,
+          "sha256": "fc9e189dbc615cb7873185b3647ee88b4b2a4947dcdcfe3a6843729b5c511b16",
+          "ungrounded_metabolite_endpoints": 0
+        },
+        "cumulative_assertion_metabolite_curies": 162,
+        "emitted_assertion_file": {
+          "distinct_typed_metabolite_curies": 123,
+          "metabolite_curies_by_namespace": {
+            "CHEBI": 120,
+            "HMDB": 3
+          },
+          "path": "artifacts/astar_bake_met_tranche1/spine_edges_verified.jsonl",
+          "posthoc_verification": {
+            "all_negative_verdict_rows": 10860,
+            "negative_verdict_file": "artifacts/astar_bake_met_tranche1/relverify/relverify_drops.jsonl",
+            "omitted_rows_by_predicate": {
+              "CONVERTS": 1019,
+              "PRODUCES": 2896
+            },
+            "row_identity_comparison_receipt": "artifacts/audit/domain_review_20260921/relverify_lineage_probe.json",
+            "typegated_assertion_file": {
+              "distinct_typed_metabolite_curies": 123,
+              "metabolite_curies_by_namespace": {
+                "CHEBI": 120,
+                "HMDB": 3
+              },
+              "path": "artifacts/astar_bake_met_tranche1/relverify/spine_edges_typegated.jsonl",
+              "rows": 62497,
+              "rows_by_gate": {},
+              "rows_by_lane_or_ordered_class_pair": {
+                "MetOut_broad": 27352,
+                "MetRec": 3879,
+                "MicMet": 5512,
+                "RecOut": 14523,
+                "RecPath": 11231
+              },
+              "rows_by_predicate": {
+                "ACTIVATES": 1990,
+                "ANTAGONIZES": 341,
+                "ASSOCIATED_WITH": 13866,
+                "BINDS": 1548,
+                "CONVERTS": 784,
+                "MODULATES": 6162,
+                "NEGATIVELY_ASSOCIATED_WITH": 9523,
+                "POSITIVELY_ASSOCIATED_WITH": 18486,
+                "PRODUCES": 4728,
+                "TRIGGERS": 5069
+              },
+              "rows_with_metabolite_endpoint": 36743,
+              "sha256": "a597d866eaa53ebf73811a27386ffe4b151ee114c99d602b2fab8591ec2b08fb",
+              "ungrounded_metabolite_endpoints": 0
+            }
+          },
+          "rows": 66412,
+          "rows_by_gate": {},
+          "rows_by_lane_or_ordered_class_pair": {
+            "MetOut_broad": 27352,
+            "MetRec": 3879,
+            "MicMet": 9427,
+            "RecOut": 14523,
+            "RecPath": 11231
+          },
+          "rows_by_predicate": {
+            "ACTIVATES": 1990,
+            "ANTAGONIZES": 341,
+            "ASSOCIATED_WITH": 13866,
+            "BINDS": 1548,
+            "CONVERTS": 1803,
+            "MODULATES": 6162,
+            "NEGATIVELY_ASSOCIATED_WITH": 9523,
+            "POSITIVELY_ASSOCIATED_WITH": 18486,
+            "PRODUCES": 7624,
+            "TRIGGERS": 5069
+          },
+          "rows_with_metabolite_endpoint": 40658,
+          "sha256": "616448b978786c2cf16e903e6b4de49c42df465c494a14540f7bbb6ce3854b13",
+          "ungrounded_metabolite_endpoints": 0
+        },
+        "endpoint_lineage_assertion_file": "artifacts/astar_bake_met_tranche1/relverify/spine_edges_typegated.jsonl",
+        "new_metabolite_curies_in_assertions_vs_previous_batches": 55,
+        "post_scope_candidate_drops": null,
+        "scope_log_witness": {
+          "line": 7,
+          "message": "[10:06:39] scope: 10,403,293 pool rows -> 850,252 A*-scoped candidates (18,390 re-gated out by the CURRENT stack)",
+          "path": "artifacts/astar_bake_met_tranche1/run.log"
+        },
+        "scope_receipt": "artifacts/astar_bake_met_tranche1/scope.json",
+        "scoped_rows": 850252,
+        "scoped_rows_by_lane": {
+          "MetOut_broad": 123244,
+          "MetOut_scfa": 15971,
+          "MetRec": 92441,
+          "MicMet": 309693,
+          "PathOut": 131396,
+          "RecOut": 75019,
+          "RecPath": 102488
+        }
+      },
+      {
+        "assertion_metabolite_curies_in_release": 63,
+        "batch": "bake_trans_micout",
+        "candidate_file": {
+          "distinct_typed_metabolite_curies": 137,
+          "metabolite_curies_by_namespace": {
+            "CHEBI": 136,
+            "HMDB": 1
+          },
+          "path": "artifacts/bake_trans_micout/candidates.jsonl",
+          "rows": 345126,
+          "rows_by_gate": {},
+          "rows_by_lane_or_ordered_class_pair": {
+            "MetTrans": 6011,
+            "MicOut": 339115
+          },
+          "rows_by_predicate": {},
+          "rows_with_metabolite_endpoint": 6011,
+          "sha256": "fa8d42d455b154c816156a22950183db933aae722ecb314163d3058eae5af86e",
+          "ungrounded_metabolite_endpoints": 0
+        },
+        "cumulative_assertion_metabolite_curies": 162,
+        "emitted_assertion_file": {
+          "distinct_typed_metabolite_curies": 63,
+          "metabolite_curies_by_namespace": {
+            "CHEBI": 63
+          },
+          "path": "artifacts/bake_trans_micout/spine_edges_verified.jsonl",
+          "rows": 228969,
+          "rows_by_gate": {},
+          "rows_by_lane_or_ordered_class_pair": {
+            "MetTrans": 1364,
+            "MicOut": 227605
+          },
+          "rows_by_predicate": {
+            "ASSOCIATED_WITH": 69276,
+            "NEGATIVELY_ASSOCIATED_WITH": 57642,
+            "POSITIVELY_ASSOCIATED_WITH": 100687,
+            "TRANSPORTED_BY": 1364
+          },
+          "rows_with_metabolite_endpoint": 1364,
+          "sha256": "71df801bcaec7c392e5c3351a5328edbc6340ef232da720b0abdd9279333dadb",
+          "ungrounded_metabolite_endpoints": 0
+        },
+        "endpoint_lineage_assertion_file": "artifacts/bake_trans_micout/spine_edges_verified.jsonl",
+        "new_metabolite_curies_in_assertions_vs_previous_batches": 0,
+        "post_scope_candidate_drops": {
+          "distinct_typed_metabolite_curies": 0,
+          "metabolite_curies_by_namespace": {},
+          "path": "artifacts/bake_trans_micout/tautological_selfpair_drops.jsonl",
+          "rows": 2800,
+          "rows_by_gate": {
+            "tautological_selfpair": 2800
+          },
+          "rows_by_lane_or_ordered_class_pair": {
+            "MicOut": 2800
+          },
+          "rows_by_predicate": {},
+          "rows_with_metabolite_endpoint": 0,
+          "sha256": "7ce87bbab9a5100bfb03ad6b256874be7c2e06e817a65cbbff48d4de25ff23c9",
+          "ungrounded_metabolite_endpoints": 0
+        },
+        "scope_log_witness": {
+          "line": 8,
+          "message": "[11:01:29] scope: 10,403,293 pool rows -> 347,926 A*-scoped candidates (409 re-gated out by the CURRENT stack)",
+          "path": "artifacts/bake_trans_micout/run.log"
+        },
+        "scope_receipt": "artifacts/bake_trans_micout/scope.json",
+        "scoped_rows": 347926,
+        "scoped_rows_by_lane": {
+          "MetTrans": 6011,
+          "MicOut": 341915
+        }
+      }
+    ],
+    "metabolite_identity_reconciliation": {
+      "candidate_curies_absent_from_release": 7,
+      "distinct_curies_across_retained_candidate_files": 169,
+      "distinct_curies_across_selected_assertion_files": 162,
+      "selected_assertion_curie_set_matches_released_primary_metabolite_curie_set": true
+    },
+    "pool": {
+      "drops_by_gate": {
+        "class_consistency": 70249,
+        "outcome_scope": 65493,
+        "unresolved_identifier_or_nonspecific_endpoint": 4155524
+      },
+      "filter_receipt": "artifacts/audit/pool_v27_funnel.json",
+      "filtered": {
+        "distinct_typed_metabolite_curies": 23705,
+        "metabolite_curies_by_namespace": {
+          "CHEBI": 17148,
+          "HMDB": 5979,
+          "LIPIDMAPS": 572,
+          "UniProtKB": 6
+        },
+        "path": "artifacts/stage_a/pairs_v27_final.jsonl",
+        "rows": 10403293,
+        "rows_by_gate": {},
+        "rows_by_lane_or_ordered_class_pair": {
+          "Cytokine->Outcome": 47245,
+          "Cytokine->Receptor": 69440,
+          "Drug->Microbe": 187799,
+          "Enzyme->Metabolite": 292845,
+          "Metabolite->Enzyme": 292845,
+          "Metabolite->Metabolite": 6204238,
+          "Metabolite->Microbe": 811397,
+          "Metabolite->Outcome": 462076,
+          "Metabolite->Receptor": 227956,
+          "Metabolite->Transporter": 17087,
+          "Microbe->Drug": 187799,
+          "Microbe->Enzyme": 70815,
+          "Microbe->Metabolite": 811397,
+          "Microbe->Outcome": 341915,
+          "Pathway->Outcome": 131396,
+          "Receptor->Cytokine": 69440,
+          "Receptor->Outcome": 75062,
+          "Receptor->Pathway": 102541
+        },
+        "rows_by_predicate": {},
+        "rows_with_metabolite_endpoint": 9119841,
+        "sha256": "d3424853d0dc07a3aae38a57925952e8920b43e55578c18fc123515a788d8238",
+        "ungrounded_metabolite_endpoints": 0
+      },
+      "outcome_scope_drop_records": {
+        "distinct_typed_metabolite_curies": 3338,
+        "metabolite_curies_by_namespace": {
+          "CHEBI": 2886,
+          "HMDB": 420,
+          "LIPIDMAPS": 26,
+          "UniProtKB": 6
+        },
+        "path": "artifacts/stage_a/pairs_v27_final.jsonl.ood_drops.jsonl",
+        "rows": 65493,
+        "rows_by_gate": {
+          "outcome_out_of_domain": 65493
+        },
+        "rows_by_lane_or_ordered_class_pair": {
+          "Cytokine->Outcome": 2354,
+          "Metabolite->Outcome": 37063,
+          "Microbe->Outcome": 15216,
+          "Pathway->Outcome": 5897,
+          "Receptor->Outcome": 4963
+        },
+        "rows_by_predicate": {},
+        "rows_with_metabolite_endpoint": 37063,
+        "sha256": "4aaf56768e01db3f4213af3550fdb198ee3716f66d9a52108407398ac58ffe75",
+        "ungrounded_metabolite_endpoints": 0
+      },
+      "raw": {
+        "distinct_typed_metabolite_curies": 25789,
+        "metabolite_curies_by_namespace": {
+          "CHEBI": 19110,
+          "HMDB": 6086,
+          "LIPIDMAPS": 587,
+          "UniProtKB": 6
+        },
+        "path": "artifacts/stage_a/pairs_v27_raw.jsonl",
+        "rows": 14694559,
+        "rows_by_gate": {},
+        "rows_by_lane_or_ordered_class_pair": {
+          "Cytokine->Outcome": 76774,
+          "Cytokine->Receptor": 69440,
+          "Drug->Microbe": 193705,
+          "Enzyme->Metabolite": 353158,
+          "Metabolite->Enzyme": 353158,
+          "Metabolite->Metabolite": 8940324,
+          "Metabolite->Microbe": 1050547,
+          "Metabolite->Outcome": 903923,
+          "Metabolite->Receptor": 271424,
+          "Metabolite->Transporter": 22307,
+          "Microbe->Drug": 193705,
+          "Microbe->Enzyme": 71367,
+          "Microbe->Metabolite": 1050547,
+          "Microbe->Outcome": 511713,
+          "Pathway->Outcome": 346242,
+          "Receptor->Cytokine": 69440,
+          "Receptor->Outcome": 112412,
+          "Receptor->Pathway": 104373
+        },
+        "rows_by_predicate": {},
+        "rows_with_metabolite_endpoint": 12945388,
+        "sha256": "0688cd35018107029a6f998d5cda3e3542ae62b99a6075f1088f68b067339f2f",
+        "ungrounded_metabolite_endpoints": 34481
+      },
+      "raw_extraction_receipts": [
+        {
+          "line": 1,
+          "message": "[config] corpus=artifacts/papers_v23_union_fulltext.jsonl  automaton=artifacts/grounding/ner_automaton_v26.pkl  workers=6 (fork-COW: automaton loaded ONCE)",
+          "path": "artifacts/stage_a/pool_v27_run.log"
+        },
+        {
+          "line": 487,
+          "message": "[done] total pairs:  14694559  -> artifacts/stage_a/pairs_v27_raw.jsonl",
+          "path": "artifacts/stage_a/pool_v27_run.log"
+        }
+      ]
+    },
+    "principal_construction_run": {
+      "git_commit": "24854bb74257cd90871f1f5ae3e17fec3e01cbeb",
+      "git_dirty": false,
+      "input_manifest_fingerprints_checked": "file name, byte size, and SHA-1 of first MiB",
+      "manifest": "artifacts/run_manifests/astar_bake_20260813T052733Z.json",
+      "run_id": "20260813T052733Z",
+      "sha256": "073ae0e046623dc98d53d40648ba771e339850b3b38000a638974f7939ba287b"
+    },
+    "release": {
+      "additional_role_counts": {
+        "Receptor": 3,
+        "Transporter": 3
+      },
+      "aggregated_relationship_rows": 162155,
+      "biological_entity_rows": 16523,
+      "distinct_primary_metabolite_curies": 162,
+      "entity_rows_by_primary_class": {
+        "Cytokine": 117,
+        "Enzyme": 1876,
+        "Metabolite": 162,
+        "Microbe": 7586,
+        "Outcome": 3475,
+        "Pathway": 2170,
+        "Receptor": 939,
+        "Transporter": 198
+      },
+      "incident_relationships_removed_in_outcome_cleanup": 4,
+      "outcome_cleanup_receipt": "artifacts/audit/denied_node_deletion_PROD_20260818.json",
+      "path": "artifacts/audit/public_release_20261011/byok-v14-release/data/graph.sqlite",
+      "post_release_qa_sampling": {
+        "eligible_primary_metabolite_names": 112,
+        "excluded_primary_metabolite_names": 50,
+        "receipt": "artifacts/audit/qa_three_arm_v2_20261014/metabolite_scope.json"
+      },
+      "primary_metabolite_curies_by_namespace": {
+        "CHEBI": 159,
+        "HMDB": 3
+      },
+      "relationships_by_stored_lane": {
+        "Cytokine->Cytokine": 25,
+        "Cytokine->Outcome": 7794,
+        "Cytokine->Pathway": 59,
+        "Cytokine->Receptor": 813,
+        "Cytokine->Transporter": 2,
+        "Enzyme->Metabolite": 818,
+        "Metabolite->Cytokine": 10,
+        "Metabolite->Enzyme": 1681,
+        "Metabolite->Outcome": 19472,
+        "Metabolite->Receptor": 1394,
+        "Metabolite->Transporter": 316,
+        "Microbe->Enzyme": 11074,
+        "Microbe->Metabolite": 13159,
+        "Microbe->Outcome": 63400,
+        "Pathway->Outcome": 17290,
+        "Receptor->Cytokine": 959,
+        "Receptor->Outcome": 13804,
+        "Receptor->Pathway": 10044,
+        "Transporter->Cytokine": 2,
+        "Transporter->Outcome": 13,
+        "Transporter->Pathway": 26
+      },
+      "relationships_with_primary_metabolite_endpoint": 36850,
+      "sha256": "892172453506f9ac42302353c63b3c7680ceb1fc03c2469aaa88240426ae95b9"
+    },
+    "scientific_clone_run_lineage": {
+      "directed_relationship_topology_matches_release": true,
+      "metabolite_curies_by_exact_batch_stamp_combination": {
+        "astar_bake": 5,
+        "astar_bake + astar_bake_ext": 6,
+        "astar_bake + astar_bake_ext + astar_bake_met_tranche1": 9,
+        "astar_bake + astar_bake_ext + astar_bake_met_tranche1 + astar_bake_rec": 29,
+        "astar_bake + astar_bake_ext + astar_bake_met_tranche1 + astar_bake_rec + bake_trans_micout": 26,
+        "astar_bake + astar_bake_ext + astar_bake_met_tranche1 + bake_trans_micout": 3,
+        "astar_bake + astar_bake_ext + astar_bake_rec": 18,
+        "astar_bake + astar_bake_ext + astar_bake_rec + bake_trans_micout": 2,
+        "astar_bake + astar_bake_ext + bake_trans_micout": 8,
+        "astar_bake + astar_bake_rec": 1,
+        "astar_bake_met_tranche1": 32,
+        "astar_bake_met_tranche1 + bake_trans_micout": 23
+      },
+      "metabolite_curies_incident_to_relationship_with_batch_stamp": {
+        "astar_bake": 107,
+        "astar_bake_ext": 101,
+        "astar_bake_met_tranche1": 122,
+        "astar_bake_rec": 76,
+        "bake_trans_micout": 62
+      },
+      "metabolite_curies_without_initial_batch_stamp": 55,
+      "metabolite_curies_without_initial_batch_stamp_with_tranche_stamp": 55,
+      "neo4j_export_node_rows": 16523,
+      "neo4j_export_relationship_rows": 162155,
+      "relationship_rows_with_batch_stamp": {
+        "astar_bake": 50952,
+        "astar_bake_ext": 24034,
+        "astar_bake_met_tranche1": 23340,
+        "astar_bake_rec": 8009,
+        "bake_trans_micout": 63714
+      },
+      "relationship_rows_without_run_stamp": 0,
+      "run_manifests_by_batch": {
+        "astar_bake": 23,
+        "astar_bake_ext": 58,
+        "astar_bake_met_tranche1": 16,
+        "astar_bake_rec": 18,
+        "bake_trans_micout": 16
+      },
+      "run_manifests_referenced": 131,
+      "source_neo4j_dump_sha256": "9486d954320e780c91a511672d0b9539b7238c0dd5b04ecc72ea305a9e525c61",
+      "source_receipt": "artifacts/audit/public_release_20261011/actual_graph_clone_export/manifest.json"
+    }
+  },
+  "pipeline_specs": {
+    "corpus": {
+      "duplicate_pmids": 0,
+      "gap": "The retained records preserve the marginals but contain no per-PMID abstract-by-full-text cross-tab. The original July JSONL indexes have been retired. The live parsed and JATS caches and later retrieval records cover different frames.",
+      "index_files_present": {
+        "artifacts/papers_v23_union.jsonl": false,
+        "artifacts/papers_v23_union_fulltext.jsonl": false
+      },
+      "pmid_sidecar_rows": 241436,
+      "scope": "July v23 harvest used as the corpus index for v27 Stage A",
+      "semantics": "Full text denotes a PMC body obtained by the July fetch, either reused from the parsed cache or newly downloaded and parsed. The fetch manifest's failed field counts PMCID-bearing records without an obtained body; it includes cases where the returned JATS had no open-access body. Abstract presence is an overlapping harvest margin. Stage A combined title and abstract, where present, with the table-free body when available and fell back to title plus abstract or title alone.",
+      "sources": {
+        "full_text_downloader": "29da1e33eedb81aceb6454acabd606e379041a74:src/download_pmc_fulltext.py#download_pmc_fulltext",
+        "full_text_manifest": "artifacts/manifests/download_pmc_fulltext_20260717T101923Z.json",
+        "full_text_manifest_sha256": "6f4e27478ff5c884408ac87e98b59f600d2f5ee8bb2f18f37e35c7a89543c978",
+        "harvest_manifest": "artifacts/manifests/harvest_pubmed_20260717T030713Z.json",
+        "index_retirement": "src/config.py#CORPUS_HARVEST_MANIFEST",
+        "pmid_sidecar": "artifacts/manifests/harvest_pubmed_20260717T030713Z.pmids.txt",
+        "pmid_sidecar_sha256": "508a78f76c94ada665ed33c3b297ec5aab89a1d666262a1864878ffbb12a5b87",
+        "stage_a_binding": "artifacts/stage_a/pool_v27_run.log:1",
+        "text_assembly": "29da1e33eedb81aceb6454acabd606e379041a74:src/paper_text_utils.py#paper_text"
+      },
+      "unique_pmids": 241436,
+      "with_abstract": 235006,
+      "with_abstract_without_full_text": null,
+      "with_abstract_without_full_text_bounds": [
+        143359,
+        149789
+      ],
+      "with_full_text": 91647,
+      "with_full_text_newly_downloaded": 10953,
+      "with_full_text_reused_existing": 80694,
+      "with_pmcid": 118234,
+      "without_abstract": 6430,
+      "without_full_text": 149789,
+      "without_full_text_missing_pmcid": 123202,
+      "without_full_text_pmcid_present": 26587
+    },
+    "prompts": [
+      {
+        "call_site": "24854bb74257cd90871f1f5ae3e17fec3e01cbeb:scripts/run_astar_bake.py#_two_pass_chunk",
+        "name": "Stage B pass 2, Microbe → Metabolite",
+        "recorded_model_alias": "gpt-oss-120b",
+        "run_id": "20260813T052733Z",
+        "run_manifest": "artifacts/run_manifests/astar_bake_20260813T052733Z.json",
+        "settings": {
+          "lenient": true,
+          "max_new_tokens": 1024,
+          "temperature": 0.0
+        },
+        "source": "24854bb74257cd90871f1f5ae3e17fec3e01cbeb:src/spine_relation.py#build_prompt_type_cite",
+        "substitutions": {
+          "{{object}}": "Candidate's grounded metabolite surface",
+          "{{source_sentence}}": "Candidate sentence from Stage A, numbered [1] by the builder",
+          "{{subject}}": "Candidate's grounded microbe surface"
+        },
+        "system": "You are an expert in microbiome-host molecular signaling. The following microbe or taxon and metabolite ARE related in the sentences below; your job is only to choose which kind of relationship it is and which sentence states it. Be faithful only to the sentences; do not use outside knowledge. Answer with a single label letter and the number of the sentence that states it.",
+        "user": "Label definitions:\na) produces: {{subject}} produces, synthesizes, or generates {{object}}.\nb) converts: {{subject}} converts or metabolizes a substrate into {{object}}.\n\nNumbered sentences:\n[1] {{source_sentence}}\n\nThe microbe or taxon '{{subject}}' and the metabolite '{{object}}' are related in these sentences. Which relationship is it? Answer the letter (a, b) then the number of the one sentence that most directly states it (e.g. 'a 2'). Rely only on the sentences, not background knowledge. A relationship counts as stated if a sentence expresses it directly OR through standard biomedical phrasing — e.g. 'Y, the receptor of X' / 'receptor for X' (X binds or activates Y), 'Y in an X-dependent manner' (X drives Y), or 'X-derived Y' / 'Y from X' (X produces Y).\n\nThen, on separate lines, add these fields — omit a line entirely if the sentences do not state it. Do NOT guess and do NOT paraphrase.\nCONDITION: the experimental or physiological condition under which the relationship holds, COPIED WORD-FOR-WORD from the sentence you cited (an exact substring of it). Omit if the sentence states no condition.\nKIND: one of [host_state, intervention, model_system, physiological] describing that condition. Only if CONDITION is given.\nSUBSTRATE: the compound the microbe consumed or converted to produce '{{object}}', copied word-for-word from the cited sentence. Omit if unstated.\n"
+      },
+      {
+        "claim_builder": "24854bb74257cd90871f1f5ae3e17fec3e01cbeb:src/relation_verification.py#claim_for_row",
+        "gate_decision_rule": "DROP iff every sample is an explicit NO; any YES or UNCLEAR keeps (fail-open)",
+        "gate_version": "relverify-1",
+        "name": "Post-hoc relation verification",
+        "recorded_model_id": "openai.gpt-oss-120b",
+        "recorded_scaffold_sha256_prefix": "dc3e2d2f4c3ff661",
+        "report": "artifacts/astar_bake_met_tranche1/relverify/relverify_report.json",
+        "samples": 1,
+        "scope": "Downstream check of the tranche's extracted assertions. Both model calls use the gpt-oss-120b family. The release's type-specific retention policy used only selected verifier negatives. Historical provider request bodies and immutable model IDs are unavailable.",
+        "source": "24854bb74257cd90871f1f5ae3e17fec3e01cbeb:src/relation_verification.py#build_verification_prompt",
+        "substitutions": {
+          "{{claim}}": "Pipeline-rendered directed claim. CONVERTS phrases the target as the product. Signed Outcome edges are phrased as associations.",
+          "{{source_sentence}}": "Sentence cited by the extracted assertion"
+        },
+        "system": "You are a careful fact-checker for biomedical relation extraction. You are given one sentence from a paper and a CLAIM about it. Decide whether the sentence supports the claim AS STATED, including direction.",
+        "tranche_witness": {
+          "edge_type": "CONVERTS",
+          "row_id": "MicMet:251526",
+          "run_id": "20260813T052733Z",
+          "source": "artifacts/astar_bake_met_tranche1/relverify/spine_edges_typegated.jsonl"
+        },
+        "user": "Sentence: {{source_sentence}}\n\nClaim: {{claim}}.\n\nDoes the sentence support this claim as stated, including direction? YES/NO/UNCLEAR. Judge ONLY against the sentence. Do NOT use outside biomedical knowledge to fill a gap: if the claim is true in the world but the sentence does not state it, answer NO. A relation expressed through standard passive or nominalized phrasing IS stated ('production of X', 'X-producing', 'X-derived', 'LPS from H. pylori', 'the receptor of X', 'in an X-dependent manner') — answer YES for those, do not be pedantic about voice. Otherwise answer NO if ANY of these fails: (1) SUBJECT/AGENT — the named subject must be the entity that performs the relation; NO if a different entity (the host, another organism, a cross-feeding partner) performs it, or the subject is only acted upon. (2) SUBSTRATE vs PRODUCT — NO if the molecule is something the subject is grown on, cultured on, fed, hydrolyses, degrades or oxidises, rather than something it makes. (3) DIRECTION — NO if the sentence states the reverse relation, or 'X is mediated by Y' when the claim is 'X acts on Y'. (4) NAMED TARGET — for binding/activation, NO unless THIS exact target is the one named; watch 'A and B ... X and Y, respectively' list mappings. (5) NO INDIRECT CHAIN — NO if the subject acts only via an intermediate. (6) NEGATION — NO if the sentence negates or denies the relation. Answer UNCLEAR only when you genuinely cannot decide: the sentence is truncated or malformed, an entity name is ambiguous here, or the claim sits exactly on the line. Answer with one word: YES, NO, or UNCLEAR."
+      }
+    ],
+    "pubmed_query": {
+      "corroborating_source": "29da1e33eedb81aceb6454acabd606e379041a74:src/harvest_pubmed.py#MICROBE_SPINE_FIVE_AXES_PLUS_V1_QUERY",
+      "excluded_prior_pmids": 0,
+      "extension_profile": {
+        "name": "spine_v1_extensions",
+        "signal_blocks": [
+          "oncology and toxicology",
+          "gut–kidney axis and uremic toxins",
+          "colonization resistance and C. difficile"
+        ]
+      },
+      "harvest_retmax": 0,
+      "original_profile": {
+        "name": "spine_five_axes",
+        "signal_blocks": [
+          "gut–brain axis",
+          "immune signaling",
+          "metabolic signaling",
+          "cardiovascular signaling",
+          "pharmacomicrobiomics",
+          "vitamins, hormones, reproduction and drug–diet interactions",
+          "minerals and micronutrients",
+          "polyunsaturated fatty acids and lipids"
+        ]
+      },
+      "profile": "spine_five_axes_plus_v1",
+      "request_parameters": {
+        "datetype": "pdat",
+        "db": "pubmed",
+        "maxdate": "2026/12/31",
+        "mindate": "1900/01/01",
+        "retmode": "json"
+      },
+      "scope": "One Boolean union term: shared taxa-expanded microbiome anchor AND (original signals OR extension signals), with a shared article-exclusion block and English language clause. ESearch carries publication-date bounds as request parameters. The root bounds are recorded; July's individual retrieval windows and yields are unavailable.",
+      "separate_runs": [
+        {
+          "purpose": "Earlier all-years five-axes harvest",
+          "records": 210069,
+          "same_term": false,
+          "source": "artifacts/manifests/harvest_pubmed_20260619T143623Z.json"
+        },
+        {
+          "purpose": "Capped smoke run",
+          "records": 400,
+          "same_term": true,
+          "source": "artifacts/manifests/harvest_pubmed_20260717T020045Z.json"
+        },
+        {
+          "purpose": "Later delta excluding the July PMID manifest",
+          "records": 1586,
+          "same_term": true,
+          "source": "artifacts/manifests/harvest_pubmed_20260810T231047Z.json"
+        },
+        {
+          "purpose": "Later exhaustive delta excluding the July PMID list",
+          "records": 18119,
+          "same_term": true,
+          "source": "artifacts/manifests/harvest_pubmed_20260813T190027Z.json"
+        }
+      ],
+      "source": "artifacts/manifests/harvest_pubmed_20260717T030713Z.json#metrics.query",
+      "source_sha256": "d406a52334360912a11bdf431ab2f2dd5fc2ce862e14d8a845802971e14c2936",
+      "source_timestamp": "2026-07-17T03:07:13.130183+00:00",
+      "term": "(((((microbiome[Title/Abstract]) OR (microbiota[Title/Abstract]) OR (gut microbiota[Title/Abstract]) OR (intratumoral microbiome[Title/Abstract]) OR (intratumoral microbiota[Title/Abstract]) OR (dysbiosis[Title/Abstract]) OR (microbiome alterations[Title/Abstract]) OR (alpha diversity[Title/Abstract]) OR (beta diversity[Title/Abstract]) OR (microbiota composition[Title/Abstract]) OR (microbiome abundance[Title/Abstract]) OR (microbial signature[Title/Abstract]) OR (microbial signatures[Title/Abstract]) OR (microbial community[Title/Abstract]) OR (16S rRNA[Title/Abstract]) OR (metagenomic*[Title/Abstract]) OR (metagenome[Title/Abstract]) OR (gut flora[Title/Abstract]) OR (bacteriome[Title/Abstract]) OR (mycobiome[Title/Abstract]) OR (virome[Title/Abstract]) OR (shotgun metagenomic*[Title/Abstract]) OR (fecal microbiota transplant*[Title/Abstract]) OR (microbial diversity[Title/Abstract]) OR (microbiome) OR (microbiota) OR (dysbiosis) OR (microbiome alterations)) OR ((Faecalibacterium[Title/Abstract]) OR (Akkermansia[Title/Abstract]) OR (Fusobacterium[Title/Abstract]) OR (Prevotella[Title/Abstract]) OR (Bacteroides[Title/Abstract]) OR (Ruminococcus[Title/Abstract]) OR (Bifidobacterium[Title/Abstract]) OR (Roseburia[Title/Abstract]) OR (Eubacterium[Title/Abstract]) OR (Peptostreptococcus[Title/Abstract]) OR (Clostridium[Title/Abstract]) OR (Clostridioides[Title/Abstract]) OR (Lactobacillus[Title/Abstract]) OR (Enterococcus[Title/Abstract]) OR (Escherichia coli[Title/Abstract]) OR (ITS sequencing[Title/Abstract]) OR (amplicon sequencing[Title/Abstract]) OR (18S rRNA[Title/Abstract]) OR (metataxonomic*[Title/Abstract]))) AND ((((serotonin[Title/Abstract]) OR (5-HT[Title/Abstract]) OR (GABA[Title/Abstract]) OR (gamma-aminobutyric acid[Title/Abstract]) OR (dopamine[Title/Abstract]) OR (tryptophan[Title/Abstract]) OR (kynurenine[Title/Abstract]) OR (indole[Title/Abstract]) OR (gut-brain axis[Title/Abstract]) OR (gut brain axis[Title/Abstract]) OR (microbiota-gut-brain[Title/Abstract]) OR (neuroinflammation[Title/Abstract]) OR (BDNF[Title/Abstract]) OR (vagus nerve[Title/Abstract]) OR (depression[Title/Abstract]) OR (anxiety[Title/Abstract]) OR (cognition[Title/Abstract]) OR (neurodegeneration[Title/Abstract]) OR (Parkinson*[Title/Abstract]) OR (Alzheimer*[Title/Abstract]) OR (autism[Title/Abstract]) OR (glutamate[Title/Abstract]) OR (glutamatergic[Title/Abstract]) OR (acetylcholine[Title/Abstract]) OR (cholinergic[Title/Abstract]) OR (norepinephrine[Title/Abstract]) OR (noradrenaline[Title/Abstract]) OR (histamine[Title/Abstract]) OR (glycine[Title/Abstract]) OR (kynurenic acid[Title/Abstract]) OR (quinolinic acid[Title/Abstract]) OR (xanthurenic acid[Title/Abstract]) OR (picolinic acid[Title/Abstract]) OR (3-hydroxykynurenine[Title/Abstract]) OR (anthranilic acid[Title/Abstract])) OR ((lipopolysaccharide[Title/Abstract]) OR (LPS[Title/Abstract]) OR (TLR4[Title/Abstract]) OR (TLR2[Title/Abstract]) OR (toll-like receptor*[Title/Abstract]) OR (NLRP3[Title/Abstract]) OR (inflammasome[Title/Abstract]) OR (regulatory T cell*[Title/Abstract]) OR (Treg[Title/Abstract]) OR (Th17[Title/Abstract]) OR (NF-kB[Title/Abstract]) OR (NF-kappaB[Title/Abstract]) OR (cytokine*[Title/Abstract]) OR (interleukin*[Title/Abstract]) OR (aryl hydrocarbon receptor[Title/Abstract]) OR (AhR[Title/Abstract]) OR (intestinal barrier[Title/Abstract]) OR (mucosal immunity[Title/Abstract]) OR (inflammatory bowel disease[Title/Abstract]) OR (colitis[Title/Abstract])) OR ((short-chain fatty acid*[Title/Abstract]) OR (SCFA[Title/Abstract]) OR (butyrate[Title/Abstract]) OR (propionate[Title/Abstract]) OR (acetate[Title/Abstract]) OR (succinate[Title/Abstract]) OR (SUCNR1[Title/Abstract]) OR (GPR91[Title/Abstract]) OR (FFAR2[Title/Abstract]) OR (FFAR3[Title/Abstract]) OR (GPR43[Title/Abstract]) OR (GPR41[Title/Abstract]) OR (GLP-1[Title/Abstract]) OR (incretin*[Title/Abstract]) OR (bile acid*[Title/Abstract]) OR (FXR[Title/Abstract]) OR (TGR5[Title/Abstract]) OR (insulin resistance[Title/Abstract]) OR (type 2 diabetes[Title/Abstract]) OR (MASLD[Title/Abstract]) OR (NAFLD[Title/Abstract]) OR (obesity[Title/Abstract])) OR ((trimethylamine N-oxide[Title/Abstract]) OR (TMAO[Title/Abstract]) OR (trimethylamine[Title/Abstract]) OR (phenylacetylglutamine[Title/Abstract]) OR (choline[Title/Abstract]) OR (carnitine[Title/Abstract]) OR (atherosclerosis[Title/Abstract]) OR (atherosclerotic[Title/Abstract]) OR (cardiovascular disease[Title/Abstract]) OR (heart failure[Title/Abstract]) OR (platelet[Title/Abstract]) OR (thrombosis[Title/Abstract]) OR (endothelial[Title/Abstract]) OR (hypertension[Title/Abstract])) OR ((pharmacomicrobiomics[Title/Abstract]) OR (drug metabolism[Title/Abstract]) OR (xenobiotic*[Title/Abstract]) OR (levodopa[Title/Abstract]) OR (L-DOPA[Title/Abstract]) OR (digoxin[Title/Abstract]) OR (irinotecan[Title/Abstract]) OR (5-fluorouracil[Title/Abstract]) OR (sulfasalazine[Title/Abstract]) OR (immune checkpoint[Title/Abstract]) OR (immunotherapy[Title/Abstract]) OR (PD-1[Title/Abstract]) OR (PD-L1[Title/Abstract]) OR (checkpoint inhibitor*[Title/Abstract]) OR (drug response[Title/Abstract]) OR (chemotherapy[Title/Abstract]) OR (beta-glucuronidase[Title/Abstract]) OR (antibiotic*[Title/Abstract])) OR ((vitamin[Title/Abstract]) OR (folate[Title/Abstract]) OR (folic acid[Title/Abstract]) OR (vitamin B12[Title/Abstract]) OR (cobalamin[Title/Abstract]) OR (vitamin D[Title/Abstract]) OR (vitamin K[Title/Abstract]) OR (riboflavin[Title/Abstract]) OR (biotin[Title/Abstract]) OR (hormone[Title/Abstract]) OR (estrogen[Title/Abstract]) OR (oestrogen[Title/Abstract]) OR (testosterone[Title/Abstract]) OR (cortisol[Title/Abstract]) OR (thyroid[Title/Abstract]) OR (leptin[Title/Abstract]) OR (ghrelin[Title/Abstract]) OR (steroid hormone[Title/Abstract]) OR (fertility[Title/Abstract]) OR (reproduction[Title/Abstract]) OR (pregnancy[Title/Abstract]) OR (polycystic ovary[Title/Abstract]) OR (endometriosis[Title/Abstract]) OR (preeclampsia[Title/Abstract]) OR (neurotransmitter*[Title/Abstract]) OR (drug-nutrient interaction*[Title/Abstract]) OR (drug-diet interaction*[Title/Abstract]) OR (food-drug interaction*[Title/Abstract]) OR (nutrient absorption[Title/Abstract]) OR (drug bioavailability[Title/Abstract]) OR (chelation[Title/Abstract])) OR ((zinc[Title/Abstract]) OR (magnesium[Title/Abstract]) OR (iron[Title/Abstract]) OR (selenium[Title/Abstract]) OR (copper[Title/Abstract]) OR (manganese[Title/Abstract]) OR (calcium[Title/Abstract]) OR (molybdenum[Title/Abstract]) OR (iodine[Title/Abstract]) OR (ferritin[Title/Abstract]) OR (hepcidin[Title/Abstract]) OR (metallothionein[Title/Abstract]) OR (trace element*[Title/Abstract]) OR (micronutrient*[Title/Abstract]) OR (mineral absorption[Title/Abstract])) OR ((omega-3[Title/Abstract]) OR (omega-6[Title/Abstract]) OR (n-3 fatty acid*[Title/Abstract]) OR (n-6 fatty acid*[Title/Abstract]) OR (polyunsaturated fatty acid*[Title/Abstract]) OR (PUFA[Title/Abstract]) OR (docosahexaenoic acid[Title/Abstract]) OR (eicosapentaenoic acid[Title/Abstract]) OR (arachidonic acid[Title/Abstract]) OR (linoleic acid[Title/Abstract]) OR (alpha-linolenic acid[Title/Abstract]) OR (conjugated linoleic acid[Title/Abstract]) OR (eicosanoid*[Title/Abstract]))) OR (((carcinogen*[Title/Abstract]) OR (procarcinogen*[Title/Abstract]) OR (genotoxic*[Title/Abstract]) OR (mutagen*[Title/Abstract]) OR (carcinogenesis[Title/Abstract]) OR (DNA adduct*[Title/Abstract]) OR (nitrosamine*[Title/Abstract]) OR (N-nitroso*[Title/Abstract]) OR (polycyclic aromatic hydrocarbon*[Title/Abstract]) OR (benzopyrene[Title/Abstract]) OR (heterocyclic amine*[Title/Abstract]) OR (PhIP[Title/Abstract]) OR (aflatoxin*[Title/Abstract]) OR (mycotoxin*[Title/Abstract]) OR (ochratoxin*[Title/Abstract]) OR (beta-glucuronidase[Title/Abstract]) OR (azoreductase[Title/Abstract]) OR (nitroreductase[Title/Abstract]) OR (estrobolome[Title/Abstract]) OR (colorectal cancer[Title/Abstract]) OR (colorectal neoplasm*[Title/Abstract]) OR (gastric cancer[Title/Abstract]) OR (hepatocellular carcinoma[Title/Abstract]) OR (pancreatic cancer[Title/Abstract]) OR (breast cancer[Title/Abstract]) OR (endometrial cancer[Title/Abstract]) OR (cholangiocarcinoma[Title/Abstract]) OR (arsenic[Title/Abstract]) OR (cadmium[Title/Abstract]) OR (methylmercury[Title/Abstract])) OR ((uremic toxin*[Title/Abstract]) OR (uraemic toxin*[Title/Abstract]) OR (indoxyl sulfate[Title/Abstract]) OR (p-cresyl sulfate[Title/Abstract]) OR (p-cresol[Title/Abstract]) OR (phenyl sulfate[Title/Abstract]) OR (trimethylamine N-oxide[Title/Abstract]) OR (TMAO[Title/Abstract]) OR (chronic kidney disease[Title/Abstract]) OR (diabetic nephropathy[Title/Abstract]) OR (diabetic kidney disease[Title/Abstract]) OR (end-stage renal disease[Title/Abstract]) OR (IgA nephropathy[Title/Abstract]) OR (uremia[Title/Abstract]) OR (hemodialysis[Title/Abstract]) OR (chronic renal failure[Title/Abstract])) OR ((colonization resistance[Title/Abstract]) OR (colonisation resistance[Title/Abstract]) OR (Clostridioides difficile[Title/Abstract]) OR (Clostridium difficile[Title/Abstract]) OR (pseudomembranous colitis[Title/Abstract]) OR (secondary bile acid*[Title/Abstract]) OR (deoxycholic acid[Title/Abstract]) OR (lithocholic acid[Title/Abstract]) OR (bile salt hydrolase[Title/Abstract]) OR (Clostridium scindens[Title/Abstract]) OR (spore germination[Title/Abstract]))))) NOT ((review[Publication Type]) OR (systematic review[Title/Abstract]) OR (meta-analysis[Title/Abstract]) OR (protocol[Title/Abstract]) OR (rationale and design[Title/Abstract]))) AND (english[Language])",
+      "term_sha256": "c8f7465d2af32b219e8f20abf8706da23f4e70eea229477d286d367ae23ff172"
+    }
+  },
+  "prep": {
+    "downloads": [
+      {
+        "bytes": 1532993,
+        "data_rows": 2488,
+        "data_rows_by_host": {
+          "human": 830,
+          "mouse": 1658
+        },
+        "dataset": "gut microbe–metabolite associations",
+        "path": "data/external/gutmgene/Gut Microbe-Microbial metabolite.csv",
+        "sha256": "ccafe0deb480ea374a510a1178d92e93180b344e3fb644cfcd5cc6cb2ea9342f",
+        "source_url": "https://bio-computing.hrbmu.edu.cn/gutMGene/#/Resource"
+      },
+      {
+        "bytes": 698451,
+        "data_rows": 1049,
+        "data_rows_by_host": {
+          "human": 265,
+          "mouse": 784
+        },
+        "dataset": "metabolite–host gene associations",
+        "path": "data/external/gutmgene/Microbial metabolite-Host Gene.csv",
+        "sha256": "c909912b73df2abc2d69f2fa33d3caa8734758d57b190740166c3986088077db",
+        "source_url": "https://bio-computing.hrbmu.edu.cn/gutMGene/#/Resource"
+      },
+      {
+        "bytes": 53541177,
+        "data_rows": 29295,
+        "dataset": "compound records",
+        "microbe_relations_integer_cells": 29295,
+        "path": "data/external/mimedb/mimedb_metabolites_v2.csv",
+        "sha256": "97d2d0ccda99702f4c830ed2d6b0ad24a5698221af76776956d08d1e8fe16ba3",
+        "source_url": "https://mimedb.org/system/downloads/2.0/mimedb_metabolites_v2.csv"
+      },
+      {
+        "bytes": 5277049,
+        "data_rows": 2648,
+        "dataset": "microbe records",
+        "non_null_health_type_cells": 0,
+        "path": "data/external/mimedb/mimedb_microbes_v2.csv",
+        "sha256": "152bd573b2d2f51368470e1487dcdb620bf35d3b3e26a97e2e64bfc354d1671e",
+        "source_url": "https://mimedb.org/system/downloads/2.0/mimedb_microbes_v2.csv"
+      }
+    ],
+    "mimedb_bulk_relationship_or_health_effect_export_verified": false,
+    "mimedb_catalogue_checks": {
+      "browse_only_health_effects_and_reactions": [
+        "https://mimedb.org/host_site/bioactivity",
+        "https://mimedb.org/host_site/bioactivity_microbe",
+        "https://mimedb.org/reactions"
+      ],
+      "entity_only_browse_exports": [
+        "https://mimedb.org/metabolites",
+        "https://mimedb.org/microbes"
+      ],
+      "host_and_site_export_bytes": 0,
+      "matching_table_xml_exports": [
+        "https://mimedb.org/system/downloads/2.0/mimedb_metabolites_v2.xml.gz",
+        "https://mimedb.org/system/downloads/2.0/mimedb_microbes_v2.xml.gz"
+      ],
+      "per_microbe_relationship_export_example_page": "https://mimedb.org/microbes/MMDBm0000006"
+    },
+    "mimedb_download_page": "https://mimedb.org/downloads",
+    "minerva": {
+      "handoff_source": "docs/MINERVA_CROSSWALK_POC.md",
+      "local_dataset_directory": "artifacts/minerva",
+      "present_source_csvs": [
+        "artifacts/minerva/microbes.csv",
+        "artifacts/minerva/diseases.csv",
+        "artifacts/minerva/strengths.csv"
+      ],
+      "prototype_crosswalk_record": "artifacts/minerva/crosswalk_poc.json",
+      "prototype_crosswalk_record_present": true
+    }
+  },
+  "scope": "External data and environment prep plus Phase 1",
+  "table_3": {
+    "draft_sources": [
+      "4667b0412dfc1a1842b38900591f1c54fa7e8813:paper/preprint/claims.tex",
+      "4667b0412dfc1a1842b38900591f1c54fa7e8813:paper/preprint/tables/fidelity.tex",
+      "4667b0412dfc1a1842b38900591f1c54fa7e8813:paper/preprint/CLAIMS.md"
+    ],
+    "human_lineage_code": {
+      "packet_builder": "57e1880aca711fb3f41b02fe21e218f25594aaf6:scripts/build_annotator_packets.py",
+      "victoria_scorer": "scripts/analyze_victoria_labels.py"
+    },
+    "human_microbe_metabolite": {
+      "assessor": "N.K.",
+      "eligible": 77,
+      "grounding_answered": 80,
+      "grounding_both_correct": 80,
+      "grounding_clean_blank_relation_ids": [
+        "N-MicMet-014",
+        "N-MicMet-033",
+        "N-MicMet-079"
+      ],
+      "grounding_clean_relation_counts": {
+        "blank": 3,
+        "no": 3,
+        "unsure": 0,
+        "yes": 74
+      },
+      "label": "Microbe→Metabolite",
+      "matched_label_packet_key_ids": 80,
+      "packet_n": 80,
+      "packet_relations": {
+        "CONVERTS": 16,
+        "PRODUCES": 64
+      },
+      "packet_seed": 20260804,
+      "packet_sentences_with_both_surfaces": 80,
+      "packet_unique_pmids": 78,
+      "sources": {
+        "key": "human_label/niranjan_victoria_label/packets/niranjan_MicMet_sitting_KEY_DO_NOT_SEND.json",
+        "manifest": "human_label/niranjan_victoria_label/packets/PACKETS_MANIFEST.json",
+        "packet": "human_label/niranjan_victoria_label/packets/niranjan_MicMet_sitting.html",
+        "return": "human_label/niranjan_victoria_label/received_labels/niranjan/evidence_graph_expert_labels_niranjankulkarni.jsonl",
+        "rollup": "artifacts/audit/niranjan_heldout_labels.json"
+      },
+      "support_pct": 96.1,
+      "supported": 74,
+      "wilson_95_pct": [
+        89.2,
+        98.7
+      ]
+    },
+    "interval_method": {
+      "confidence_level": 0.95,
+      "method": "Two-sided Wilson score interval",
+      "normal_quantile": 1.9599639845400534,
+      "scope": "Sampling uncertainty under a binomial model conditional on the retained labels and eligibility. Judge variation and dependence among items are outside the interval.",
+      "units": "percent, rounded to one decimal place"
+    },
+    "limitations": [
+      "The N.K. export marks grounding completion as answered. Eligibility for the relation excludes blank responses and includes unsure as non-support.",
+      "The V.K. scorer admits yes and no responses after grounding and excludes unsure. Each human packet has one coauthor assessor.",
+      "The draft and lane registry report extra coherence screening for human Metabolite→Outcome. The retained packet and the August 4 builder show the shared requirement for an evidence sentence with both surfaces. A separate lane-specific screening log was not located.",
+      "The N.K. historical summary producer was not located. The returned JSONL, HTML and key witness the recount directly.",
+      "Historical August model frames use served edges and sentence-only judgments. They differ from the human dual-gate packets and the October release census.",
+      "The Cytokine→Outcome, Pathway→Outcome and Receptor↔Cytokine model records preserve aggregate defects and unlabeled kits. Complete item-level model verdicts for these three rows were not located.",
+      "Most model assessments used Claude Opus 4.8 according to the authors. Immutable model versions were retained inconsistently.",
+      "The copy described as displaying 74/7 could not be identified among the retained draft PDFs."
+    ],
+    "model_rows": [
+      {
+        "eligible": 75,
+        "half_split": {
+          "halves": [
+            {
+              "half": 1,
+              "n": 37,
+              "supported": 31,
+              "supported_pct": 83.8
+            },
+            {
+              "half": 2,
+              "n": 38,
+              "supported": 37,
+              "supported_pct": 97.4
+            }
+          ],
+          "note": "🔴 REPORTED, NOT AVERAGED AWAY. Two independent blind judges on disjoint draws from ONE population differ by 13.6 points. The pooled figure is the pre-registered readout and stands, but this spread is a property of the INSTRUMENT and must be quoted with the point estimate. The likely mechanism is judge latitude on 'is an abundance shift an association' -- half 1 called 5 study-aim/materials sentences NOT_ASSERTED where half 2 called 1. Resolving it needs a shared adjudication pass on the disputed class, not a re-run.",
+          "spread_pct_points": 13.6
+        },
+        "historical_frame": "First measurement of Microbe->Outcome, the last UNMEASURED served lane and the largest (63,402 served edges = 39.1% of the graph). Blind single judge per half, sentence-only, n=75 drawn from SERVED edges (100% carry >=1 evidence sentence). Two disjoint halves (MO001-037, MO038-075) judged independently by separate judges and pooled. Verdict space identical to the four sibling ->Outcome lanes so the rate is cross-comparable. MDR ~4.0% stated before sampling. The lane was admitted to production 2026-08-15, five days after data/lane_precision.json was written, which is why it had no entry until now.",
+        "is_census": false,
+        "kit_relations": {
+          "ASSOCIATED_WITH": 25,
+          "NEGATIVELY_ASSOCIATED_WITH": 20,
+          "POSITIVELY_ASSOCIATED_WITH": 30
+        },
+        "kit_unique_pmids": 75,
+        "label": "Microbe→Outcome",
+        "lane": "microbe_outcome",
+        "sources": {
+          "kit": "artifacts/audit/microbe_outcome_kit.json",
+          "registry": "data/lane_precision.json",
+          "verdicts": "artifacts/audit/microbe_outcome_precision.json"
+        },
+        "support_pct": 90.7,
+        "supported": 68,
+        "typed_lanes": [
+          "Microbe-ASSOCIATED_WITH->Outcome",
+          "Microbe-POSITIVELY_ASSOCIATED_WITH->Outcome",
+          "Microbe-NEGATIVELY_ASSOCIATED_WITH->Outcome"
+        ],
+        "verdict_counts": {
+          "NOT_ASSERTED": 6,
+          "SUPPORTED": 68,
+          "WRONG_ENTITY": 1
+        },
+        "verification": "Item-level verdict recount joined to unique kit IDs",
+        "wilson_95_pct": [
+          82.0,
+          95.4
+        ]
+      },
+      {
+        "eligible": 70,
+        "historical_frame": "First precision measurement of the Cytokine->Outcome lane, previously listed UNMEASURED in CLAUDE.md 7. Blind single judge, sentence-only, n=70 sampled from 7,698 SERVED edges carrying >=1 evidence sentence. Minimum detectable rate ~4.3% stated before sampling.",
+        "is_census": false,
+        "kit_relations": {
+          "ASSOCIATED_WITH": 26,
+          "NEGATIVELY_ASSOCIATED_WITH": 8,
+          "POSITIVELY_ASSOCIATED_WITH": 36
+        },
+        "kit_unique_pmids": 69,
+        "label": "Cytokine→Outcome",
+        "lane": "cytokine_outcome",
+        "sources": {
+          "kit": "artifacts/audit/cytokine_outcome_kit.json",
+          "registry": "data/lane_precision.json",
+          "verdicts": "artifacts/audit/cytokine_outcome_precision.json"
+        },
+        "support_pct": 87.1,
+        "supported": 61,
+        "typed_lanes": [
+          "Cytokine-ASSOCIATED_WITH->Outcome",
+          "Cytokine-POSITIVELY_ASSOCIATED_WITH->Outcome",
+          "Cytokine-NEGATIVELY_ASSOCIATED_WITH->Outcome"
+        ],
+        "verdict_counts": {
+          "NOT_ASSERTED": 6,
+          "SUPPORTED": 61,
+          "UNCLEAR": 0,
+          "WRONG_ENTITY": 3,
+          "WRONG_SIGN": 0
+        },
+        "verification": "Unique kit IDs minus retained aggregate defect counts",
+        "wilson_95_pct": [
+          77.3,
+          93.1
+        ]
+      },
+      {
+        "eligible": 75,
+        "historical_frame": "First measurement of Pathway->Outcome, the LARGEST lane in the served graph (17,290 edges, 17,230 with evidence). Blind single judge, sentence-only, n=75. Verdict space included TAUTOLOGICAL specifically to measure the operator-found defect rather than let it hide inside NOT_ASSERTED.",
+        "is_census": false,
+        "kit_relations": {
+          "ASSOCIATED_WITH": 75
+        },
+        "kit_unique_pmids": 75,
+        "label": "Pathway→Outcome",
+        "lane": "pathway_outcome",
+        "sources": {
+          "kit": "artifacts/audit/pathway_outcome_kit.json",
+          "registry": "data/lane_precision.json",
+          "verdicts": "artifacts/audit/pathway_outcome_precision.json"
+        },
+        "support_pct": 82.7,
+        "supported": 62,
+        "typed_lanes": [
+          "Pathway-ASSOCIATED_WITH->Outcome"
+        ],
+        "verdict_counts": {
+          "NOT_ASSERTED": 10,
+          "SUPPORTED": 62,
+          "TAUTOLOGICAL": 0,
+          "WRONG_ENTITY": 3
+        },
+        "verification": "Unique kit IDs minus retained aggregate defect counts",
+        "wilson_95_pct": [
+          72.6,
+          89.6
+        ]
+      },
+      {
+        "eligible": 75,
+        "historical_frame": "First measurement of Enzyme-CATALYZES->Metabolite. Blind single judge per half, sentence-only, n=75 drawn from 818 SERVED edges (100% carry >=1 evidence sentence). Two disjoint halves (EM001-038, EM039-075) judged independently and pooled. Verdict space included WRONG_DIRECTION because a metabolite regulating an enzyme is the argument-reversal shape this lane is most exposed to. 🔴 Like Metabolite->Receptor, this lane was wrongly assigned the pooled 'mechanistic 92.8%' in a first draft; this is its FIRST OWN number.",
+        "is_census": false,
+        "kit_relations": {
+          "CATALYZES": 75
+        },
+        "kit_unique_pmids": 73,
+        "label": "Enzyme→Metabolite",
+        "lane": "enzyme_metabolite",
+        "sources": {
+          "kit": "artifacts/audit/enzyme_metabolite_kit.json",
+          "registry": "data/lane_precision.json",
+          "verdicts": "artifacts/audit/enzyme_metabolite_precision.json"
+        },
+        "support_pct": 80.0,
+        "supported": 60,
+        "typed_lanes": [
+          "Enzyme-CATALYZES->Metabolite"
+        ],
+        "verdict_counts": {
+          "NOT_ASSERTED": 12,
+          "SUPPORTED": 60,
+          "WRONG_ENTITY": 3
+        },
+        "verification": "Item-level verdict recount joined to unique kit IDs",
+        "wilson_95_pct": [
+          69.6,
+          87.5
+        ]
+      },
+      {
+        "eligible": 75,
+        "historical_frame": "First measurement of Metabolite->Receptor. Blind single judge per half, sentence-only, n=75 drawn from 795 SERVED edges (100% carry >=1 evidence sentence). Two disjoint halves (MR001-038, MR039-075) judged independently and pooled. Verdict space included WRONG_SIGN and WRONG_DIRECTION so both defects were reachable. 🔴 This lane was left UNMEASURED on purpose until now: the first draft of lane_precision.json assigned it the pooled 'mechanistic 92.8%' from an expert sitting it was NEVER part of, which is the frame error this project keeps recording. This is its FIRST OWN number.",
+        "is_census": false,
+        "kit_relations": {
+          "ACTIVATES": 41,
+          "ANTAGONIZES": 20,
+          "BINDS": 14
+        },
+        "kit_unique_pmids": 73,
+        "label": "Metabolite→Receptor",
+        "lane": "metabolite_receptor",
+        "sources": {
+          "kit": "artifacts/audit/metabolite_receptor_kit.json",
+          "registry": "data/lane_precision.json",
+          "verdicts": "artifacts/audit/metabolite_receptor_precision.json"
+        },
+        "support_pct": 74.7,
+        "supported": 56,
+        "typed_lanes": [
+          "Metabolite-ACTIVATES->Receptor",
+          "Metabolite-BINDS->Receptor",
+          "Metabolite-ANTAGONIZES->Receptor"
+        ],
+        "verdict_counts": {
+          "NOT_ASSERTED": 16,
+          "SUPPORTED": 56,
+          "UNCLEAR": 1,
+          "WRONG_ENTITY": 2
+        },
+        "verification": "Item-level verdict recount joined to unique kit IDs",
+        "wilson_95_pct": [
+          63.8,
+          83.1
+        ]
+      },
+      {
+        "eligible": 75,
+        "historical_frame": "First measurement of Receptor->Outcome. Blind single judge per half, sentence-only, n=75 drawn from 10,287 SERVED edges (100% carry >=1 evidence sentence). Two disjoint halves (RO001-038, RO039-075) judged independently and pooled. Verdict space included WRONG_SIGN and TAUTOLOGICAL so both defects were reachable.",
+        "is_census": false,
+        "kit_relations": {
+          "ASSOCIATED_WITH": 29,
+          "NEGATIVELY_ASSOCIATED_WITH": 18,
+          "POSITIVELY_ASSOCIATED_WITH": 28
+        },
+        "kit_unique_pmids": 75,
+        "label": "Receptor→Outcome",
+        "lane": "receptor_outcome",
+        "sources": {
+          "kit": "artifacts/audit/receptor_outcome_kit.json",
+          "registry": "data/lane_precision.json",
+          "verdicts": "artifacts/audit/receptor_outcome_precision.json"
+        },
+        "support_pct": 72.0,
+        "supported": 54,
+        "typed_lanes": [
+          "Receptor-ASSOCIATED_WITH->Outcome",
+          "Receptor-POSITIVELY_ASSOCIATED_WITH->Outcome",
+          "Receptor-NEGATIVELY_ASSOCIATED_WITH->Outcome"
+        ],
+        "verdict_counts": {
+          "NOT_ASSERTED": 18,
+          "SUPPORTED": 54,
+          "WRONG_ENTITY": 3
+        },
+        "verification": "Item-level verdict recount joined to unique kit IDs",
+        "wilson_95_pct": [
+          61.0,
+          80.9
+        ]
+      },
+      {
+        "eligible": 75,
+        "historical_frame": "First measurement of Receptor->Pathway. Blind single judge per half, sentence-only, n=75 drawn from 5,748 SERVED edges (100% carry >=1 evidence sentence). Two disjoint halves (RP001-038, RP039-075) judged independently and pooled. Verdict space included WRONG_DIRECTION and TAUTOLOGICAL so both defects were reachable.",
+        "is_census": false,
+        "kit_relations": {
+          "MODULATES": 43,
+          "TRIGGERS": 32
+        },
+        "kit_unique_pmids": 75,
+        "label": "Receptor→Pathway",
+        "lane": "receptor_pathway",
+        "sources": {
+          "kit": "artifacts/audit/receptor_pathway_kit.json",
+          "registry": "data/lane_precision.json",
+          "verdicts": "artifacts/audit/receptor_pathway_precision.json"
+        },
+        "support_pct": 72.0,
+        "supported": 54,
+        "typed_lanes": [
+          "Receptor-MODULATES->Pathway",
+          "Receptor-TRIGGERS->Pathway"
+        ],
+        "verdict_counts": {
+          "NOT_ASSERTED": 18,
+          "SUPPORTED": 54,
+          "UNCLEAR": 1,
+          "WRONG_ENTITY": 2
+        },
+        "verification": "Item-level verdict recount joined to unique kit IDs",
+        "wilson_95_pct": [
+          61.0,
+          80.9
+        ]
+      },
+      {
+        "eligible": 65,
+        "historical_frame": "First precision measurement of Receptor<->Cytokine, listed UNMEASURED in CLAUDE.md 7. Blind single judge, sentence-only, n=65 of 1,771 SERVED edges. MDR ~4.6% pre-stated. Verdict space included WRONG_DIRECTION because BINDS/ACTIVATES/ANTAGONIZES/INDUCES are directional and the SUPPRESSES lane was dropped at ~74% direction-reversed.",
+        "is_census": false,
+        "kit_relations": {
+          "ACTIVATES": 17,
+          "ANTAGONIZES": 8,
+          "BINDS": 8,
+          "INDUCES": 32
+        },
+        "kit_unique_pmids": 65,
+        "label": "Receptor↔Cytokine",
+        "lane": "receptor_cytokine",
+        "sources": {
+          "kit": "artifacts/audit/receptor_cytokine_kit.json",
+          "registry": "data/lane_precision.json",
+          "verdicts": "artifacts/audit/receptor_cytokine_precision.json"
+        },
+        "support_pct": 67.7,
+        "supported": 44,
+        "typed_lanes": [
+          "Receptor-INDUCES->Cytokine",
+          "Cytokine-ACTIVATES->Receptor",
+          "Cytokine-BINDS->Receptor",
+          "Cytokine-ANTAGONIZES->Receptor"
+        ],
+        "verdict_counts": {
+          "NOT_ASSERTED": 15,
+          "SUPPORTED": 44,
+          "UNCLEAR": 0,
+          "WRONG_DIRECTION": 3,
+          "WRONG_ENTITY": 3
+        },
+        "verification": "Unique kit IDs minus retained aggregate defect counts",
+        "wilson_95_pct": [
+          55.6,
+          77.8
+        ]
+      },
+      {
+        "eligible": 44,
+        "historical_frame": "CENSUS of the 8 residual micro-lanes — EVERY served edge, n=44, not a sample. The largest lane holds 11 edges, where a sample would have MDR ~27% and resolve nothing. Frame rule 3: enumerate where enumerable. A census IS the population, so the rate below needs no interval to describe THESE edges; an interval would only be for generalising beyond them.",
+        "is_census": true,
+        "kit_relations": {
+          "ACTIVATES": 12,
+          "ANTAGONIZES": 8,
+          "BINDS": 3,
+          "INDUCES": 6,
+          "MODULATES": 5,
+          "TRIGGERS": 10
+        },
+        "kit_unique_pmids": 41,
+        "label": "Remaining small groups",
+        "lane": "residual_microlanes",
+        "sources": {
+          "kit": "artifacts/audit/residual_microlanes_kit.json",
+          "registry": "data/lane_precision.json",
+          "verdicts": "artifacts/audit/residual_microlanes_precision.json"
+        },
+        "support_pct": 63.6,
+        "supported": 28,
+        "typed_lanes": [
+          "Cytokine-ACTIVATES->Cytokine",
+          "Cytokine-INDUCES->Cytokine",
+          "Cytokine-ANTAGONIZES->Cytokine",
+          "Cytokine-BINDS->Cytokine",
+          "Cytokine-TRIGGERS->Pathway",
+          "Cytokine-MODULATES->Pathway",
+          "Metabolite-ANTAGONIZES->Cytokine",
+          "Metabolite-ACTIVATES->Cytokine"
+        ],
+        "verdict_counts": {
+          "NOT_ASSERTED": 11,
+          "SUPPORTED": 28,
+          "TAUTOLOGICAL": 4,
+          "WRONG_ENTITY": 1
+        },
+        "verification": "Item-level verdict recount joined to unique kit IDs",
+        "wilson_95_pct": [
+          48.9,
+          76.2
+        ],
+        "wilson_interpretation": "Binomial-model reference for a hypothetical broader population. The observed proportion is exact for these 44 judged relationships."
+      }
+    ],
+    "other_human_rows": [
+      {
+        "assessor": "N.K.",
+        "eligible": 73,
+        "grounding_answered": 80,
+        "grounding_both_correct": 80,
+        "grounding_clean_blank_relation_ids": [
+          "N-MicEnz-003",
+          "N-MicEnz-005",
+          "N-MicEnz-008",
+          "N-MicEnz-025",
+          "N-MicEnz-045",
+          "N-MicEnz-052",
+          "N-MicEnz-067"
+        ],
+        "grounding_clean_relation_counts": {
+          "blank": 7,
+          "no": 5,
+          "unsure": 1,
+          "yes": 67
+        },
+        "label": "Microbe→Enzyme",
+        "matched_label_packet_key_ids": 80,
+        "packet_n": 80,
+        "packet_relations": {
+          "ENCODES": 80
+        },
+        "packet_seed": 20260804,
+        "packet_sentences_with_both_surfaces": 80,
+        "packet_unique_pmids": 80,
+        "sources": {
+          "key": "human_label/niranjan_victoria_label/packets/niranjan_MicEnz_sitting_KEY_DO_NOT_SEND.json",
+          "manifest": "human_label/niranjan_victoria_label/packets/PACKETS_MANIFEST.json",
+          "packet": "human_label/niranjan_victoria_label/packets/niranjan_MicEnz_sitting.html",
+          "return": "human_label/niranjan_victoria_label/received_labels/niranjan/evidence_graph_expert_labels_niranjankulkarni.jsonl-2",
+          "rollup": "artifacts/audit/niranjan_heldout_labels.json"
+        },
+        "support_pct": 91.8,
+        "supported": 67,
+        "wilson_95_pct": [
+          83.2,
+          96.2
+        ]
+      },
+      {
+        "assessor": "N.K.",
+        "eligible": 58,
+        "grounding_answered": 80,
+        "grounding_both_correct": 64,
+        "grounding_clean_blank_relation_ids": [
+          "N-MetEnz-014",
+          "N-MetEnz-015",
+          "N-MetEnz-028",
+          "N-MetEnz-030",
+          "N-MetEnz-044",
+          "N-MetEnz-052"
+        ],
+        "grounding_clean_relation_counts": {
+          "blank": 6,
+          "no": 4,
+          "unsure": 2,
+          "yes": 52
+        },
+        "label": "Metabolite→Enzyme",
+        "matched_label_packet_key_ids": 80,
+        "packet_n": 80,
+        "packet_relations": {
+          "ACTIVATES": 32,
+          "INHIBITS": 31,
+          "MODULATES": 17
+        },
+        "packet_seed": 20260804,
+        "packet_sentences_with_both_surfaces": 80,
+        "packet_unique_pmids": 80,
+        "sources": {
+          "key": "human_label/niranjan_victoria_label/packets/niranjan_MetEnz_sitting_KEY_DO_NOT_SEND.json",
+          "manifest": "human_label/niranjan_victoria_label/packets/PACKETS_MANIFEST.json",
+          "packet": "human_label/niranjan_victoria_label/packets/niranjan_MetEnz_sitting.html",
+          "return": "human_label/niranjan_victoria_label/received_labels/niranjan/evidence_graph_expert_labels_niranjankulkarni.jsonl-3",
+          "rollup": "artifacts/audit/niranjan_heldout_labels.json"
+        },
+        "support_pct": 89.7,
+        "supported": 52,
+        "wilson_95_pct": [
+          79.2,
+          95.2
+        ]
+      },
+      {
+        "assessor": "V.K.",
+        "eligible": 38,
+        "grounding_answered": 50,
+        "grounding_both_correct": 48,
+        "grounding_clean_blank_relation_ids": [],
+        "grounding_clean_relation_counts": {
+          "blank": 0,
+          "no": 6,
+          "unsure": 10,
+          "yes": 32
+        },
+        "label": "Cytokine→Outcome",
+        "matched_label_packet_key_ids": 50,
+        "packet_n": 50,
+        "packet_relations": {
+          "ASSOCIATED_WITH": 24,
+          "NEGATIVELY_ASSOCIATED_WITH": 6,
+          "POSITIVELY_ASSOCIATED_WITH": 20
+        },
+        "packet_seed": 20260804,
+        "packet_sentences_with_both_surfaces": 50,
+        "packet_unique_pmids": 49,
+        "sources": {
+          "key": "human_label/niranjan_victoria_label/packets/victoria_CytOut_sitting_KEY_DO_NOT_SEND.json",
+          "manifest": "human_label/niranjan_victoria_label/packets/PACKETS_MANIFEST.json",
+          "packet": "human_label/niranjan_victoria_label/packets/victoria_CytOut_sitting.html",
+          "return": "human_label/niranjan_victoria_label/received_labels/victoria/evidence_graph_expert_labels_bubby.jsonl",
+          "rollup": "artifacts/audit/victoria_heldout_labels.json"
+        },
+        "support_pct": 84.2,
+        "supported": 32,
+        "wilson_95_pct": [
+          69.6,
+          92.6
+        ]
+      },
+      {
+        "assessor": "V.K.",
+        "eligible": 42,
+        "grounding_answered": 50,
+        "grounding_both_correct": 49,
+        "grounding_clean_blank_relation_ids": [],
+        "grounding_clean_relation_counts": {
+          "blank": 0,
+          "no": 9,
+          "unsure": 7,
+          "yes": 33
+        },
+        "label": "Metabolite→Outcome",
+        "matched_label_packet_key_ids": 50,
+        "packet_n": 50,
+        "packet_relations": {
+          "ASSOCIATED_WITH": 18,
+          "NEGATIVELY_ASSOCIATED_WITH": 17,
+          "POSITIVELY_ASSOCIATED_WITH": 15
+        },
+        "packet_seed": 20260804,
+        "packet_sentences_with_both_surfaces": 50,
+        "packet_unique_pmids": 49,
+        "sources": {
+          "key": "human_label/niranjan_victoria_label/packets/victoria_MetOut_sitting_KEY_DO_NOT_SEND.json",
+          "manifest": "human_label/niranjan_victoria_label/packets/PACKETS_MANIFEST.json",
+          "packet": "human_label/niranjan_victoria_label/packets/victoria_MetOut_sitting.html",
+          "return": "human_label/niranjan_victoria_label/received_labels/victoria/evidence_graph_expert_labels_bubby2.jsonl",
+          "rollup": "artifacts/audit/victoria_heldout_labels.json"
+        },
+        "support_pct": 78.6,
+        "supported": 33,
+        "wilson_95_pct": [
+          64.1,
+          88.3
+        ]
+      }
+    ],
+    "render_check": {
+      "human_microbe_metabolite_cell": "74/77",
+      "model_ci_cells_with_dash": 9,
+      "page": 12,
+      "plan_reported_cell": "74/7",
+      "plan_reported_truncation_reproduced": false,
+      "retained_pdf": "paper/preprint/build/main.pdf"
+    },
+    "source_sha256": {
+      "artifacts/audit/cytokine_outcome_kit.json": "6866e9a69f98a60d5f65be2519fd9ad43771c4139bc52f58a79392d56c5a8ec5",
+      "artifacts/audit/cytokine_outcome_precision.json": "3286c5265eb80beef0860ccc2a0dfdac5e65c4f1fc7db8bf2dff16b0b5c8a9a4",
+      "artifacts/audit/enzyme_metabolite_kit.json": "ba6120c5f3f95ff410d669c5c08be1f750eb10e017c0ed0bc3cdd8c0ef6a1189",
+      "artifacts/audit/enzyme_metabolite_precision.json": "f916f4ed223b95723ec16237cab81fe3aa0f3ca986948c9a502d9062ba91b023",
+      "artifacts/audit/metabolite_receptor_kit.json": "cef160004a8676af1ce53fba56102a46edfe5eb462e10672e5c282972e62236f",
+      "artifacts/audit/metabolite_receptor_precision.json": "41791927df5f0a1d04a480575bed07837a95674fee85d164dda6ccc1a4f5eb11",
+      "artifacts/audit/microbe_outcome_kit.json": "19c679d35016eeba142dd95a6f0158abcec2b091b9b57b8ed863b67d9fef1c32",
+      "artifacts/audit/microbe_outcome_precision.json": "10b5e4ebf3441d79b0f135642a35c45242bb0d27bcb8068b680cc40583d128b8",
+      "artifacts/audit/niranjan_heldout_labels.json": "766f2f6c556d18b8c173269f3accd34dacba970ac3dbbd61ddff4de0918a60e1",
+      "artifacts/audit/pathway_outcome_kit.json": "50d651d453785784513d24a85d37bcc96029b99cbfcba7cc4b2c1127c03e57ae",
+      "artifacts/audit/pathway_outcome_precision.json": "b8fd17fdc902976328c2ea0769d6142a9873cad05f66b74581efdbdd390a75bc",
+      "artifacts/audit/receptor_cytokine_kit.json": "1c00ae0dc3ffd7ddba623a3e4ad7ec99dd62eec08312f29bf9714647d0a8f2fb",
+      "artifacts/audit/receptor_cytokine_precision.json": "f182950c6d93d1faf35b570940a4c879e9478d42f407e1bef197b85a33bb5b15",
+      "artifacts/audit/receptor_outcome_kit.json": "212864c4602a717daffc3ba8f545b57157f418e6f35455af04ce51aae9ff1093",
+      "artifacts/audit/receptor_outcome_precision.json": "b210c4e228df1c6801984ae99aa9dc60fc44fcac0516e6506f38300f475a7da4",
+      "artifacts/audit/receptor_pathway_kit.json": "3a1193e62a5756bf1433ceece7d3e78e304ce1abf7dcfde0d621216b317d0620",
+      "artifacts/audit/receptor_pathway_precision.json": "e5c3abe4176d6f1bb85845f339bcd79702338137f54bdc6fd266d8c3a142d5e6",
+      "artifacts/audit/residual_microlanes_kit.json": "24f3c2845d66e95543034744fb2491152f4cf9489d739a6207018b8da3d7742e",
+      "artifacts/audit/residual_microlanes_precision.json": "b191b3f1d4fd4027a2e93ff24b336a9c80fbecf2385fbff3c2225d92561228ec",
+      "artifacts/audit/victoria_heldout_labels.json": "799e7d679a836353c26d7eec609f79831b488adaccb6a59b5b39d04968983fe2",
+      "data/lane_precision.json": "020e7ca44cf42e229998338796df9005249a9b33b7320a78c965df8680d69ab9",
+      "human_label/niranjan_victoria_label/packets/PACKETS_MANIFEST.json": "314834ecc3dfb016b6a144806e9bfa27540dbf6c183668144245cc20f177efb8",
+      "human_label/niranjan_victoria_label/packets/niranjan_MetEnz_sitting.html": "87a87a6ce27cdb203aeeb70dfb5f26dac3a4a0957c4606e080458502ca85514e",
+      "human_label/niranjan_victoria_label/packets/niranjan_MetEnz_sitting_KEY_DO_NOT_SEND.json": "bc9483da52d0320d7c370648251205b055de43dd2d0489b50923c672aa0bbc9c",
+      "human_label/niranjan_victoria_label/packets/niranjan_MicEnz_sitting.html": "c5e6adbf64efb76a203897c5a097f79976cff4cc0abe373607105c8874353401",
+      "human_label/niranjan_victoria_label/packets/niranjan_MicEnz_sitting_KEY_DO_NOT_SEND.json": "d081b6f979ac8246c7d710c055a9c299ad5ec014f63da5409e7986c583be5a23",
+      "human_label/niranjan_victoria_label/packets/niranjan_MicMet_sitting.html": "372f0c8488a8621cf7b612f2f299b0c431f978031eed6c2da383fdea229fc52e",
+      "human_label/niranjan_victoria_label/packets/niranjan_MicMet_sitting_KEY_DO_NOT_SEND.json": "0ac580092909f73bfc647dfff773f3dafedda2f8dced89b9f0316be58c1dfe47",
+      "human_label/niranjan_victoria_label/packets/victoria_CytOut_sitting.html": "1cab08b2154ea78cda3dd6660949c81d591bea7cdefc0fd709ab5d26f14469d2",
+      "human_label/niranjan_victoria_label/packets/victoria_CytOut_sitting_KEY_DO_NOT_SEND.json": "dfc736b283c84fd87d01a067a0abf9f58bbf51af9250618bd542daeb89a859f1",
+      "human_label/niranjan_victoria_label/packets/victoria_MetOut_sitting.html": "720c1cbeaba9396fb12b7221db1f80ee7985ab529fdacd6a64829c991375a651",
+      "human_label/niranjan_victoria_label/packets/victoria_MetOut_sitting_KEY_DO_NOT_SEND.json": "e235ee7f0843d40ff20578cba0f306bb378d57054744989410debc1569fa718f",
+      "human_label/niranjan_victoria_label/received_labels/niranjan/evidence_graph_expert_labels_niranjankulkarni.jsonl": "c2e527ec12a735f28916ed1aaf1023b3de9a0133fea74274a48fde4b53a4b929",
+      "human_label/niranjan_victoria_label/received_labels/niranjan/evidence_graph_expert_labels_niranjankulkarni.jsonl-2": "105d7f8e9a682101122628791711ff8368adb69f8c5e7eeaa81665ea97e84923",
+      "human_label/niranjan_victoria_label/received_labels/niranjan/evidence_graph_expert_labels_niranjankulkarni.jsonl-3": "c7c012fa8cc95b6e0f76ae7e1282bab5d3b7cb65a1ae2cf1c5bec1aca066d18d",
+      "human_label/niranjan_victoria_label/received_labels/victoria/evidence_graph_expert_labels_bubby.jsonl": "08d10a7482a2fec1ae76aab15291e89329a3a06e0dbe0bfb40561e56b2e75e34",
+      "human_label/niranjan_victoria_label/received_labels/victoria/evidence_graph_expert_labels_bubby2.jsonl": "f638406a9c511b1cee24287db3effffd35550c903ebb76651785f5abba4ddfd3",
+      "paper/preprint/build/main.pdf": "9a74dffd64d728e3184cb8ecc0d7c09c7b312d090cf034f090689f59ea28eaa4"
+    }
+  },
+  "table_6": {
+    "definitions": {
+      "identifier_normalization": "UniProt and UniProtKB are one namespace, keyed by the exact accession suffix. Class memberships are preserved. ChEBI conjugate folding is outside this census.",
+      "mirror_counts": "One grounding row per class and stored lowercased surface. Global counts use distinct values across classes. Namespace counts use the stored CURIE prefix, which can differ from the upstream source of a name."
+    },
+    "extraction": {
+      "matching_index": {
+        "after_union_counts_by_namespace": null,
+        "after_union_counts_limitation": "The receipt records only the global trie-key union. The per-class inputs precede the union and the serialized v26 trie was retired on 2026-08-25.",
+        "after_union_identifiers_by_class": null,
+        "after_union_surface_forms_by_class": null,
+        "available_locally": false,
+        "curated_lexicon_union": true,
+        "distinct_surface_forms": 2456038,
+        "freeze_record": "docs/FROZEN_ARTIFACTS.md",
+        "frozen_sha256": "298b746c8dd51ecb1996dc627642eac797dd032d7c82c2a8fadd7afb606a48fa",
+        "min_surface_length": 3,
+        "path": "artifacts/grounding/ner_automaton_v26.pkl",
+        "pool_run_configuration_line": "[config] corpus=artifacts/papers_v23_union_fulltext.jsonl  automaton=artifacts/grounding/ner_automaton_v26.pkl  workers=6 (fork-COW: automaton loaded ONCE)",
+        "pool_run_log": "artifacts/stage_a/pool_v27_run.log",
+        "pool_run_log_sha256": "9137f86a945c71ff317e92477e11b078fd11104c3065a38262b99ed5cfa9fb1e",
+        "receipt": "artifacts/grounding/ner_automaton_v26_stats.json",
+        "receipt_sha256": "2adbf5533adedcf6bde9722fd2a0093c89cdb8df2808be3ba7af261b477e19bd",
+        "reject_ambiguous_abbreviations": true,
+        "screened_in_curated_entries": 1338,
+        "screened_in_curated_entries_by_class": {
+          "Drug": 148,
+          "Enzyme": 50,
+          "Metabolite": 347,
+          "Microbe": 142,
+          "Outcome": 123,
+          "Pathway": 170,
+          "Receptor": 358
+        },
+        "screened_in_mirror_rows": 2456540,
+        "screened_in_mirror_rows_by_class": {
+          "Cytokine": 861,
+          "Drug": 37017,
+          "Enzyme": 22225,
+          "Metabolite": 871888,
+          "Microbe": 1266310,
+          "Outcome": 138552,
+          "Pathway": 99327,
+          "Receptor": 8484,
+          "TranscriptionFactor": 6011,
+          "Transporter": 5865
+        },
+        "screened_out_mirror_rows": 367321
+      },
+      "mirror": {
+        "class_count": 10,
+        "classes": {
+          "Cytokine": {
+            "distinct_surfaces": 861,
+            "namespaces": {
+              "UniProtKB": {
+                "distinct_identifiers": 138,
+                "rows": 861
+              }
+            },
+            "normalized_identifiers": 138,
+            "stored_curies": 138,
+            "uniprot": {
+              "UniProtKB_accessions": 138,
+              "UniProt_accessions": 0,
+              "distinct_accessions": 138,
+              "in_both_prefixes": 0,
+              "stored_prefixed_identifiers": 138
+            }
+          },
+          "Drug": {
+            "distinct_surfaces": 42942,
+            "namespaces": {
+              "CHEBI": {
+                "distinct_identifiers": 2928,
+                "rows": 42942
+              }
+            },
+            "normalized_identifiers": 2928,
+            "stored_curies": 2928
+          },
+          "Enzyme": {
+            "distinct_surfaces": 22819,
+            "namespaces": {
+              "EC": {
+                "distinct_identifiers": 7077,
+                "rows": 22819
+              }
+            },
+            "normalized_identifiers": 7077,
+            "stored_curies": 7077
+          },
+          "Metabolite": {
+            "distinct_surfaces": 1224375,
+            "namespaces": {
+              "CHEBI": {
+                "distinct_identifiers": 152219,
+                "rows": 457643
+              },
+              "HMDB": {
+                "distinct_identifiers": 202346,
+                "rows": 717010
+              },
+              "LIPIDMAPS": {
+                "distinct_identifiers": 31528,
+                "rows": 49702
+              },
+              "UniProtKB": {
+                "distinct_identifiers": 6,
+                "rows": 20
+              }
+            },
+            "normalized_identifiers": 386099,
+            "stored_curies": 386099,
+            "uniprot": {
+              "UniProtKB_accessions": 6,
+              "UniProt_accessions": 0,
+              "distinct_accessions": 6,
+              "in_both_prefixes": 0,
+              "stored_prefixed_identifiers": 6
+            }
+          },
+          "Microbe": {
+            "distinct_surfaces": 1272165,
+            "namespaces": {
+              "NCBITaxon": {
+                "distinct_identifiers": 1137574,
+                "rows": 1272165
+              }
+            },
+            "normalized_identifiers": 1137574,
+            "stored_curies": 1137574
+          },
+          "Outcome": {
+            "distinct_surfaces": 140426,
+            "namespaces": {
+              "DOID": {
+                "distinct_identifiers": 6581,
+                "rows": 12441
+              },
+              "HP": {
+                "distinct_identifiers": 18871,
+                "rows": 39266
+              },
+              "MONDO": {
+                "distinct_identifiers": 29865,
+                "rows": 88719
+              }
+            },
+            "normalized_identifiers": 55317,
+            "stored_curies": 55317
+          },
+          "Pathway": {
+            "distinct_surfaces": 99841,
+            "namespaces": {
+              "GO": {
+                "distinct_identifiers": 38263,
+                "rows": 96228
+              },
+              "Reactome": {
+                "distinct_identifiers": 2672,
+                "rows": 2676
+              },
+              "WikiPathways": {
+                "distinct_identifiers": 931,
+                "rows": 937
+              }
+            },
+            "normalized_identifiers": 41866,
+            "stored_curies": 41866
+          },
+          "Receptor": {
+            "distinct_surfaces": 8501,
+            "namespaces": {
+              "UniProt": {
+                "distinct_identifiers": 1,
+                "rows": 2
+              },
+              "UniProtKB": {
+                "distinct_identifiers": 1927,
+                "rows": 8499
+              }
+            },
+            "normalized_identifiers": 1928,
+            "stored_curies": 1928,
+            "uniprot": {
+              "UniProtKB_accessions": 1927,
+              "UniProt_accessions": 1,
+              "distinct_accessions": 1928,
+              "in_both_prefixes": 0,
+              "stored_prefixed_identifiers": 1928
+            }
+          },
+          "TranscriptionFactor": {
+            "distinct_surfaces": 6022,
+            "namespaces": {
+              "UniProt": {
+                "distinct_identifiers": 1441,
+                "rows": 6022
+              }
+            },
+            "normalized_identifiers": 1441,
+            "stored_curies": 1441,
+            "uniprot": {
+              "UniProtKB_accessions": 0,
+              "UniProt_accessions": 1441,
+              "distinct_accessions": 1441,
+              "in_both_prefixes": 0,
+              "stored_prefixed_identifiers": 1441
+            }
+          },
+          "Transporter": {
+            "distinct_surfaces": 5909,
+            "namespaces": {
+              "UniProt": {
+                "distinct_identifiers": 1130,
+                "rows": 5909
+              }
+            },
+            "normalized_identifiers": 1130,
+            "stored_curies": 1130,
+            "uniprot": {
+              "UniProtKB_accessions": 0,
+              "UniProt_accessions": 1130,
+              "distinct_accessions": 1130,
+              "in_both_prefixes": 0,
+              "stored_prefixed_identifiers": 1130
+            }
+          }
+        },
+        "distinct_surfaces": 2823288,
+        "normalized_identifiers": 1635302,
+        "path": "artifacts/grounding/mirror_v20.sqlite",
+        "rows": 2823861,
+        "sha256": "986d316f4be6f2f8a337c5cc91f24af8c4bebc6dc88f1956696db7fc387d0428",
+        "stored_curies": 1635486,
+        "uniprot": {
+          "UniProtKB_accessions": 2069,
+          "UniProt_accessions": 2569,
+          "accessions_by_number_of_classes": {
+            "1": 4266,
+            "2": 187,
+            "3": 1
+          },
+          "distinct_accessions": 4454,
+          "in_both_prefixes": 184,
+          "overlap_only_across_classes": 184,
+          "overlap_within_at_least_one_class": 0,
+          "stored_prefixed_identifiers": 4638
+        }
+      }
+    },
+    "metabolite_class_identifier_reconciliation": {
+      "extraction_mirror": {
+        "Metabolite_class_stored_curies": 386099,
+        "chemical_namespace_identifiers": 386093,
+        "identifiers_by_namespace": {
+          "CHEBI": 152219,
+          "HMDB": 202346,
+          "LIPIDMAPS": 31528,
+          "UniProtKB": 6
+        }
+      },
+      "extraction_only_stored_curies": 0,
+      "october_mirror": {
+        "Metabolite_class_stored_curies": 386099,
+        "chemical_namespace_identifiers": 386093,
+        "identifiers_by_namespace": {
+          "CHEBI": 152219,
+          "HMDB": 202346,
+          "LIPIDMAPS": 31528,
+          "UniProtKB": 6
+        }
+      },
+      "october_only_stored_curies": 0,
+      "shared_stored_curies": 386099
+    },
+    "october_census": {
+      "date": "2026-10-14",
+      "mirror": {
+        "class_count": 11,
+        "classes": {
+          "Complex": {
+            "distinct_surfaces": 6945,
+            "namespaces": {
+              "GO": {
+                "distinct_identifiers": 4075,
+                "rows": 6945
+              }
+            },
+            "normalized_identifiers": 4075,
+            "stored_curies": 4075
+          },
+          "Cytokine": {
+            "distinct_surfaces": 878,
+            "namespaces": {
+              "UniProt": {
+                "distinct_identifiers": 1,
+                "rows": 17
+              },
+              "UniProtKB": {
+                "distinct_identifiers": 138,
+                "rows": 861
+              }
+            },
+            "normalized_identifiers": 138,
+            "stored_curies": 139,
+            "uniprot": {
+              "UniProtKB_accessions": 138,
+              "UniProt_accessions": 1,
+              "distinct_accessions": 138,
+              "in_both_prefixes": 1,
+              "stored_prefixed_identifiers": 139
+            }
+          },
+          "Drug": {
+            "distinct_surfaces": 42949,
+            "namespaces": {
+              "CHEBI": {
+                "distinct_identifiers": 2931,
+                "rows": 42949
+              }
+            },
+            "normalized_identifiers": 2931,
+            "stored_curies": 2931
+          },
+          "Enzyme": {
+            "distinct_surfaces": 22833,
+            "namespaces": {
+              "EC": {
+                "distinct_identifiers": 7077,
+                "rows": 22819
+              },
+              "UniProt": {
+                "distinct_identifiers": 2,
+                "rows": 11
+              },
+              "UniProtKB": {
+                "distinct_identifiers": 2,
+                "rows": 3
+              }
+            },
+            "normalized_identifiers": 7079,
+            "stored_curies": 7081,
+            "uniprot": {
+              "UniProtKB_accessions": 2,
+              "UniProt_accessions": 2,
+              "distinct_accessions": 2,
+              "in_both_prefixes": 2,
+              "stored_prefixed_identifiers": 4
+            }
+          },
+          "Metabolite": {
+            "distinct_surfaces": 1224381,
+            "namespaces": {
+              "CHEBI": {
+                "distinct_identifiers": 152219,
+                "rows": 457649
+              },
+              "HMDB": {
+                "distinct_identifiers": 202346,
+                "rows": 717010
+              },
+              "LIPIDMAPS": {
+                "distinct_identifiers": 31528,
+                "rows": 49702
+              },
+              "UniProtKB": {
+                "distinct_identifiers": 6,
+                "rows": 20
+              }
+            },
+            "normalized_identifiers": 386099,
+            "stored_curies": 386099,
+            "uniprot": {
+              "UniProtKB_accessions": 6,
+              "UniProt_accessions": 0,
+              "distinct_accessions": 6,
+              "in_both_prefixes": 0,
+              "stored_prefixed_identifiers": 6
+            }
+          },
+          "Microbe": {
+            "distinct_surfaces": 1272165,
+            "namespaces": {
+              "NCBITaxon": {
+                "distinct_identifiers": 1137574,
+                "rows": 1272165
+              }
+            },
+            "normalized_identifiers": 1137574,
+            "stored_curies": 1137574
+          },
+          "Outcome": {
+            "distinct_surfaces": 140426,
+            "namespaces": {
+              "DOID": {
+                "distinct_identifiers": 6581,
+                "rows": 12441
+              },
+              "HP": {
+                "distinct_identifiers": 18871,
+                "rows": 39266
+              },
+              "MONDO": {
+                "distinct_identifiers": 29865,
+                "rows": 88719
+              }
+            },
+            "normalized_identifiers": 55317,
+            "stored_curies": 55317
+          },
+          "Pathway": {
+            "distinct_surfaces": 76377,
+            "namespaces": {
+              "GO": {
+                "distinct_identifiers": 24136,
+                "rows": 72764
+              },
+              "Reactome": {
+                "distinct_identifiers": 2672,
+                "rows": 2676
+              },
+              "WikiPathways": {
+                "distinct_identifiers": 931,
+                "rows": 937
+              }
+            },
+            "normalized_identifiers": 27739,
+            "stored_curies": 27739
+          },
+          "Receptor": {
+            "distinct_surfaces": 8332,
+            "namespaces": {
+              "UniProt": {
+                "distinct_identifiers": 91,
+                "rows": 246
+              },
+              "UniProtKB": {
+                "distinct_identifiers": 1863,
+                "rows": 8086
+              }
+            },
+            "normalized_identifiers": 1864,
+            "stored_curies": 1954,
+            "uniprot": {
+              "UniProtKB_accessions": 1863,
+              "UniProt_accessions": 91,
+              "distinct_accessions": 1864,
+              "in_both_prefixes": 90,
+              "stored_prefixed_identifiers": 1954
+            }
+          },
+          "TranscriptionFactor": {
+            "distinct_surfaces": 6063,
+            "namespaces": {
+              "UniProt": {
+                "distinct_identifiers": 1409,
+                "rows": 5875
+              },
+              "UniProtKB": {
+                "distinct_identifiers": 27,
+                "rows": 188
+              }
+            },
+            "normalized_identifiers": 1409,
+            "stored_curies": 1436,
+            "uniprot": {
+              "UniProtKB_accessions": 27,
+              "UniProt_accessions": 1409,
+              "distinct_accessions": 1409,
+              "in_both_prefixes": 27,
+              "stored_prefixed_identifiers": 1436
+            }
+          },
+          "Transporter": {
+            "distinct_surfaces": 5751,
+            "namespaces": {
+              "UniProt": {
+                "distinct_identifiers": 1047,
+                "rows": 5623
+              },
+              "UniProtKB": {
+                "distinct_identifiers": 34,
+                "rows": 128
+              }
+            },
+            "normalized_identifiers": 1047,
+            "stored_curies": 1081,
+            "uniprot": {
+              "UniProtKB_accessions": 34,
+              "UniProt_accessions": 1047,
+              "distinct_accessions": 1047,
+              "in_both_prefixes": 34,
+              "stored_prefixed_identifiers": 1081
+            }
+          }
+        },
+        "distinct_surfaces": 2806783,
+        "normalized_identifiers": 1625250,
+        "path": "artifacts/grounding/mirror_v23.sqlite",
+        "rows": 2807100,
+        "sha256": "f6882e5e4cb99edb017842f1a33715340d281ff1e3bb534cca2a52ff77e4553c",
+        "stored_curies": 1625410,
+        "uniprot": {
+          "UniProtKB_accessions": 2069,
+          "UniProt_accessions": 2545,
+          "accessions_by_number_of_classes": {
+            "1": 4443,
+            "2": 10,
+            "3": 1
+          },
+          "distinct_accessions": 4454,
+          "in_both_prefixes": 160,
+          "overlap_only_across_classes": 6,
+          "overlap_within_at_least_one_class": 154,
+          "stored_prefixed_identifiers": 4614
+        }
+      },
+      "raw_counts_reproduced": true,
+      "receipt": "artifacts/audit/dictionary_census_20261014.json",
+      "receipt_sha256": "988e1ae93f1fd3abc329b64b44cdae77dc2bed16e8c46fda0833796785ed5b54"
+    },
+    "release_primary_classes": {
+      "class_count": 8,
+      "nodes": 16523,
+      "nodes_by_primary_class": {
+        "Cytokine": 117,
+        "Enzyme": 1876,
+        "Metabolite": 162,
+        "Microbe": 7586,
+        "Outcome": 3475,
+        "Pathway": 2170,
+        "Receptor": 939,
+        "Transporter": 198
+      },
+      "path": "artifacts/audit/public_release_20261011/byok-v14-release/data/graph.sqlite",
+      "release": "byok-v14",
+      "sha256": "892172453506f9ac42302353c63b3c7680ceb1fc03c2469aaa88240426ae95b9",
+      "snapshot": "artifacts/audit/public_release_20261011/byok-v14-release/snapshot.json"
+    }
+  },
+  "verification": {
+    "frozen_snapshot_sha256": "081a8af85f930c5a2f81e522bf11d8f6c19ea49e9f486574f31b74f250a756bc",
+    "targeted_pytest_files": [
+      "tests/test_corpus_counts.py",
+      "tests/test_score_spine_gold.py"
+    ],
+    "targeted_pytest_passes": 20
+  },
+  "verified_on": "2026-11-27"
+}
